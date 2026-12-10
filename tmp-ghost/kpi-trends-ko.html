@@ -1,0 +1,172 @@
+<p>KPI 대시보드의 첫 줄이 바뀌고 있습니다. 큰 숫자 카드를 나열하는 대신, 카드 앞에 '그래서 어떤가'를 말하는 판정 문구를 먼저 두고 카드는 그 근거로 배치합니다. 이 글은 이 구성을 예시 화면 네 개로 소개하고, 적용할 때 정해야 할 것을 정리합니다.</p>
+<figure class="kg-card kg-image-card"><img src="{{IMG1}}" alt="같은 11월 실적을 보여 주는 두 화면. 위는 매출 5.6억, 주문 수 13,300건, 객단가 4.2만 원, 재구매율 31.0% 카드만 둔 화면이고, 아래는 카드 앞에 '11월 매출은 목표에 0.4억 못 미쳤습니다'라는 판정 문구를 먼저 둔 화면이다."></figure>
+<p>예시 화면은 모두 같은 가상 데이터로 만들었고, 본문에서 직접 눌러 볼 수 있습니다.</p>
+<hr>
+<h3>카드만 나열한 화면은 판정을 보는 사람에게 맡깁니다</h3>
+<!--kg-card-begin: html-->
+<div class="vz-kpi-ex" data-ex="before" data-lang="ko"></div>
+<!--kg-card-end: html-->
+<p>매출 5.6억, 주문 수 13,300건, 객단가 4.2만 원, 재구매율 31.0%. 화살표 네 개 중 세 개가 초록색이라 이 화면만 보면 11월은 좋은 달입니다. 그런데 월 목표가 6.0억이었다면 11월은 목표에 0.4억 못 미친 달입니다. 숫자는 모두 맞지만, 네 숫자를 종합해 판정을 내리는 일은 보는 사람에게 남습니다.</p>
+<p>이 구성이 널리 쓰인 데에는 만드는 수고가 영향을 주었습니다. 숫자 카드는 지표마다 같은 방식으로 만들 수 있지만, 여러 지표를 종합한 문장은 조건마다 계산식을 따로 짜야 했습니다.</p>
+<hr>
+<h3>판정 문구를 카드 앞에 둡니다</h3>
+<!--kg-card-begin: html-->
+<div class="vz-kpi-ex" data-ex="verdict" data-lang="ko"></div>
+<!--kg-card-end: html-->
+<p>화면의 첫 줄에 판정을 문장으로 씁니다. "11월 매출은 목표에 0.4억 못 미쳤습니다. 주문은 12.7% 늘었지만 객단가가 4.5% 낮아졌습니다." 카드는 그대로 두고 역할만 바뀝니다. 카드는 결론이 아니라 문구의 근거이며, 밑줄 친 구절을 누르면 그 구절의 근거가 되는 카드가 표시됩니다.</p>
+<p>이 구성은 이미 제품에 들어와 있습니다. 태블로 펄스(Tableau Pulse)는 홈 페이지와 요약문(다이제스트)의 맨 위에 팔로우한 메트릭의 <a href="https://help.tableau.com/current/online/ko-kr/pulse_explore_metrics.htm">인사이트 요약</a>을 두고, 메트릭 카드를 그 아래에 배치합니다. Power BI의 <a href="https://learn.microsoft.com/ko-kr/power-bi/visuals/power-bi-visualization-smart-narrative">스마트 설명(Narrative) 시각적 개체</a>는 보고서와 시각적 개체의 내용을 텍스트로 요약합니다.</p>
+<hr>
+<h3>판정 문구는 보는 사람의 결정에 맞춥니다</h3>
+<!--kg-card-begin: html-->
+<div class="vz-kpi-ex" data-ex="viewer" data-lang="ko"></div>
+<!--kg-card-end: html-->
+<p>같은 11월이 영업팀장에게는 '목표에 0.4억 미달'이고, 경영진에게는 '작년 11월보다 12% 성장'입니다. 두 문구는 모두 맞습니다. 영업팀장은 목표를 채울 수 있는지를 보고 활동을 조정하고, 경영진은 사업이 성장하는지를 보고 투자와 인력을 정하기 때문입니다.</p>
+<p>문구가 바뀌면 카드의 비교 기준도 함께 바뀌어야 합니다. 전년 대비 판정 아래에 전월 대비 증감이 붙어 있으면 문구와 근거가 어긋납니다. 화면 기획 단계에서 '누가 보고 무엇을 결정하는가'를 먼저 적어야 문구의 기준을 고를 수 있습니다.</p>
+<hr>
+<h3>진행 중인 달의 판정 문구는 속도로 씁니다</h3>
+<!--kg-card-begin: html-->
+<div class="vz-kpi-ex" data-ex="pace" data-lang="ko"></div>
+<!--kg-card-end: html-->
+<p>12월 10일에 전월 전체와 비교하면 매출은 69.6% 감소로 표시되고 모든 카드가 빨간색이 됩니다. 달이 3분의 1만 지났기 때문에 나오는 숫자입니다. 비교 방식을 바꾸면 문구는 "이 속도면 12월 매출은 5.3억으로, 목표에 0.7억 모자랍니다"가 되고, 카드는 지난달 같은 시점과 비교합니다.</p>
+<pre><code>오늘까지 필요한 누적 = 월 목표 × 경과 일수 ÷ 그 달의 일수
+월말 예상 = 누적 실적 ÷ 경과 일수 × 그 달의 일수</code></pre>
+<p>이 식은 매출이 날짜에 고르게 쌓인다고 가정합니다. 주말이나 월말에 매출이 몰리는 업종은 경과 일수 대신 전년 같은 달의 일차별 누적 비중을 쓰는 편이 정확합니다.</p>
+<hr>
+<h3>판정 기준은 사람이 정하고 화면에 적습니다</h3>
+<p>문구를 만드는 것은 규칙입니다. 목표값, 달성으로 보는 조건, 문구에서 언급할 지표의 순서는 조직이 합의한 값이어야 하며, 화면은 그 규칙을 계산해 문장으로 옮깁니다. 예시 화면의 문구 아래에 판정 기준을 한 줄로 적어 둔 것도 보는 사람이 판정을 검증할 수 있게 하기 위해서입니다.</p>
+<p>AI에게 화면을 요청할 때도 같은 내용을 먼저 줍니다.</p>
+<pre><code>[KPI 화면 요청문]
+보는 사람과 결정: 영업팀장이 이번 달 목표 달성 여부를 보고 남은 기간의 활동을 조정한다
+화면 구성: 맨 위에 판정 문구(두 문장 이내) → 판정 기준 한 줄 → KPI 카드(매출, 주문 수, 객단가, 재구매율)
+판정 규칙:
+- 마감된 달: 매출이 월 목표 이상이면 '목표를 채웠습니다', 아니면 '목표에 ○억 못 미쳤습니다'
+- 진행 중인 달: 월말 예상(누적 ÷ 경과 일수 × 그 달의 일수)을 목표와 비교한다
+- 둘째 문장: 전월(진행 중이면 전월 같은 시점) 대비 변화가 가장 큰 지표 두 개를 언급한다
+카드: 문구와 같은 기준의 비교만 표시하고, 문구에서 언급한 지표의 카드를 연결한다
+쓰지 않을 것: 판정 없이 카드만 나열한 첫 화면, 진행 중인 달과 지난달 전체의 비교, 색만으로 전달하는 증감</code></pre>
+<p>같은 구성은 태블로(Tableau) 대시보드에서도 만들 수 있습니다. 판정 문구는 조건별 문자열을 만드는 계산된 필드를 텍스트 시트로 만들어 대시보드 맨 위에 두고, 보는 사람에 따른 전환은 매개 변수와 <a href="https://help.tableau.com/current/pro/desktop/ko-kr/dynamic_zone_visibility.htm">동적 영역 표시 유형(Dynamic Zone Visibility)</a>으로 구현합니다.</p>
+<hr>
+<p>실무에서는 카드를 만들기 전에 화면의 첫 줄부터 써 보는 편이 좋습니다. '이번 달은 어떻다'를 한 문장으로 쓸 수 없다면, 카드를 더 만들기 전에 누가 보고 무엇을 결정하는지와 판정 기준부터 정하는 방향이 낫습니다.</p>
+<!--kg-card-begin: html-->
+<style>
+@import url('https://spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css');
+.vz-kpi-ex{font-family:'Spoqa Han Sans Neo','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#1b1b1b;background:#f4f4f2;border-radius:16px;padding:22px 20px 20px;margin:8px 0;word-break:keep-all;line-height:1.45;font-size:15px}
+.vz-kpi-ex *{box-sizing:border-box;margin:0}
+.vz-kpi-ex .vk-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:18px;font-size:13px;color:#6b6b6b}
+.vz-kpi-ex .vk-seg{display:inline-flex;background:#e6e6e3;border-radius:9px;padding:3px}
+.vz-kpi-ex .vk-seg button{font:inherit;font-size:13px;font-weight:500;color:#555;background:none;border:0;border-radius:7px;padding:6px 12px;cursor:pointer}
+.vz-kpi-ex .vk-seg button[aria-pressed="true"]{background:#fff;color:#1b1b1b;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.vz-kpi-ex button:focus-visible,.vz-kpi-ex .vk-ref:focus-visible{outline:2px solid #1b1b1b;outline-offset:2px}
+.vz-kpi-ex .vk-head{font-size:13px;font-weight:500;color:#6b6b6b}
+.vz-kpi-ex .vk-v1{font-size:23px;font-weight:700;line-height:1.38;letter-spacing:-.01em;margin-top:6px}
+.vz-kpi-ex .vk-v2{font-size:16px;line-height:1.55;color:#333;margin-top:6px}
+.vz-kpi-ex .vk-ref{cursor:pointer;text-decoration:underline dotted #9a9a96;text-decoration-thickness:2px;text-underline-offset:5px}
+.vz-kpi-ex .vk-ref[aria-pressed="true"]{text-decoration:underline solid #1b1b1b;text-decoration-thickness:2px}
+.vz-kpi-ex .vk-basis{font-size:12px;color:#8c8c8c;margin-top:10px}
+.vz-kpi-ex .vk-verdict{margin-bottom:18px}
+.vz-kpi-ex .vk-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.vz-kpi-ex .vk-card{background:#fff;border:1.5px solid #e3e3e0;border-radius:12px;padding:14px 14px 13px;min-width:0;transition:border-color .2s,opacity .2s}
+.vz-kpi-ex .vk-card.vk-on{border-color:#1b1b1b}
+.vz-kpi-ex .vk-row.vk-pick .vk-card:not(.vk-on){opacity:.45}
+.vz-kpi-ex .vk-label{font-size:13px;color:#6b6b6b;font-weight:500}
+.vz-kpi-ex .vk-big{font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-top:4px;white-space:nowrap}
+.vz-kpi-ex .vk-big small{font-size:15px;font-weight:700;margin-left:1px}
+.vz-kpi-ex .vk-delta{font-size:13px;font-weight:700;margin-top:4px;color:#555}
+.vz-kpi-ex .vk-delta span{display:block;font-weight:400;color:#8c8c8c;font-size:12px}
+.vz-kpi-ex .vk-up{color:#0c8a0c}
+.vz-kpi-ex .vk-down{color:#d03b3b}
+.vz-kpi-ex .vk-hint{font-size:12px;color:#8c8c8c;margin-top:12px}
+@media (max-width:600px){.vz-kpi-ex{padding:18px 14px 14px}.vz-kpi-ex .vk-row{grid-template-columns:1fr 1fr}.vz-kpi-ex .vk-v1{font-size:20px}.vz-kpi-ex .vk-v2{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.vz-kpi-ex .vk-card{transition:none}}
+</style>
+<script>
+(function(){
+/* 가상 데이터. 매출 단위는 억 원(영어판 $M), 객단가는 만 원(영어판 $) */
+var D={target:6.0,day:10,days:31,
+ closed:{rev:5.6,ord:13300,aov:4.2,rep:31.0},
+ prev:{rev:5.2,ord:11800,aov:4.4,rep:30.2},
+ ly:{rev:5.0,ord:11600,aov:4.3,rep:29.5},
+ live:{rev:1.7,ord:4150,aov:4.1,rep:30.2},
+ prevSame:{rev:1.8,ord:4300,aov:4.2,rep:30.6}};
+var KEYS=['rev','ord','aov','rep'];
+function make(root){
+ var ko=root.getAttribute('data-lang')!=='en',ex=root.getAttribute('data-ex');
+ var st={who:'sales',cmp:'pace',pick:null};
+ var L=ko?{rev:'매출',ord:'주문 수',aov:'객단가',rep:'재구매율',mom:'전월 대비',yoy:'전년 같은 달 대비',same:'전월 같은 시점 대비',
+  sales:'영업팀장',exec:'경영진',who:'보는 사람',cmp:'비교 방식',full:'전월 전체와 비교',pace:'같은 시점·속도로 비교',
+  hNov:'11월 실적',hDec:'12월 실적 · 10일 차',hint:'밑줄 친 구절을 누르면 근거가 되는 카드가 표시됩니다.'}
+ :{rev:'Revenue',ord:'Orders',aov:'Avg. order value',rep:'Repeat rate',mom:'vs. last month',yoy:'year over year',same:'vs. same day last month',
+  sales:'Sales lead',exec:'Executive',who:'Viewer',cmp:'Comparison',full:'Against full last month',pace:'Same day and pace',
+  hNov:'November results',hDec:'December results · day 10',hint:'Select an underlined phrase to see the card behind it.'};
+ function rev(v){return ko?v.toFixed(1)+'억':'$'+v.toFixed(1)+'M'}
+ function big(k,v){
+  if(k==='rev')return ko?v.toFixed(1)+'<small>억</small>':'$'+v.toFixed(1)+'<small>M</small>';
+  if(k==='ord')return v.toLocaleString('en-US')+(ko?'<small>건</small>':'');
+  if(k==='aov')return ko?v.toFixed(1)+'<small>만 원</small>':'$'+Math.round(v*100);
+  return v.toFixed(1)+'<small>%</small>';
+ }
+ function dl(k,a,b){ /* 증감: 재구매율은 %p, 나머지는 % */
+  var d=k==='rep'?a-b:(a/b-1)*100,r=Math.round(d*10)/10;
+  return {v:r,txt:(r>=0?'▲ ':'▼ ')+Math.abs(r).toFixed(1)+(k==='rep'?'%p':'%'),cls:r>=0?'vk-up':'vk-down',abs:Math.abs(r).toFixed(1)+(k==='rep'?'%p':'%')};
+ }
+ function ref(k,t){return '<span role="button" tabindex="0" class="vk-ref" data-ref="'+k+'" aria-pressed="'+(st.pick===k)+'">'+t+'</span>'}
+ function model(){
+  var live=ex==='pace',cur=live?D.live:D.closed,m={head:live?L.hDec:L.hNov,cards:{},v1:'',v2:'',basis:''},k,i;
+  var base=live?(st.cmp==='full'?D.closed:D.prevSame):((ex==='viewer'&&st.who==='exec')?D.ly:D.prev);
+  var cap=live?(st.cmp==='full'?L.mom:L.same):((ex==='viewer'&&st.who==='exec')?L.yoy:L.mom);
+  for(i=0;i<4;i++){k=KEYS[i];var x=dl(k,cur[k],base[k]);m.cards[k]={big:big(k,cur[k]),d:x.txt,cls:x.cls,cap:cap}}
+  if(ex==='before'||(live&&st.cmp==='full'))return m;
+  var t=D.target;
+  if(live){
+   var need=t*D.day/D.days,proj=cur.rev/D.day*D.days,gap=t-proj,o=dl('ord',cur.ord,D.prevSame.ord);
+   m.cards.rev={big:big('rev',cur.rev),d:(ko?'오늘까지 필요한 '+rev(need)+'의 ':'')+Math.round(cur.rev/need*100)+'%'+(ko?'':' of the '+rev(need)+' needed by today'),cls:'',cap:''};
+   m.v1=ko?'이 속도면 12월 매출은 '+rev(proj)+'으로, '+ref('rev','목표에 '+rev(gap)+' 모자랍니다')+'.':'At this pace December ends at '+rev(proj)+', '+ref('rev',rev(gap)+' short of target')+'.';
+   m.v2=ko?ref('ord','주문이 지난달 같은 시점보다 '+o.abs+' 적습니다')+'.':ref('ord','Orders are '+o.abs+' below the same day last month')+'.';
+   m.basis=ko?'판정 기준: 월 목표 '+rev(t)+'을 경과 일수('+D.day+'/'+D.days+'일)에 맞춰 비교':'Rule: the '+rev(t)+' monthly target prorated to day '+D.day+' of '+D.days;
+  }else if(ex==='viewer'&&st.who==='exec'){
+   var y=Math.round((cur.rev/D.ly.rev-1)*100),ry=dl('rep',cur.rep,D.ly.rep);
+   m.v1=ko?'11월 매출은 '+ref('rev','작년 11월보다 '+y+'% 늘었습니다')+'.':'November revenue is '+ref('rev',y+'% above last November')+'.';
+   m.v2=ko?ref('ord','주문 수 증가')+'가 이끌었고, '+ref('rep','재구매율도 '+ry.abs+' 올랐습니다')+'.':ref('ord','Order growth')+' drove it, and '+ref('rep','the repeat rate rose '+ry.abs)+'.';
+   m.basis=ko?'판정 기준: 전년 같은 달 대비':'Rule: against the same month last year';
+  }else{
+   var g=t-cur.rev,o2=dl('ord',cur.ord,D.prev.ord),a2=dl('aov',cur.aov,D.prev.aov);
+   m.cards.rev={big:big('rev',cur.rev),d:(ko?'목표 '+rev(t)+'의 ':'')+Math.round(cur.rev/t*100)+'%'+(ko?'':' of the '+rev(t)+' target'),cls:'',cap:''};
+   m.v1=ko?'11월 매출은 '+ref('rev','목표에 '+rev(g)+' 못 미쳤습니다')+'.':'November revenue finished '+ref('rev',rev(g)+' short of target')+'.';
+   m.v2=ko?ref('ord','주문은 '+o2.abs+' 늘었지만')+' '+ref('aov','객단가가 '+a2.abs+' 낮아졌습니다')+'.':ref('ord','Orders rose '+o2.abs)+', but '+ref('aov','average order value fell '+a2.abs)+'.';
+   m.basis=ko?'판정 기준: 월 목표 '+rev(t)+' 대비':'Rule: against the '+rev(t)+' monthly target';
+  }
+  return m;
+ }
+ function seg(key,opts){
+  return '<span>'+L[key]+'</span><div class="vk-seg" role="group" aria-label="'+L[key]+'">'+opts.map(function(o){
+   return '<button type="button" data-k="'+key+'" data-v="'+o+'" aria-pressed="'+(st[key]===o)+'">'+L[o]+'</button>'}).join('')+'</div>';
+ }
+ function draw(){
+  var m=model(),h='';
+  if(ex==='viewer')h+='<div class="vk-ctl">'+seg('who',['sales','exec'])+'</div>';
+  if(ex==='pace')h+='<div class="vk-ctl">'+seg('cmp',['pace','full'])+'</div>';
+  h+='<div class="vk-verdict"><div class="vk-head">'+m.head+'</div>';
+  if(m.v1)h+='<p class="vk-v1">'+m.v1+'</p><p class="vk-v2">'+m.v2+'</p><div class="vk-basis">'+m.basis+'</div>';
+  h+='</div><div class="vk-row'+(st.pick&&m.v1?' vk-pick':'')+'">';
+  KEYS.forEach(function(k){var c=m.cards[k];
+   h+='<div class="vk-card'+(st.pick===k&&m.v1?' vk-on':'')+'"><div class="vk-label">'+L[k]+'</div><div class="vk-big">'+c.big+'</div><div class="vk-delta '+c.cls+'">'+c.d+(c.cap?'<span>'+c.cap+'</span>':'')+'</div></div>'});
+  h+='</div>';
+  if(ex==='verdict')h+='<div class="vk-hint">'+L.hint+'</div>';
+  root.innerHTML=h;
+ }
+ function act(e){
+  var b=e.target.closest('[data-ref],[data-k]');if(!b)return;var sel;
+  if(b.hasAttribute('data-ref')){var r=b.getAttribute('data-ref');st.pick=st.pick===r?null:r;sel='[data-ref="'+r+'"]'}
+  else{st[b.getAttribute('data-k')]=b.getAttribute('data-v');st.pick=null;sel='button[data-k="'+b.getAttribute('data-k')+'"][data-v="'+b.getAttribute('data-v')+'"]'}
+  draw();var f=root.querySelector(sel);if(f)f.focus();
+ }
+ root.addEventListener('click',act);
+ root.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-ref]')){e.preventDefault();act(e)}});
+ draw();
+}
+function init(){var n=document.querySelectorAll('.vz-kpi-ex');for(var i=0;i<n.length;i++)if(!n[i].getAttribute('data-ready')){n[i].setAttribute('data-ready','1');make(n[i])}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
+<!--kg-card-end: html-->

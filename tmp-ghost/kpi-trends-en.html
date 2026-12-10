@@ -1,0 +1,172 @@
+<p>The first line of a KPI dashboard is changing. Instead of a row of big-number cards, the screen opens with a verdict line that says how things stand, and the cards sit below it as evidence. This post shows the pattern in four example screens and covers what to decide before applying it.</p>
+<figure class="kg-card kg-image-card"><img src="{{IMG1}}" alt="Two screens showing the same November results. The top screen has only four cards: revenue $5.6M, 13,300 orders, order value $420 and repeat rate 31.0%. The bottom screen leads with the verdict line 'November revenue finished $0.4M short of target' before the same cards."></figure>
+<p>All example screens use the same sample data, and you can interact with them in the post.</p>
+<hr>
+<h3>A cards-only screen leaves the verdict to the reader</h3>
+<!--kg-card-begin: html-->
+<div class="vz-kpi-ex" data-ex="before" data-lang="en"></div>
+<!--kg-card-end: html-->
+<p>Revenue $5.6M, 13,300 orders, average order value $420, repeat rate 31.0%. Three of the four arrows are green, so November looks like a good month. If the monthly target was $6.0M, November finished $0.4M short. Every number is correct, but combining the four into a verdict is left to the reader.</p>
+<p>The effort of building the screen helped this layout spread. A number card can be produced the same way for every metric, while a sentence that combines several metrics needed a separate calculation for each condition.</p>
+<hr>
+<h3>Put the verdict line before the cards</h3>
+<!--kg-card-begin: html-->
+<div class="vz-kpi-ex" data-ex="verdict" data-lang="en"></div>
+<!--kg-card-end: html-->
+<p>The first line of the screen states the verdict as a sentence: "November revenue finished $0.4M short of target. Orders rose 12.7%, but average order value fell 4.5%." The cards stay, and their role changes. They are the evidence for the sentence, not the conclusion. Select an underlined phrase to see the card behind it.</p>
+<p>This pattern is already in products. Tableau Pulse places an <a href="https://help.tableau.com/current/online/en-us/pulse_explore_metrics.htm">insight summary</a> of the metrics you follow at the top of the home page and digests, with the metric cards below it. The <a href="https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-smart-narrative">Narrative visual</a> in Power BI provides a text summary of visuals and reports.</p>
+<hr>
+<h3>Match the verdict line to the viewer's decision</h3>
+<!--kg-card-begin: html-->
+<div class="vz-kpi-ex" data-ex="viewer" data-lang="en"></div>
+<!--kg-card-end: html-->
+<p>The same November is "$0.4M short of target" for the sales lead and "12% above last November" for the executive. Both sentences are correct. The sales lead checks whether the target is reachable and adjusts activity, while the executive checks whether the business is growing and decides on investment and headcount.</p>
+<p>When the sentence changes, the comparison on the cards has to change with it. A year-over-year verdict above month-over-month deltas puts the sentence and its evidence out of step. Write down who reads the screen and what they decide during screen planning, and the basis for the verdict follows from that.</p>
+<hr>
+<h3>For a month in progress, write the verdict by pace</h3>
+<!--kg-card-begin: html-->
+<div class="vz-kpi-ex" data-ex="pace" data-lang="en"></div>
+<!--kg-card-end: html-->
+<p>On December 10, comparing against the full previous month shows revenue down 69.6% and turns every card red. The numbers are low because only a third of the month has passed. Change the comparison and the verdict becomes "At this pace December ends at $5.3M, $0.7M short of target", with the cards compared against the same day last month.</p>
+<pre><code>Needed by today = monthly target × days elapsed ÷ days in month
+Month-end projection = month-to-date actual ÷ days elapsed × days in month</code></pre>
+<p>These formulas assume revenue accrues evenly by day. Where revenue clusters on weekends or at month end, use the cumulative share by day from the same month last year instead of days elapsed.</p>
+<hr>
+<h3>People set the rule, and the screen states it</h3>
+<p>A rule produces the sentence. The target, the condition for "met" and the order in which metrics are mentioned must be values the organization has agreed on, and the screen computes that rule and turns it into a sentence. The example screens state the rule in one line under the verdict so that readers can check it.</p>
+<p>Give AI the same information when you ask for the screen.</p>
+<pre><code>[KPI screen request]
+Viewer and decision: the sales lead checks whether this month's target will be met and adjusts activity for the remaining days
+Layout: verdict line at the top (two sentences at most) → one line stating the rule → KPI cards (revenue, orders, average order value, repeat rate)
+Verdict rules:
+- Closed month: "met the target" if revenue is at or above the monthly target, otherwise "finished $X short of target"
+- Month in progress: compare the month-end projection (month-to-date ÷ days elapsed × days in month) with the target
+- Second sentence: mention the two metrics that changed most against last month (the same day last month if in progress)
+Cards: show only comparisons on the same basis as the verdict, and link the cards for the metrics the sentence mentions
+Do not use: a first screen of cards with no verdict, a month in progress compared with the full previous month, change shown by color alone</code></pre>
+<p>The same layout can be built in a Tableau dashboard. The verdict line is a calculated field that returns a string per condition, placed as a text sheet at the top of the dashboard, and switching by viewer uses a parameter with <a href="https://help.tableau.com/current/online/en-us/dynamic_zone_visibility.htm">Dynamic Zone Visibility</a>.</p>
+<hr>
+<p>Before building cards, write the first line of the screen. If "this month is ..." does not fit in one sentence, settle who reads the screen, what they decide and the rule for the verdict before adding more cards.</p>
+<!--kg-card-begin: html-->
+<style>
+@import url('https://spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css');
+.vz-kpi-ex{font-family:'Spoqa Han Sans Neo','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#1b1b1b;background:#f4f4f2;border-radius:16px;padding:22px 20px 20px;margin:8px 0;word-break:keep-all;line-height:1.45;font-size:15px}
+.vz-kpi-ex *{box-sizing:border-box;margin:0}
+.vz-kpi-ex .vk-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:18px;font-size:13px;color:#6b6b6b}
+.vz-kpi-ex .vk-seg{display:inline-flex;background:#e6e6e3;border-radius:9px;padding:3px}
+.vz-kpi-ex .vk-seg button{font:inherit;font-size:13px;font-weight:500;color:#555;background:none;border:0;border-radius:7px;padding:6px 12px;cursor:pointer}
+.vz-kpi-ex .vk-seg button[aria-pressed="true"]{background:#fff;color:#1b1b1b;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.vz-kpi-ex button:focus-visible,.vz-kpi-ex .vk-ref:focus-visible{outline:2px solid #1b1b1b;outline-offset:2px}
+.vz-kpi-ex .vk-head{font-size:13px;font-weight:500;color:#6b6b6b}
+.vz-kpi-ex .vk-v1{font-size:23px;font-weight:700;line-height:1.38;letter-spacing:-.01em;margin-top:6px}
+.vz-kpi-ex .vk-v2{font-size:16px;line-height:1.55;color:#333;margin-top:6px}
+.vz-kpi-ex .vk-ref{cursor:pointer;text-decoration:underline dotted #9a9a96;text-decoration-thickness:2px;text-underline-offset:5px}
+.vz-kpi-ex .vk-ref[aria-pressed="true"]{text-decoration:underline solid #1b1b1b;text-decoration-thickness:2px}
+.vz-kpi-ex .vk-basis{font-size:12px;color:#8c8c8c;margin-top:10px}
+.vz-kpi-ex .vk-verdict{margin-bottom:18px}
+.vz-kpi-ex .vk-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.vz-kpi-ex .vk-card{background:#fff;border:1.5px solid #e3e3e0;border-radius:12px;padding:14px 14px 13px;min-width:0;transition:border-color .2s,opacity .2s}
+.vz-kpi-ex .vk-card.vk-on{border-color:#1b1b1b}
+.vz-kpi-ex .vk-row.vk-pick .vk-card:not(.vk-on){opacity:.45}
+.vz-kpi-ex .vk-label{font-size:13px;color:#6b6b6b;font-weight:500}
+.vz-kpi-ex .vk-big{font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-top:4px;white-space:nowrap}
+.vz-kpi-ex .vk-big small{font-size:15px;font-weight:700;margin-left:1px}
+.vz-kpi-ex .vk-delta{font-size:13px;font-weight:700;margin-top:4px;color:#555}
+.vz-kpi-ex .vk-delta span{display:block;font-weight:400;color:#8c8c8c;font-size:12px}
+.vz-kpi-ex .vk-up{color:#0c8a0c}
+.vz-kpi-ex .vk-down{color:#d03b3b}
+.vz-kpi-ex .vk-hint{font-size:12px;color:#8c8c8c;margin-top:12px}
+@media (max-width:600px){.vz-kpi-ex{padding:18px 14px 14px}.vz-kpi-ex .vk-row{grid-template-columns:1fr 1fr}.vz-kpi-ex .vk-v1{font-size:20px}.vz-kpi-ex .vk-v2{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.vz-kpi-ex .vk-card{transition:none}}
+</style>
+<script>
+(function(){
+/* 가상 데이터. 매출 단위는 억 원(영어판 $M), 객단가는 만 원(영어판 $) */
+var D={target:6.0,day:10,days:31,
+ closed:{rev:5.6,ord:13300,aov:4.2,rep:31.0},
+ prev:{rev:5.2,ord:11800,aov:4.4,rep:30.2},
+ ly:{rev:5.0,ord:11600,aov:4.3,rep:29.5},
+ live:{rev:1.7,ord:4150,aov:4.1,rep:30.2},
+ prevSame:{rev:1.8,ord:4300,aov:4.2,rep:30.6}};
+var KEYS=['rev','ord','aov','rep'];
+function make(root){
+ var ko=root.getAttribute('data-lang')!=='en',ex=root.getAttribute('data-ex');
+ var st={who:'sales',cmp:'pace',pick:null};
+ var L=ko?{rev:'매출',ord:'주문 수',aov:'객단가',rep:'재구매율',mom:'전월 대비',yoy:'전년 같은 달 대비',same:'전월 같은 시점 대비',
+  sales:'영업팀장',exec:'경영진',who:'보는 사람',cmp:'비교 방식',full:'전월 전체와 비교',pace:'같은 시점·속도로 비교',
+  hNov:'11월 실적',hDec:'12월 실적 · 10일 차',hint:'밑줄 친 구절을 누르면 근거가 되는 카드가 표시됩니다.'}
+ :{rev:'Revenue',ord:'Orders',aov:'Avg. order value',rep:'Repeat rate',mom:'vs. last month',yoy:'year over year',same:'vs. same day last month',
+  sales:'Sales lead',exec:'Executive',who:'Viewer',cmp:'Comparison',full:'Against full last month',pace:'Same day and pace',
+  hNov:'November results',hDec:'December results · day 10',hint:'Select an underlined phrase to see the card behind it.'};
+ function rev(v){return ko?v.toFixed(1)+'억':'$'+v.toFixed(1)+'M'}
+ function big(k,v){
+  if(k==='rev')return ko?v.toFixed(1)+'<small>억</small>':'$'+v.toFixed(1)+'<small>M</small>';
+  if(k==='ord')return v.toLocaleString('en-US')+(ko?'<small>건</small>':'');
+  if(k==='aov')return ko?v.toFixed(1)+'<small>만 원</small>':'$'+Math.round(v*100);
+  return v.toFixed(1)+'<small>%</small>';
+ }
+ function dl(k,a,b){ /* 증감: 재구매율은 %p, 나머지는 % */
+  var d=k==='rep'?a-b:(a/b-1)*100,r=Math.round(d*10)/10;
+  return {v:r,txt:(r>=0?'▲ ':'▼ ')+Math.abs(r).toFixed(1)+(k==='rep'?'%p':'%'),cls:r>=0?'vk-up':'vk-down',abs:Math.abs(r).toFixed(1)+(k==='rep'?'%p':'%')};
+ }
+ function ref(k,t){return '<span role="button" tabindex="0" class="vk-ref" data-ref="'+k+'" aria-pressed="'+(st.pick===k)+'">'+t+'</span>'}
+ function model(){
+  var live=ex==='pace',cur=live?D.live:D.closed,m={head:live?L.hDec:L.hNov,cards:{},v1:'',v2:'',basis:''},k,i;
+  var base=live?(st.cmp==='full'?D.closed:D.prevSame):((ex==='viewer'&&st.who==='exec')?D.ly:D.prev);
+  var cap=live?(st.cmp==='full'?L.mom:L.same):((ex==='viewer'&&st.who==='exec')?L.yoy:L.mom);
+  for(i=0;i<4;i++){k=KEYS[i];var x=dl(k,cur[k],base[k]);m.cards[k]={big:big(k,cur[k]),d:x.txt,cls:x.cls,cap:cap}}
+  if(ex==='before'||(live&&st.cmp==='full'))return m;
+  var t=D.target;
+  if(live){
+   var need=t*D.day/D.days,proj=cur.rev/D.day*D.days,gap=t-proj,o=dl('ord',cur.ord,D.prevSame.ord);
+   m.cards.rev={big:big('rev',cur.rev),d:(ko?'오늘까지 필요한 '+rev(need)+'의 ':'')+Math.round(cur.rev/need*100)+'%'+(ko?'':' of the '+rev(need)+' needed by today'),cls:'',cap:''};
+   m.v1=ko?'이 속도면 12월 매출은 '+rev(proj)+'으로, '+ref('rev','목표에 '+rev(gap)+' 모자랍니다')+'.':'At this pace December ends at '+rev(proj)+', '+ref('rev',rev(gap)+' short of target')+'.';
+   m.v2=ko?ref('ord','주문이 지난달 같은 시점보다 '+o.abs+' 적습니다')+'.':ref('ord','Orders are '+o.abs+' below the same day last month')+'.';
+   m.basis=ko?'판정 기준: 월 목표 '+rev(t)+'을 경과 일수('+D.day+'/'+D.days+'일)에 맞춰 비교':'Rule: the '+rev(t)+' monthly target prorated to day '+D.day+' of '+D.days;
+  }else if(ex==='viewer'&&st.who==='exec'){
+   var y=Math.round((cur.rev/D.ly.rev-1)*100),ry=dl('rep',cur.rep,D.ly.rep);
+   m.v1=ko?'11월 매출은 '+ref('rev','작년 11월보다 '+y+'% 늘었습니다')+'.':'November revenue is '+ref('rev',y+'% above last November')+'.';
+   m.v2=ko?ref('ord','주문 수 증가')+'가 이끌었고, '+ref('rep','재구매율도 '+ry.abs+' 올랐습니다')+'.':ref('ord','Order growth')+' drove it, and '+ref('rep','the repeat rate rose '+ry.abs)+'.';
+   m.basis=ko?'판정 기준: 전년 같은 달 대비':'Rule: against the same month last year';
+  }else{
+   var g=t-cur.rev,o2=dl('ord',cur.ord,D.prev.ord),a2=dl('aov',cur.aov,D.prev.aov);
+   m.cards.rev={big:big('rev',cur.rev),d:(ko?'목표 '+rev(t)+'의 ':'')+Math.round(cur.rev/t*100)+'%'+(ko?'':' of the '+rev(t)+' target'),cls:'',cap:''};
+   m.v1=ko?'11월 매출은 '+ref('rev','목표에 '+rev(g)+' 못 미쳤습니다')+'.':'November revenue finished '+ref('rev',rev(g)+' short of target')+'.';
+   m.v2=ko?ref('ord','주문은 '+o2.abs+' 늘었지만')+' '+ref('aov','객단가가 '+a2.abs+' 낮아졌습니다')+'.':ref('ord','Orders rose '+o2.abs)+', but '+ref('aov','average order value fell '+a2.abs)+'.';
+   m.basis=ko?'판정 기준: 월 목표 '+rev(t)+' 대비':'Rule: against the '+rev(t)+' monthly target';
+  }
+  return m;
+ }
+ function seg(key,opts){
+  return '<span>'+L[key]+'</span><div class="vk-seg" role="group" aria-label="'+L[key]+'">'+opts.map(function(o){
+   return '<button type="button" data-k="'+key+'" data-v="'+o+'" aria-pressed="'+(st[key]===o)+'">'+L[o]+'</button>'}).join('')+'</div>';
+ }
+ function draw(){
+  var m=model(),h='';
+  if(ex==='viewer')h+='<div class="vk-ctl">'+seg('who',['sales','exec'])+'</div>';
+  if(ex==='pace')h+='<div class="vk-ctl">'+seg('cmp',['pace','full'])+'</div>';
+  h+='<div class="vk-verdict"><div class="vk-head">'+m.head+'</div>';
+  if(m.v1)h+='<p class="vk-v1">'+m.v1+'</p><p class="vk-v2">'+m.v2+'</p><div class="vk-basis">'+m.basis+'</div>';
+  h+='</div><div class="vk-row'+(st.pick&&m.v1?' vk-pick':'')+'">';
+  KEYS.forEach(function(k){var c=m.cards[k];
+   h+='<div class="vk-card'+(st.pick===k&&m.v1?' vk-on':'')+'"><div class="vk-label">'+L[k]+'</div><div class="vk-big">'+c.big+'</div><div class="vk-delta '+c.cls+'">'+c.d+(c.cap?'<span>'+c.cap+'</span>':'')+'</div></div>'});
+  h+='</div>';
+  if(ex==='verdict')h+='<div class="vk-hint">'+L.hint+'</div>';
+  root.innerHTML=h;
+ }
+ function act(e){
+  var b=e.target.closest('[data-ref],[data-k]');if(!b)return;var sel;
+  if(b.hasAttribute('data-ref')){var r=b.getAttribute('data-ref');st.pick=st.pick===r?null:r;sel='[data-ref="'+r+'"]'}
+  else{st[b.getAttribute('data-k')]=b.getAttribute('data-v');st.pick=null;sel='button[data-k="'+b.getAttribute('data-k')+'"][data-v="'+b.getAttribute('data-v')+'"]'}
+  draw();var f=root.querySelector(sel);if(f)f.focus();
+ }
+ root.addEventListener('click',act);
+ root.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-ref]')){e.preventDefault();act(e)}});
+ draw();
+}
+function init(){var n=document.querySelectorAll('.vz-kpi-ex');for(var i=0;i<n.length;i++)if(!n[i].getAttribute('data-ready')){n[i].setAttribute('data-ready','1');make(n[i])}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
+<!--kg-card-end: html-->
