@@ -1,4 +1,4 @@
-<p>The first line of a KPI dashboard is changing. Instead of a row of big-number cards, the screen opens with a verdict line that says how things stand, and the cards sit below it as evidence. This post shows the pattern in four example screens and covers what to decide before applying it.</p>
+<p>The first line of a KPI dashboard is changing. Instead of a row of big-number cards, the screen opens with a verdict line that says how things stand, and the cards sit below it as evidence.</p>
 <figure class="kg-card kg-image-card"><img src="{{IMG1}}" alt="Two screens showing the same November results. The top screen has only four cards: revenue $5.6M, 13,300 orders, order value $420 and repeat rate 31.0%. The bottom screen leads with the verdict line 'November revenue finished $0.4M short of target' before the same cards."></figure>
 <p>All example screens use the same sample data, and you can interact with them in the post.</p>
 <hr>
@@ -6,14 +6,14 @@
 <!--kg-card-begin: html-->
 <div class="vz-kpi-ex" data-ex="before" data-lang="en"></div>
 <!--kg-card-end: html-->
-<p>Revenue $5.6M, 13,300 orders, average order value $420, repeat rate 31.0%. Three of the four arrows are green, so November looks like a good month. If the monthly target was $6.0M, November finished $0.4M short. Every number is correct, but combining the four into a verdict is left to the reader.</p>
-<p>The effort of building the screen helped this layout spread. A number card can be produced the same way for every metric, while a sentence that combines several metrics needed a separate calculation for each condition.</p>
+<p>Three of the four arrows are green, so November looks like a good month. If the monthly target was $6.0M, November finished $0.4M short. Every number is correct, but combining the four into a verdict is left to the reader.</p>
+<p>A cards-only screen is also easier to build. A number card can be produced the same way for every metric, while a sentence that combines several metrics needed a separate calculation for each condition.</p>
 <hr>
 <h3>Put the verdict line before the cards</h3>
 <!--kg-card-begin: html-->
 <div class="vz-kpi-ex" data-ex="verdict" data-lang="en"></div>
 <!--kg-card-end: html-->
-<p>The first line of the screen states the verdict as a sentence: "November revenue finished $0.4M short of target. Orders rose 12.7%, but average order value fell 4.5%." The cards stay, and their role changes. They are the evidence for the sentence, not the conclusion. Select an underlined phrase to see the card behind it.</p>
+<p>The first line of the screen states the verdict as a sentence. The cards stay, and their role changes. They are the evidence for the sentence, not the conclusion, and each phrase links to the card behind it.</p>
 <p>This pattern is already in products. Tableau Pulse places an <a href="https://help.tableau.com/current/online/en-us/pulse_explore_metrics.htm">insight summary</a> of the metrics you follow at the top of the home page and digests, with the metric cards below it. The <a href="https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-smart-narrative">Narrative visual</a> in Power BI provides a text summary of visuals and reports.</p>
 <hr>
 <h3>Match the verdict line to the viewer's decision</h3>
@@ -27,21 +27,21 @@
 <!--kg-card-begin: html-->
 <div class="vz-kpi-ex" data-ex="pace" data-lang="en"></div>
 <!--kg-card-end: html-->
-<p>On December 10, comparing against the full previous month shows revenue down 69.6% and turns every card red. The numbers are low because only a third of the month has passed. Change the comparison and the verdict becomes "At this pace December ends at $5.3M, $0.7M short of target", with the cards compared against the same day last month.</p>
-<pre><code>Needed by today = monthly target × days elapsed ÷ days in month
+<p>On December 10, comparing against the full previous month shows revenue down 69.6% and turns every card red. Select "Against full last month" in the example to see it. The numbers are low because only a third of the month has passed. So the cards compare against the same days last month, and the verdict compares where the month will end at the current pace with the target.</p>
+<pre><code>Target pace to date = monthly target × days elapsed ÷ days in month
 Month-end projection = month-to-date actual ÷ days elapsed × days in month</code></pre>
 <p>These formulas assume revenue accrues evenly by day. Where revenue clusters on weekends or at month end, use the cumulative share by day from the same month last year instead of days elapsed.</p>
 <hr>
 <h3>People set the rule, and the screen states it</h3>
 <p>A rule produces the sentence. The target, the condition for "met" and the order in which metrics are mentioned must be values the organization has agreed on, and the screen computes that rule and turns it into a sentence. The example screens state the rule in one line under the verdict so that readers can check it.</p>
-<p>Give AI the same information when you ask for the screen.</p>
+<p>AI can now write the calculation for each condition, so what people decide is the rule. Give AI that rule first when you ask for the screen.</p>
 <pre><code>[KPI screen request]
 Viewer and decision: the sales lead checks whether this month's target will be met and adjusts activity for the remaining days
 Layout: verdict line at the top (two sentences at most) → one line stating the rule → KPI cards (revenue, orders, average order value, repeat rate)
 Verdict rules:
 - Closed month: "met the target" if revenue is at or above the monthly target, otherwise "finished $X short of target"
 - Month in progress: compare the month-end projection (month-to-date ÷ days elapsed × days in month) with the target
-- Second sentence: mention the two metrics that changed most against last month (the same day last month if in progress)
+- Second sentence: mention up to two of the revenue drivers (orders, average order value), largest change first, against last month (the same day last month if in progress)
 Cards: show only comparisons on the same basis as the verdict, and link the cards for the metrics the sentence mentions
 Do not use: a first screen of cards with no verdict, a month in progress compared with the full previous month, change shown by color alone</code></pre>
 <p>The same layout can be built in a Tableau dashboard. The verdict line is a calculated field that returns a string per condition, placed as a text sheet at the top of the dashboard, and switching by viewer uses a parameter with <a href="https://help.tableau.com/current/online/en-us/dynamic_zone_visibility.htm">Dynamic Zone Visibility</a>.</p>
@@ -95,7 +95,7 @@ function make(root){
  var L=ko?{rev:'매출',ord:'주문 수',aov:'객단가',rep:'재구매율',mom:'전월 대비',yoy:'전년 같은 달 대비',same:'전월 같은 시점 대비',
   sales:'영업팀장',exec:'경영진',who:'보는 사람',cmp:'비교 방식',full:'전월 전체와 비교',pace:'같은 시점·속도로 비교',
   hNov:'11월 실적',hDec:'12월 실적 · 10일 차',hint:'밑줄 친 구절을 누르면 근거가 되는 카드가 표시됩니다.'}
- :{rev:'Revenue',ord:'Orders',aov:'Avg. order value',rep:'Repeat rate',mom:'vs. last month',yoy:'year over year',same:'vs. same day last month',
+ :{rev:'Revenue',ord:'Orders',aov:'Avg. order value',rep:'Repeat rate',mom:'vs. last month',yoy:'year over year',same:'vs. Nov 1–10',
   sales:'Sales lead',exec:'Executive',who:'Viewer',cmp:'Comparison',full:'Against full last month',pace:'Same day and pace',
   hNov:'November results',hDec:'December results · day 10',hint:'Select an underlined phrase to see the card behind it.'};
  function rev(v){return ko?v.toFixed(1)+'억':'$'+v.toFixed(1)+'M'}
@@ -107,7 +107,8 @@ function make(root){
  }
  function dl(k,a,b){ /* 증감: 재구매율은 %p, 나머지는 % */
   var d=k==='rep'?a-b:(a/b-1)*100,r=Math.round(d*10)/10;
-  return {v:r,txt:(r>=0?'▲ ':'▼ ')+Math.abs(r).toFixed(1)+(k==='rep'?'%p':'%'),cls:r>=0?'vk-up':'vk-down',abs:Math.abs(r).toFixed(1)+(k==='rep'?'%p':'%')};
+  var u=k==='rep'?(ko?'%p':' pts'):'%';
+  return {v:r,txt:(r>=0?'▲ ':'▼ ')+Math.abs(r).toFixed(1)+u,cls:r>=0?'vk-up':'vk-down',abs:Math.abs(r).toFixed(1)+u};
  }
  function ref(k,t){return '<span role="button" tabindex="0" class="vk-ref" data-ref="'+k+'" aria-pressed="'+(st.pick===k)+'">'+t+'</span>'}
  function model(){
@@ -119,7 +120,7 @@ function make(root){
   var t=D.target;
   if(live){
    var need=t*D.day/D.days,proj=cur.rev/D.day*D.days,gap=t-proj,o=dl('ord',cur.ord,D.prevSame.ord);
-   m.cards.rev={big:big('rev',cur.rev),d:(ko?'오늘까지 필요한 '+rev(need)+'의 ':'')+Math.round(cur.rev/need*100)+'%'+(ko?'':' of the '+rev(need)+' needed by today'),cls:'',cap:''};
+   m.cards.rev={big:big('rev',cur.rev),d:(ko?'필요 누적의 ':'')+Math.round(cur.rev/need*100)+'%'+(ko?'':' of pace'),cls:'',cap:ko?'오늘까지 '+rev(need)+' 필요':'target pace: '+rev(need)};
    m.v1=ko?'이 속도면 12월 매출은 '+rev(proj)+'으로, '+ref('rev','목표에 '+rev(gap)+' 모자랍니다')+'.':'At this pace December ends at '+rev(proj)+', '+ref('rev',rev(gap)+' short of target')+'.';
    m.v2=ko?ref('ord','주문이 지난달 같은 시점보다 '+o.abs+' 적습니다')+'.':ref('ord','Orders are '+o.abs+' below the same day last month')+'.';
    m.basis=ko?'판정 기준: 월 목표 '+rev(t)+'을 경과 일수('+D.day+'/'+D.days+'일)에 맞춰 비교':'Rule: the '+rev(t)+' monthly target prorated to day '+D.day+' of '+D.days;
@@ -130,7 +131,7 @@ function make(root){
    m.basis=ko?'판정 기준: 전년 같은 달 대비':'Rule: against the same month last year';
   }else{
    var g=t-cur.rev,o2=dl('ord',cur.ord,D.prev.ord),a2=dl('aov',cur.aov,D.prev.aov);
-   m.cards.rev={big:big('rev',cur.rev),d:(ko?'목표 '+rev(t)+'의 ':'')+Math.round(cur.rev/t*100)+'%'+(ko?'':' of the '+rev(t)+' target'),cls:'',cap:''};
+   m.cards.rev={big:big('rev',cur.rev),d:(ko?'목표의 ':'')+Math.round(cur.rev/t*100)+'%'+(ko?'':' of target'),cls:'',cap:ko?'월 목표 '+rev(t):'target: '+rev(t)};
    m.v1=ko?'11월 매출은 '+ref('rev','목표에 '+rev(g)+' 못 미쳤습니다')+'.':'November revenue finished '+ref('rev',rev(g)+' short of target')+'.';
    m.v2=ko?ref('ord','주문은 '+o2.abs+' 늘었지만')+' '+ref('aov','객단가가 '+a2.abs+' 낮아졌습니다')+'.':ref('ord','Orders rose '+o2.abs)+', but '+ref('aov','average order value fell '+a2.abs)+'.';
    m.basis=ko?'판정 기준: 월 목표 '+rev(t)+' 대비':'Rule: against the '+rev(t)+' monthly target';

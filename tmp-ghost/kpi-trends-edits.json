@@ -1,0 +1,42 @@
+{
+ "ko": [
+  [
+   "매출 5.6억, 주문 수 13,300건, 객단가 4.2만 원, 재구매율 31.0%. 화살표 네 개 중 세 개가 초록색이라",
+   "화살표 네 개 중 세 개가 초록색이라"
+  ],
+  [
+   "이 구성이 널리 쓰인 데에는 만드는 수고가 영향을 주었습니다. 숫자 카드는",
+   "카드만 나열하는 구성은 만들기도 쉽습니다. 숫자 카드는"
+  ],
+  [
+   "화면의 첫 줄에 판정을 문장으로 씁니다. \"11월 매출은 목표에 0.4억 못 미쳤습니다. 주문은 12.7% 늘었지만 객단가가 4.5% 낮아졌습니다.\" 카드는 그대로 두고 역할만 바뀝니다. 카드는 결론이 아니라 문구의 근거이며, 밑줄 친 구절을 누르면 그 구절의 근거가 되는 카드가 표시됩니다.",
+   "화면의 첫 줄에 판정을 문장으로 씁니다. 카드는 그대로 두고 역할만 바뀝니다. 카드는 결론이 아니라 문구의 근거이며, 문구의 구절마다 근거가 되는 카드가 연결됩니다."
+  ],
+  [
+   "12월 10일에 전월 전체와 비교하면 매출은 69.6% 감소로 표시되고 모든 카드가 빨간색이 됩니다. 달이 3분의 1만 지났기 때문에 나오는 숫자입니다. 비교 방식을 바꾸면 문구는 \"이 속도면 12월 매출은 5.3억으로, 목표에 0.7억 모자랍니다\"가 되고, 카드는 지난달 같은 시점과 비교합니다.",
+   "12월 10일의 실적을 전월 전체와 비교하면 매출은 69.6% 감소로 표시되고 모든 카드가 빨간색이 됩니다. 예시에서 '전월 전체와 비교'를 누르면 볼 수 있습니다. 달이 3분의 1만 지났기 때문에 나오는 숫자입니다. 그래서 카드는 지난달 같은 시점과 비교하고, 문구는 지금 속도로 월말에 닿을 값을 목표와 비교해 씁니다."
+  ]
+ ],
+ "en": [
+  [
+   "Revenue $5.6M, 13,300 orders, average order value $420, repeat rate 31.0%. Three of the four arrows",
+   "Three of the four arrows"
+  ],
+  [
+   "The effort of building the screen helped this layout spread. A number card",
+   "A cards-only screen is also easier to build. A number card"
+  ],
+  [
+   "The first line of the screen states the verdict as a sentence: \"November revenue finished $0.4M short of target. Orders rose 12.7%, but average order value fell 4.5%.\" The cards stay, and their role changes. They are the evidence for the sentence, not the conclusion. Select an underlined phrase to see the card behind it.",
+   "The first line of the screen states the verdict as a sentence. The cards stay, and their role changes. They are the evidence for the sentence, not the conclusion, and each phrase links to the card behind it."
+  ],
+  [
+   "On December 10, comparing against the full previous month shows revenue down 69.6% and turns every card red. The numbers are low because only a third of the month has passed. Change the comparison and the verdict becomes \"At this pace December ends at $5.3M, $0.7M short of target\", with the cards compared against the same day last month.",
+   "On December 10, comparing against the full previous month shows revenue down 69.6% and turns every card red. Select \"Against full last month\" in the example to see it. The numbers are low because only a third of the month has passed. So the cards compare against the same days last month, and the verdict compares where the month will end at the current pace with the target."
+  ],
+  [
+   "Needed by today = monthly target",
+   "Target pace to date = monthly target"
+  ]
+ ]
+}

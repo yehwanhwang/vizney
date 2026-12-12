@@ -1,4 +1,4 @@
-<p>KPI 대시보드의 첫 줄이 바뀌고 있습니다. 큰 숫자 카드를 나열하는 대신, 카드 앞에 '그래서 어떤가'를 말하는 판정 문구를 먼저 두고 카드는 그 근거로 배치합니다. 이 글은 이 구성을 예시 화면 네 개로 소개하고, 적용할 때 정해야 할 것을 정리합니다.</p>
+<p>KPI 대시보드의 첫 줄이 바뀌고 있습니다. 큰 숫자 카드를 나열하는 대신, 카드 앞에 '그래서 어떤가'를 말하는 판정 문구를 먼저 두고 카드는 그 근거로 배치합니다.</p>
 <figure class="kg-card kg-image-card"><img src="{{IMG1}}" alt="같은 11월 실적을 보여 주는 두 화면. 위는 매출 5.6억, 주문 수 13,300건, 객단가 4.2만 원, 재구매율 31.0% 카드만 둔 화면이고, 아래는 카드 앞에 '11월 매출은 목표에 0.4억 못 미쳤습니다'라는 판정 문구를 먼저 둔 화면이다."></figure>
 <p>예시 화면은 모두 같은 가상 데이터로 만들었고, 본문에서 직접 눌러 볼 수 있습니다.</p>
 <hr>
@@ -6,14 +6,14 @@
 <!--kg-card-begin: html-->
 <div class="vz-kpi-ex" data-ex="before" data-lang="ko"></div>
 <!--kg-card-end: html-->
-<p>매출 5.6억, 주문 수 13,300건, 객단가 4.2만 원, 재구매율 31.0%. 화살표 네 개 중 세 개가 초록색이라 이 화면만 보면 11월은 좋은 달입니다. 그런데 월 목표가 6.0억이었다면 11월은 목표에 0.4억 못 미친 달입니다. 숫자는 모두 맞지만, 네 숫자를 종합해 판정을 내리는 일은 보는 사람에게 남습니다.</p>
-<p>이 구성이 널리 쓰인 데에는 만드는 수고가 영향을 주었습니다. 숫자 카드는 지표마다 같은 방식으로 만들 수 있지만, 여러 지표를 종합한 문장은 조건마다 계산식을 따로 짜야 했습니다.</p>
+<p>화살표 네 개 중 세 개가 초록색이라 이 화면만 보면 11월은 좋은 달입니다. 그런데 월 목표가 6.0억이었다면 11월은 목표에 0.4억 못 미친 달입니다. 숫자는 모두 맞지만, 네 숫자를 종합해 판정을 내리는 일은 보는 사람에게 남습니다.</p>
+<p>카드만 나열하는 구성은 만들기도 쉽습니다. 숫자 카드는 지표마다 같은 방식으로 만들 수 있지만, 여러 지표를 종합한 문장은 조건마다 계산식을 따로 짜야 했습니다.</p>
 <hr>
 <h3>판정 문구를 카드 앞에 둡니다</h3>
 <!--kg-card-begin: html-->
 <div class="vz-kpi-ex" data-ex="verdict" data-lang="ko"></div>
 <!--kg-card-end: html-->
-<p>화면의 첫 줄에 판정을 문장으로 씁니다. "11월 매출은 목표에 0.4억 못 미쳤습니다. 주문은 12.7% 늘었지만 객단가가 4.5% 낮아졌습니다." 카드는 그대로 두고 역할만 바뀝니다. 카드는 결론이 아니라 문구의 근거이며, 밑줄 친 구절을 누르면 그 구절의 근거가 되는 카드가 표시됩니다.</p>
+<p>화면의 첫 줄에 판정을 문장으로 씁니다. 카드는 그대로 두고 역할만 바뀝니다. 카드는 결론이 아니라 문구의 근거이며, 문구의 구절마다 근거가 되는 카드가 연결됩니다.</p>
 <p>이 구성은 이미 제품에 들어와 있습니다. 태블로 펄스(Tableau Pulse)는 홈 페이지와 요약문(다이제스트)의 맨 위에 팔로우한 메트릭의 <a href="https://help.tableau.com/current/online/ko-kr/pulse_explore_metrics.htm">인사이트 요약</a>을 두고, 메트릭 카드를 그 아래에 배치합니다. Power BI의 <a href="https://learn.microsoft.com/ko-kr/power-bi/visuals/power-bi-visualization-smart-narrative">스마트 설명(Narrative) 시각적 개체</a>는 보고서와 시각적 개체의 내용을 텍스트로 요약합니다.</p>
 <hr>
 <h3>판정 문구는 보는 사람의 결정에 맞춥니다</h3>
@@ -27,21 +27,21 @@
 <!--kg-card-begin: html-->
 <div class="vz-kpi-ex" data-ex="pace" data-lang="ko"></div>
 <!--kg-card-end: html-->
-<p>12월 10일에 전월 전체와 비교하면 매출은 69.6% 감소로 표시되고 모든 카드가 빨간색이 됩니다. 달이 3분의 1만 지났기 때문에 나오는 숫자입니다. 비교 방식을 바꾸면 문구는 "이 속도면 12월 매출은 5.3억으로, 목표에 0.7억 모자랍니다"가 되고, 카드는 지난달 같은 시점과 비교합니다.</p>
+<p>12월 10일의 실적을 전월 전체와 비교하면 매출은 69.6% 감소로 표시되고 모든 카드가 빨간색이 됩니다. 예시에서 '전월 전체와 비교'를 누르면 볼 수 있습니다. 달이 3분의 1만 지났기 때문에 나오는 숫자입니다. 그래서 카드는 지난달 같은 시점과 비교하고, 문구는 지금 속도로 월말에 닿을 값을 목표와 비교해 씁니다.</p>
 <pre><code>오늘까지 필요한 누적 = 월 목표 × 경과 일수 ÷ 그 달의 일수
 월말 예상 = 누적 실적 ÷ 경과 일수 × 그 달의 일수</code></pre>
 <p>이 식은 매출이 날짜에 고르게 쌓인다고 가정합니다. 주말이나 월말에 매출이 몰리는 업종은 경과 일수 대신 전년 같은 달의 일차별 누적 비중을 쓰는 편이 정확합니다.</p>
 <hr>
 <h3>판정 기준은 사람이 정하고 화면에 적습니다</h3>
 <p>문구를 만드는 것은 규칙입니다. 목표값, 달성으로 보는 조건, 문구에서 언급할 지표의 순서는 조직이 합의한 값이어야 하며, 화면은 그 규칙을 계산해 문장으로 옮깁니다. 예시 화면의 문구 아래에 판정 기준을 한 줄로 적어 둔 것도 보는 사람이 판정을 검증할 수 있게 하기 위해서입니다.</p>
-<p>AI에게 화면을 요청할 때도 같은 내용을 먼저 줍니다.</p>
+<p>조건마다 문장을 만드는 계산식은 이제 AI가 작성할 수 있으므로, 사람이 정할 것은 판정 규칙입니다. AI에게 화면을 요청할 때 이 규칙을 먼저 줍니다.</p>
 <pre><code>[KPI 화면 요청문]
 보는 사람과 결정: 영업팀장이 이번 달 목표 달성 여부를 보고 남은 기간의 활동을 조정한다
 화면 구성: 맨 위에 판정 문구(두 문장 이내) → 판정 기준 한 줄 → KPI 카드(매출, 주문 수, 객단가, 재구매율)
 판정 규칙:
 - 마감된 달: 매출이 월 목표 이상이면 '목표를 채웠습니다', 아니면 '목표에 ○억 못 미쳤습니다'
 - 진행 중인 달: 월말 예상(누적 ÷ 경과 일수 × 그 달의 일수)을 목표와 비교한다
-- 둘째 문장: 전월(진행 중이면 전월 같은 시점) 대비 변화가 가장 큰 지표 두 개를 언급한다
+- 둘째 문장: 매출을 이루는 주문 수와 객단가 가운데 전월(진행 중이면 전월 같은 시점) 대비 변화가 큰 것부터 두 개 이내로 언급한다
 카드: 문구와 같은 기준의 비교만 표시하고, 문구에서 언급한 지표의 카드를 연결한다
 쓰지 않을 것: 판정 없이 카드만 나열한 첫 화면, 진행 중인 달과 지난달 전체의 비교, 색만으로 전달하는 증감</code></pre>
 <p>같은 구성은 태블로(Tableau) 대시보드에서도 만들 수 있습니다. 판정 문구는 조건별 문자열을 만드는 계산된 필드를 텍스트 시트로 만들어 대시보드 맨 위에 두고, 보는 사람에 따른 전환은 매개 변수와 <a href="https://help.tableau.com/current/pro/desktop/ko-kr/dynamic_zone_visibility.htm">동적 영역 표시 유형(Dynamic Zone Visibility)</a>으로 구현합니다.</p>
@@ -95,7 +95,7 @@ function make(root){
  var L=ko?{rev:'매출',ord:'주문 수',aov:'객단가',rep:'재구매율',mom:'전월 대비',yoy:'전년 같은 달 대비',same:'전월 같은 시점 대비',
   sales:'영업팀장',exec:'경영진',who:'보는 사람',cmp:'비교 방식',full:'전월 전체와 비교',pace:'같은 시점·속도로 비교',
   hNov:'11월 실적',hDec:'12월 실적 · 10일 차',hint:'밑줄 친 구절을 누르면 근거가 되는 카드가 표시됩니다.'}
- :{rev:'Revenue',ord:'Orders',aov:'Avg. order value',rep:'Repeat rate',mom:'vs. last month',yoy:'year over year',same:'vs. same day last month',
+ :{rev:'Revenue',ord:'Orders',aov:'Avg. order value',rep:'Repeat rate',mom:'vs. last month',yoy:'year over year',same:'vs. Nov 1–10',
   sales:'Sales lead',exec:'Executive',who:'Viewer',cmp:'Comparison',full:'Against full last month',pace:'Same day and pace',
   hNov:'November results',hDec:'December results · day 10',hint:'Select an underlined phrase to see the card behind it.'};
  function rev(v){return ko?v.toFixed(1)+'억':'$'+v.toFixed(1)+'M'}
@@ -107,7 +107,8 @@ function make(root){
  }
  function dl(k,a,b){ /* 증감: 재구매율은 %p, 나머지는 % */
   var d=k==='rep'?a-b:(a/b-1)*100,r=Math.round(d*10)/10;
-  return {v:r,txt:(r>=0?'▲ ':'▼ ')+Math.abs(r).toFixed(1)+(k==='rep'?'%p':'%'),cls:r>=0?'vk-up':'vk-down',abs:Math.abs(r).toFixed(1)+(k==='rep'?'%p':'%')};
+  var u=k==='rep'?(ko?'%p':' pts'):'%';
+  return {v:r,txt:(r>=0?'▲ ':'▼ ')+Math.abs(r).toFixed(1)+u,cls:r>=0?'vk-up':'vk-down',abs:Math.abs(r).toFixed(1)+u};
  }
  function ref(k,t){return '<span role="button" tabindex="0" class="vk-ref" data-ref="'+k+'" aria-pressed="'+(st.pick===k)+'">'+t+'</span>'}
  function model(){
@@ -119,7 +120,7 @@ function make(root){
   var t=D.target;
   if(live){
    var need=t*D.day/D.days,proj=cur.rev/D.day*D.days,gap=t-proj,o=dl('ord',cur.ord,D.prevSame.ord);
-   m.cards.rev={big:big('rev',cur.rev),d:(ko?'오늘까지 필요한 '+rev(need)+'의 ':'')+Math.round(cur.rev/need*100)+'%'+(ko?'':' of the '+rev(need)+' needed by today'),cls:'',cap:''};
+   m.cards.rev={big:big('rev',cur.rev),d:(ko?'필요 누적의 ':'')+Math.round(cur.rev/need*100)+'%'+(ko?'':' of pace'),cls:'',cap:ko?'오늘까지 '+rev(need)+' 필요':'target pace: '+rev(need)};
    m.v1=ko?'이 속도면 12월 매출은 '+rev(proj)+'으로, '+ref('rev','목표에 '+rev(gap)+' 모자랍니다')+'.':'At this pace December ends at '+rev(proj)+', '+ref('rev',rev(gap)+' short of target')+'.';
    m.v2=ko?ref('ord','주문이 지난달 같은 시점보다 '+o.abs+' 적습니다')+'.':ref('ord','Orders are '+o.abs+' below the same day last month')+'.';
    m.basis=ko?'판정 기준: 월 목표 '+rev(t)+'을 경과 일수('+D.day+'/'+D.days+'일)에 맞춰 비교':'Rule: the '+rev(t)+' monthly target prorated to day '+D.day+' of '+D.days;
@@ -130,7 +131,7 @@ function make(root){
    m.basis=ko?'판정 기준: 전년 같은 달 대비':'Rule: against the same month last year';
   }else{
    var g=t-cur.rev,o2=dl('ord',cur.ord,D.prev.ord),a2=dl('aov',cur.aov,D.prev.aov);
-   m.cards.rev={big:big('rev',cur.rev),d:(ko?'목표 '+rev(t)+'의 ':'')+Math.round(cur.rev/t*100)+'%'+(ko?'':' of the '+rev(t)+' target'),cls:'',cap:''};
+   m.cards.rev={big:big('rev',cur.rev),d:(ko?'목표의 ':'')+Math.round(cur.rev/t*100)+'%'+(ko?'':' of target'),cls:'',cap:ko?'월 목표 '+rev(t):'target: '+rev(t)};
    m.v1=ko?'11월 매출은 '+ref('rev','목표에 '+rev(g)+' 못 미쳤습니다')+'.':'November revenue finished '+ref('rev',rev(g)+' short of target')+'.';
    m.v2=ko?ref('ord','주문은 '+o2.abs+' 늘었지만')+' '+ref('aov','객단가가 '+a2.abs+' 낮아졌습니다')+'.':ref('ord','Orders rose '+o2.abs)+', but '+ref('aov','average order value fell '+a2.abs)+'.';
    m.basis=ko?'판정 기준: 월 목표 '+rev(t)+' 대비':'Rule: against the '+rev(t)+' monthly target';
