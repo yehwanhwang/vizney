@@ -1,0 +1,201 @@
+<p>불릿 차트(Bullet Chart)는 실적 막대, 목표 눈금, 구간 띠를 한 줄에 담아 목표 대비 실적을 보여 주는 차트입니다. 게이지 차트가 차지하는 넓은 자리를 줄이려고 스티븐 퓨(Stephen Few)가 고안했고, 여러 지표를 위아래로 쌓아 한 화면에서 비교할 수 있다는 점이 가장 큰 장점입니다.</p>
+<p>다만 지표마다 단위와 좋아지는 방향이 다르기 때문에, 그대로 쌓으면 같은 막대 길이가 줄마다 다른 뜻을 갖게 됩니다. 여러 지표를 하나의 불릿 차트에 둘 때 먼저 정해야 할 기준을 예시 화면과 함께 정리했습니다. 예시는 가상 데이터로 만들었고, 본문에서 직접 눌러 볼 수 있습니다.</p>
+<hr>
+<h3>단위가 다른 지표는 달성률 축으로 맞추기</h3>
+<!--kg-card-begin: html-->
+<div class="vz-bul-ex" data-ex="units" data-lang="ko"></div>
+<!--kg-card-end: html-->
+<p>매출(억), 신규 고객(명), 전환율(%)처럼 단위가 다른 지표를 쌓으면 줄마다 축이 따로 잡힙니다. 이때 막대 길이는 그 줄의 축 최댓값을 어디로 잡았는지에 따라 달라지므로, 줄끼리 길이를 비교해 어느 지표가 더 부족한지 판단할 수 없습니다. 목표 눈금의 자리도 줄마다 달라 눈이 줄마다 기준을 다시 찾아야 합니다.</p>
+<p>목표 대비를 보는 차트라면 모든 줄을 달성률(목표 = 100%) 하나의 축으로 맞추는 편이 좋습니다. 목표 눈금이 모든 줄에서 같은 자리에 서므로, 막대 끝과 눈금 사이의 거리를 줄끼리 바로 비교할 수 있습니다. 원래 단위의 실적과 목표는 축 대신 줄 이름 아래에 글자로 적습니다.</p>
+<hr>
+<h3>줄어들수록 좋은 지표는 달성률을 반대로 계산</h3>
+<!--kg-card-begin: html-->
+<div class="vz-bul-ex" data-ex="direction" data-lang="ko"></div>
+<!--kg-card-end: html-->
+<p>배송일, 반품률, 원가처럼 줄어들수록 좋은 지표에 실적 ÷ 목표를 그대로 쓰면, 목표보다 나빠질수록 달성률이 올라갑니다. 예시에서 '모두 실적 ÷ 목표'를 누르면 목표보다 늦은 평균 배송일이 목표를 넘긴 막대로, 목표보다 낮은 반품률이 목표에 못 미친 빨간 막대로 그려집니다. 계산식은 지표의 방향을 따로 알려 주지 않으면 이 둘을 구분하지 못합니다.</p>
+<pre><code>높을수록 좋은 지표: 달성률 = 실적 ÷ 목표
+낮을수록 좋은 지표: 달성률 = 2 − 실적 ÷ 목표</code></pre>
+<p>두 번째 식은 목표에서 벗어난 비율을 방향과 관계없이 같은 크기로 읽게 합니다. 배송일이 목표보다 20% 길면 80%, 20% 짧으면 120%입니다. 목표 ÷ 실적으로 계산하는 방법도 쓰이지만, 같은 20%의 차이가 83%와 125%로 다르게 나타나고 실적이 0에 가까워질수록 값이 끝없이 커집니다. 실적이 목표의 두 배를 넘으면 두 번째 식은 0 아래로 내려가므로, 막대는 0에서 자릅니다.</p>
+<p>막대의 색은 달성 여부로 정합니다. 목표에 못 미친 줄만 빨간색으로 칠하고 나머지는 한 색으로 두면, 방향이 다른 지표가 섞여 있어도 색이 같은 뜻을 갖습니다. 태블로(Tableau)에서는 지표를 행으로 두는 긴 형태의 데이터에 방향 필드를 두고, 달성률을 계산된 필드로 만듭니다.</p>
+<pre><code>// 달성률
+IF ATTR([방향]) = "낮을수록 좋음"
+THEN 2 - SUM([실적]) / SUM([목표])
+ELSE SUM([실적]) / SUM([목표])
+END</code></pre>
+<hr>
+<h3>구간 띠는 합의된 기준이 있을 때만 사용</h3>
+<p>구간 띠는 '나쁨·보통·좋음'처럼 실적의 수준을 나누는 배경입니다. 태블로의 표현 방식(Show Me)으로 만든 불릿 그래프에는 <a href="https://help.tableau.com/current/pro/desktop/ko-kr/qs_bullet_graphs.htm">공식 문서</a>의 예시처럼 목표의 60%와 80%를 경계로 한 구간이 그려집니다. 이 경계는 조직이 정한 기준이 아니라 차트를 만들 때 들어간 값입니다.</p>
+<p>기준 없이 그려진 띠는 보는 사람에게 근거 없는 판정을 보여 줍니다. '목표의 90% 미만은 점검 대상'처럼 합의된 기준이 있을 때만 띠를 두고, 없으면 빼는 편이 낫습니다. 띠를 쓸 때는 3개 이하로 두고 회색 명도로만 구분합니다. 띠를 빨강·노랑·초록으로 칠하면 막대보다 배경이 먼저 보입니다. 태블로에서는 축을 마우스 오른쪽 단추로 클릭해 '참조선 편집'에서 경계를 바꾸거나 띠를 지웁니다.</p>
+<hr>
+<h3>진행 중인 기간은 지난 날짜만큼의 목표와 비교</h3>
+<!--kg-card-begin: html-->
+<div class="vz-bul-ex" data-ex="pace" data-lang="ko"></div>
+<!--kg-card-end: html-->
+<p>달 중간에 월 목표와 비교하면 매출처럼 쌓이는 지표는 모두 목표에 크게 못 미친 것으로 보입니다. 10일 차의 누적 매출이 월 목표의 28%인 것은 달이 3분의 1만 지났다는 사실을 보여 줄 뿐, 실적이 나쁘다는 뜻이 아닙니다.</p>
+<p>쌓이는 지표는 목표를 지난 날짜만큼 나눈 값과 비교합니다. 전환율, 배송일, 반품률처럼 비율이나 평균인 지표는 기간이 지나도 쌓이지 않으므로 목표와 그대로 비교합니다. 한 차트 안에 두 종류가 섞이므로, 나눈 목표에는 '오늘까지'를 붙여 어느 목표와 비교했는지 적어 둡니다.</p>
+<pre><code>오늘까지 목표 = 월 목표 × 경과 일수 ÷ 그 달의 일수</code></pre>
+<p>이 식은 실적이 날짜에 고르게 쌓인다고 가정합니다. 주말이나 월말에 실적이 몰리는 업종은 경과 일수 대신 전년 같은 달의 일차별 누적 비중을 쓰는 편이 정확합니다.</p>
+<hr>
+<h3>AI에게는 지표마다 방향과 목표를 함께 전달</h3>
+<p>AI로 불릿 차트 화면을 만들 때는 차트 종류보다 지표 정의가 결과를 좌우합니다. 지표 이름과 값만 주면 축, 달성률 계산, 구간 띠를 AI가 정하게 되고, 앞의 세 가지 문제가 그대로 나타날 수 있습니다. 지표마다 단위, 좋아지는 방향, 목표, 쌓이는 값인지를 한 줄씩 적어 함께 줍니다.</p>
+<pre><code>[KPI 불릿 차트 요청문]
+보는 사람과 결정: 운영팀장이 월간 회의에서 목표에 못 미친 지표를 골라 원인을 점검한다
+지표 정의(이름 | 단위 | 방향 | 목표 | 집계):
+- 매출 | 억 원 | 높을수록 좋음 | 월 6.0 | 쌓이는 값
+- 신규 고객 | 명 | 높을수록 좋음 | 월 1,600 | 쌓이는 값
+- 전환율 | % | 높을수록 좋음 | 3.5 | 비율
+- 평균 배송일 | 일 | 낮을수록 좋음 | 2.0 | 평균
+- 반품률 | % | 낮을수록 좋음 | 5.0 | 비율
+그리는 법:
+- 모든 줄을 달성률 축 하나로 그리고, 목표 눈금은 100% 한 자리에 둔다
+- 달성률은 높을수록 좋은 지표는 실적 ÷ 목표, 낮을수록 좋은 지표는 2 − 실적 ÷ 목표로 계산한다
+- 진행 중인 달은 쌓이는 값만 월 목표 × 경과 일수 ÷ 그 달의 일수와 비교한다
+- 목표에 못 미친 줄만 빨간색, 나머지는 한 색. 줄 이름 아래에 실적과 목표를 원래 단위로 적는다
+- 구간 띠는 그리지 않는다
+쓰지 않을 것: 지표마다 다른 축, 빨강·노랑·초록 배경 띠, 게이지</code></pre>
+<p>화면이 나오면 낮을수록 좋은 지표 하나의 실적을 목표보다 나쁘게 바꿔 보고, 막대가 짧아지며 빨간색이 되는지 확인합니다. 계산의 방향이 뒤집혀 있는지를 가장 빨리 찾는 방법입니다.</p>
+<hr>
+<p>실무에서는 불릿 차트를 그리기 전에 지표 목록부터 정리하는 편이 좋습니다. 지표마다 좋아지는 방향, 목표, 쌓이는 값인지를 한 줄로 적을 수 없다면 차트를 다듬기 전에 지표 정의부터 정하는 방향이 낫습니다. 지표가 하나뿐이라면 불릿 차트보다 목표 대비를 함께 적은 KPI 카드가 더 빨리 읽힙니다.</p>
+<!--kg-card-begin: html-->
+<style>
+@import url('https://spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css');
+.vz-bul-ex{font-family:'Spoqa Han Sans Neo','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#1b1b1b;background:#f4f4f2;border-radius:16px;padding:22px 20px 18px;margin:8px 0;word-break:keep-all;line-height:1.45;font-size:15px}
+.vz-bul-ex *{box-sizing:border-box;margin:0}
+.vz-bul-ex .vb-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px;font-size:13px;color:#6b6b6b}
+.vz-bul-ex .vb-seg{display:inline-flex;flex-wrap:wrap;background:#e6e6e3;border-radius:9px;padding:3px}
+.vz-bul-ex .vb-seg button{font:inherit;font-size:13px;font-weight:500;color:#555;background:none;border:0;border-radius:7px;padding:6px 12px;cursor:pointer}
+.vz-bul-ex .vb-seg button[aria-pressed="true"]{background:#fff;color:#1b1b1b;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.vz-bul-ex button:focus-visible{outline:2px solid #1b1b1b;outline-offset:2px}
+.vz-bul-ex .vb-head{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:500;color:#6b6b6b;margin-bottom:8px}
+.vz-bul-ex .vb-chart{background:#fff;border:1.5px solid #e3e3e0;border-radius:12px;padding:6px 16px 10px}
+.vz-bul-ex .vb-row{display:grid;grid-template-columns:150px 1fr 58px;align-items:center;column-gap:14px;padding:11px 0;border-bottom:1px solid #efefec}
+.vz-bul-ex .vb-row:last-of-type{border-bottom:0}
+.vz-bul-ex .vb-name{font-size:14px;font-weight:700;line-height:1.3}
+.vz-bul-ex .vb-name em{font-style:normal;font-weight:400;color:#8c8c8c;font-size:12px;margin-left:4px}
+.vz-bul-ex .vb-sub{font-size:12px;color:#6b6b6b;margin-top:2px;white-space:nowrap}
+.vz-bul-ex .vb-track{position:relative;height:30px}
+.vz-bul-ex .vb-rail{position:absolute;left:0;right:0;top:9px;height:12px;background:#ededea;border-radius:2px}
+.vz-bul-ex .vb-bar{position:absolute;left:0;top:9px;height:12px;border-radius:0 2px 2px 0;background:#6b6b6b;transition:width .45s cubic-bezier(.3,.7,.3,1),background-color .3s}
+.vz-bul-ex .vb-bar.vb-ok{background:#1b1b1b}
+.vz-bul-ex .vb-bar.vb-bad{background:#d03b3b}
+.vz-bul-ex .vb-tick{position:absolute;top:3px;width:3px;height:24px;margin-left:-1.5px;background:#1b1b1b;transition:left .45s cubic-bezier(.3,.7,.3,1)}
+.vz-bul-ex .vb-scale{position:absolute;left:0;right:0;top:22px;font-size:11px;color:#9a9a96;line-height:1}
+.vz-bul-ex .vb-scale span{position:absolute;top:0;white-space:nowrap}
+.vz-bul-ex .vb-val{font-size:15px;font-weight:700;text-align:right;white-space:nowrap}
+.vz-bul-ex .vb-val.vb-badt{color:#c22f2f}
+.vz-bul-ex .vb-axis{display:grid;grid-template-columns:150px 1fr 58px;column-gap:14px;padding-top:4px}
+.vz-bul-ex .vb-axis div{position:relative;height:16px;font-size:12px;color:#8c8c8c}
+.vz-bul-ex .vb-axis span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.vz-bul-ex .vb-axis span.vb-goal{color:#1b1b1b;font-weight:700}
+.vz-bul-ex .vb-note{font-size:12px;color:#8c8c8c;margin-top:10px}
+.vz-bul-ex[data-lang="en"] .vb-row,.vz-bul-ex[data-lang="en"] .vb-axis{grid-template-columns:215px 1fr 58px}
+.vz-bul-ex .vb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:600px){
+ .vz-bul-ex{padding:18px 14px 14px}
+ .vz-bul-ex .vb-chart{padding:4px 12px 8px}
+ .vz-bul-ex .vb-ctl{display:block}
+ .vz-bul-ex .vb-seg{display:grid;grid-template-columns:1fr 1fr}
+ .vz-bul-ex .vb-seg button{padding:7px 8px;line-height:1.3}
+ .vz-bul-ex .vb-row,.vz-bul-ex[data-lang="en"] .vb-row{grid-template-columns:1fr 52px;row-gap:2px}
+ .vz-bul-ex .vb-label{grid-column:1/3;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+ .vz-bul-ex .vb-axis,.vz-bul-ex[data-lang="en"] .vb-axis{grid-template-columns:1fr 52px}
+ .vz-bul-ex .vb-axis .vb-pad{display:none}
+}
+@media (prefers-reduced-motion:reduce){.vz-bul-ex .vb-bar,.vz-bul-ex .vb-tick{transition:none}}
+</style>
+<script>
+(function(){
+/* 가상 데이터. 매출 단위는 억 원(영어판 $M) */
+var NOV=[
+ {k:'rev',a:5.6,t:6.0,dir:1,sum:1,max:7},
+ {k:'new',a:1840,t:1600,dir:1,sum:1,max:2000},
+ {k:'conv',a:3.1,t:3.5,dir:1,sum:0,max:4},
+ {k:'ship',a:2.4,t:2.0,dir:-1,sum:0,max:3},
+ {k:'ret',a:4.2,t:5.0,dir:-1,sum:0,max:6}];
+var DEC={day:10,days:31,rows:[
+ {k:'rev',a:1.7,t:6.0,dir:1,sum:1},
+ {k:'new',a:560,t:1600,dir:1,sum:1},
+ {k:'conv',a:3.4,t:3.5,dir:1,sum:0},
+ {k:'ship',a:2.1,t:2.0,dir:-1,sum:0},
+ {k:'ret',a:4.6,t:5.0,dir:-1,sum:0}]};
+var AX=130;
+function make(root){
+ var ko=root.getAttribute('data-lang')!=='en',ex=root.getAttribute('data-ex');
+ var st={mode:ex==='units'?'unit':(ex==='direction'?'naive':'month')};
+ var L=ko?{rev:'매출',new:'신규 고객',conv:'전환율',ship:'평균 배송일',ret:'반품률',low:'낮을수록 좋음',goal:'목표',
+  unit:'지표 단위 축',att:'달성률 축',naive:'모두 실적 ÷ 목표',dirw:'방향에 맞춰 계산',month:'월 목표와 비교',pace:'오늘까지 목표와 비교',
+  hNov:'11월 KPI',hDec:'12월 KPI · 10일 차',rNov:'목표 대비',
+  noteUnit:'줄마다 축의 최댓값이 다릅니다.',noteAtt:'모든 줄의 목표 눈금이 100%에 있습니다.',
+  notePace:'매출과 신규 고객의 목표를 31일 중 10일만큼 나눴습니다. 비율과 평균은 그대로 비교합니다.',
+  noteMonth:'모든 지표를 월 목표와 그대로 비교했습니다.',today:'오늘까지 '}
+ :{rev:'Revenue',new:'New customers',conv:'Conversion rate',ship:'Avg. delivery time',ret:'Return rate',low:'lower is better',goal:'Target',
+  unit:'Each metric’s own unit',att:'Percent of target',naive:'Actual ÷ target for all',dirw:'Direction-aware',month:'Against the monthly target',pace:'Against the target to date',
+  hNov:'November KPIs',hDec:'December KPIs · day 10',rNov:'vs. target',
+  noteUnit:'Each row has its own axis maximum.',noteAtt:'Every target tick sits at 100%.',
+  notePace:'Revenue and new-customer targets are prorated to day 10 of 31. Rates and averages are compared as is.',
+  noteMonth:'Every metric is compared with the full monthly target.',today:'to date '};
+ function fmt(k,v){
+  if(k==='rev')return ko?v.toFixed(1)+'억':'$'+v.toFixed(1)+'M';
+  if(k==='new')return Math.round(v).toLocaleString('en-US')+(ko?'명':'');
+  if(k==='ship')return v.toFixed(1)+(ko?'일':' days');
+  return v.toFixed(1)+'%';
+ }
+ function axisLabel(k,v){
+  if(k==='rev')return ko?v+'억':'$'+v+'M';
+  if(k==='new')return v.toLocaleString('en-US');
+  if(k==='ship')return v+(ko?'일':'d');
+  return v+'%';
+ }
+ function rows(){
+  var live=ex==='pace',src=live?DEC.rows:NOV,out=[];
+  src.forEach(function(r){
+   var t=r.t,prorated=false;
+   if(live&&st.mode==='pace'&&r.sum){t=r.t*DEC.day/DEC.days;prorated=true}
+   var att=(ex==='direction'&&st.mode==='naive')?r.a/t:(r.dir<0?2-r.a/t:r.a/t);
+   out.push({r:r,t:t,prorated:prorated,att:att*100});
+  });
+  return out;
+ }
+ function draw(){
+  var h='',list=rows(),unit=ex==='units'&&st.mode==='unit';
+  var opts=ex==='units'?['unit','att']:(ex==='direction'?['naive','dirw']:['month','pace']);
+  h+='<div class="vb-ctl"><div class="vb-seg" role="group" aria-label="'+(ko?'비교 방식':'Comparison')+'">'+opts.map(function(o){
+   return '<button type="button" data-v="'+o+'" aria-pressed="'+(st.mode===o)+'">'+L[o]+'</button>'}).join('')+'</div></div>';
+  h+='<div class="vb-head"><span>'+(ex==='pace'?L.hDec:L.hNov)+'</span><span>'+(unit?'':L.rNov)+'</span></div><div class="vb-chart">';
+  list.forEach(function(x){
+   var r=x.r,name=L[r.k]+(r.dir<0?'<em>'+L.low+'</em>':'');
+   var sub=fmt(r.k,r.a)+' / '+(x.prorated?L.today:L.goal+' ')+fmt(r.k,x.t);
+   var barW,tickL,cls,val,valCls='',scale='';
+   if(unit){
+    barW=r.a/r.max*100;tickL=r.t/r.max*100;cls='';val=fmt(r.k,r.a);
+    scale='<div class="vb-scale" aria-hidden="true"><span style="left:0">0</span><span style="right:0">'+axisLabel(r.k,r.max)+'</span></div>';
+   }else{
+    var p=Math.max(0,Math.min(AX,x.att));barW=p/AX*100;tickL=100/AX*100;
+    var ok=x.att>=99.95;cls=ok?' vb-ok':' vb-bad';val=Math.round(x.att)+'%';valCls=ok?'':' vb-badt';
+   }
+   var sr=L[r.k]+': '+sub+(unit?'':', '+Math.round(x.att)+'%');
+   h+='<div class="vb-row"><div class="vb-label"><div class="vb-name">'+name+'</div><div class="vb-sub">'+sub+'</div></div>'+
+    '<div class="vb-track" role="img" aria-label="'+sr.replace(/<[^>]+>/g,'')+'"><div class="vb-rail"></div><div class="vb-bar'+cls+'" style="width:'+barW.toFixed(2)+'%"></div><div class="vb-tick" style="left:'+tickL.toFixed(2)+'%"></div>'+scale+'</div>'+
+    '<div class="vb-val'+valCls+'">'+val+'</div></div>';
+  });
+  if(!unit){
+   h+='<div class="vb-axis" aria-hidden="true"><div class="vb-pad"></div><div>'+[0,50,100,130].map(function(v){
+    return '<span'+(v===100?' class="vb-goal"':'')+' style="left:'+(v/AX*100).toFixed(2)+'%'+(v===0?';transform:none':'')+(v===130?';transform:translateX(-100%)':'')+'">'+v+'%</span>'}).join('')+'</div><div class="vb-pad"></div></div>';
+  }
+  h+='</div>';
+  var note=ex==='units'?(unit?L.noteUnit:L.noteAtt):(ex==='pace'?(st.mode==='pace'?L.notePace:L.noteMonth):'');
+  if(note)h+='<div class="vb-note">'+note+'</div>';
+  root.innerHTML=h;
+ }
+ root.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-v]');if(!b)return;
+  st.mode=b.getAttribute('data-v');draw();
+  var f=root.querySelector('button[data-v="'+st.mode+'"]');if(f)f.focus();
+ });
+ draw();
+}
+function init(){var n=document.querySelectorAll('.vz-bul-ex');for(var i=0;i<n.length;i++)if(!n[i].getAttribute('data-ready')){n[i].setAttribute('data-ready','1');make(n[i])}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<!--kg-card-end: html-->

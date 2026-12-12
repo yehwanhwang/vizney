@@ -1,0 +1,201 @@
+<p>A bullet chart packs an actual-value bar, a target tick, and qualitative bands into a single row to show performance against target. Stephen Few designed it to replace space-hungry gauges, and its biggest strength is that you can stack several KPIs and compare them on one screen.</p>
+<p>The catch is that KPIs differ in units and in which direction counts as better. Stack them as they are, and the same bar length means something different on every row. This guide covers the decisions to make before you put several KPIs in one bullet chart. The examples use fictional data, and you can click through them right here.</p>
+<hr>
+<h3>Put mixed units on a percent-of-target axis</h3>
+<!--kg-card-begin: html-->
+<div class="vz-bul-ex" data-ex="units" data-lang="en"></div>
+<!--kg-card-end: html-->
+<p>When you stack revenue ($), new customers (count), and conversion rate (%), every row gets its own axis. Bar length then depends on where each axis happens to end, so comparing lengths across rows tells you nothing about which KPI is further behind. The target tick moves from row to row, too, and the eye has to find the reference again on every line.</p>
+<p>If the chart is about performance against target, put every row on one percent-of-target axis, with the target at 100%. The target tick lands in the same place on every row, so the gap between bar end and tick can be compared directly. Show the actual and target in their original units as text under each row label instead of on an axis.</p>
+<hr>
+<h3>Flip the math for lower-is-better KPIs</h3>
+<!--kg-card-begin: html-->
+<div class="vz-bul-ex" data-ex="direction" data-lang="en"></div>
+<!--kg-card-end: html-->
+<p>For KPIs where lower is better, such as delivery time, return rate, or cost, plain actual ÷ target rises as performance gets worse. Select "Actual ÷ target for all" in the example: delivery time that runs late appears to beat its target, while a return rate below target shows up as a red, short bar. Unless the calculation knows each KPI's direction, it can't tell the two apart.</p>
+<pre><code>Higher is better: % of target = actual ÷ target
+Lower is better:  % of target = 2 − actual ÷ target</code></pre>
+<p>The second formula makes the same deviation read the same size in either direction. Delivery time 20% over target scores 80%; 20% under scores 120%. Target ÷ actual is also common, but it turns the same 20% gap into 83% and 125%, and it grows without limit as the actual approaches zero. When the actual exceeds twice the target, the second formula goes below zero, so clip the bar at zero.</p>
+<p>Color the bars by whether they hit the target. Make only the rows that missed red and keep the rest one color, and the color means the same thing even when directions are mixed. In Tableau, keep the data in long format with one row per KPI, add a direction field, and build the percent of target as a calculated field.</p>
+<pre><code>// % of target
+IF ATTR([Direction]) = "Lower is better"
+THEN 2 - SUM([Actual]) / SUM([Target])
+ELSE SUM([Actual]) / SUM([Target])
+END</code></pre>
+<hr>
+<h3>Use bands only when there is an agreed threshold</h3>
+<p>Bands are the background ranges that grade performance, such as poor, satisfactory, and good. A bullet graph built from Show Me in Tableau comes with bands at 60% and 80% of the target, as in the <a href="https://help.tableau.com/current/pro/desktop/en-us/qs_bullet_graphs.htm">official help page</a>. Those boundaries are values that came with the chart, not thresholds your organization set.</p>
+<p>Bands without a threshold behind them hand the viewer a judgment with no basis. Add them only when there is an agreed rule, such as "anything under 90% of target gets reviewed," and leave them out otherwise. When you do use them, keep it to three or fewer and use shades of gray. Red, yellow, and green bands pull the eye to the background before the bar. In Tableau, right-click the axis and choose Edit Reference Line to change the boundaries or remove the bands.</p>
+<hr>
+<h3>Mid-period, compare against the target to date</h3>
+<!--kg-card-begin: html-->
+<div class="vz-bul-ex" data-ex="pace" data-lang="en"></div>
+<!--kg-card-end: html-->
+<p>Compare against the full monthly target in the middle of the month, and every cumulative KPI, like revenue, looks far behind. Revenue at 28% of the monthly target on day 10 only says that a third of the month has passed. It says nothing about whether the month is going well.</p>
+<p>Compare cumulative KPIs with the target prorated to the days elapsed. Rates and averages, such as conversion rate, delivery time, and return rate, don't accumulate over the period, so compare them with the target as is. Because one chart mixes both kinds, label prorated targets "to date" so the viewer knows which target each bar is measured against.</p>
+<pre><code>target to date = monthly target × days elapsed ÷ days in month</code></pre>
+<p>This assumes results build evenly across the month. If your business peaks on weekends or at month-end, use the cumulative share by day from the same month last year instead of days elapsed.</p>
+<hr>
+<h3>Give AI each KPI's direction and target</h3>
+<p>When you have AI build a bullet chart screen, the KPI definitions matter more than the chart type. Hand over only names and values, and AI decides the axes, the math, and the bands, which is where the three problems above come from. Give one line per KPI: unit, direction, target, and whether it accumulates.</p>
+<pre><code>[KPI bullet chart request]
+Viewer and decision: the operations lead picks the KPIs that missed target in the monthly review and checks the causes
+KPI definitions (name | unit | direction | target | aggregation):
+- Revenue | $M | higher is better | 6.0 per month | cumulative
+- New customers | count | higher is better | 1,600 per month | cumulative
+- Conversion rate | % | higher is better | 3.5 | rate
+- Avg. delivery time | days | lower is better | 2.0 | average
+- Return rate | % | lower is better | 5.0 | rate
+How to draw:
+- Put every row on one percent-of-target axis, with the target tick at 100%
+- Percent of target = actual ÷ target when higher is better, 2 − actual ÷ target when lower is better
+- In an open month, compare only cumulative KPIs with monthly target × days elapsed ÷ days in month
+- Red for rows that missed target, one color for the rest; show actual and target in original units under each label
+- No bands
+Avoid: a separate axis per KPI, red-yellow-green background bands, gauges</code></pre>
+<p>Once the screen is built, change one lower-is-better KPI so it misses its target, and check that its bar gets shorter and turns red. It's the fastest way to catch math that runs in the wrong direction.</p>
+<hr>
+<p>In practice, sort out the KPI list before drawing the bullet chart. If you can't write one line per KPI stating its direction, target, and whether it accumulates, settle the definitions before polishing the chart. And if there is only one KPI, a KPI card that shows the value against target reads faster than a bullet chart.</p>
+<!--kg-card-begin: html-->
+<style>
+@import url('https://spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css');
+.vz-bul-ex{font-family:'Spoqa Han Sans Neo','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#1b1b1b;background:#f4f4f2;border-radius:16px;padding:22px 20px 18px;margin:8px 0;word-break:keep-all;line-height:1.45;font-size:15px}
+.vz-bul-ex *{box-sizing:border-box;margin:0}
+.vz-bul-ex .vb-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px;font-size:13px;color:#6b6b6b}
+.vz-bul-ex .vb-seg{display:inline-flex;flex-wrap:wrap;background:#e6e6e3;border-radius:9px;padding:3px}
+.vz-bul-ex .vb-seg button{font:inherit;font-size:13px;font-weight:500;color:#555;background:none;border:0;border-radius:7px;padding:6px 12px;cursor:pointer}
+.vz-bul-ex .vb-seg button[aria-pressed="true"]{background:#fff;color:#1b1b1b;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.vz-bul-ex button:focus-visible{outline:2px solid #1b1b1b;outline-offset:2px}
+.vz-bul-ex .vb-head{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:500;color:#6b6b6b;margin-bottom:8px}
+.vz-bul-ex .vb-chart{background:#fff;border:1.5px solid #e3e3e0;border-radius:12px;padding:6px 16px 10px}
+.vz-bul-ex .vb-row{display:grid;grid-template-columns:150px 1fr 58px;align-items:center;column-gap:14px;padding:11px 0;border-bottom:1px solid #efefec}
+.vz-bul-ex .vb-row:last-of-type{border-bottom:0}
+.vz-bul-ex .vb-name{font-size:14px;font-weight:700;line-height:1.3}
+.vz-bul-ex .vb-name em{font-style:normal;font-weight:400;color:#8c8c8c;font-size:12px;margin-left:4px}
+.vz-bul-ex .vb-sub{font-size:12px;color:#6b6b6b;margin-top:2px;white-space:nowrap}
+.vz-bul-ex .vb-track{position:relative;height:30px}
+.vz-bul-ex .vb-rail{position:absolute;left:0;right:0;top:9px;height:12px;background:#ededea;border-radius:2px}
+.vz-bul-ex .vb-bar{position:absolute;left:0;top:9px;height:12px;border-radius:0 2px 2px 0;background:#6b6b6b;transition:width .45s cubic-bezier(.3,.7,.3,1),background-color .3s}
+.vz-bul-ex .vb-bar.vb-ok{background:#1b1b1b}
+.vz-bul-ex .vb-bar.vb-bad{background:#d03b3b}
+.vz-bul-ex .vb-tick{position:absolute;top:3px;width:3px;height:24px;margin-left:-1.5px;background:#1b1b1b;transition:left .45s cubic-bezier(.3,.7,.3,1)}
+.vz-bul-ex .vb-scale{position:absolute;left:0;right:0;top:22px;font-size:11px;color:#9a9a96;line-height:1}
+.vz-bul-ex .vb-scale span{position:absolute;top:0;white-space:nowrap}
+.vz-bul-ex .vb-val{font-size:15px;font-weight:700;text-align:right;white-space:nowrap}
+.vz-bul-ex .vb-val.vb-badt{color:#c22f2f}
+.vz-bul-ex .vb-axis{display:grid;grid-template-columns:150px 1fr 58px;column-gap:14px;padding-top:4px}
+.vz-bul-ex .vb-axis div{position:relative;height:16px;font-size:12px;color:#8c8c8c}
+.vz-bul-ex .vb-axis span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.vz-bul-ex .vb-axis span.vb-goal{color:#1b1b1b;font-weight:700}
+.vz-bul-ex .vb-note{font-size:12px;color:#8c8c8c;margin-top:10px}
+.vz-bul-ex[data-lang="en"] .vb-row,.vz-bul-ex[data-lang="en"] .vb-axis{grid-template-columns:215px 1fr 58px}
+.vz-bul-ex .vb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:600px){
+ .vz-bul-ex{padding:18px 14px 14px}
+ .vz-bul-ex .vb-chart{padding:4px 12px 8px}
+ .vz-bul-ex .vb-ctl{display:block}
+ .vz-bul-ex .vb-seg{display:grid;grid-template-columns:1fr 1fr}
+ .vz-bul-ex .vb-seg button{padding:7px 8px;line-height:1.3}
+ .vz-bul-ex .vb-row,.vz-bul-ex[data-lang="en"] .vb-row{grid-template-columns:1fr 52px;row-gap:2px}
+ .vz-bul-ex .vb-label{grid-column:1/3;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+ .vz-bul-ex .vb-axis,.vz-bul-ex[data-lang="en"] .vb-axis{grid-template-columns:1fr 52px}
+ .vz-bul-ex .vb-axis .vb-pad{display:none}
+}
+@media (prefers-reduced-motion:reduce){.vz-bul-ex .vb-bar,.vz-bul-ex .vb-tick{transition:none}}
+</style>
+<script>
+(function(){
+/* 가상 데이터. 매출 단위는 억 원(영어판 $M) */
+var NOV=[
+ {k:'rev',a:5.6,t:6.0,dir:1,sum:1,max:7},
+ {k:'new',a:1840,t:1600,dir:1,sum:1,max:2000},
+ {k:'conv',a:3.1,t:3.5,dir:1,sum:0,max:4},
+ {k:'ship',a:2.4,t:2.0,dir:-1,sum:0,max:3},
+ {k:'ret',a:4.2,t:5.0,dir:-1,sum:0,max:6}];
+var DEC={day:10,days:31,rows:[
+ {k:'rev',a:1.7,t:6.0,dir:1,sum:1},
+ {k:'new',a:560,t:1600,dir:1,sum:1},
+ {k:'conv',a:3.4,t:3.5,dir:1,sum:0},
+ {k:'ship',a:2.1,t:2.0,dir:-1,sum:0},
+ {k:'ret',a:4.6,t:5.0,dir:-1,sum:0}]};
+var AX=130;
+function make(root){
+ var ko=root.getAttribute('data-lang')!=='en',ex=root.getAttribute('data-ex');
+ var st={mode:ex==='units'?'unit':(ex==='direction'?'naive':'month')};
+ var L=ko?{rev:'매출',new:'신규 고객',conv:'전환율',ship:'평균 배송일',ret:'반품률',low:'낮을수록 좋음',goal:'목표',
+  unit:'지표 단위 축',att:'달성률 축',naive:'모두 실적 ÷ 목표',dirw:'방향에 맞춰 계산',month:'월 목표와 비교',pace:'오늘까지 목표와 비교',
+  hNov:'11월 KPI',hDec:'12월 KPI · 10일 차',rNov:'목표 대비',
+  noteUnit:'줄마다 축의 최댓값이 다릅니다.',noteAtt:'모든 줄의 목표 눈금이 100%에 있습니다.',
+  notePace:'매출과 신규 고객의 목표를 31일 중 10일만큼 나눴습니다. 비율과 평균은 그대로 비교합니다.',
+  noteMonth:'모든 지표를 월 목표와 그대로 비교했습니다.',today:'오늘까지 '}
+ :{rev:'Revenue',new:'New customers',conv:'Conversion rate',ship:'Avg. delivery time',ret:'Return rate',low:'lower is better',goal:'Target',
+  unit:'Each metric’s own unit',att:'Percent of target',naive:'Actual ÷ target for all',dirw:'Direction-aware',month:'Against the monthly target',pace:'Against the target to date',
+  hNov:'November KPIs',hDec:'December KPIs · day 10',rNov:'vs. target',
+  noteUnit:'Each row has its own axis maximum.',noteAtt:'Every target tick sits at 100%.',
+  notePace:'Revenue and new-customer targets are prorated to day 10 of 31. Rates and averages are compared as is.',
+  noteMonth:'Every metric is compared with the full monthly target.',today:'to date '};
+ function fmt(k,v){
+  if(k==='rev')return ko?v.toFixed(1)+'억':'$'+v.toFixed(1)+'M';
+  if(k==='new')return Math.round(v).toLocaleString('en-US')+(ko?'명':'');
+  if(k==='ship')return v.toFixed(1)+(ko?'일':' days');
+  return v.toFixed(1)+'%';
+ }
+ function axisLabel(k,v){
+  if(k==='rev')return ko?v+'억':'$'+v+'M';
+  if(k==='new')return v.toLocaleString('en-US');
+  if(k==='ship')return v+(ko?'일':'d');
+  return v+'%';
+ }
+ function rows(){
+  var live=ex==='pace',src=live?DEC.rows:NOV,out=[];
+  src.forEach(function(r){
+   var t=r.t,prorated=false;
+   if(live&&st.mode==='pace'&&r.sum){t=r.t*DEC.day/DEC.days;prorated=true}
+   var att=(ex==='direction'&&st.mode==='naive')?r.a/t:(r.dir<0?2-r.a/t:r.a/t);
+   out.push({r:r,t:t,prorated:prorated,att:att*100});
+  });
+  return out;
+ }
+ function draw(){
+  var h='',list=rows(),unit=ex==='units'&&st.mode==='unit';
+  var opts=ex==='units'?['unit','att']:(ex==='direction'?['naive','dirw']:['month','pace']);
+  h+='<div class="vb-ctl"><div class="vb-seg" role="group" aria-label="'+(ko?'비교 방식':'Comparison')+'">'+opts.map(function(o){
+   return '<button type="button" data-v="'+o+'" aria-pressed="'+(st.mode===o)+'">'+L[o]+'</button>'}).join('')+'</div></div>';
+  h+='<div class="vb-head"><span>'+(ex==='pace'?L.hDec:L.hNov)+'</span><span>'+(unit?'':L.rNov)+'</span></div><div class="vb-chart">';
+  list.forEach(function(x){
+   var r=x.r,name=L[r.k]+(r.dir<0?'<em>'+L.low+'</em>':'');
+   var sub=fmt(r.k,r.a)+' / '+(x.prorated?L.today:L.goal+' ')+fmt(r.k,x.t);
+   var barW,tickL,cls,val,valCls='',scale='';
+   if(unit){
+    barW=r.a/r.max*100;tickL=r.t/r.max*100;cls='';val=fmt(r.k,r.a);
+    scale='<div class="vb-scale" aria-hidden="true"><span style="left:0">0</span><span style="right:0">'+axisLabel(r.k,r.max)+'</span></div>';
+   }else{
+    var p=Math.max(0,Math.min(AX,x.att));barW=p/AX*100;tickL=100/AX*100;
+    var ok=x.att>=99.95;cls=ok?' vb-ok':' vb-bad';val=Math.round(x.att)+'%';valCls=ok?'':' vb-badt';
+   }
+   var sr=L[r.k]+': '+sub+(unit?'':', '+Math.round(x.att)+'%');
+   h+='<div class="vb-row"><div class="vb-label"><div class="vb-name">'+name+'</div><div class="vb-sub">'+sub+'</div></div>'+
+    '<div class="vb-track" role="img" aria-label="'+sr.replace(/<[^>]+>/g,'')+'"><div class="vb-rail"></div><div class="vb-bar'+cls+'" style="width:'+barW.toFixed(2)+'%"></div><div class="vb-tick" style="left:'+tickL.toFixed(2)+'%"></div>'+scale+'</div>'+
+    '<div class="vb-val'+valCls+'">'+val+'</div></div>';
+  });
+  if(!unit){
+   h+='<div class="vb-axis" aria-hidden="true"><div class="vb-pad"></div><div>'+[0,50,100,130].map(function(v){
+    return '<span'+(v===100?' class="vb-goal"':'')+' style="left:'+(v/AX*100).toFixed(2)+'%'+(v===0?';transform:none':'')+(v===130?';transform:translateX(-100%)':'')+'">'+v+'%</span>'}).join('')+'</div><div class="vb-pad"></div></div>';
+  }
+  h+='</div>';
+  var note=ex==='units'?(unit?L.noteUnit:L.noteAtt):(ex==='pace'?(st.mode==='pace'?L.notePace:L.noteMonth):'');
+  if(note)h+='<div class="vb-note">'+note+'</div>';
+  root.innerHTML=h;
+ }
+ root.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-v]');if(!b)return;
+  st.mode=b.getAttribute('data-v');draw();
+  var f=root.querySelector('button[data-v="'+st.mode+'"]');if(f)f.focus();
+ });
+ draw();
+}
+function init(){var n=document.querySelectorAll('.vz-bul-ex');for(var i=0;i<n.length;i++)if(!n[i].getAttribute('data-ready')){n[i].setAttribute('data-ready','1');make(n[i])}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<!--kg-card-end: html-->
