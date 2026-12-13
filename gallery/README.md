@@ -5,7 +5,7 @@ Vizney example screens, served at `https://git.vizney.com/gallery/<name>/`. Each
 
 | Folder | Contents |
 |---|---|
-| `same-data-two-screens/` | Same data, two screens: a fictional online store's mid-month sales check, shown as a familiar dashboard layout and as a layout that starts from the viewer's decision. The cards in the decision view and both toggles are Vizney Blocks cards, copied unchanged with only their JSON replaced. `preview.png` (English) and `preview-kr.png` (Korean) are 2158×1080 images for the blog home. |
+| `same-data-two-screens/` | Same data, two screens: a fictional online store's mid-month sales check, shown as a familiar dashboard layout and as a layout that starts from the viewer's decision (a verdict line, the running gap to the goal pace with two projections, where the gap comes from, why, and what to do). The layout toggle and the gap waterfall are Vizney Blocks cards, copied unchanged with only their JSON replaced. `preview.png` (English) and `preview-kr.png` (Korean) are 2158×1080 images for the blog home. |
 
 These paths are public once linked from the blog: do not move or rename them.
 
