@@ -6,7 +6,7 @@ instead of editing the Ghost page.
 
 | File | Contents |
 |---|---|
-| `home.html` | English home for www.vizney.com (hero, open standards, featured posts, services, contact band) |
+| `home.html` | English home for www.vizney.com (hero, services with the screen-planning steps, open standards, featured posts, contact band) |
 | `home.kr.html` | Korean home for kr.vizney.com, same structure and classes as `home.html` |
 | `home.css` | Styles, scoped to `#vizney-home`, plus the rules that remove the Ghost page title and padding. Shared by both sites |
 | `home.js` | Loads `home.html` or `home.kr.html` into the Ghost page, then fills the featured list from `/featured/rss/` |
