@@ -1,0 +1,13 @@
+# Gallery
+
+Vizney example screens, served at `https://git.vizney.com/gallery/<name>/`. Each folder holds one self-contained HTML screen
+(Korean and English in one file, `?lang=ko|en`, English by default) and its preview images.
+
+| Folder | Contents |
+|---|---|
+| `same-data-two-screens/` | Same data, two screens: a fictional online store's mid-month sales check, shown as a familiar dashboard layout and as a layout that starts from the viewer's decision. The cards in the decision view and both toggles are Vizney Blocks cards, copied unchanged with only their JSON replaced. `preview.png` (English) and `preview-kr.png` (Korean) are 2158×1080 images for the blog home. |
+
+These paths are public once linked from the blog: do not move or rename them.
+
+`?embed=1` hides the back link, and inside an iframe the page posts its height to the parent (`{ vizneyEmbed: true, height }`).
+The page is built by a script kept outside this repository (Vizney project files, `gallery/same-data-two-screens-build/`), which copies the Blocks card code from the vizney-blocks repository; rebuild rather than editing the card code by hand.
