@@ -61,28 +61,26 @@
 #vizney-home .vz-post { flex: 1 1 320px; min-width: 0; padding: 24px 0 28px; border-top: 1px solid #e3e3e3; display: flex; flex-direction: column; }
 #vizney-home .vz-post-title { margin-top: 8px; font-size: 18px; line-height: 1.5; font-weight: 700; }
 
+/* Example screen: the same data in two layouts */
+#vizney-home .vz-example { margin-top: 40px; display: block; }
+#vizney-home .vz-example img { aspect-ratio: 2 / 1; border: 1px solid #dddddd; border-radius: 12px; }
+#vizney-home .vz-example .vz-more { display: block; margin-top: 16px; }
+
 /* Services */
 #vizney-home .vz-steps { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 24px; }
 #vizney-home .vz-step { flex: 1 1 220px; min-width: 0; padding-top: 16px; border-top: 2px solid #1b1b1b; }
 #vizney-home .vz-step-title { display: block; font-size: 17px; line-height: 1.5; font-weight: 700; }
 #vizney-home .vz-step .vz-desc { margin-top: 6px; font-size: 15px; }
 #vizney-home .vz-box { background: #ffffff; border: 1px solid #dddddd; border-radius: 12px; padding: 32px 40px 36px; display: flex; flex-direction: column; }
-#vizney-home .vz-feature { margin-top: 40px; padding: 40px; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 48px; }
-#vizney-home .vz-feature-text { flex: 1 1 360px; min-width: 0; }
 #vizney-home .vz-num { display: block; font-size: 14px; font-weight: 700; color: #737373; }
 #vizney-home h3 { margin-top: 8px; font-size: 22px; line-height: 1.4; font-weight: 700; }
-#vizney-home .vz-h3-lg { font-size: 26px; }
 #vizney-home .vz-statement { margin-top: 20px; font-size: 20px; line-height: 1.6; font-weight: 700; }
-#vizney-home .vz-feature-text .vz-desc { margin-top: 14px; }
-#vizney-home .vz-case { flex: 1.3 1 420px; min-width: 0; display: flex; flex-direction: column; }
-#vizney-home .vz-case img { aspect-ratio: 2 / 1; object-position: top; }
-#vizney-home .vz-case .vz-label { margin-top: 16px; }
-#vizney-home .vz-case-title { margin-top: 4px; font-size: 18px; line-height: 1.5; font-weight: 700; }
-#vizney-home .vz-case .vz-desc { margin-top: 6px; font-size: 15px; }
-#vizney-home .vz-pair { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 24px; }
-#vizney-home .vz-pair .vz-box { flex: 1 1 360px; min-width: 0; }
+#vizney-home .vz-pair { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 24px; }
+#vizney-home .vz-pair .vz-box { flex: 1 1 320px; min-width: 0; padding: 32px 32px 36px; }
+#vizney-home .vz-pair .vz-statement { margin-top: 12px; font-size: 17px; }
 #vizney-home .vz-pair .vz-desc { margin-top: 12px; }
-#vizney-home .vz-rel { margin-top: 20px; font-size: 15px; line-height: 1.6; }
+#vizney-home .vz-rel { margin-top: auto; padding-top: 20px; }
+#vizney-home .vz-rel { font-size: 15px; line-height: 1.6; }
 #vizney-home .vz-rel .vz-label { margin-bottom: 4px; }
 
 /* Contact band */
@@ -114,11 +112,11 @@
   #vizney-home .vz-post-title { font-size: 17px; }
   #vizney-home .vz-steps { margin-top: 24px; gap: 20px; }
   #vizney-home .vz-step { flex-basis: 100%; }
-  #vizney-home .vz-box, #vizney-home .vz-feature { padding: 24px; }
-  #vizney-home .vz-feature { gap: 24px; }
-  #vizney-home .vz-h3-lg { font-size: 22px; }
+  #vizney-home .vz-box { padding: 24px; }
   #vizney-home .vz-statement { font-size: 18px; }
-  #vizney-home .vz-pair { margin-top: 16px; gap: 16px; }
+  #vizney-home .vz-pair { margin-top: 24px; gap: 16px; }
+  #vizney-home .vz-pair .vz-box { padding: 24px; }
+  #vizney-home .vz-example { margin-top: 28px; }
   #vizney-home .vz-cta { padding: 56px 20px; text-align: left; }
   #vizney-home .vz-cta-in { align-items: stretch; }
   #vizney-home .vz-cta h2 { font-size: 24px; }
