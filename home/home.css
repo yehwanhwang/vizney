@@ -61,7 +61,13 @@
 #vizney-home .vz-post { flex: 1 1 320px; min-width: 0; padding: 24px 0 28px; border-top: 1px solid #e3e3e3; display: flex; flex-direction: column; }
 #vizney-home .vz-post-title { margin-top: 8px; font-size: 18px; line-height: 1.5; font-weight: 700; }
 
-/* Example screen: the same data in two layouts */
+/* Example screen: the same data in two layouts, shown live. The frame is laid out 1160px wide and
+   scaled to the column by home.js, which also takes the frame's height from the page inside it. */
+#vizney-home .vz-stage { margin-top: 40px; position: relative; overflow: hidden; height: calc(var(--vz-stage-h, 1101px) * var(--vz-stage-s, 1)); }
+#vizney-home .vz-stage iframe { position: absolute; left: 0; top: 0; display: block; max-width: none; margin: 0; width: var(--vz-stage-w, 1160px); height: var(--vz-stage-h, 1101px); border: 0; transform: scale(var(--vz-stage-s, 1)); transform-origin: 0 0; }
+#vizney-home .vz-stage-open { display: none; position: absolute; inset: 0; }
+#vizney-home .vz-example-more { display: inline-block; margin-top: 20px; }
+/* the picture this section used before; kept so a cached copy of the old home still lays out */
 #vizney-home .vz-example { margin-top: 40px; display: block; }
 #vizney-home .vz-example img { aspect-ratio: 2 / 1; border: 1px solid #dddddd; border-radius: 12px; }
 #vizney-home .vz-example .vz-more { display: block; margin-top: 16px; }
@@ -117,6 +123,10 @@
   #vizney-home .vz-pair { margin-top: 24px; gap: 16px; }
   #vizney-home .vz-pair .vz-box { padding: 24px; }
   #vizney-home .vz-example { margin-top: 28px; }
+  #vizney-home .vz-stage { margin-top: 28px; }
+  /* too small to operate at this scale: the whole frame opens the example screen */
+  #vizney-home .vz-stage-open { display: block; }
+  #vizney-home .vz-example-more { margin-top: 16px; }
   #vizney-home .vz-cta { padding: 56px 20px; text-align: left; }
   #vizney-home .vz-cta-in { align-items: stretch; }
   #vizney-home .vz-cta h2 { font-size: 24px; }

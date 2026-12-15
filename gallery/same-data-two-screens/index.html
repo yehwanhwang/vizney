@@ -97,6 +97,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 .tbl th { text-align: right; font-weight: 500; color: var(--muted); font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .tbl td { text-align: right; padding: 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
 .tbl th:first-child, .tbl td:first-child { text-align: left; padding-left: 0; }
+.tbl th:nth-child(2), .tbl td:nth-child(2) { text-align: left; color: var(--ink-2); }
+.tbl td { padding-top: 6px; padding-bottom: 6px; }
+.tbl tbody tr:not(.grp):not(.sum):not(:first-child) td { border-top: 1px solid var(--line); }
+.tbl tbody tr:not(.grp):not(.sum) td { border-bottom-color: transparent; }
+.tbl td:first-child { font-weight: 500; }
 .tbl tr.sum td { font-weight: 700; border-bottom: 0; }
 .tbl .neg { color: var(--bad-ink); }
 .tbl .pos { color: var(--good-ink); }
@@ -173,6 +178,76 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 @keyframes vzFade { from { opacity: 0; } to { opacity: 1; } }
 .an-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: vzDraw .9s cubic-bezier(.3,.7,.2,1) forwards; }
 .an-fade { opacity: 0; animation: vzFade .35s ease-out forwards; }
+
+/* ---------- one layout changes into the other ----------
+   Pieces both layouts share travel to their new place and size; the rest leaves or arrives.
+   The names are set only while a change runs (.vt-on), so they never affect the resting page. */
+.vt-on #viewToggle { view-transition-name: vt-toggle; }
+.vt-on .fm-filters { view-transition-name: vt-filters; }
+.vt-on .kpi:nth-child(1), .vt-on .stats > .stat:first-child { view-transition-name: vt-rev; }
+.vt-on .kpi:nth-child(4), .vt-on .dc-row > .dc-card:nth-child(2) { view-transition-name: vt-conv; }
+.vt-on .kpi:nth-child(5), .vt-on .stats > .stat.is-goal { view-transition-name: vt-goal; }
+.vt-on .fm-row > .box:first-child, .vt-on .hero-grid > div:last-child { view-transition-name: vt-main; }
+.vt-on .fm-row > .box:last-child, .vt-on .dc-row > .dc-card:first-child { view-transition-name: vt-cat; }
+.vt-on .fm-main > .box:last-child, .vt-on .calm { view-transition-name: vt-rest; }
+.vt-on .stats > .stat.is-bad { view-transition-name: vt-pace; }
+.vt-on .stats > .pace { view-transition-name: vt-need; }
+.vt-on .hero .v-eyebrow { view-transition-name: vt-v1; }
+.vt-on .hero h2 { view-transition-name: vt-v2; }
+.vt-on .hero .v-body { view-transition-name: vt-v3; }
+.vt-on .dc-row > .todo { view-transition-name: vt-todo; }
+
+::view-transition-group(*) { animation-duration: .78s; animation-timing-function: cubic-bezier(.66, 0, .18, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .5s; animation-timing-function: ease; }
+/* the toggle is live: its own pill shows where the layout went */
+::view-transition-old(vt-toggle) { display: none; }
+::view-transition-new(vt-toggle) { animation: none; mix-blend-mode: normal; }
+/* shared pieces: a white card that moves and resizes, with the old content fading into the new at its own scale */
+::view-transition-group(vt-rev), ::view-transition-group(vt-conv), ::view-transition-group(vt-goal),
+::view-transition-group(vt-main), ::view-transition-group(vt-cat) { background: #fff; border-radius: 16px; overflow: clip; }
+::view-transition-group(vt-rest) { border-radius: 16px; overflow: clip; }
+::view-transition-old(vt-rev), ::view-transition-new(vt-rev), ::view-transition-old(vt-conv), ::view-transition-new(vt-conv),
+::view-transition-old(vt-goal), ::view-transition-new(vt-goal), ::view-transition-old(vt-main), ::view-transition-new(vt-main),
+::view-transition-old(vt-cat), ::view-transition-new(vt-cat), ::view-transition-old(vt-rest), ::view-transition-new(vt-rest) { width: 100%; height: 100%; object-fit: none; object-position: left top; }
+::view-transition-group(vt-main) { animation-delay: .04s; }
+::view-transition-group(vt-goal) { animation-delay: .07s; }
+::view-transition-group(vt-conv) { animation-delay: .1s; }
+::view-transition-group(vt-cat) { animation-delay: .13s; }
+::view-transition-group(vt-rest) { animation-delay: .16s; }
+/* pieces only one layout has */
+@keyframes vtOutLeft { to { opacity: 0; transform: translateX(-36px); } }
+@keyframes vtInLeft { from { opacity: 0; transform: translateX(-36px); } }
+@keyframes vtOutRight { to { opacity: 0; transform: translateX(36px); } }
+@keyframes vtInRight { from { opacity: 0; transform: translateX(36px); } }
+@keyframes vtRise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes vtSink { to { opacity: 0; transform: translateY(8px); } }
+::view-transition-old(vt-filters):only-child { animation: vtOutLeft .34s cubic-bezier(.5, 0, .8, .4) both; }
+::view-transition-new(vt-filters):only-child { animation: vtInLeft .5s cubic-bezier(.2, .7, .2, 1) .4s both; }
+::view-transition-new(vt-v1):only-child { animation: vtRise .5s cubic-bezier(.2, .7, .2, 1) .4s both; }
+::view-transition-new(vt-v2):only-child { animation: vtRise .55s cubic-bezier(.2, .7, .2, 1) .46s both; }
+::view-transition-new(vt-v3):only-child { animation: vtRise .5s cubic-bezier(.2, .7, .2, 1) .56s both; }
+::view-transition-new(vt-pace):only-child { animation: vtRise .5s cubic-bezier(.2, .7, .2, 1) .6s both; }
+::view-transition-new(vt-need):only-child { animation: vtRise .5s cubic-bezier(.2, .7, .2, 1) .68s both; }
+::view-transition-old(vt-v1):only-child, ::view-transition-old(vt-v2):only-child, ::view-transition-old(vt-v3):only-child,
+::view-transition-old(vt-pace):only-child, ::view-transition-old(vt-need):only-child { animation: vtSink .24s ease-in both; }
+::view-transition-new(vt-todo):only-child { animation: vtInRight .55s cubic-bezier(.2, .7, .2, 1) .5s both; }
+::view-transition-old(vt-todo):only-child { animation: vtOutRight .3s cubic-bezier(.5, 0, .8, .4) both; }
+/* browsers without view transitions: the new layout fades in */
+.view.vt-plain { animation: vzFade .35s ease-out; }
+
+/* stage: only the toggle and the screen, at one height for both layouts (the blog home embeds this) */
+.vz-stage, .vz-stage body { background: transparent; overflow: hidden; }
+.vz-stage .wrap { max-width: none; padding: 0; }
+.vz-stage .pg-top, .vz-stage .pg-head h1, .vz-stage .pg-sub, .vz-stage .pg-foot { display: none; }
+.vz-stage .pg-head { padding: 0 0 16px; }
+.vz-stage .pg-switch { margin-top: 0; min-height: 44px; }
+.vz-stage .screen { display: flex; flex-direction: column; }
+.vz-stage .view { flex: 1; }
+.vz-stage .fm { align-items: stretch; }
+.vz-stage .fm-main { grid-template-rows: auto 1fr auto; }
+.vz-stage .fm-row > .box { display: flex; flex-direction: column; }
+.vz-stage #chDaily { flex: 1 1 0; min-height: 262px; }
+.vz-stage .fm-row > .box:last-child .h3-2 { margin-top: auto; }
 
 /* footer */
 .pg-foot { padding-top: 22px; padding-bottom: 48px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
@@ -2312,13 +2387,18 @@ button.vzb-sg-seg:hover { color: var(--vzb-ink); }
 <script>
 (() => {
 'use strict';
-const D = {"days":18,"total":[32400000,27100000,27600000,27100000,27800000,28700000,32300000,32300000,25500000,26200000,25500000,26100000,27900000,30700000,30900000,25300000,25400000,26400000],"ly":[30900000,26200000,27800000,25900000,26700000,27800000,29800000,31000000,24900000,26000000,23300000,24500000,25500000,30600000,30300000,22900000,25800000,24900000],"orders":[1023,863,883,877,886,927,971,1007,825,829,823,791,870,940,969,795,763,748],"conv":[3.31,3.39,3.33,3.21,3.28,3.14,3.19,3.08,3.03,3.14,3.0,2.97,3.07,3.02,2.9,2.97,2.88,2.87],"rev":505200000,"revLy":484800000,"ord":15790,"ordLy":15465,"convNow":3.1,"convLy":3.5,"goal":900000000,"cats":[{"id":"beauty","rev":117000000,"ly":121000000,"ord":3900,"goal":257000000,"pace":195000000,"gap":-62000000},{"id":"apparel","rev":145800000,"ly":140000000,"ord":3240,"goal":264000000,"pace":243000000,"gap":-21000000},{"id":"food","rev":158400000,"ly":146500000,"ord":6600,"goal":246000000,"pace":264000000,"gap":18000000},{"id":"home","rev":84000000,"ly":77300000,"ord":2050,"goal":133000000,"pace":140000000,"gap":7000000}],"channel":{"app":293000000,"web":212200000},"goalDay":30000000,"cumvar":[2400000,-500000,-2900000,-5800000,-8000000,-9300000,-7000000,-4700000,-9200000,-13000000,-17500000,-21400000,-23500000,-22800000,-21900000,-26600000,-31200000,-34800000],"needDay":32900000,"avgDay":28066667,"ckStart":[209,177,177,177,177,188,209,209,177,177,177,177,188,209,209,177,177,177],"ckPaid":[148,129,127,127,126,137,150,150,78,76,74,78,81,88,90,78,76,74],"ratePre":72,"ratePost":43,"lostOrders":53,"lostDay":1600000,"recover":18000000,"pace":842000000,"gap":-58000000,"remain":40000000};
+const D = {"days":18,"total":[32400000,27100000,27600000,27100000,27800000,28700000,32300000,32300000,25500000,26200000,25500000,26100000,27900000,30700000,30900000,25300000,25400000,26400000],"ly":[30900000,26200000,27800000,25900000,26700000,27800000,29800000,31000000,24900000,26000000,23300000,24500000,25500000,30600000,30300000,22900000,25800000,24900000],"orders":[1023,863,883,877,886,927,971,1007,825,829,823,791,870,940,969,795,763,748],"conv":[3.31,3.39,3.33,3.21,3.28,3.14,3.19,3.08,3.03,3.14,3.0,2.97,3.07,3.02,2.9,2.97,2.88,2.87],"rev":505200000,"revLy":484800000,"ord":15790,"ordLy":15465,"convNow":3.1,"convLy":3.5,"goal":900000000,"cats":[{"id":"beauty","rev":117000000,"ly":121000000,"ord":3900,"goal":257000000,"pace":195000000,"gap":-62000000,"ch":{"app":{"rev":84000000,"ord":2700,"ly":92000000},"web":{"rev":33000000,"ord":1200,"ly":29000000}}},{"id":"apparel","rev":145800000,"ly":140000000,"ord":3240,"goal":264000000,"pace":243000000,"gap":-21000000,"ch":{"app":{"rev":80200000,"ord":1760,"ly":76500000},"web":{"rev":65600000,"ord":1480,"ly":63500000}}},{"id":"food","rev":158400000,"ly":146500000,"ord":6600,"goal":246000000,"pace":264000000,"gap":18000000,"ch":{"app":{"rev":86000000,"ord":3560,"ly":79000000},"web":{"rev":72400000,"ord":3040,"ly":67500000}}},{"id":"home","rev":84000000,"ly":77300000,"ord":2050,"goal":133000000,"pace":140000000,"gap":7000000,"ch":{"app":{"rev":42800000,"ord":1040,"ly":39200000},"web":{"rev":41200000,"ord":1010,"ly":38100000}}}],"channel":{"app":293000000,"web":212200000},"goalDay":30000000,"cumvar":[2400000,-500000,-2900000,-5800000,-8000000,-9300000,-7000000,-4700000,-9200000,-13000000,-17500000,-21400000,-23500000,-22800000,-21900000,-26600000,-31200000,-34800000],"needDay":32900000,"avgDay":28066667,"ckStart":[209,177,177,177,177,188,209,209,177,177,177,177,188,209,209,177,177,177],"ckPaid":[148,129,127,127,126,137,150,150,78,76,74,78,81,88,90,78,76,74],"ratePre":72,"ratePost":43,"lostOrders":53,"lostDay":1600000,"recover":18000000,"pace":842000000,"gap":-58000000,"remain":40000000};
 const CARD_JSON = {"ko":{"view":{"label":"화면 구성","name":"view","options":["익숙한 구성","결정에서 시작한 구성"],"value":"결정에서 시작한 구성"},"gap":{"title":"모자란 5,800만 원은 뷰티와 의류에서","subtitle":"이 속도로 마칠 때 카테고리별 목표 대비","format":"krw","items":[{"name":"목표선","value":0},{"name":"뷰티","value":-62000000},{"name":"의류","value":-21000000},{"name":"식품","value":18000000},{"name":"홈","value":7000000},{"name":"차이","total":true}]}},"en":{"view":{"lang":"en","label":"Layout","name":"view","options":["Familiar layout","Decision first"],"value":"Decision first"},"gap":{"title":"The $58K gap is Beauty and Apparel","subtitle":"Gap to each category goal at this pace","lang":"en","format":"usd","items":[{"name":"At goal","value":0},{"name":"Beauty","value":-62000},{"name":"Apparel","value":-21000},{"name":"Food","value":18000},{"name":"Home","value":7000},{"name":"Gap","total":true}]}}};
-const STR = {"ko":{"doc":"같은 데이터, 두 화면 · Vizney","eyebrow":"예시 화면","title":"같은 데이터, 두 화면","sub":"가상의 온라인 스토어가 11월 18일에 보는 월중 매출 점검입니다. 같은 숫자를 두 구성으로 오가며 보세요.","note_familiar":"지표를 빠짐없이 보여 줍니다. 이번 달 목표에 닿는지는 보는 사람이 계산해야 합니다.","report":"· 11월 매출 점검","period":"11월 1–18일 · 30일 중 18일","filters":"필터","f_period":"기간","v_period":"2026년 11월","f_channel":"채널","f_category":"카테고리","f_region":"지역","v_all":"전체","f_compare":"비교 기준","v_compare":"전년 동기","apply":"적용","k_rev":"매출","k_ord":"주문 수","k_aov":"객단가","k_conv":"전환율","k_goal":"목표 달성률","goal_of":"목표","goal_cap":"11월 누적 매출 ÷ 월 목표","c_daily":"일별 매출","c_daily_sub":"11월 1–18일","lg_now":"올해","lg_ly":"전년 동기","c_cat":"카테고리별 매출","c_cat_sub":"11월 누적","c_table":"카테고리 상세","t_cat":"카테고리","t_yoy":"전년 대비","t_total":"합계","c_chan":"채널별 매출","c_chan_sub":"11월 누적","app":"앱","web":"웹","cat_beauty":"뷰티","cat_apparel":"의류","cat_food":"식품","cat_home":"홈","fict":"회사와 숫자는 모두 가상입니다.","made":"차트와 토글은","back":"← Vizney 홈","href_home":"https://kr.vizney.com/","href_blocks":"https://blocks.vizney.com/ko/","note_decision":"첫 줄이 판정이고, 아래는 그 근거와 할 일입니다. 이상 없는 지표는 맨 아래 한 줄로 줄였습니다.","v_eyebrow":"11월 18일 판정 · 목표 미달 예상","v_head":"이대로면 11월 목표 9억 원에 <em>5,800만 원</em> 모자랍니다.","v_body":"9일부터 뷰티 앱 결제 완료율이 72%에서 43%로 떨어졌습니다. 20일까지 고치면 1,800만 원을 되찾고, 4,000만 원이 남습니다.","s_now":"18일까지 매출","s_now_note":"목표의 56.1%","s_pace":"이 속도로 30일까지","s_goal":"11월 목표","p_title":"남은 12일의 하루 매출","p_now":"지금","p_need":"필요","h_title":"9일부터 목표 속도에서 멀어지고 있습니다","h_sub":"목표 속도(하루 3,000만 원) 대비 누적 차이","h_goal":"목표 속도","h_today":"18일","h_break":"9일, 결제 완료율 하락","h_pace":"이 속도로","h_fix":"결제 복구 시","h_x18":"18일(오늘)","h_aria":"목표 속도 대비 누적 매출 차이. 18일에 3,480만 원 뒤처졌고, 이 속도면 30일에 5,800만 원, 결제를 복구하면 4,000만 원 모자랍니다.","tt_rev":"매출","tt_cum":"누적 차이","tt_proj":"예상","tt_rate":"결제 완료율","r_title":"뷰티 앱 결제 완료율이 9일부터 43%입니다","r_sub":"결제를 시작한 주문 중 완료한 비율","r_aria":"뷰티 앱 결제 완료율. 11월 8일까지 72% 안팎이다가 9일부터 43% 안팎입니다.","r_foot":"평소대로 72%였다면 더 결제됐을 주문","r_lost":"하루 %n건 · %m 원","t_title":"할 일","t_sub":"모자란 5,800만 원을 줄이는 순서","t1":"뷰티 앱 결제 오류를 20일까지 복구","t1w":"완료율이 72%로 돌아오면 남은 11일 동안 1,800만 원","t2":"의류 기획전을 할지 결정","t2w":"의류는 목표보다 2,100만 원 느립니다. 복구만으로는 4,000만 원이 남습니다.","t_back":"결제 복구로","t_left":"그래도 남는 차이","t_aria":"모자란 5,800만 원 가운데 결제 복구로 1,800만 원, 남는 차이 4,000만 원","calm":"목표 이상","calm2":"전년보다 증가"},"en":{"doc":"Same data, two screens · Vizney","eyebrow":"Example screen","title":"Same data, two screens","sub":"A fictional online store checks its sales on November 18, partway through the month. Switch between two layouts of the same numbers.","note_familiar":"Every metric is there. Whether the month reaches its goal is left to the viewer to work out.","report":"· November sales review","period":"Nov 1–18 · day 18 of 30","filters":"Filters","f_period":"Period","v_period":"November 2026","f_channel":"Channel","f_category":"Category","f_region":"Region","v_all":"All","f_compare":"Compare to","v_compare":"Last year","apply":"Apply","k_rev":"Revenue","k_ord":"Orders","k_aov":"Avg. order","k_conv":"Conversion","k_goal":"Goal attainment","goal_of":"Goal","goal_cap":"November to date ÷ monthly goal","c_daily":"Daily Revenue","c_daily_sub":"November 1–18","lg_now":"This year","lg_ly":"Last year","c_cat":"Revenue by Category","c_cat_sub":"November to date","c_table":"Category Detail","t_cat":"Category","t_yoy":"vs last year","t_total":"Total","c_chan":"Revenue by Channel","c_chan_sub":"November to date","app":"App","web":"Web","cat_beauty":"Beauty","cat_apparel":"Apparel","cat_food":"Food","cat_home":"Home","fict":"The company and all numbers are fictional.","made":"Charts and toggles are","back":"← Vizney home","href_home":"https://www.vizney.com/","href_blocks":"https://blocks.vizney.com/","note_decision":"The first line is the verdict; below it are the evidence and what to do. Metrics with nothing to report are one line at the bottom.","v_eyebrow":"Verdict for November 18 · likely to miss the goal","v_head":"At this pace, November falls <em>$58K</em> short of its $900K goal.","v_body":"Since Nov 9, Beauty app checkout completion has dropped from 72% to 43%. Fixing it by Nov 20 wins back $18K and leaves $40K.","s_now":"Revenue through Nov 18","s_now_note":"56.1% of goal","s_pace":"At this pace by Nov 30","s_goal":"November goal","p_title":"Daily revenue for the 12 days left","p_now":"Now","p_need":"Needed","h_title":"Since Nov 9 the month has been drifting off the goal pace","h_sub":"Running gap to the goal pace ($30K a day)","h_goal":"Goal pace","h_today":"Nov 18","h_break":"Nov 9: checkout completion drops","h_pace":"At this pace","h_fix":"Checkout fixed","h_x18":"18 (today)","h_aria":"Running revenue gap to the goal pace. $34.8K behind on Nov 18; at this pace $58K short on Nov 30, or $40K short with the checkout fixed.","tt_rev":"Revenue","tt_cum":"Running gap","tt_proj":"projected","tt_rate":"Completion","r_title":"Beauty app checkout completion: 43% since Nov 9","r_sub":"Share of started checkouts that were paid","r_aria":"Beauty app checkout completion: about 72% through Nov 8, about 43% from Nov 9.","r_foot":"Orders lost against the usual 72%","r_lost":"%n orders a day · %m","t_title":"What to do","t_sub":"In order of what closes the $58K gap","t1":"Fix the Beauty app checkout by Nov 20","t1w":"Back at 72%, the 11 days left bring in $18K","t2":"Decide on an Apparel promotion","t2w":"Apparel runs $21K behind its goal. The fix alone still leaves $40K.","t_back":"from the checkout fix","t_left":"still short","t_aria":"Of the $58K gap, $18K comes back with the checkout fix and $40K is still short","calm":"Ahead of goal","calm2":"Up on last year"}};
+const STR = {"ko":{"doc":"같은 데이터, 두 화면 · Vizney","eyebrow":"예시 화면","title":"같은 데이터, 두 화면","sub":"가상의 온라인 스토어가 11월 18일에 보는 월중 매출 점검입니다. 같은 숫자를 두 구성으로 오가며 보세요.","note_familiar":"지표를 빠짐없이 보여 줍니다. 이번 달 목표에 닿는지는 보는 사람이 계산해야 합니다.","report":"· 11월 매출 점검","period":"11월 1–18일 · 30일 중 18일","filters":"필터","f_period":"기간","v_period":"2026년 11월","f_channel":"채널","f_category":"카테고리","f_region":"지역","v_all":"전체","f_compare":"비교 기준","v_compare":"전년 동기","apply":"적용","k_rev":"매출","k_ord":"주문 수","k_aov":"객단가","k_conv":"전환율","k_goal":"목표 달성률","goal_of":"목표","goal_cap":"11월 누적 매출 ÷ 월 목표","c_daily":"일별 매출","c_daily_sub":"11월 1–18일","lg_now":"올해","lg_ly":"전년 동기","c_cat":"카테고리별 매출","c_cat_sub":"11월 누적","c_table":"카테고리·채널 상세","t_cat":"카테고리","t_yoy":"전년 대비","t_total":"합계","c_chan":"채널별 매출","c_chan_sub":"11월 누적","app":"앱","web":"웹","cat_beauty":"뷰티","cat_apparel":"의류","cat_food":"식품","cat_home":"홈","fict":"회사와 숫자는 모두 가상입니다.","made":"차트와 토글은","back":"← Vizney 홈","href_home":"https://kr.vizney.com/","href_blocks":"https://blocks.vizney.com/ko/","note_decision":"첫 줄이 판정이고, 아래는 그 근거와 할 일입니다. 이상 없는 지표는 맨 아래 한 줄로 줄였습니다.","v_eyebrow":"11월 18일 판정 · 목표 미달 예상","v_head":"이대로면 11월 목표 9억 원에 <em>5,800만 원</em> 모자랍니다.","v_body":"9일부터 뷰티 앱 결제 완료율이 72%에서 43%로 떨어졌습니다. 20일까지 고치면 1,800만 원을 되찾고, 4,000만 원이 남습니다.","s_now":"18일까지 매출","s_now_note":"목표의 56.1%","s_pace":"이 속도로 30일까지","s_goal":"11월 목표","p_title":"남은 12일의 하루 매출","p_now":"지금","p_need":"필요","h_title":"9일부터 목표 속도에서 멀어지고 있습니다","h_sub":"목표 속도(하루 3,000만 원) 대비 누적 차이","h_goal":"목표 속도","h_today":"18일","h_break":"9일, 결제 완료율 하락","h_pace":"이 속도로","h_fix":"결제 복구 시","h_x18":"18일(오늘)","h_aria":"목표 속도 대비 누적 매출 차이. 18일에 3,480만 원 뒤처졌고, 이 속도면 30일에 5,800만 원, 결제를 복구하면 4,000만 원 모자랍니다.","tt_rev":"매출","tt_cum":"누적 차이","tt_proj":"예상","tt_rate":"결제 완료율","r_title":"뷰티 앱 결제 완료율이 9일부터 43%입니다","r_sub":"결제를 시작한 주문 중 완료한 비율","r_aria":"뷰티 앱 결제 완료율. 11월 8일까지 72% 안팎이다가 9일부터 43% 안팎입니다.","r_foot":"평소대로 72%였다면 더 결제됐을 주문","r_lost":"하루 %n건 · %m 원","t_title":"할 일","t_sub":"모자란 5,800만 원을 줄이는 순서","t1":"뷰티 앱 결제 오류를 20일까지 복구","t1w":"완료율이 72%로 돌아오면 남은 11일 동안 1,800만 원","t2":"의류 기획전을 할지 결정","t2w":"의류는 목표보다 2,100만 원 느립니다. 복구만으로는 4,000만 원이 남습니다.","t_back":"결제 복구로","t_left":"그래도 남는 차이","t_aria":"모자란 5,800만 원 가운데 결제 복구로 1,800만 원, 남는 차이 4,000만 원","calm":"목표 이상","calm2":"전년보다 증가","t_ch":"채널"},"en":{"doc":"Same data, two screens · Vizney","eyebrow":"Example screen","title":"Same data, two screens","sub":"A fictional online store checks its sales on November 18, partway through the month. Switch between two layouts of the same numbers.","note_familiar":"Every metric is there. Whether the month reaches its goal is left to the viewer to work out.","report":"· November sales review","period":"Nov 1–18 · day 18 of 30","filters":"Filters","f_period":"Period","v_period":"November 2026","f_channel":"Channel","f_category":"Category","f_region":"Region","v_all":"All","f_compare":"Compare to","v_compare":"Last year","apply":"Apply","k_rev":"Revenue","k_ord":"Orders","k_aov":"Avg. order","k_conv":"Conversion","k_goal":"Goal attainment","goal_of":"Goal","goal_cap":"November to date ÷ monthly goal","c_daily":"Daily Revenue","c_daily_sub":"November 1–18","lg_now":"This year","lg_ly":"Last year","c_cat":"Revenue by Category","c_cat_sub":"November to date","c_table":"Category and Channel Detail","t_cat":"Category","t_yoy":"vs last year","t_total":"Total","c_chan":"Revenue by Channel","c_chan_sub":"November to date","app":"App","web":"Web","cat_beauty":"Beauty","cat_apparel":"Apparel","cat_food":"Food","cat_home":"Home","fict":"The company and all numbers are fictional.","made":"Charts and toggles are","back":"← Vizney home","href_home":"https://www.vizney.com/","href_blocks":"https://blocks.vizney.com/","note_decision":"The first line is the verdict; below it are the evidence and what to do. Metrics with nothing to report are one line at the bottom.","v_eyebrow":"Verdict for November 18 · likely to miss the goal","v_head":"At this pace, November falls <em>$58K</em> short of its $900K goal.","v_body":"Since Nov 9, Beauty app checkout completion has dropped from 72% to 43%. Fixing it by Nov 20 wins back $18K and leaves $40K.","s_now":"Revenue through Nov 18","s_now_note":"56.1% of goal","s_pace":"At this pace by Nov 30","s_goal":"November goal","p_title":"Daily revenue for the 12 days left","p_now":"Now","p_need":"Needed","h_title":"Since Nov 9 the month has been drifting off the goal pace","h_sub":"Running gap to the goal pace ($30K a day)","h_goal":"Goal pace","h_today":"Nov 18","h_break":"Nov 9: checkout completion drops","h_pace":"At this pace","h_fix":"Checkout fixed","h_x18":"18 (today)","h_aria":"Running revenue gap to the goal pace. $34.8K behind on Nov 18; at this pace $58K short on Nov 30, or $40K short with the checkout fixed.","tt_rev":"Revenue","tt_cum":"Running gap","tt_proj":"projected","tt_rate":"Completion","r_title":"Beauty app checkout completion: 43% since Nov 9","r_sub":"Share of started checkouts that were paid","r_aria":"Beauty app checkout completion: about 72% through Nov 8, about 43% from Nov 9.","r_foot":"Orders lost against the usual 72%","r_lost":"%n orders a day · %m","t_title":"What to do","t_sub":"In order of what closes the $58K gap","t1":"Fix the Beauty app checkout by Nov 20","t1w":"Back at 72%, the 11 days left bring in $18K","t2":"Decide on an Apparel promotion","t2w":"Apparel runs $21K behind its goal. The fix alone still leaves $40K.","t_back":"from the checkout fix","t_left":"still short","t_aria":"Of the $58K gap, $18K comes back with the checkout fix and $40K is still short","calm":"Ahead of goal","calm2":"Up on last year","t_ch":"Channel"}};
 const qs = new URLSearchParams(location.search);
 let lang = qs.get('lang') === 'ko' ? 'ko' : 'en';
 if (qs.get('embed') === '1') document.documentElement.classList.add('vz-embed');
-let view = 'decision';
+// stage: the toggle and the screen only, changing by itself until someone takes over (for the blog home)
+const STAGE = qs.get('stage') === '1';
+if (STAGE) document.documentElement.classList.add('vz-embed', 'vz-stage');
+// the page opens on the familiar layout and changes once by itself; ?view= opens one layout and stays
+const FIXED = /^(familiar|decision)$/.test(qs.get('view') || '');
+let view = FIXED ? qs.get('view') : 'familiar';
 const $ = (s, r = document) => r.querySelector(s);
 const S = () => STR[lang];
 const NS = 'http://www.w3.org/2000/svg';
@@ -2384,7 +2464,7 @@ function renderKpis() {
 }
 function renderDaily() {
   const host = $('#chDaily'), s = S(); host.textContent = '';
-  const w = host.clientWidth || 600, h = 262, L = lang === 'ko' ? 52 : 44, R = 8, T = 8, B = 24;
+  const w = host.clientWidth || 600, h = Math.max(262, host.clientHeight), L = lang === 'ko' ? 52 : 44, R = 8, T = 8, B = 24;
   const max = 40e6, ticks = [0, 10e6, 20e6, 30e6, 40e6];
   const svg = svgEl('svg', { viewBox: `0 0 ${w} ${h}`, height: h, role: 'img', 'aria-label': s.c_daily }, host);
   const x = (i) => L + i * (w - L - R) / (D.days - 1), y = (v) => T + (1 - v / max) * (h - T - B);
@@ -2416,9 +2496,10 @@ function renderTable() {
   const s = S(), cats = [...D.cats].sort((a, b) => b.rev - a.rev);
   const aov = (r, o) => lang === 'ko' ? num(Math.round(r / o)) + '원' : '$' + (r / o / 1000).toFixed(2);
   const ch = (a, b) => { const v = a / b - 1; return `<span class="${v < 0 ? 'neg' : 'pos'}">${v < 0 ? MINUS : '+'}${Math.abs(v * 100).toFixed(1)}%</span>`; };
-  const row = (n, r, o, ly, cls = '') => `<tr class="${cls}"><td>${n}</td><td>${money(r, true)}</td><td class="hide-s">${num(o)}</td><td class="hide-s">${aov(r, o)}</td><td>${ch(r, ly)}</td></tr>`;
-  $('#tbl').innerHTML = `<table class="tbl"><thead><tr><th>${s.t_cat}</th><th>${s.k_rev}</th><th class="hide-s">${s.k_ord}</th><th class="hide-s">${s.k_aov}</th><th>${s.t_yoy}</th></tr></thead><tbody>` +
-    cats.map((c) => row(s['cat_' + c.id], c.rev, c.ord, c.ly)).join('') + row(s.t_total, D.rev, D.ord, D.revLy, 'sum') + '</tbody></table>';
+  const row = (n, c, r, o, ly, cls = '') => `<tr class="${cls}"><td>${n}</td><td>${c}</td><td>${money(r, true)}</td><td class="hide-s">${num(o)}</td><td class="hide-s">${aov(r, o)}</td><td>${ch(r, ly)}</td></tr>`;
+  $('#tbl').innerHTML = `<table class="tbl"><thead><tr><th>${s.t_cat}</th><th>${s.t_ch}</th><th>${s.k_rev}</th><th class="hide-s">${s.k_ord}</th><th class="hide-s">${s.k_aov}</th><th>${s.t_yoy}</th></tr></thead><tbody>` +
+    cats.map((c) => ['app', 'web'].map((k, i) => row(i ? '' : s['cat_' + c.id], s[k], c.ch[k].rev, c.ch[k].ord, c.ch[k].ly, i ? 'grp' : '')).join('')).join('') +
+    row(s.t_total, '', D.rev, D.ord, D.revLy, 'sum') + '</tbody></table>';
 }
 function renderChannel() {
   const s = S(), a = D.channel.app, b = D.channel.web, t = a + b;
@@ -2437,6 +2518,7 @@ function hideTip() { tip.classList.remove('on'); }
 const signed = (v) => (v > 0 ? '+' : v < 0 ? MINUS : '') + moneyT(Math.abs(v));
 const dayName = (d) => lang === 'ko' ? `11월 ${d}일` : `Nov ${d}`;
 let played = {};
+let animWait = 0;   // while the layout is changing, the figures wait for their box to arrive before they draw
 const sizes = new Map();   // the size each figure was last drawn at   // each figure draws itself once; later renders show the last frame
 
 function renderStats() {
@@ -2462,7 +2544,7 @@ function renderVar() {
   const svg = svgEl('svg', { viewBox: `0 0 ${w} ${h}`, height: h, role: 'img', 'aria-label': s.h_aria }, host);
   const x = (d) => L + d / 30 * (w - L - R), y = (v) => T + (hi - v) / (hi - lo) * (h - T - B);
   const first = !played.v; played.v = true;
-  const an = (el, cls, delay) => { if (first) { el.classList.add(cls); el.style.animationDelay = delay + 'ms'; } return el; };
+  const an = (el, cls, delay) => { if (first) { el.classList.add(cls); el.style.animationDelay = (delay + animWait) + 'ms'; } return el; };
   [-20e6, -40e6, -60e6].forEach((t) => {
     svgEl('line', { x1: L, x2: w - R, y1: y(t), y2: y(t), stroke: 'var(--grid)' }, svg);
     svgEl('text', { x: L - 8, y: y(t) + 4, 'text-anchor': 'end', class: 'ax' }, svg).textContent = signed(t);
@@ -2521,7 +2603,7 @@ function renderRate() {
   const svg = svgEl('svg', { viewBox: `0 0 ${w} ${h}`, height: h, role: 'img', 'aria-label': s.r_aria }, host);
   const x = (d) => L + (d - 1) / 17 * (w - L - R), y = (v) => T + (100 - v) / 100 * (h - T - B);
   const first = !played.r; played.r = true;
-  const an = (el, cls, delay) => { if (first) { el.classList.add(cls); el.style.animationDelay = delay + 'ms'; } return el; };
+  const an = (el, cls, delay) => { if (first) { el.classList.add(cls); el.style.animationDelay = (delay + animWait) + 'ms'; } return el; };
   [0, 50, 100].forEach((t) => { svgEl('line', { x1: L, x2: w - R, y1: y(t), y2: y(t), stroke: t ? 'var(--grid)' : '#d9d9d9' }, svg); svgEl('text', { x: L - 8, y: y(t) + 4, 'text-anchor': 'end', class: 'ax' }, svg).textContent = t + '%'; });
   // what the drop costs: the area between the usual rate and the rate since Nov 9
   an(svgEl('path', { d: `M${x(8)} ${y(pre)}` + rate.slice(7).map((v, i) => `L${x(i + 8).toFixed(1)} ${y(v).toFixed(1)}`).join('') + `L${x(18)} ${y(pre)}Z`, fill: 'var(--bad)', 'fill-opacity': .14 }, svg), 'an-fade', 700);
@@ -2591,9 +2673,49 @@ function setView(v) {
   renderFamiliar(); renderDecision();
 }
 
+/* ---------- changing layout ---------- */
+let vtId = 0, want = view;   // want: the layout asked for (view follows once the page has swapped)
+function go(v, byViewer) {
+  if (v === want) return;
+  want = v;
+  const root = document.documentElement, id = ++vtId;
+  const swap = () => { setView(v); if (!byViewer) writeCards(); };   // the toggle already shows what the viewer picked
+  if (STAGE) played = {};   // on the stage the figures draw again each time the layout arrives
+  if (!document.startViewTransition) {
+    swap();
+    const el = $('#' + v); el.classList.remove('vt-plain'); void el.offsetWidth; el.classList.add('vt-plain');
+    return;
+  }
+  root.classList.add('vt-on');
+  animWait = v === 'decision' ? 620 : 0;
+  const done = () => { if (id === vtId) { root.classList.remove('vt-on'); animWait = 0; } };
+  document.startViewTransition(swap).finished.then(done, done);
+}
+
+// by itself: familiar first, then the decision layout. Once on the page; on the stage it keeps going
+// back and forth until the viewer picks a layout, and waits while the pointer or the keyboard is busy.
+let autoOn = !FIXED, autoT = 0, inView = false;
+function stopAuto() { autoOn = false; clearTimeout(autoT); }
+function schedule() {
+  clearTimeout(autoT);
+  if (!autoOn || !inView || document.hidden) return;
+  autoT = setTimeout(() => {
+    go(want === 'familiar' ? 'decision' : 'familiar');
+    if (STAGE) schedule(); else autoOn = false;
+  }, want === 'familiar' ? 2600 : 8000);
+}
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver((es) => { const e = es[es.length - 1]; inView = e.isIntersecting && (!STAGE || e.intersectionRatio >= .4); schedule(); }, { threshold: [0, .4] })
+    .observe($(STAGE ? '.screen' : '.scr-bar'));
+} else stopAuto();
+document.addEventListener('visibilitychange', schedule);
+if (STAGE) ['pointermove', 'pointerdown', 'keydown'].forEach((n) => document.addEventListener(n, schedule, { passive: true }));
+
 document.addEventListener('vzb-change', (e) => {
   const j = CARD_JSON[lang];
-  if (e.detail.name === 'view') setView(e.detail.value === j.view.options[0] ? 'familiar' : 'decision');
+  if (e.detail.name !== 'view') return;
+  stopAuto();   // the viewer chose: no more changes by itself
+  go(e.detail.value === j.view.options[0] ? 'familiar' : 'decision', true);
 });
 document.querySelectorAll('.pg-lang a').forEach((a) => a.addEventListener('click', (ev) => {
   ev.preventDefault();
@@ -2615,14 +2737,27 @@ ro.observe($('#chVar')); ro.observe($('#chRate'));
 
 // embed: tell the parent page how tall the content is
 if (window.parent !== window) {
-  const post = () => parent.postMessage({ vizneyEmbed: true, height: document.documentElement.scrollHeight }, '*');
+  // on the stage the frame is as tall as the page says, so measure the content, not the frame
+  const post = () => parent.postMessage({ vizneyEmbed: true, height: STAGE ? Math.round(document.body.getBoundingClientRect().height) : document.documentElement.scrollHeight }, '*');
   new ResizeObserver(post).observe(document.body); window.addEventListener('load', post);
+}
+
+// stage: both layouts take the taller one's height, so the page around the frame never moves
+function level() {
+  if (!STAGE) return;
+  const scr = $('.screen'), cur = view; let h = 0;
+  scr.style.minHeight = '';
+  ['familiar', 'decision'].forEach((v) => { setView(v); h = Math.max(h, scr.offsetHeight); });
+  scr.style.minHeight = h + 'px';
+  setView(cur); played = {};
 }
 
 applyLang();
 writeCards();   // runs before DOMContentLoaded, so each card draws once in the right language
 setView(view);
-if (document.fonts) document.fonts.ready.then(renderFamiliar);
+level();
+window.addEventListener('load', level);
+if (document.fonts) document.fonts.ready.then(() => { renderFamiliar(); level(); });
 })();
 </script>
 </body>
