@@ -9,7 +9,7 @@ instead of editing the Ghost page.
 | `home.html` | English home for www.vizney.com (hero, example screen, services, open standards, featured posts, contact band) |
 | `home.kr.html` | Korean home for kr.vizney.com, same structure and classes as `home.html` |
 | `home.css` | Styles, scoped to `#vizney-home`, plus the rules that remove the Ghost page title and padding. Shared by both sites |
-| `home.js` | Loads `home.html` or `home.kr.html` into the Ghost page, then fills the featured list from `/featured/rss/` |
+| `home.js` | Loads `home.html` or `home.kr.html` into the Ghost page, sizes the live example screen's frame, then fills the featured list from `/featured/rss/` |
 | `img/` | Images used by the home content. English images use the plain name (`styles.png`), Korean ones add `-kr` (`styles-kr.png`) |
 
 These paths are public: the Ghost pages load them by URL. Do not move or rename them without changing `home.js` and both Ghost pages.
@@ -45,3 +45,7 @@ routes:
 - `/featured/` lists the posts marked Featured whose primary tag is Tips & Tricks (`tips`) or Knowledge Base (`kb`). `home.js` reads its RSS and shows the six newest. To change the featured posts, change the Featured flags in Ghost; to change which kinds of posts appear, change this filter on both sites. If the feed cannot be read, the six posts written in the HTML file are shown.
 
 GitHub Pages caches files for about 10 minutes, so a change shows up on the blog within that time.
+
+## The example screen
+
+The example section shows `gallery/same-data-two-screens/?stage=1` in a frame (`.vz-stage`), not a picture. The frame is laid out 1160px wide and `home.js` scales it to the column and takes its height from the page inside, so both of its layouts keep the home the same length. Below 768px the frame is too small to operate, so a link over it opens the example screen.
