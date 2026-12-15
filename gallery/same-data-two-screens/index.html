@@ -2738,8 +2738,15 @@ ro.observe($('#chVar')); ro.observe($('#chRate'));
 // embed: tell the parent page how tall the content is
 if (window.parent !== window) {
   // on the stage the frame is as tall as the page says, so measure the content, not the frame
-  const post = () => parent.postMessage({ vizneyEmbed: true, height: STAGE ? Math.round(document.body.getBoundingClientRect().height) : document.documentElement.scrollHeight }, '*');
+  // and wait for the web font: the height before it arrives is not the one the page settles at
+  let settled = !STAGE;
+  const post = () => { if (settled) parent.postMessage({ vizneyEmbed: true, height: STAGE ? Math.round(document.body.getBoundingClientRect().height) : document.documentElement.scrollHeight }, '*'); };
   new ResizeObserver(post).observe(document.body); window.addEventListener('load', post);
+  if (STAGE) {
+    const settle = () => { if (!settled) { settled = true; requestAnimationFrame(post); } };
+    if (document.fonts) document.fonts.ready.then(settle);
+    setTimeout(settle, 3000);
+  }
 }
 
 // stage: both layouts take the taller one's height, so the page around the frame never moves
