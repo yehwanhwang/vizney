@@ -14,9 +14,24 @@
 <div class="vz-in">
 <h2>Same data, two screens</h2>
 <p class="vz-sub">A fictional online store's mid-month sales check. Watch a familiar layout that lists every metric change into one that starts with a verdict, then shows the evidence and what to do next.</p>
-<div class="vz-stage">
+<style>
+/* The example screen is a live page in a frame, laid out 1160px wide and scaled to this column.
+   These rules and the sizing below travel with the page, because home.css and home.js stay in a
+   browser's cache for hours while this file is always read fresh. */
+#vizney-home .vz-stage { margin-top: 40px; position: relative; overflow: hidden; container-type: inline-size; aspect-ratio: 1160 / var(--vz-h); height: auto; }
+#vizney-home .vz-stage iframe { position: absolute; left: 0; top: 0; display: block; max-width: none; margin: 0; border: 0; width: 1160px; height: calc(var(--vz-h) * 1px); transform-origin: 0 0; transform: scale(var(--vz-s, tan(atan2(100cqw, 1160px)))); }
+#vizney-home .vz-stage-open { display: none; position: absolute; inset: 0; }
+#vizney-home .vz-example-more { display: inline-block; margin-top: 20px; }
+@media (max-width: 767px) {
+  #vizney-home .vz-stage { margin-top: 28px; }
+  #vizney-home .vz-stage-open { display: block; }
+  #vizney-home .vz-example-more { margin-top: 16px; }
+}
+</style>
+<div class="vz-stage" style="--vz-h: 1193">
 <iframe src="https://git.vizney.com/gallery/same-data-two-screens/?lang=en&amp;stage=1" title="Same data, two screens: an example screen where a familiar layout changes into a decision-first layout" loading="lazy" scrolling="no"></iframe>
 <a class="vz-stage-open" href="https://git.vizney.com/gallery/same-data-two-screens/?lang=en" aria-label="Open the example screen"></a>
+<img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" style="display:none" onload="(function(i){var b=i.parentNode,f=b.querySelector('iframe'),s=function(){var w=b.clientWidth;if(w)b.style.setProperty('--vz-s',Math.min(1,w/1160))};s();if(window.ResizeObserver)new ResizeObserver(s).observe(b);else addEventListener('resize',s);addEventListener('message',function(e){var d=e.data;if(e.source===f.contentWindow&&d&&d.vizneyEmbed&&d.height>0)b.style.setProperty('--vz-h',Math.round(d.height))})})(this)">
 </div>
 <a class="vz-more vz-example-more" href="https://git.vizney.com/gallery/same-data-two-screens/?lang=en">Open the example screen →</a>
 </div>

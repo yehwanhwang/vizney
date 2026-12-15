@@ -14,9 +14,24 @@
 <div class="vz-in">
 <h2>같은 데이터, 두 화면</h2>
 <p class="vz-sub">가상의 온라인 스토어가 월중에 보는 매출 점검입니다. 지표를 모두 늘어놓은 익숙한 구성이, 판정 한 줄로 시작해 그 근거와 할 일을 보여 주는 구성으로 바뀝니다.</p>
-<div class="vz-stage">
+<style>
+/* The example screen is a live page in a frame, laid out 1160px wide and scaled to this column.
+   These rules and the sizing below travel with the page, because home.css and home.js stay in a
+   browser's cache for hours while this file is always read fresh. */
+#vizney-home .vz-stage { margin-top: 40px; position: relative; overflow: hidden; container-type: inline-size; aspect-ratio: 1160 / var(--vz-h); height: auto; }
+#vizney-home .vz-stage iframe { position: absolute; left: 0; top: 0; display: block; max-width: none; margin: 0; border: 0; width: 1160px; height: calc(var(--vz-h) * 1px); transform-origin: 0 0; transform: scale(var(--vz-s, tan(atan2(100cqw, 1160px)))); }
+#vizney-home .vz-stage-open { display: none; position: absolute; inset: 0; }
+#vizney-home .vz-example-more { display: inline-block; margin-top: 20px; }
+@media (max-width: 767px) {
+  #vizney-home .vz-stage { margin-top: 28px; }
+  #vizney-home .vz-stage-open { display: block; }
+  #vizney-home .vz-example-more { margin-top: 16px; }
+}
+</style>
+<div class="vz-stage" style="--vz-h: 1169">
 <iframe src="https://git.vizney.com/gallery/same-data-two-screens/?lang=ko&amp;stage=1" title="같은 데이터, 두 화면: 익숙한 구성이 결정에서 시작한 구성으로 바뀌는 예시 화면" loading="lazy" scrolling="no"></iframe>
 <a class="vz-stage-open" href="https://git.vizney.com/gallery/same-data-two-screens/?lang=ko" aria-label="예시 화면 열어 보기"></a>
+<img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" style="display:none" onload="(function(i){var b=i.parentNode,f=b.querySelector('iframe'),s=function(){var w=b.clientWidth;if(w)b.style.setProperty('--vz-s',Math.min(1,w/1160))};s();if(window.ResizeObserver)new ResizeObserver(s).observe(b);else addEventListener('resize',s);addEventListener('message',function(e){var d=e.data;if(e.source===f.contentWindow&&d&&d.vizneyEmbed&&d.height>0)b.style.setProperty('--vz-h',Math.round(d.height))})})(this)">
 </div>
 <a class="vz-more vz-example-more" href="https://git.vizney.com/gallery/same-data-two-screens/?lang=ko">예시 화면 열어 보기 →</a>
 </div>
