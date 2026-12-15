@@ -1,7 +1,7 @@
 /* Vizney blog home. www.vizney.com is English and kr.vizney.com is Korean, and the files follow the
    same pattern: home.html is the English home, home.kr.html the Korean one.
    The Ghost "Home" page holds only <div id="vizney-home" data-lang="en|ko"> and this script.
-   It loads the matching file from git.vizney.com into that div, sizes the example screen's frame, then fills the featured list from
+   It loads the matching file from git.vizney.com into that div, then fills the featured list from
    the blog's /featured/rss/ (Featured posts whose primary tag is Tips & Tricks or Knowledge Base,
    as set in routes.yaml). If the feed cannot be read, the six posts written in the file stay. */
 (function () {
@@ -23,36 +23,12 @@
         var target = document.getElementById(location.hash.slice(1));
         if (target) target.scrollIntoView();
       }
-      fitStage(root.querySelector('.vz-stage'));
       fillFeatured(root.querySelector('[data-featured]'));
     })
     .catch(function () {
       root.innerHTML = fallback;
       root.setAttribute('data-ready', '');
     });
-
-  /* The example screen is a live page in a frame. It is laid out at least 1160px wide and scaled down
-     to the column, so a narrow home shows the same screen smaller instead of its phone layout.
-     The page inside reports its height, which is the same for both of its layouts. */
-  function fitStage(box) {
-    var frame = box && box.querySelector('iframe');
-    if (!frame) return;
-    var fit = function () {
-      var cw = box.clientWidth;
-      if (!cw) return;
-      var w = Math.max(1160, cw);
-      box.style.setProperty('--vz-stage-w', w + 'px');
-      box.style.setProperty('--vz-stage-s', (cw / w).toFixed(4));
-    };
-    fit();
-    if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
-    else window.addEventListener('resize', fit);
-    window.addEventListener('message', function (e) {
-      var d = e.data;
-      if (e.source !== frame.contentWindow || !d || !d.vizneyEmbed || !(d.height > 0)) return;
-      box.style.setProperty('--vz-stage-h', Math.ceil(d.height) + 'px');
-    });
-  }
 
   function fillFeatured(box) {
     if (!box || !window.DOMParser) return;
