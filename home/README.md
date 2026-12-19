@@ -11,7 +11,7 @@ instead of editing the Ghost page.
 | `home.css` | Styles, scoped to `#vizney-home`, plus the rules that remove the Ghost page title and padding. Shared by both sites |
 | `home.js` | Loads `home.html` or `home.kr.html` into the Ghost page, then fills the featured list from `/featured/rss/` |
 | `about.html`, `about.kr.html` | About page (`/about/`) for each site: hero, two statements, open standards, services, contact band |
-| `contact.html`, `contact.kr.html` | Contact page (`/contact-us/`) for each site: the Formspree form and what to write |
+| `contact.html`, `contact.kr.html` | Contact page (`/contact-us/`) for each site: the Formspree form |
 | `page.js` | Loads `about` or `contact` into a Ghost page, the way `home.js` loads the home (see below) |
 | `img/` | Images used by the home content. `og-about(-kr).png` and `og-contact(-kr).png` are those pages' feature images (link previews; `home.css` hides them on the page). English images use the plain name (`styles.png`), Korean ones add `-kr` (`styles-kr.png`) |
 
@@ -61,7 +61,7 @@ The About and Contact pages work like the home: each Ghost page holds one HTML c
 
 `data-page` is `about` or `contact`, `data-lang` is `en` or `ko`. `page.js` loads `<page>.html` or `<page>.kr.html` into the div. The pages reuse the home's classes from `home.css` and carry their own extra rules in a `<style>` block at the top of the file, for the cache reason below; the English and Korean files carry the same block. If the file cannot be read, `page.js` shows a plain form on Contact that posts to the same Formspree address, so a message can always be sent.
 
-The Contact form posts to Formspree (`https://formspree.io/f/xqajpzbk`, the same form on both sites) with the fields `name`, `email`, `type` (optional) and `message`; `_subject` tells the two sites apart in the mail and `_gotcha` is the spam trap.
+The Contact form posts to Formspree (`https://formspree.io/f/xqajpzbk`, the same form on both sites) with the fields `name`, `email` and `message`; `_subject` tells the two sites apart in the mail and `_gotcha` is the spam trap.
 
 ## The example screen
 
