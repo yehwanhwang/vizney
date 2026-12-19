@@ -55,9 +55,10 @@ button { font: inherit; color: inherit; }
 .who b { display: block; font-size: 17px; line-height: 1.35; font-weight: 700; letter-spacing: -0.01em; }
 .bar-r { display: flex; align-items: center; gap: 10px; }
 .chip { height: 46px; border-radius: 23px; padding: 0 18px 0 7px; display: inline-flex; align-items: center; gap: 10px; }
-.chip .av { width: 32px; height: 32px; }
+.chip .av { width: 32px; height: 32px; } .chip .av.ph { width: 34px; height: 34px; margin-left: -1px; }
 .chip small { display: block; font-size: 11px; line-height: 1.2; color: var(--w7); }
 .chip b { display: block; font-size: 13px; line-height: 1.3; font-weight: 500; }
+.av.ph { object-fit: cover; background: #8d8a86; border: 1.5px solid rgba(255,255,255,.85); }
 .av { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: #fff; color: var(--ink); }
 /* the warning: one colour that nothing else on the screen uses */
 .warn { text-decoration: none; padding-right: 16px; border-color: rgba(255,59,48,.6); background: linear-gradient(180deg, rgba(255,59,48,.3), rgba(255,59,48,.14)); transition: background .15s; }
@@ -165,27 +166,34 @@ html[lang=en] .verdict { letter-spacing: -0.03em; }
 .est-goal { position: relative; margin-top: 7px; text-align: right; font-size: 12px; color: var(--w7); }
 .est-goal::before { content: ''; position: absolute; right: 0; top: -11px; width: 1px; height: 9px; background: var(--w5); }
 
-.sec { display: flex; align-items: center; gap: 8px; margin: 0 4px; font-size: 13px; font-weight: 500; color: var(--w7); }
-.sec::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,.14); }
-.todos { display: flex; flex-direction: column; gap: 12px; border-radius: 26px; }
-.td { padding: 16px 18px 16px 20px; }
+/* next steps: one list. A header with the count, then a numbered ring per step that turns into a check once it is handed over */
+.todos { padding: 16px 20px 6px; background: linear-gradient(180deg, rgba(255,255,255,.24), rgba(255,255,255,.11)); border-color: rgba(255,255,255,.3); }
+.td-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; }
+.td-top h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 19px; line-height: 1.3; font-weight: 700; letter-spacing: -0.02em; }
+.td-ct { display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--y); color: var(--ink); font-size: 13px; font-weight: 700; letter-spacing: 0; }
+.td-prog { font-size: 12px; color: var(--w7); white-space: nowrap; } .td-prog.on { color: #fff; font-weight: 500; }
+.td { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 12px; padding: 14px 0 16px; border-top: 1px solid rgba(255,255,255,.16); }
+.td-n { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.75); display: grid; place-items: center; font-size: 13px; font-weight: 700; line-height: 1; }
+.td.done .td-n { background: #fff; border-color: #fff; color: var(--ink); }
+.td-n svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.td-b { min-width: 0; }
 .td-hd { display: flex; justify-content: space-between; gap: 14px; }
-.td-k { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 12px; color: var(--w7); }
+.td-k { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 6px; font-size: 12px; color: var(--w7); } .td-k b { font-weight: 700; color: #fff; }
 .pill { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 10px; font-size: 11px; font-weight: 700; background: rgba(255,255,255,.14); color: #fff; }
 .pill.go { background: rgba(255,255,255,.9); color: var(--ink); }
-.td h3 { margin: 5px 0 0; font-size: 17px; line-height: 1.35; font-weight: 700; letter-spacing: -0.015em; }
+.td h4 { margin: 2px 0 0; font-size: 17px; line-height: 1.35; font-weight: 700; letter-spacing: -0.015em; }
 .td-why { margin: 2px 0 0; font-size: 13px; color: var(--w7); }
-.td-res { margin: 2px 0 0; font-size: 12px; color: var(--w5); }
+.td-res { margin: 4px 0 0; font-size: 12px; color: var(--w5); }
 .td-num { flex: none; text-align: right; }
 .td-num b { display: block; font-size: 30px; line-height: 1.15; font-weight: 300; letter-spacing: -0.03em; white-space: nowrap; }
 .td-num span { display: block; font-size: 11px; color: var(--w7); white-space: nowrap; }
-.td-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-.td-k > span + span:not(.pill)::before { content: '·'; margin-right: 8px; color: var(--w5); }
+.td-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .pb.own { padding-left: 4px; font-weight: 700; } .pb.own .av { width: 26px; height: 26px; font-size: 12px; background: var(--y); margin-right: 2px; }
 .pb { height: 34px; padding: 0 12px 0 10px; border-radius: 17px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.1); display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background .15s, border-color .15s; }
 .pb:hover { background: rgba(255,255,255,.22); }
 .pb[aria-expanded=true] { background: #fff; color: var(--ink); border-color: #fff; }
-.pb.pri { background: var(--y); border-color: var(--y); color: var(--ink); font-weight: 700; padding: 0 14px; }
+.pb.pri { background: var(--y); border-color: var(--y); color: var(--ink); font-weight: 700; padding: 0 14px; } .pb.pri:hover { background: #ffd83d; } .pb.pri svg { stroke-width: 2.1; margin-left: -3px; }
+.pb.pri[aria-expanded=true] { background: #fff; border-color: #fff; }
 .pb.txt { padding: 0 14px; }
 .td-panel { margin-top: 12px; padding: 8px; border-radius: 18px; background: rgba(12,13,14,.42); border: 1px solid rgba(255,255,255,.1); }
 .opt { display: flex; width: 100%; align-items: center; gap: 9px; padding: 7px 8px; border: 0; border-radius: 12px; background: none; font-size: 13px; text-align: left; cursor: pointer; }
@@ -285,7 +293,7 @@ html[lang=en] .td-log time { min-width: 48px; }
   .verdict { font-size: 29px; letter-spacing: -0.03em; }
   .bar { flex-wrap: wrap; } .who small { white-space: nowrap; }
   .v-body { font-size: 15px; }
-  .card { border-radius: 22px; padding: 16px 16px 18px; } .td { padding: 14px 14px 14px 16px; }
+  .card { border-radius: 22px; padding: 16px 16px 18px; } .todos { padding: 14px 16px 4px; } .td { gap: 0 10px; }
   .est-big strong { font-size: 54px; }
   .pb { padding: 0 10px 0 8px; }
   .evc { border-radius: 22px; padding: 18px 16px; }
@@ -313,11 +321,12 @@ html[lang=en] .td-log time { min-width: 48px; }
   .vz-stage .h-r { grid-column: 2; grid-row: 3; gap: 10px; }
   .vz-stage .est-big { margin-top: 0; } .vz-stage .est-big strong { font-size: 44px; }
   .vz-stage .est-nums { margin-top: 4px; height: 20px; font-size: 12px; } .vz-stage .est-bar { height: 20px; margin-top: 3px; } .vz-stage .est-goal { margin-top: 5px; font-size: 11px; }
-  .vz-stage .todos { gap: 10px; }
-  .vz-stage .td-k .pill:not(.go) { display: none; }
-  .vz-stage .td { padding: 12px 14px 13px 16px; border-radius: 22px; }
-  .vz-stage .td h3 { margin-top: 3px; font-size: 15px; } .vz-stage .td-why { font-size: 12px; }
-  .vz-stage .td-num b { font-size: 24px; } .vz-stage .td-btns { margin-top: 10px; } .vz-stage .pb { height: 30px; }
+  .vz-stage .todos { padding: 12px 16px 0; border-radius: 22px; }
+  .vz-stage .td-top { padding-bottom: 9px; } .vz-stage .td-top h3 { font-size: 17px; }
+  .vz-stage .td { grid-template-columns: 24px minmax(0, 1fr); gap: 0 10px; padding: 9px 0 12px; }
+  .vz-stage .td-n { width: 24px; height: 24px; font-size: 12px; }
+  .vz-stage .td h4 { margin-top: 1px; font-size: 15px; } .vz-stage .td-why { font-size: 12px; } .vz-stage .td-k { margin-top: 4px; }
+  .vz-stage .td-num b { font-size: 24px; } .vz-stage .td-btns { margin-top: 9px; } .vz-stage .pb { height: 30px; }
   .vz-stage .shop-fig { flex: 1; aspect-ratio: auto; min-height: 410px; margin: 6px 0 0; }
   .vz-stage .shop-img { top: 0; bottom: 0; left: 50%; width: auto; transform: translateX(-50%); }
   .vz-stage .zc { width: 150px; padding: 9px 12px 10px; border-radius: 18px; }
@@ -341,7 +350,7 @@ html[lang=en] .td-log time { min-width: 48px; }
         <div class="who"><small data-t="report"></small><b>Vizney Store</b></div>
         <div class="bar-r">
           <a class="chip gl warn" id="warn" href="#ev-rate" data-ev="rate" data-zone="beauty"><span class="av wr" aria-hidden="true"><i></i>!</span><div aria-hidden="true"><small data-t="warn_k"></small><b id="warnT"></b></div></a>
-          <div class="chip gl"><span class="av" data-t="viewer_av"></span><div><small data-t="viewer_k"></small><b data-t="viewer"></b></div></div>
+          <div class="chip gl"><img class="av ph" src="manager.webp" alt="" width="34" height="34"><div><small data-t="viewer_k"></small><b data-t="viewer"></b></div></div>
         </div>
       </div>
       <div class="hero">
@@ -361,7 +370,7 @@ html[lang=en] .td-log time { min-width: 48px; }
           </div>
         </section>
         <div class="h-r">
-          <div class="todos" id="todos" data-tr="t2"></div>
+          <section class="todos card gl" id="todos" data-tr="t2"></section>
           <section class="card gl calm-c" id="ev-calm"></section>
         </div>
       </div>
@@ -395,7 +404,7 @@ html[lang=en] .td-log time { min-width: 48px; }
 (() => {
 'use strict';
 const D = {"goal":900000000,"monthDays":30,"goalDay":30000000,"total":[32400000,27100000,27600000,27100000,27800000,28700000,32300000,32300000,25500000,26200000,25500000,26100000,27900000,30700000,30900000,25300000,25400000,26400000],"rates":[94,95,93,94,95,94,93,94,70,69,67,68,69,67,68,68,67,69],"ratePre":94,"ratePost":68,"limit":85,"below":10,"recover":18000000,"s":{"n":18,"rev":505200000,"pace":842000000,"gap":-58000000,"cats":[{"id":"beauty","rev":117000000,"goal":257000000,"pace":195000000,"gap":-62000000},{"id":"apparel","rev":145800000,"goal":264000000,"pace":243000000,"gap":-21000000},{"id":"food","rev":158400000,"goal":246000000,"pace":264000000,"gap":18000000},{"id":"home","rev":84000000,"goal":133000000,"pace":140000000,"gap":7000000}],"ord":15790,"ordLy":15465,"revLy":484800000},"wd0":6};
-const STR = {"ko":{"doc_title":"판정에서 다음 할 일까지 · Vizney","pg_eyebrow":"예시 화면","title":"판정에서 다음 할 일까지","sub":"가상의 매장 Vizney Store의 11월 월중 점검입니다. 숫자를 매장 그림 위에 얹어, 어디서 모자라는지 그림에서 바로 보입니다.","report":"11월 월중 점검","viewer_k":"보는 사람","viewer":"점장","eyebrow":"11월 {d}일 판정","est":"월말 예상","todo":"다음 할 일","i1":"뷰티 품절 상품 긴급 발주","i1w":"9일부터 재고율 {pre}% → {post}%","i1c":"채우면 되찾는 매출","i2":"의류 기획전 여부 결정","i2w":"의류 월말 예상이 목표보다 느림","i2c":"목표 대비","due":"기한 {d}일","sug":"추천 담당","owner":"담당","p1":"박도윤","p1t":"뷰티 MD","p2":"이수아","p2t":"의류 MD","p3":"서지안","p3t":"입고 담당","ch1":"#뷰티","ch2":"#의류","bAssign":"담당 지정","bNotify":"알림 보내기","bMemo":"메모","bSend":"보내기","bCancel":"취소","bSave":"남기기","memoPh":"예: 인기 세럼 3종이 9일부터 입고되지 않았습니다.","sOpen":"담당 없음","sAssigned":"맡김","sSent":"알림 보냄","me":"나","lAssign":"담당 지정","lSent":"알림 보냄","lMemo":"메모","logd":"{d}일","msg1":"뷰티 코너 재고율이 9일부터 {pre}%에서 {post}%로 떨어졌습니다. 20일까지 채우면 {rec} 원을 되찾습니다.","msg2":"의류 매출이 11월 목표보다 {apparel} 원 느립니다. 기획전 여부를 정해 주세요.","msg_f":"담당 {o} · 기한 11월 {d}일","msg_open":"같은 화면 열기","low":"판정의 근거","r_title":"뷰티 코너 재고율","r_aria":"뷰티 코너 재고율, 날짜별. 경고 기준 {r}%","beauty":"뷰티","apparel":"의류","food":"식품","home":"홈","k_title":"이상 없음","k_sub":"작년 같은 시점과 비교","k_ord":"구매 건수","k_aov":"객단가","k_same":"변화 없음","u_ord":"건","u_won":"원","ch_zero":"목표 속도","ch_end":"이대로면","ch_fix":"20일까지 채우면","ch_today":"오늘","ch_pin9":"9일 · 뷰티 품절 시작","ch_aria":"목표 속도 대비 누적 매출 차이, 날짜별. 좌우 화살표로 날짜를 옮깁니다.","tt_date":"11월 {d}일 ({w})","tt_behind":"목표 속도보다 {v} 뒤","tt_ahead":"목표 속도보다 {v} 앞","tt_day":"그날 매출 {v}","tt_est":"이 속도일 때의 예상","wd":["월","화","수","목","금","토","일"],"day":"{d}일","tr_title":"이 화면에 담은 Trends","tr_go":"글 읽기","tr1":"KPI 카드 트렌드","tr1p":"판정 문구를 화면 첫 줄에 두고 카드는 그 근거로 둡니다. 진행 중인 달은 속도로 판정하고, 판정 기준을 화면에 적습니다.","tr2":"대시보드 액션 트렌드","tr2p":"판정 옆에서 담당을 정하고 알림과 메모를 남깁니다. 남긴 기록은 할 일 아래에 쌓입니다.","fict":"화면의 회사와 숫자는 모두 가상입니다. 알림은 실제로 보내지지 않습니다.","back":"← Vizney 블로그로","live":"{s} 했습니다.","v":"이대로면 11월 목표에 <em>{gap} 원</em> 모자랍니다.","b":"<a href=\"#ev-rate\" data-ev=\"rate\" data-zone=\"beauty\">뷰티 코너 재고율</a>이 9일부터 {pre}%에서 {post}%로 떨어졌습니다. 20일까지 채우면 {rec} 원을 되찾습니다.","basis":"판정 기준 · {d}일까지 {rev} 원 ÷ {d}일 × 30일 = 월말 예상 {pace} 원 (목표 {goal} 원)","warn_k":"경고 1건","warn":"뷰티 코너 재고율 {post}%","warn_aria":"경고 1건. 뷰티 코너 재고율 {post}%, 경고 기준 {r}% 아래 {n}일째. 근거 카드 보기","est_if":"이 속도가 이어지면","est_vs":"목표보다 {gap}","est_now":"{d}일까지","est_rest":"남은 {left}일","est_goal":"목표 {goal}","est_aria":"{d}일까지 {now}, 남은 {left}일에 {rest}를 더해 월말 {pace}. 목표 {goal}에 {gap} 모자람","i1r":"해결 기준 · 재고율 {r}% 이상 2일","low_meta":"11월 1–{d}일 · 매장 전체","r_sub":"9일부터 {pre}% → {post}%","r_line":"경고 기준 {r}%","r_cap":"기준 -{short}%p","r_foot":"기준 아래 {n}일째 · 진열 상품 가운데 재고가 있는 비율","ch_l1":"{d}일까지","ch_l2":"이 속도가 이어지면","viewer_av":"점","shop":"코너별 월말 예상","shop_sub":"이 속도가 이어지면 · 목표 대비","shop_aria":"매장 그림 위에 코너별 월말 예상을 표시","z_of":"목표의 {p}%","z_warn":"재고율 {post}%","g_title":"목표 속도보다 뒤처진 금액","k_wait":"계산 대기 시간","k_wait_v":"2분","lg_w":"경고","lg_neg":"목표보다 느림","lg_ok":"목표 이상","z_line":"기준 {r}%"},"en":{"doc_title":"From the verdict to the next step · Vizney","pg_eyebrow":"Example screen","title":"From the verdict to the next step","sub":"A mid-month check for the fictional Vizney Store. The numbers sit on a picture of the shop, so where it falls short shows at a glance.","report":"November mid-month check","viewer_k":"Viewing as","viewer":"Store manager","eyebrow":"Verdict, Nov {d}","est":"Month-end estimate","todo":"Next steps","i1":"Reorder Beauty stock","i1w":"In stock {pre}% → {post}% since Nov 9","i1c":"to win back","i2":"Decide on an Apparel promotion","i2w":"Apparel's estimate trails its goal","i2c":"against goal","due":"Due Nov {d}","sug":"Suggested","owner":"Owner","p1":"Leo Park","p1t":"Beauty buyer","p2":"Nina Ortiz","p2t":"Apparel buyer","p3":"Maya Chen","p3t":"Receiving","ch1":"#beauty","ch2":"#apparel","bAssign":"Assign","bNotify":"Notify","bMemo":"Note","bSend":"Send","bCancel":"Cancel","bSave":"Add note","memoPh":"e.g. Three best-selling serums have not arrived since Nov 9.","sOpen":"No owner","sAssigned":"Assigned","sSent":"Notified","me":"You","lAssign":"Assigned","lSent":"Notified","lMemo":"Note","logd":"Nov {d}","msg1":"Beauty shelf availability has dropped from {pre}% to {post}% since Nov 9. Restocking by Nov 20 wins back {rec}.","msg2":"Apparel is {apparel} behind its November goal. Please decide on a promotion.","msg_f":"Owner {o} · Due Nov {d}","msg_open":"Open this view","low":"Behind the verdict","r_title":"Beauty shelf availability","r_aria":"Beauty shelf availability by day. Warning line {r}%","beauty":"Beauty","apparel":"Apparel","food":"Food","home":"Home","k_title":"On track","k_sub":"Against the same point last year","k_ord":"Purchases","k_aov":"Average order","k_same":"No change","u_ord":"","u_won":"","ch_zero":"Goal pace","ch_end":"At this pace","ch_fix":"Restocked by Nov 20","ch_today":"today","ch_pin9":"Nov 9 · Beauty runs short","ch_aria":"Running gap between sales and the goal pace, by day. Use the left and right arrow keys to move between days.","tt_date":"{w}, Nov {d}","tt_behind":"{v} behind the goal pace","tt_ahead":"{v} ahead of the goal pace","tt_day":"{v} sold that day","tt_est":"Estimate at this pace","wd":["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],"day":"Nov {d}","tr_title":"Trends on this screen","tr_go":"Read the post","tr1":"KPI Card Trends","tr1p":"The verdict comes first and the cards back it up. A month in progress is judged by its pace, and the basis is written on the screen.","tr2":"Dashboard Action Trends","tr2p":"Assign, notify, and leave a note right next to the verdict. Every action is recorded under the step.","fict":"The company and every number on this screen are fictional. Nothing is actually sent.","back":"← Back to the Vizney blog","live":"{s}.","v":"At this pace, November lands <em>{gap}</em> short of its goal.","b":"<a href=\"#ev-rate\" data-ev=\"rate\" data-zone=\"beauty\">Beauty shelf availability</a> has been down from {pre}% to {post}% since Nov 9. Restocking by Nov 20 wins back {rec}.","basis":"How it is judged · {rev} to Nov {d} ÷ {d} days × 30 = {pace} by month end (goal {goal})","warn_k":"1 warning","warn":"Beauty availability {post}%","warn_aria":"1 warning. Beauty shelf availability is {post}%, under the {r}% warning line for {n} days. See the card behind it","est_if":"If this pace holds","est_vs":"{gap} vs goal","est_now":"To Nov {d}","est_rest":"Next {left} days","est_goal":"Goal {goal}","est_aria":"{now} to Nov {d}, plus {rest} over the next {left} days, makes {pace} by month end. {gap} short of the {goal} goal","i1r":"Resolved after 2 days at {r}% or more","low_meta":"Nov 1–{d} · whole store","r_sub":"{pre}% → {post}% since Nov 9","r_line":"Warning line {r}%","r_cap":"-{short} pts","r_foot":"Under the line for {n} days · share of listed items in stock","ch_l1":"To Nov {d}","ch_l2":"If this pace holds","viewer_av":"S","shop":"Month-end estimate by department","shop_sub":"At this pace · vs goal","shop_aria":"Month-end estimate by department, shown on a picture of the shop","z_of":"{p}% of goal","z_warn":"{post}% in stock","g_title":"Behind the goal pace, running total","k_wait":"Checkout wait","k_wait_v":"2 min","lg_w":"Warning","lg_neg":"Behind goal","lg_ok":"At or above goal","z_line":"line {r}%"}};
+const STR = {"ko":{"doc_title":"판정에서 다음 할 일까지 · Vizney","pg_eyebrow":"예시 화면","title":"판정에서 다음 할 일까지","sub":"가상의 매장 Vizney Store의 11월 월중 점검입니다. 숫자를 매장 그림 위에 얹어, 어디서 모자라는지 그림에서 바로 보입니다.","report":"11월 월중 점검","viewer_k":"보는 사람","viewer":"점장","eyebrow":"11월 {d}일 판정","est":"월말 예상","todo":"다음 할 일","i1":"뷰티 품절 상품 긴급 발주","i1w":"9일부터 재고율 {pre}% → {post}%","i1c":"채우면 되찾는 매출","i2":"의류 기획전 여부 결정","i2w":"의류 월말 예상이 목표보다 느림","i2c":"목표 대비","due":"{d}일까지","sug":"추천 담당","owner":"담당","p1":"박도윤","p1t":"뷰티 MD","p2":"이수아","p2t":"의류 MD","p3":"서지안","p3t":"입고 담당","ch1":"#뷰티","ch2":"#의류","bAssign":"담당 지정","bNotify":"알림 보내기","bMemo":"메모","bSend":"보내기","bCancel":"취소","bSave":"남기기","memoPh":"예: 인기 세럼 3종이 9일부터 입고되지 않았습니다.","sAssigned":"맡김","sSent":"알림 보냄","me":"나","lAssign":"담당 지정","lSent":"알림 보냄","lMemo":"메모","logd":"{d}일","msg1":"뷰티 코너 재고율이 9일부터 {pre}%에서 {post}%로 떨어졌습니다. 20일까지 채우면 {rec} 원을 되찾습니다.","msg2":"의류 매출이 11월 목표보다 {apparel} 원 느립니다. 기획전 여부를 정해 주세요.","msg_f":"담당 {o} · 기한 11월 {d}일","msg_open":"같은 화면 열기","low":"판정의 근거","r_title":"뷰티 코너 재고율","r_aria":"뷰티 코너 재고율, 날짜별. 경고 기준 {r}%","beauty":"뷰티","apparel":"의류","food":"식품","home":"홈","k_title":"이상 없음","k_sub":"작년 같은 시점과 비교","k_ord":"구매 건수","k_aov":"객단가","k_same":"변화 없음","u_ord":"건","u_won":"원","ch_zero":"목표 속도","ch_end":"이대로면","ch_fix":"20일까지 채우면","ch_today":"오늘","ch_pin9":"9일 · 뷰티 품절 시작","ch_aria":"목표 속도 대비 누적 매출 차이, 날짜별. 좌우 화살표로 날짜를 옮깁니다.","tt_date":"11월 {d}일 ({w})","tt_behind":"목표 속도보다 {v} 뒤","tt_ahead":"목표 속도보다 {v} 앞","tt_day":"그날 매출 {v}","tt_est":"이 속도일 때의 예상","wd":["월","화","수","목","금","토","일"],"day":"{d}일","tr_title":"이 화면에 담은 Trends","tr_go":"글 읽기","tr1":"KPI 카드 트렌드","tr1p":"판정 문구를 화면 첫 줄에 두고 카드는 그 근거로 둡니다. 진행 중인 달은 속도로 판정하고, 판정 기준을 화면에 적습니다.","tr2":"대시보드 액션 트렌드","tr2p":"판정 옆에서 담당을 정하고 알림과 메모를 남깁니다. 남긴 기록은 할 일 아래에 쌓입니다.","fict":"화면의 회사와 숫자는 모두 가상입니다. 알림은 실제로 보내지지 않습니다.","back":"← Vizney 블로그로","live":"{s} 했습니다.","v":"이대로면 11월 목표에 <em>{gap} 원</em> 모자랍니다.","b":"<a href=\"#ev-rate\" data-ev=\"rate\" data-zone=\"beauty\">뷰티 코너 재고율</a>이 9일부터 {pre}%에서 {post}%로 떨어졌습니다. 20일까지 채우면 {rec} 원을 되찾습니다.","basis":"판정 기준 · {d}일까지 {rev} 원 ÷ {d}일 × 30일 = 월말 예상 {pace} 원 (목표 {goal} 원)","warn_k":"경고 1건","warn":"뷰티 코너 재고율 {post}%","warn_aria":"경고 1건. 뷰티 코너 재고율 {post}%, 경고 기준 {r}% 아래 {n}일째. 근거 카드 보기","est_if":"이 속도가 이어지면","est_vs":"목표보다 {gap}","est_now":"{d}일까지","est_rest":"남은 {left}일","est_goal":"목표 {goal}","est_aria":"{d}일까지 {now}, 남은 {left}일에 {rest}를 더해 월말 {pace}. 목표 {goal}에 {gap} 모자람","i1r":"해결 기준 · 재고율 {r}% 이상 2일","low_meta":"11월 1–{d}일 · 매장 전체","r_sub":"9일부터 {pre}% → {post}%","r_line":"경고 기준 {r}%","r_cap":"기준 -{short}%p","r_foot":"기준 아래 {n}일째 · 진열 상품 가운데 재고가 있는 비율","ch_l1":"{d}일까지","ch_l2":"이 속도가 이어지면","shop":"코너별 월말 예상","shop_sub":"이 속도가 이어지면 · 목표 대비","shop_aria":"매장 그림 위에 코너별 월말 예상을 표시","z_of":"목표의 {p}%","z_warn":"재고율 {post}%","g_title":"목표 속도보다 뒤처진 금액","k_wait":"계산 대기 시간","k_wait_v":"2분","lg_w":"경고","lg_neg":"목표보다 느림","lg_ok":"목표 이상","z_line":"기준 {r}%","todo_prog":"알림 보냄 {n}/{t}"},"en":{"doc_title":"From the verdict to the next step · Vizney","pg_eyebrow":"Example screen","title":"From the verdict to the next step","sub":"A mid-month check for the fictional Vizney Store. The numbers sit on a picture of the shop, so where it falls short shows at a glance.","report":"November mid-month check","viewer_k":"Viewing as","viewer":"Store manager","eyebrow":"Verdict, Nov {d}","est":"Month-end estimate","todo":"Next steps","i1":"Reorder Beauty stock","i1w":"In stock {pre}% → {post}% since Nov 9","i1c":"to win back","i2":"Decide on an Apparel sale","i2w":"Apparel's estimate trails its goal","i2c":"against goal","due":"Due Nov {d}","sug":"Suggested","owner":"Owner","p1":"Leo Park","p1t":"Beauty buyer","p2":"Nina Ortiz","p2t":"Apparel buyer","p3":"Maya Chen","p3t":"Receiving","ch1":"#beauty","ch2":"#apparel","bAssign":"Assign","bNotify":"Notify","bMemo":"Note","bSend":"Send","bCancel":"Cancel","bSave":"Add note","memoPh":"e.g. Three best-selling serums have not arrived since Nov 9.","sAssigned":"Assigned","sSent":"Notified","me":"You","lAssign":"Assigned","lSent":"Notified","lMemo":"Note","logd":"Nov {d}","msg1":"Beauty shelf availability has dropped from {pre}% to {post}% since Nov 9. Restocking by Nov 20 wins back {rec}.","msg2":"Apparel is {apparel} behind its November goal. Please decide on a sale.","msg_f":"Owner {o} · Due Nov {d}","msg_open":"Open this view","low":"Behind the verdict","r_title":"Beauty shelf availability","r_aria":"Beauty shelf availability by day. Warning line {r}%","beauty":"Beauty","apparel":"Apparel","food":"Food","home":"Home","k_title":"On track","k_sub":"Against the same point last year","k_ord":"Purchases","k_aov":"Average order","k_same":"No change","u_ord":"","u_won":"","ch_zero":"Goal pace","ch_end":"At this pace","ch_fix":"Restocked by Nov 20","ch_today":"today","ch_pin9":"Nov 9 · Beauty runs short","ch_aria":"Running gap between sales and the goal pace, by day. Use the left and right arrow keys to move between days.","tt_date":"{w}, Nov {d}","tt_behind":"{v} behind the goal pace","tt_ahead":"{v} ahead of the goal pace","tt_day":"{v} sold that day","tt_est":"Estimate at this pace","wd":["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],"day":"Nov {d}","tr_title":"Trends on this screen","tr_go":"Read the post","tr1":"KPI Card Trends","tr1p":"The verdict comes first and the cards back it up. A month in progress is judged by its pace, and the basis is written on the screen.","tr2":"Dashboard Action Trends","tr2p":"Assign, notify, and leave a note right next to the verdict. Every action is recorded under the step.","fict":"The company and every number on this screen are fictional. Nothing is actually sent.","back":"← Back to the Vizney blog","live":"{s}.","v":"At this pace, November lands <em>{gap}</em> short of its goal.","b":"<a href=\"#ev-rate\" data-ev=\"rate\" data-zone=\"beauty\">Beauty shelf availability</a> has been down from {pre}% to {post}% since Nov 9. Restocking by Nov 20 wins back {rec}.","basis":"How it is judged · {rev} to Nov {d} ÷ {d} days × 30 = {pace} by month end (goal {goal})","warn_k":"1 warning","warn":"Beauty availability {post}%","warn_aria":"1 warning. Beauty shelf availability is {post}%, under the {r}% warning line for {n} days. See the card behind it","est_if":"If this pace holds","est_vs":"{gap} vs goal","est_now":"To Nov {d}","est_rest":"Next {left} days","est_goal":"Goal {goal}","est_aria":"{now} to Nov {d}, plus {rest} over the next {left} days, makes {pace} by month end. {gap} short of the {goal} goal","i1r":"Resolved after 2 days at {r}% or more","low_meta":"Nov 1–{d} · whole store","r_sub":"{pre}% → {post}% since Nov 9","r_line":"Warning line {r}%","r_cap":"-{short} pts","r_foot":"Under the line for {n} days · share of listed items in stock","ch_l1":"To Nov {d}","ch_l2":"If this pace holds","shop":"Month-end estimate by department","shop_sub":"At this pace · vs goal","shop_aria":"Month-end estimate by department, shown on a picture of the shop","z_of":"{p}% of goal","z_warn":"{post}% in stock","g_title":"Behind the goal pace, running total","k_wait":"Checkout wait","k_wait_v":"2 min","lg_w":"Warning","lg_neg":"Behind goal","lg_ok":"At or above goal","z_line":"line {r}%","todo_prog":"{n} of {t} notified"}};
 const qs = new URLSearchParams(location.search);
 let lang = qs.get('lang') === 'ko' ? 'ko' : 'en';
 // stage: the screen only, for the blog home. embed: the screen only, inside a post
@@ -455,19 +464,20 @@ function msgHtml(id, o) {
   const L = S(), it = ITEMS[id];
   return `<div class="msg">${fill(L[it.msg], vars())}<small>${fill(L.msg_f, { o: o.n, d: it.due })}</small><u>${L.msg_open} ↗</u></div>`;
 }
-function itemHtml(id) {
+function itemHtml(id, n) {
   const L = S(), it = ITEMS[id], v = vars(), log = logOf(id), owner = ownerIn(log), sent = log.some((e) => e.type === 'sent'), ppl = P();
-  const pill = sent ? `<span class="pill go">${L.sSent}</span>` : owner != null ? `<span class="pill go">${L.sAssigned}</span>` : `<span class="pill">${L.sOpen}</span>`;
+  const pill = sent ? `<span class="pill go">${L.sSent}</span>` : owner != null ? `<span class="pill go">${L.sAssigned}</span>` : '';   // no owner yet: the suggested owner on the same line already says so
   const num = id === 'i1' ? money(D.recover, true).h : money(catOf('apparel').gap).h;
   const o = ppl[owner != null ? owner : it.sug];
   const sug = owner == null ? `<span>${L.sug} ${ppl[it.sug].n}</span>` : '';
-  let h = `<article class="td card gl" data-item="${id}"${it.ev ? ` data-ev="${it.ev}"` : ''} data-zone="${it.zone}"><div class="td-hd"><div><div class="td-k"><span>${fill(L.due, { d: it.due })}</span>${sug}${pill}</div><h3>${L[id]}</h3><p class="td-why">${fill(L[id + 'w'], v)}</p>${L[id + 'r'] ? `<p class="td-res">${fill(L[id + 'r'], v)}</p>` : ''}</div><div class="td-num"><b>${num}</b><span>${L[id + 'c']}</span></div></div><div class="td-btns">`;
-  // the assign button carries the owner once there is one
+  // a numbered ring per step; it turns into a check once the notification has gone out
+  let h = `<article class="td${sent ? ' done' : ''}" data-item="${id}"${it.ev ? ` data-ev="${it.ev}"` : ''} data-zone="${it.zone}"><span class="td-n" aria-hidden="true">${sent ? CHECK : n}</span><div class="td-b"><div class="td-hd"><div><h4>${L[id]}</h4><p class="td-why">${fill(L[id + 'w'], v)}</p><div class="td-k"><b>${fill(L.due, { d: it.due })}</b>${sug}${pill}</div>${L[id + 'r'] ? `<p class="td-res">${fill(L[id + 'r'], v)}</p>` : ''}</div><div class="td-num"><b>${num}</b><span>${L[id + 'c']}</span></div></div><div class="td-btns">`;
+  // the next thing to do on this step is the filled button: assign first, then notify. The assign button carries the owner once there is one
   const open = (a) => st.open === id && st.panel === a;
   h += owner != null ? `<button type="button" class="pb own" data-act="assign" data-id="${id}" aria-expanded="${open('assign')}" aria-label="${L.owner} ${o.n}, ${o.t}. ${L.bAssign}"><span class="av on">${esc(o.n[0])}</span>${o.n}</button>`
-    : `<button type="button" class="pb" data-act="assign" data-id="${id}" aria-expanded="${open('assign')}">${ICON.assign}${L.bAssign}</button>`;
+    : `<button type="button" class="pb pri" data-act="assign" data-id="${id}" aria-expanded="${open('assign')}">${ICON.assign}${L.bAssign}</button>`;
   [['notify', L.bNotify], ['memo', L.bMemo]].forEach(([a, t]) => {
-    h += `<button type="button" class="pb" data-act="${a}" data-id="${id}" aria-expanded="${open(a)}">${ICON[a]}${t}</button>`;
+    h += `<button type="button" class="pb${a === 'notify' && owner != null && !sent ? ' pri' : ''}" data-act="${a}" data-id="${id}" aria-expanded="${open(a)}">${ICON[a]}${t}</button>`;
   });
   h += '</div>';
   if (st.open === id) {
@@ -480,11 +490,12 @@ function itemHtml(id) {
       h += `<div class="td-panel"><textarea aria-label="${L.bMemo}" placeholder="${L.memoPh}"></textarea><div class="p-row"><button type="button" class="pb txt" data-act="close">${L.bCancel}</button><button type="button" class="pb pri" data-act="save" data-id="${id}">${L.bSave}</button></div></div>`;
     }
   }
-  return h + logHtml(log, id) + '</article>';
+  return h + logHtml(log, id) + '</div></article>';
 }
 function renderTodos() {
-  const L = S(), box = $('#todos');
-  box.innerHTML = `<div class="sec">${L.todo}</div>` + itemHtml('i1') + itemHtml('i2');
+  const L = S(), box = $('#todos'), ids = Object.keys(ITEMS);
+  const sent = ids.filter((id) => logOf(id).some((e) => e.type === 'sent')).length;
+  box.innerHTML = `<div class="td-top"><h3>${L.todo}<span class="td-ct">${ids.length}</span></h3><span class="td-prog${sent ? ' on' : ''}">${fill(L.todo_prog, { n: sent, t: ids.length })}</span></div>` + ids.map((id, k) => itemHtml(id, k + 1)).join('');
 }
 const say = (s) => { $('#live').textContent = fill(S().live, { s }); };
 function onTodoClick(e) {
