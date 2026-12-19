@@ -12,7 +12,7 @@
 @font-face { font-family: 'VZ Page Sans'; font-weight: 500; font-display: swap; src: local('Spoqa Han Sans Neo Medium'), url(https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Medium.woff2) format('woff2'); }
 @font-face { font-family: 'VZ Page Sans'; font-weight: 700; font-display: swap; src: local('Spoqa Han Sans Neo Bold'), url(https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Bold.woff2) format('woff2'); }
 :root {
-  --y: #ffcc00; --ink: #1b1b1b; --muted: #6f6f6a; --page: #eceae5;
+  --y: #ffcc00; --r: #ff3b30; --r-ink: #ff6a60; --ink: #1b1b1b; --muted: #6f6f6a; --page: #eceae5;
   --w9: rgba(255,255,255,.92); --w7: rgba(255,255,255,.72); --w5: rgba(255,255,255,.52); --w3: rgba(255,255,255,.3); --w1: rgba(255,255,255,.12);
   --font: 'VZ Page Sans', 'Spoqa Han Sans Neo', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
@@ -51,6 +51,13 @@ button { font: inherit; color: inherit; }
 .frame :focus-visible { outline: 2px solid var(--y); outline-offset: 2px; }
 .gl { background: linear-gradient(180deg, rgba(255,255,255,.15), rgba(255,255,255,.07)); border: 1px solid rgba(255,255,255,.17); -webkit-backdrop-filter: blur(22px) saturate(150%); backdrop-filter: blur(22px) saturate(150%); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 24px 40px -28px rgba(0,0,0,.6); }
 .scene { padding: 26px 28px 28px; }
+/* the photograph behind the scene. Its top is set by the chart, so that its horizon lies on the goal pace line */
+.sky { position: absolute; z-index: -1; left: 0; top: 0; width: max(100%, 760px); aspect-ratio: 16 / 9; pointer-events: none; opacity: 0; transition: opacity 1s;
+  background: url(bg.webp) 0 0 / 100% 100% no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 26%, #000 74%, transparent); mask-image: linear-gradient(180deg, transparent, #000 26%, #000 74%, transparent); }
+.sky.in { opacity: 1; }
+.scene::after { content: ''; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 150px; pointer-events: none; background: linear-gradient(180deg, rgba(11,12,13,0), #0b0c0d); }
+.no-sky .sky, .no-sky .scene::after { display: none; }
 
 /* top bar */
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
@@ -62,12 +69,16 @@ button { font: inherit; color: inherit; }
 .chip small { display: block; font-size: 11px; line-height: 1.2; color: var(--w7); }
 .chip b { display: block; font-size: 13px; line-height: 1.3; font-weight: 500; }
 .av { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: #fff; color: var(--ink); }
-.step { height: 46px; border-radius: 23px; padding: 0 7px; display: inline-flex; align-items: center; }
-.step span { min-width: 96px; padding: 0 8px; text-align: center; font-size: 13px; font-weight: 500; white-space: nowrap; }
-.ib { flex: none; width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 0; display: grid; place-items: center; background: rgba(255,255,255,.14); cursor: pointer; transition: background .15s; }
-.ib:hover { background: rgba(255,255,255,.26); }
-.ib:disabled { opacity: .32; cursor: default; background: rgba(255,255,255,.1); }
-.ib svg, .pb svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* the warning: one colour that nothing else on the screen uses */
+.warn { text-decoration: none; padding-right: 16px; border-color: rgba(255,59,48,.6); background: linear-gradient(180deg, rgba(255,59,48,.3), rgba(255,59,48,.14)); transition: background .15s; }
+.warn:hover { background: linear-gradient(180deg, rgba(255,59,48,.42), rgba(255,59,48,.22)); }
+.wr { position: relative; background: var(--r); color: #fff; font-size: 17px; }
+.wr i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--r); animation: ping 1.1s ease-out .9s 3 both; }
+.ping { transform-box: fill-box; transform-origin: center; animation: ping 1.1s ease-out 1.4s 3 both; }
+@keyframes ping { from { transform: scale(1); opacity: .9; } to { transform: scale(2.3); opacity: 0; } }
+.go .sf { animation: blink .5s ease-in-out .3s 3; }
+@keyframes blink { 50% { opacity: .15; } }
+.pb svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* hero: verdict and chart on the left, estimate and next steps on the right */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) 404px; gap: 30px; margin-top: 30px; }
@@ -80,7 +91,12 @@ html[lang=en] .verdict { letter-spacing: -0.03em; }
 .v-body { margin: 16px 0 0; max-width: 580px; font-size: 16px; line-height: 1.62; color: var(--w7); }
 .v-body a { color: #fff; text-decoration: underline; text-decoration-color: var(--y); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .basis { margin: 10px 0 0; font-size: 12px; color: var(--w5); }
-.land { position: relative; flex: 1; min-height: 274px; padding-top: 22px; display: flex; flex-direction: column; justify-content: flex-end; }
+.land { position: relative; flex: 1; min-height: 300px; padding-top: 22px; display: flex; flex-direction: column; justify-content: flex-end; }
+.land-hd { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; min-height: 26px; padding-bottom: 6px; font-size: 12px; color: var(--w7); }
+.land-hd b { margin-right: 4px; font-size: 13px; font-weight: 700; color: #fff; }
+.land-hd span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.land-hd i { width: 18px; height: 0; border-top: 2.5px solid var(--y); border-radius: 2px; }
+.land-hd i.l2 { width: 20px; height: 2px; border: 0; border-radius: 0; background: repeating-linear-gradient(90deg, var(--y) 0 5px, transparent 5px 8px); }
 .land svg { display: block; flex: none; width: 100%; overflow: visible; outline-offset: 6px; border-radius: 12px; }
 .land text { font-family: var(--font); }
 
@@ -91,7 +107,7 @@ html[lang=en] .verdict { letter-spacing: -0.03em; }
 .est-big { margin-top: 2px; display: flex; align-items: baseline; gap: 12px; }
 .est-big strong { font-size: 68px; line-height: 1.08; font-weight: 300; letter-spacing: -0.045em; }
 .est-big strong i, .td-num b i, .ring-c i { font-style: normal; font-size: .42em; font-weight: 400; letter-spacing: 0; margin-left: .08em; }
-.est-big span { font-size: 15px; font-weight: 700; color: var(--ink); background: var(--y); border-radius: 12px; padding: 2px 10px; }
+.est-big span { white-space: nowrap; font-size: 14px; font-weight: 700; color: var(--ink); background: var(--y); border-radius: 12px; padding: 2px 10px; }
 .est-nums { position: relative; height: 22px; margin-top: 12px; font-size: 13px; color: var(--w7); }
 .est-nums span { position: absolute; top: 0; white-space: nowrap; }
 .est-nums b { color: #fff; font-weight: 700; margin-left: 4px; }
@@ -101,6 +117,8 @@ html[lang=en] .verdict { letter-spacing: -0.03em; }
 .est-bar .s1 { background: #fff; }
 .est-bar .s2 { background: repeating-linear-gradient(135deg, rgba(255,255,255,.5) 0 2px, rgba(255,255,255,.1) 2px 7px); border: 1px solid rgba(255,255,255,.4); }
 .est-bar .s3 { background: var(--y); }
+.est-goal { position: relative; margin-top: 7px; text-align: right; font-size: 12px; color: var(--w7); }
+.est-goal::before { content: ''; position: absolute; right: 0; top: -11px; width: 1px; height: 9px; background: var(--w5); }
 
 .sec { display: flex; align-items: center; gap: 8px; margin: 8px 4px 0; font-size: 13px; font-weight: 500; color: var(--w7); }
 .sec::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,.14); }
@@ -109,9 +127,10 @@ html[lang=en] .verdict { letter-spacing: -0.03em; }
 .td-hd { display: flex; justify-content: space-between; gap: 14px; }
 .td-k { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 12px; color: var(--w7); }
 .pill { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 10px; font-size: 11px; font-weight: 700; background: rgba(255,255,255,.14); color: #fff; }
-.pill.go { background: rgba(255,255,255,.9); color: var(--ink); } .pill.due { background: var(--y); color: var(--ink); } .pill.ok { background: none; border: 1px solid var(--w5); }
+.pill.go { background: rgba(255,255,255,.9); color: var(--ink); }
 .td h3 { margin: 5px 0 0; font-size: 17px; line-height: 1.35; font-weight: 700; letter-spacing: -0.015em; }
 .td-why { margin: 2px 0 0; font-size: 13px; color: var(--w7); }
+.td-res { margin: 2px 0 0; font-size: 12px; color: var(--w5); }
 .td-num { flex: none; text-align: right; }
 .td-num b { display: block; font-size: 30px; line-height: 1.15; font-weight: 300; letter-spacing: -0.03em; white-space: nowrap; }
 .td-num span { display: block; font-size: 11px; color: var(--w7); white-space: nowrap; }
@@ -139,21 +158,17 @@ html[lang=en] .verdict { letter-spacing: -0.03em; }
 .td-log li { display: flex; gap: 10px; padding: 1px 0; }
 .td-log time { flex: none; min-width: 34px; color: var(--w5); }
 html[lang=en] .td-log time { min-width: 48px; }
-.td-log .auto { color: var(--y); }
-.td.done { padding: 14px 18px 14px 20px; background: rgba(255,255,255,.06); }
-.td.done h3 { font-size: 15px; display: flex; align-items: center; gap: 8px; }
-.td.done h3 svg { flex: none; width: 18px; height: 18px; padding: 3px; border-radius: 50%; background: var(--y); stroke: var(--ink); fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 
 /* evidence band */
 .low { background: #0b0c0d; padding: 22px 28px 28px; }
 .low-hd { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .low-hd h2 { margin: 0 10px 0 4px; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
-.tag { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 17px; border: 1px solid rgba(255,255,255,.16); font-size: 13px; color: var(--w9); }
-.dot { width: 3px; height: 3px; border-radius: 50%; background: var(--w5); }
+.low-meta { font-size: 13px; color: var(--w5); }
 .ev { display: grid; grid-template-columns: 1.16fr 1fr .9fr; gap: 14px; margin-top: 16px; border-radius: 26px; }
 .evc { min-width: 0; display: flex; flex-direction: column; border-radius: 26px; padding: 20px 22px 20px; background: linear-gradient(180deg, #1a1b1d, #141516); border: 1px solid rgba(255,255,255,.08); transition: border-color .2s, box-shadow .2s, background .2s; scroll-margin: 20px; }
 .evc.on { border-color: var(--y); box-shadow: 0 0 0 1px var(--y); }
 .evc h3 { margin: 0; font-size: 16px; line-height: 1.4; font-weight: 700; letter-spacing: -0.01em; }
+.wdot { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--r); vertical-align: 2px; }
 .evc .sub { margin: 2px 0 0; font-size: 13px; color: var(--w5); }
 .evc .foot { margin: auto 0 0; padding-top: 14px; font-size: 12px; color: var(--w7); }
 .rate { flex: 1; display: grid; justify-content: space-between; grid-template-columns: minmax(0, 340px) 124px; gap: 8px 18px; align-items: center; margin-top: 12px; }
@@ -161,8 +176,8 @@ html[lang=en] .td-log time { min-width: 48px; }
 .ring svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .ring-c { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
 .ring-c b { font-size: 34px; line-height: 1.1; font-weight: 300; letter-spacing: -0.03em; }
-.ring-c span { font-size: 11px; color: var(--w7); }
-.strip svg { display: block; width: 100%; height: 92px; overflow: visible; }
+.ring-c span { font-size: 11px; font-weight: 500; color: var(--r-ink); }
+.strip svg { display: block; width: 100%; height: 104px; overflow: visible; }
 .strip text, .ring text { font-family: var(--font); }
 .cats { flex: 1; margin-top: 12px; display: flex; flex-direction: column; justify-content: space-evenly; gap: 10px; }
 .cat { display: grid; grid-template-columns: 44px minmax(0, 1fr) 82px; align-items: center; gap: 10px; font-size: 13px; }
@@ -173,6 +188,7 @@ html[lang=en] .cat { grid-template-columns: 58px minmax(0, 1fr) 62px; }
 .cat .trk u { position: absolute; top: -5px; bottom: -5px; width: 1px; background: var(--w5); }
 .cat b { text-align: right; font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .cat.neg b { color: var(--y); }
+.cat.ax { margin-bottom: -8px; } .cat.ax .trk { height: 14px; } .cat.ax em { position: absolute; top: 0; transform: translateX(-50%); font-style: normal; font-size: 11px; line-height: 14px; color: var(--w5); white-space: nowrap; }
 .calm { list-style: none; flex: 1; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; justify-content: space-evenly; }
 .calm li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.08); font-size: 13px; }
 .calm li:first-child { border-top: 0; }
@@ -201,9 +217,7 @@ html[lang=en] .cat { grid-template-columns: 58px minmax(0, 1fr) 62px; }
 .tip b { display: block; font-size: 15px; font-weight: 700; }
 .tip small { display: block; font-size: 12px; color: rgba(255,255,255,.65); }
 
-.swap { animation: swap .32s ease-out both; }
-@keyframes swap { from { opacity: 0; transform: translateY(4px); } }
-@media (prefers-reduced-motion: reduce) { .swap { animation: none; } .est-bar i, .cat .trk i { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .wr i, .ping, .go .sf { animation: none; } .wr i, .ping { opacity: 0; } .sky { transition: none; } }
 
 /* stage (the blog home embeds this) and embed: the screen only */
 .vz-embed body { background: transparent; }
@@ -230,11 +244,10 @@ html[lang=en] .cat { grid-template-columns: 58px minmax(0, 1fr) 62px; }
   .pg-head { padding-top: 22px; grid-template-columns: 1fr; }
   .pg-lang { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 8px; }
   .frame { border-radius: 26px; --gw: 250px; --gh: 210px; }
-  .low-hd .dot { display: none; }
   .scene { padding: 16px 14px 18px; } .low { padding: 18px 14px 18px; }
   .chip { padding: 0 7px; } .chip div { display: none; }
-  .step span { min-width: 78px; padding: 0 4px; }
-  .hero { margin-top: 22px; } .land { min-height: 238px; }
+  .warn { padding-right: 14px; } .warn div { display: block; } .warn b { display: none; } .warn small { font-size: 13px; font-weight: 500; color: #fff; }
+  .hero { margin-top: 22px; } .land { min-height: 264px; }
   .verdict { font-size: 29px; letter-spacing: -0.03em; }
   .bar { flex-wrap: wrap; } .who small { white-space: nowrap; }
   .v-body { font-size: 15px; }
@@ -258,15 +271,12 @@ html[lang=en] .cat { grid-template-columns: 58px minmax(0, 1fr) 62px; }
 <main class="wrap">
   <div class="frame" id="frame">
     <div class="scene">
+      <div class="sky" id="sky" aria-hidden="true"></div>
       <div class="bar">
         <div class="who"><small data-t="report"></small><b>Vizney Store</b></div>
         <div class="bar-r">
+          <a class="chip gl warn" id="warn" href="#ev-rate" data-ev="rate"><span class="av wr" aria-hidden="true"><i></i>!</span><div aria-hidden="true"><small data-t="warn_k"></small><b id="warnT"></b></div></a>
           <div class="chip gl"><span class="av" data-t="viewer_av"></span><div><small data-t="viewer_k"></small><b data-t="viewer"></b></div></div>
-          <div class="step gl" data-tr="t2" role="group">
-            <button class="ib" id="prev" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>
-            <span id="stepLbl" aria-live="polite"></span>
-            <button class="ib" id="next" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
-          </div>
         </div>
       </div>
       <div class="hero">
@@ -277,7 +287,7 @@ html[lang=en] .cat { grid-template-columns: 58px minmax(0, 1fr) 62px; }
             <p class="v-body" id="vbody"></p>
             <p class="basis" id="basis"></p>
           </div>
-          <div class="land" id="land"></div>
+          <div class="land" id="land"><div class="land-hd" id="landHd"></div></div>
         </div>
         <div class="h-r">
           <section class="card gl est" id="est"></section>
@@ -286,7 +296,7 @@ html[lang=en] .cat { grid-template-columns: 58px minmax(0, 1fr) 62px; }
       </div>
     </div>
     <div class="low">
-      <div class="low-hd"><h2 data-t="low"></h2><span class="tag" id="tagPeriod"></span><span class="dot"></span><span class="tag" id="tagGoal"></span><span class="dot"></span><span class="tag" data-t="tag_scope"></span></div>
+      <div class="low-hd"><h2 data-t="low"></h2><span class="low-meta" id="lowMeta"></span></div>
       <div class="ev" data-tr="t1">
         <section class="evc" id="ev-rate" data-evc="rate"></section>
         <section class="evc" id="ev-cat" data-evc="cat"></section>
@@ -314,22 +324,22 @@ html[lang=en] .cat { grid-template-columns: 58px minmax(0, 1fr) 62px; }
 <script>
 (() => {
 'use strict';
-const D = {"goal":900000000,"monthDays":30,"goalDay":30000000,"total":[32400000,27100000,27600000,27100000,27800000,28700000,32300000,32300000,25500000,26200000,25500000,26100000,27900000,30700000,30900000,25300000,25400000,26400000,27100000,31900000,37800000],"beauty":[8200000,6800000,7200000,6800000,7100000,7400000,8000000,8400000,5300000,5500000,5300000,5300000,5800000,6700000,6300000,5400000,5600000,5900000,5900000,9500000,12500000],"rates":[71,73,72,72,71,73,72,72,44,43,42,44,43,42,43,44,43,42,44,66,71],"ratePre":72,"ratePost":43,"resolveRate":65,"lostOrders":53,"recover":18000000,"states":{"18":{"n":18,"rev":505200000,"pace":842000000,"gap":-58000000,"need":540000000,"avgDay":28066667,"cats":[{"id":"beauty","rev":117000000,"goal":257000000,"pace":195000000,"gap":-62000000},{"id":"apparel","rev":145800000,"goal":264000000,"pace":243000000,"gap":-21000000},{"id":"food","rev":158400000,"goal":246000000,"pace":264000000,"gap":18000000},{"id":"home","rev":84000000,"goal":133000000,"pace":140000000,"gap":7000000}],"rateNow":43,"ord":15790,"ordLy":15465,"revLy":484800000},"21":{"n":21,"rev":602000000,"pace":860000000,"gap":-40000000,"need":630000000,"avgDay":28666667,"cats":[{"id":"beauty","rev":144900000,"goal":257000000,"pace":207000000,"gap":-50000000},{"id":"apparel","rev":170100000,"goal":264000000,"pace":243000000,"gap":-21000000},{"id":"food","rev":188300000,"goal":246000000,"pace":269000000,"gap":23000000},{"id":"home","rev":98700000,"goal":133000000,"pace":141000000,"gap":8000000}],"rateNow":71,"ord":18820,"ordLy":18115,"revLy":567400000}},"wd0":6};
-const STR = {"ko":{"doc_title":"판정에서 다음 할 일까지 · Vizney","pg_eyebrow":"예시 화면","title":"판정에서 다음 할 일까지","sub":"가상의 온라인 스토어 Vizney Store의 11월 월중 점검입니다. Trends에서 다룬 구성을 한 화면에 담았습니다.","report":"11월 월중 점검","viewer_k":"보는 사람","viewer":"이커머스 총괄","viewer_av":"총","step":"{d}일 판정","prev":"이전 판정","next":"다음 판정","eyebrow":"11월 {d}일 판정","v18":"이대로면 11월 목표에 <em>{gap} 원</em> 모자랍니다.","b18":"<a href=\"#ev-rate\" data-ev=\"rate\">뷰티 앱 결제 완료율</a>이 9일부터 {pre}%에서 {post}%로 떨어졌습니다. 20일까지 고치면 {rec} 원을 되찾습니다.","v21":"결제가 정상으로 돌아와, 모자란 금액이 <em>{gap} 원</em>으로 줄었습니다.","b21":"<a href=\"#ev-cat\" data-ev=\"cat\">의류</a>가 아직 목표보다 {apparel} 원 느립니다. 기획전 여부를 오늘 정해야 합니다.","basis":"판정 기준 · 월말 예상(누적 ÷ {d}일 × 30일)을 월 목표 {goal} 원과 비교","est":"월말 예상","est_goal":"목표 {goal}","est_now":"{d}일까지","est_pace":"이 속도로","est_gap":"모자람","est_aria":"{d}일까지 {now}, 이 속도로 월말 {pace}, 목표 {goal}에 {gap} 모자람","todo":"다음 할 일","done":"해결한 일","i1":"뷰티 앱 결제 오류 복구","i1w":"9일부터 결제 완료율 {pre}% → {post}%","i1c":"고치면 되찾는 매출","i1d":"결제 완료율 {post}% → {now}%","i2":"의류 기획전 여부 결정","i2w":"의류 월말 예상이 목표보다 느림","i2c":"목표 대비","due":"기한 {d}일","due_today":"오늘 기한","sug":"추천 담당","owner":"담당","p1":"서지안","p1t":"앱 결제팀","p2":"이수아","p2t":"의류 MD","p3":"박도윤","p3t":"뷰티 MD","ch1":"#앱결제","ch2":"#의류","bAssign":"담당 지정","bNotify":"알림 보내기","bMemo":"메모","bSend":"보내기","bCancel":"취소","bSave":"남기기","memoPh":"예: 카드사 인증 화면을 바꾼 뒤부터 실패가 늘었습니다.","sOpen":"담당 없음","sAssigned":"맡김","sSent":"알림 보냄","sOk":"해결","me":"나","lAssign":"담당 지정","lSent":"알림 보냄","lMemo":"메모","lDone":"완료 처리","lAuto":"해결 확인 · 결제 완료율 {r}% 이상 2일","logd":"{d}일","msg1":"뷰티 앱 결제 완료율이 9일부터 {pre}%에서 {post}%로 떨어졌습니다. 고치면 {rec} 원을 되찾습니다.","msg2":"의류 매출이 11월 목표보다 {apparel} 원 느립니다. 기획전 여부를 정해 주세요.","msg_f":"담당 {o} · 기한 11월 {d}일","msg_open":"같은 화면 열기","low":"판정의 근거","tag_period":"11월 1–{d}일","tag_goal":"월 목표 {goal}","tag_scope":"앱 · 웹 전체","r_title":"뷰티 앱 결제 완료율","r_sub18":"9일부터 {pre}% → {post}%","r_sub21":"20일 복구 · {post}% → {now}%","r_now":"{d}일","r_before":"9일 전 {pre}%","r_line":"해결 기준 {r}%","r_foot18":"하루 주문 약 {lost}건이 결제에서 빠집니다","r_foot21":"{r}% 이상 2일, 해결로 확인했습니다","r_aria":"뷰티 앱 결제 완료율, 날짜별","c_title":"카테고리별 월말 예상","c_sub":"이 속도로 마칠 때 월 목표 대비","beauty":"뷰티","apparel":"의류","food":"식품","home":"홈","k_title":"이상 없음","k_sub":"작년 같은 시점과 비교","k_ord":"주문 수","k_aov":"객단가","k_web":"웹 결제 완료율","k_same":"변화 없음","u_ord":"건","u_won":"원","ch_zero":"목표 속도","ch_end":"이대로면","ch_fix":"20일까지 고치면","ch_today":"오늘","ch_pin9":"9일 · 앱 결제 오류 시작","ch_pin20":"20일 · 복구","ch_aria":"목표 속도 대비 누적 매출 차이, 날짜별. 좌우 화살표로 날짜를 옮깁니다.","tt_date":"11월 {d}일 ({w})","tt_behind":"목표 속도보다 {v} 뒤","tt_ahead":"목표 속도보다 {v} 앞","tt_day":"그날 매출 {v}","tt_est":"이 속도일 때의 예상","wd":["월","화","수","목","금","토","일"],"day":"{d}일","tr_title":"이 화면에 담은 Trends","tr_go":"글 읽기","tr1":"KPI 카드 트렌드","tr1p":"판정 문구를 화면 첫 줄에 두고 카드는 그 근거로 둡니다. 진행 중인 달은 속도로 판정하고, 판정 기준을 화면에 적습니다.","tr2":"대시보드 액션 트렌드","tr2p":"판정 옆에서 담당을 정하고 알림과 메모를 남깁니다. 18일의 기록은 21일 판정으로 이어집니다.","fict":"화면의 회사와 숫자는 모두 가상입니다. 알림은 실제로 보내지지 않습니다.","back":"← Vizney 블로그로","live":"{s} 했습니다."},"en":{"doc_title":"From the verdict to the next step · Vizney","pg_eyebrow":"Example screen","title":"From the verdict to the next step","sub":"A mid-month check for the fictional Vizney Store. It puts what the Trends posts cover on one screen.","report":"November mid-month check","viewer_k":"Viewing as","viewer":"Head of e-commerce","viewer_av":"H","step":"Nov {d} verdict","prev":"Previous verdict","next":"Next verdict","eyebrow":"Verdict, Nov {d}","v18":"At this pace, November lands <em>{gap}</em> short of its goal.","b18":"<a href=\"#ev-rate\" data-ev=\"rate\">Beauty app checkout completion</a> has been down from {pre}% to {post}% since Nov 9. A fix by Nov 20 wins back {rec}.","v21":"With checkout back to normal, the gap is down to <em>{gap}</em>.","b21":"<a href=\"#ev-cat\" data-ev=\"cat\">Apparel</a> is still {apparel} behind its goal. The promotion call is due today.","basis":"Basis · month-end estimate (to date ÷ {d} days × 30) against the {goal} goal","est":"Month-end estimate","est_goal":"Goal {goal}","est_now":"To Nov {d}","est_pace":"At this pace","est_gap":"Short","est_aria":"{now} to Nov {d}, {pace} by month end at this pace, {gap} short of the {goal} goal","todo":"Next steps","done":"Resolved","i1":"Fix the Beauty app checkout","i1w":"Completion {pre}% → {post}% since Nov 9","i1c":"won back by a fix","i1d":"Checkout completion {post}% → {now}%","i2":"Decide on an Apparel promotion","i2w":"Apparel's estimate trails its goal","i2c":"against goal","due":"Due Nov {d}","due_today":"Due today","sug":"Suggested","owner":"Owner","p1":"Maya Chen","p1t":"App payments","p2":"Nina Ortiz","p2t":"Apparel buyer","p3":"Leo Park","p3t":"Beauty buyer","ch1":"#app-payments","ch2":"#apparel","bAssign":"Assign","bNotify":"Notify","bMemo":"Note","bSend":"Send","bCancel":"Cancel","bSave":"Add note","memoPh":"e.g. Failures started after the card verification screen changed.","sOpen":"No owner","sAssigned":"Assigned","sSent":"Notified","sOk":"Resolved","me":"You","lAssign":"Assigned","lSent":"Notified","lMemo":"Note","lDone":"Marked done","lAuto":"Confirmed · completion at {r}%+ for 2 days","logd":"Nov {d}","msg1":"Beauty app checkout completion has dropped from {pre}% to {post}% since Nov 9. A fix wins back {rec}.","msg2":"Apparel is {apparel} behind its November goal. Please decide on a promotion.","msg_f":"Owner {o} · Due Nov {d}","msg_open":"Open this view","low":"Behind the verdict","tag_period":"Nov 1–{d}","tag_goal":"Goal {goal}","tag_scope":"App and web","r_title":"Beauty app checkout completion","r_sub18":"{pre}% → {post}% since Nov 9","r_sub21":"Fixed Nov 20 · {post}% → {now}%","r_now":"Nov {d}","r_before":"was {pre}%","r_line":"Resolved at {r}%","r_foot18":"About {lost} orders a day drop out at checkout","r_foot21":"At {r}%+ for 2 days, confirmed as resolved","r_aria":"Beauty app checkout completion by day","c_title":"Month-end estimate by category","c_sub":"Against each goal at this pace","beauty":"Beauty","apparel":"Apparel","food":"Food","home":"Home","k_title":"On track","k_sub":"Against the same point last year","k_ord":"Orders","k_aov":"Average order","k_web":"Web checkout completion","k_same":"No change","u_ord":"","u_won":"","ch_zero":"Goal pace","ch_end":"At this pace","ch_fix":"Fixed by Nov 20","ch_today":"today","ch_pin9":"Nov 9 · app checkout breaks","ch_pin20":"Nov 20 · fixed","ch_aria":"Running gap between sales and the goal pace, by day. Use the left and right arrow keys to move between days.","tt_date":"{w}, Nov {d}","tt_behind":"{v} behind the goal pace","tt_ahead":"{v} ahead of the goal pace","tt_day":"{v} sold that day","tt_est":"Estimate at this pace","wd":["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],"day":"Nov {d}","tr_title":"Trends on this screen","tr_go":"Read the post","tr1":"KPI Card Trends","tr1p":"The verdict comes first and the cards back it up. A month in progress is judged by its pace, and the basis is written on the screen.","tr2":"Dashboard Action Trends","tr2p":"Assign, notify, and leave a note right next to the verdict. What is recorded on Nov 18 carries into the Nov 21 verdict.","fict":"The company and every number on this screen are fictional. Nothing is actually sent.","back":"← Back to the Vizney blog","live":"{s}."}};
+const D = {"goal":900000000,"monthDays":30,"goalDay":30000000,"total":[32400000,27100000,27600000,27100000,27800000,28700000,32300000,32300000,25500000,26200000,25500000,26100000,27900000,30700000,30900000,25300000,25400000,26400000],"rates":[71,73,72,72,71,73,72,72,44,43,42,44,43,42,43,44,43,42],"ratePre":72,"ratePost":43,"limit":65,"below":10,"lostOrders":53,"recover":18000000,"s":{"n":18,"rev":505200000,"pace":842000000,"gap":-58000000,"need":540000000,"avgDay":28066667,"cats":[{"id":"beauty","rev":117000000,"goal":257000000,"pace":195000000,"gap":-62000000},{"id":"apparel","rev":145800000,"goal":264000000,"pace":243000000,"gap":-21000000},{"id":"food","rev":158400000,"goal":246000000,"pace":264000000,"gap":18000000},{"id":"home","rev":84000000,"goal":133000000,"pace":140000000,"gap":7000000}],"rateNow":43,"ord":15790,"ordLy":15465,"revLy":484800000},"wd0":6};
+const STR = {"ko":{"doc_title":"판정에서 다음 할 일까지 · Vizney","pg_eyebrow":"예시 화면","title":"판정에서 다음 할 일까지","sub":"가상의 온라인 스토어 Vizney Store의 11월 월중 점검입니다. Trends에서 다룬 구성을 한 화면에 담았습니다.","report":"11월 월중 점검","viewer_k":"보는 사람","viewer":"이커머스 총괄","viewer_av":"총","eyebrow":"11월 {d}일 판정","est":"월말 예상","todo":"다음 할 일","i1":"뷰티 앱 결제 오류 복구","i1w":"9일부터 결제 완료율 {pre}% → {post}%","i1c":"고치면 되찾는 매출","i2":"의류 기획전 여부 결정","i2w":"의류 월말 예상이 목표보다 느림","i2c":"목표 대비","due":"기한 {d}일","sug":"추천 담당","owner":"담당","p1":"서지안","p1t":"앱 결제팀","p2":"이수아","p2t":"의류 MD","p3":"박도윤","p3t":"뷰티 MD","ch1":"#앱결제","ch2":"#의류","bAssign":"담당 지정","bNotify":"알림 보내기","bMemo":"메모","bSend":"보내기","bCancel":"취소","bSave":"남기기","memoPh":"예: 카드사 인증 화면을 바꾼 뒤부터 실패가 늘었습니다.","sOpen":"담당 없음","sAssigned":"맡김","sSent":"알림 보냄","me":"나","lAssign":"담당 지정","lSent":"알림 보냄","lMemo":"메모","logd":"{d}일","msg1":"뷰티 앱 결제 완료율이 9일부터 {pre}%에서 {post}%로 떨어졌습니다. 고치면 {rec} 원을 되찾습니다.","msg2":"의류 매출이 11월 목표보다 {apparel} 원 느립니다. 기획전 여부를 정해 주세요.","msg_f":"담당 {o} · 기한 11월 {d}일","msg_open":"같은 화면 열기","low":"판정의 근거","r_title":"뷰티 앱 결제 완료율","r_aria":"뷰티 앱 결제 완료율, 날짜별. 경고 기준 {r}%","c_title":"카테고리별 월말 예상","c_sub":"이 속도로 마칠 때 월 목표 대비","beauty":"뷰티","apparel":"의류","food":"식품","home":"홈","k_title":"이상 없음","k_sub":"작년 같은 시점과 비교","k_ord":"주문 수","k_aov":"객단가","k_web":"웹 결제 완료율","k_same":"변화 없음","u_ord":"건","u_won":"원","ch_zero":"목표 속도","ch_end":"이대로면","ch_fix":"20일까지 고치면","ch_today":"오늘","ch_pin9":"9일 · 앱 결제 오류 시작","ch_aria":"목표 속도 대비 누적 매출 차이, 날짜별. 좌우 화살표로 날짜를 옮깁니다.","tt_date":"11월 {d}일 ({w})","tt_behind":"목표 속도보다 {v} 뒤","tt_ahead":"목표 속도보다 {v} 앞","tt_day":"그날 매출 {v}","tt_est":"이 속도일 때의 예상","wd":["월","화","수","목","금","토","일"],"day":"{d}일","tr_title":"이 화면에 담은 Trends","tr_go":"글 읽기","tr1":"KPI 카드 트렌드","tr1p":"판정 문구를 화면 첫 줄에 두고 카드는 그 근거로 둡니다. 진행 중인 달은 속도로 판정하고, 판정 기준을 화면에 적습니다.","tr2":"대시보드 액션 트렌드","tr2p":"판정 옆에서 담당을 정하고 알림과 메모를 남깁니다. 남긴 기록은 할 일 아래에 쌓입니다.","fict":"화면의 회사와 숫자는 모두 가상입니다. 알림은 실제로 보내지지 않습니다.","back":"← Vizney 블로그로","live":"{s} 했습니다.","v":"이대로면 11월 목표에 <em>{gap} 원</em> 모자랍니다.","b":"<a href=\"#ev-rate\" data-ev=\"rate\">뷰티 앱 결제 완료율</a>이 9일부터 {pre}%에서 {post}%로 떨어졌습니다. 20일까지 고치면 {rec} 원을 되찾습니다.","basis":"판정 기준 · {d}일까지 {rev} 원 ÷ {d}일 × 30일 = 월말 예상 {pace} 원 (목표 {goal} 원)","warn_k":"경고 1건","warn":"뷰티 앱 결제 완료율 {post}%","warn_aria":"경고 1건. 뷰티 앱 결제 완료율 {post}%, 경고 기준 {r}% 아래 {n}일째. 근거 카드 보기","est_if":"이 속도가 이어지면","est_vs":"목표보다 {gap}","est_now":"{d}일까지","est_rest":"남은 {left}일","est_goal":"목표 {goal}","est_aria":"{d}일까지 {now}, 남은 {left}일에 {rest}를 더해 월말 {pace}. 목표 {goal}에 {gap} 모자람","i1r":"해결 기준 · 결제 완료율 {r}% 이상 2일","low_meta":"11월 1–{d}일 · 앱 · 웹 전체","r_sub":"9일부터 {pre}% → {post}%","r_line":"경고 기준 {r}%","r_short":"-{short}%p","r_cap":"기준 -{short}%p","r_foot":"기준 아래 {n}일째 · 하루 주문 약 {lost}건이 결제에서 빠집니다","c_goal":"목표","ch_title":"목표 속도보다 뒤처진 금액","ch_l1":"{d}일까지","ch_l2":"이 속도가 이어지면"},"en":{"doc_title":"From the verdict to the next step · Vizney","pg_eyebrow":"Example screen","title":"From the verdict to the next step","sub":"A mid-month check for the fictional Vizney Store. It puts what the Trends posts cover on one screen.","report":"November mid-month check","viewer_k":"Viewing as","viewer":"Head of e-commerce","viewer_av":"H","eyebrow":"Verdict, Nov {d}","est":"Month-end estimate","todo":"Next steps","i1":"Fix the Beauty app checkout","i1w":"Completion {pre}% → {post}% since Nov 9","i1c":"won back by a fix","i2":"Decide on an Apparel promotion","i2w":"Apparel's estimate trails its goal","i2c":"against goal","due":"Due Nov {d}","sug":"Suggested","owner":"Owner","p1":"Maya Chen","p1t":"App payments","p2":"Nina Ortiz","p2t":"Apparel buyer","p3":"Leo Park","p3t":"Beauty buyer","ch1":"#app-payments","ch2":"#apparel","bAssign":"Assign","bNotify":"Notify","bMemo":"Note","bSend":"Send","bCancel":"Cancel","bSave":"Add note","memoPh":"e.g. Failures started after the card verification screen changed.","sOpen":"No owner","sAssigned":"Assigned","sSent":"Notified","me":"You","lAssign":"Assigned","lSent":"Notified","lMemo":"Note","logd":"Nov {d}","msg1":"Beauty app checkout completion has dropped from {pre}% to {post}% since Nov 9. A fix wins back {rec}.","msg2":"Apparel is {apparel} behind its November goal. Please decide on a promotion.","msg_f":"Owner {o} · Due Nov {d}","msg_open":"Open this view","low":"Behind the verdict","r_title":"Beauty app checkout completion","r_aria":"Beauty app checkout completion by day. Warning line {r}%","c_title":"Month-end estimate by category","c_sub":"Against each goal at this pace","beauty":"Beauty","apparel":"Apparel","food":"Food","home":"Home","k_title":"On track","k_sub":"Against the same point last year","k_ord":"Orders","k_aov":"Average order","k_web":"Web checkout completion","k_same":"No change","u_ord":"","u_won":"","ch_zero":"Goal pace","ch_end":"At this pace","ch_fix":"Fixed by Nov 20","ch_today":"today","ch_pin9":"Nov 9 · app checkout breaks","ch_aria":"Running gap between sales and the goal pace, by day. Use the left and right arrow keys to move between days.","tt_date":"{w}, Nov {d}","tt_behind":"{v} behind the goal pace","tt_ahead":"{v} ahead of the goal pace","tt_day":"{v} sold that day","tt_est":"Estimate at this pace","wd":["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],"day":"Nov {d}","tr_title":"Trends on this screen","tr_go":"Read the post","tr1":"KPI Card Trends","tr1p":"The verdict comes first and the cards back it up. A month in progress is judged by its pace, and the basis is written on the screen.","tr2":"Dashboard Action Trends","tr2p":"Assign, notify, and leave a note right next to the verdict. Every action is recorded under the step.","fict":"The company and every number on this screen are fictional. Nothing is actually sent.","back":"← Back to the Vizney blog","live":"{s}.","v":"At this pace, November lands <em>{gap}</em> short of its goal.","b":"<a href=\"#ev-rate\" data-ev=\"rate\">Beauty app checkout completion</a> has been down from {pre}% to {post}% since Nov 9. A fix by Nov 20 wins back {rec}.","basis":"How it is judged · {rev} to Nov {d} ÷ {d} days × 30 = {pace} by month end (goal {goal})","warn_k":"1 warning","warn":"Beauty app checkout {post}%","warn_aria":"1 warning. Beauty app checkout completion is {post}%, under the {r}% warning line for {n} days. See the card behind it","est_if":"If this pace holds","est_vs":"{gap} vs goal","est_now":"To Nov {d}","est_rest":"Next {left} days","est_goal":"Goal {goal}","est_aria":"{now} to Nov {d}, plus {rest} over the next {left} days, makes {pace} by month end. {gap} short of the {goal} goal","i1r":"Resolved after 2 days at {r}% or more","low_meta":"Nov 1–{d} · App and web","r_sub":"{pre}% → {post}% since Nov 9","r_line":"Warning line {r}%","r_short":"-{short} pts","r_cap":"-{short} pts","r_foot":"Under the line for {n} days · about {lost} orders a day drop out at checkout","c_goal":"Goal","ch_title":"Behind the goal pace, running total","ch_l1":"To Nov {d}","ch_l2":"If this pace holds"}};
 const qs = new URLSearchParams(location.search);
 let lang = qs.get('lang') === 'ko' ? 'ko' : 'en';
 // stage: the screen only, for the blog home. embed: the screen only, inside a post
 const STAGE = qs.get('stage') === '1';
 if (STAGE || qs.get('embed') === '1') document.documentElement.classList.add('vz-embed');
 if (STAGE) document.documentElement.classList.add('vz-stage');
-const DAYS = [18, 21];
-let day = qs.get('day') === '21' ? 21 : 18;
+if (qs.get('bg') === '0') document.documentElement.classList.add('no-sky');   // the same screen without the photograph
+const day = D.s.n;
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const S = () => STR[lang];
 const KO = () => lang === 'ko';
-const cur = () => D.states[day];
+const cur = () => D.s;
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const NS = 'http://www.w3.org/2000/svg';
@@ -354,8 +364,9 @@ function money(v, sign) {
 }
 const pct = (a, b) => { const v = (a / b - 1) * 100; return (v >= 0 ? '+' : '-') + Math.abs(v).toFixed(1) + '%'; };
 const catOf = (id) => cur().cats.find((c) => c.id === id);
-const vars = () => ({ d: day, gap: money(-cur().gap).t, rec: money(D.recover).t, pre: D.ratePre, post: D.ratePost, now: cur().rateNow,
-  apparel: money(-catOf('apparel').gap).t, goal: money(D.goal).t, r: D.resolveRate, lost: D.lostOrders });
+const vars = () => ({ d: day, gap: money(-cur().gap).t, rec: money(D.recover).t, pre: D.ratePre, post: D.ratePost, short: D.limit - D.ratePost,
+  apparel: money(-catOf('apparel').gap).t, goal: money(D.goal).t, rev: money(cur().rev).t, pace: money(cur().pace).t, left: D.monthDays - day,
+  r: D.limit, n: D.below, lost: D.lostOrders });
 
 /* ---------- people, next steps and their records ---------- */
 const P = () => [1, 2, 3].map((i) => ({ n: S()['p' + i], t: S()['p' + i + 't'] }));
@@ -363,42 +374,25 @@ const ITEMS = { i1: { sug: 0, due: 20, ev: 'rate', ch: 'ch1', msg: 'msg1' }, i2:
 // what the viewer did on this screen: { d: day, type: assign | sent | memo, who, text }
 const st = { open: null, panel: null, log: { i1: [], i2: [] } };
 const ownerIn = (log) => { const a = log.filter((e) => e.type === 'assign'); return a.length ? a[a.length - 1].who : null; };
-// the records a step shows on the current day. The 21st reads what was recorded on the 18th;
-// where the viewer recorded nothing, it shows the story the example assumes (assigned and notified on the 18th)
-function logOf(id) {
-  const mine = st.log[id].filter((e) => e.d <= day);
-  if (day === 18) return mine;
-  const d18 = mine.filter((e) => e.d === 18), out = [];
-  const asg = d18.filter((e) => e.type === 'assign'); out.push(...(asg.length ? asg : [{ d: 18, type: 'assign', who: ITEMS[id].sug }]));
-  const sent = d18.filter((e) => e.type === 'sent'); out.push(...(sent.length ? sent.slice(0, 1) : [{ d: 18, type: 'sent' }]));
-  out.push(...d18.filter((e) => e.type === 'memo'));
-  if (id === 'i1') out.push({ d: 20, type: 'done', who: ownerIn(out) }, { d: 21, type: 'auto' });
-  out.push(...mine.filter((e) => e.d === 21));
-  return out;
-}
+const logOf = (id) => st.log[id];
 function logText(e, id) {
   const L = S();
   if (e.type === 'assign') return L.lAssign + ' · ' + P()[e.who].n;
   if (e.type === 'sent') return L.lSent + ' · ' + L[ITEMS[id].ch];
-  if (e.type === 'memo') return L.lMemo + ' · ' + L.me + ': ' + esc(e.text);
-  if (e.type === 'done') return L.lDone + ' · ' + P()[e.who].n;
-  return fill(L.lAuto, { r: D.resolveRate });
+  return L.lMemo + ' · ' + L.me + ': ' + esc(e.text);
 }
-const logHtml = (log, id) => (log.length ? '<ul class="td-log">' + log.map((e) => `<li><time>${fill(S().logd, { d: e.d })}</time><span${e.type === 'auto' ? ' class="auto"' : ''}>${logText(e, id)}</span></li>`).join('') + '</ul>' : '');
+const logHtml = (log, id) => (log.length ? '<ul class="td-log">' + log.map((e) => `<li><time>${fill(S().logd, { d: e.d })}</time><span>${logText(e, id)}</span></li>`).join('') + '</ul>' : '');
 function msgHtml(id, o) {
   const L = S(), it = ITEMS[id];
   return `<div class="msg">${fill(L[it.msg], vars())}<small>${fill(L.msg_f, { o: o.n, d: it.due })}</small><u>${L.msg_open} ↗</u></div>`;
 }
 function itemHtml(id) {
   const L = S(), it = ITEMS[id], v = vars(), log = logOf(id), owner = ownerIn(log), sent = log.some((e) => e.type === 'sent'), ppl = P();
-  if (id === 'i1' && day === 21) {
-    return `<article class="td card gl done" data-item="i1" data-ev="rate"><h3>${CHECK}${L.i1}</h3><p class="td-why">${fill(L.i1d, v)}</p>${logHtml(log, id)}</article>`;
-  }
-  const pill = it.due === day ? `<span class="pill due">${L.due_today}</span>` : sent ? `<span class="pill go">${L.sSent}</span>` : owner != null ? `<span class="pill go">${L.sAssigned}</span>` : `<span class="pill">${L.sOpen}</span>`;
+  const pill = sent ? `<span class="pill go">${L.sSent}</span>` : owner != null ? `<span class="pill go">${L.sAssigned}</span>` : `<span class="pill">${L.sOpen}</span>`;
   const num = id === 'i1' ? money(D.recover, true).h : money(catOf('apparel').gap).h;
   const o = ppl[owner != null ? owner : it.sug];
   const sug = owner == null ? `<span>${L.sug} ${ppl[it.sug].n}</span>` : '';
-  let h = `<article class="td card gl" data-item="${id}" data-ev="${it.ev}"><div class="td-hd"><div><div class="td-k"><span>${fill(L.due, { d: it.due })}</span>${sug}${pill}</div><h3>${L[id]}</h3><p class="td-why">${fill(L[id + 'w'], v)}</p></div><div class="td-num"><b>${num}</b><span>${L[id + 'c']}</span></div></div><div class="td-btns">`;
+  let h = `<article class="td card gl" data-item="${id}" data-ev="${it.ev}"><div class="td-hd"><div><div class="td-k"><span>${fill(L.due, { d: it.due })}</span>${sug}${pill}</div><h3>${L[id]}</h3><p class="td-why">${fill(L[id + 'w'], v)}</p>${L[id + 'r'] ? `<p class="td-res">${fill(L[id + 'r'], v)}</p>` : ''}</div><div class="td-num"><b>${num}</b><span>${L[id + 'c']}</span></div></div><div class="td-btns">`;
   // the assign button carries the owner once there is one
   const open = (a) => st.open === id && st.panel === a;
   h += owner != null ? `<button type="button" class="pb own" data-act="assign" data-id="${id}" aria-expanded="${open('assign')}" aria-label="${L.owner} ${o.n}, ${o.t}. ${L.bAssign}"><span class="av on">${esc(o.n[0])}</span>${o.n}</button>`
@@ -421,10 +415,7 @@ function itemHtml(id) {
 }
 function renderTodos() {
   const L = S(), box = $('#todos');
-  let h = `<div class="sec">${L.todo}</div>`;
-  if (day === 18) h += itemHtml('i1') + itemHtml('i2');
-  else h += itemHtml('i2') + `<div class="sec">${L.done}</div>` + itemHtml('i1');
-  box.innerHTML = h;
+  box.innerHTML = `<div class="sec">${L.todo}</div>` + itemHtml('i1') + itemHtml('i2');
 }
 const say = (s) => { $('#live').textContent = fill(S().live, { s }); };
 function onTodoClick(e) {
@@ -452,21 +443,21 @@ function onTodoClick(e) {
 function renderVerdict() {
   const L = S(), v = vars();
   $('#eyebrow').textContent = fill(L.eyebrow, v);
-  $('#verdict').innerHTML = fill(L['v' + day], v);
-  $('#vbody').innerHTML = fill(L['b' + day], v);
+  $('#verdict').innerHTML = fill(L.v, v);
+  $('#vbody').innerHTML = fill(L.b, v);
   $('#basis').textContent = fill(L.basis, v);
-  $('#stepLbl').textContent = fill(L.step, v);
-  $('#prev').disabled = day === DAYS[0]; $('#next').disabled = day === DAYS[DAYS.length - 1];
-  $('#prev').setAttribute('aria-label', L.prev); $('#next').setAttribute('aria-label', L.next);
-  $('#tagPeriod').textContent = fill(L.tag_period, v); $('#tagGoal').textContent = fill(L.tag_goal, v);
+  $('#lowMeta').textContent = fill(L.low_meta, v);
+  $('#warnT').textContent = fill(L.warn, v); $('#warn').setAttribute('aria-label', fill(L.warn_aria, v));
 }
 function renderEst() {
-  const L = S(), s = cur(), g = D.goal, a = s.rev / g, b = (s.pace - s.rev) / g, c = -s.gap / g;
-  const aria = fill(L.est_aria, { d: day, now: money(s.rev).t, pace: money(s.pace).t, goal: money(g).t, gap: money(-s.gap).t });
-  $('#est').innerHTML = `<div class="est-hd"><b>${L.est}</b><span>${fill(L.est_goal, { goal: money(g).t })}</span></div>
-    <div class="est-big"><strong>${money(s.pace).h}</strong><span>${money(s.gap).t}</span></div>
-    <div class="est-nums" aria-hidden="true"><span style="left:0">${fill(L.est_now, { d: day })}<b>${money(s.rev).t}</b></span><span style="right:${(c * 100).toFixed(2)}%">${L.est_pace}<b>${money(s.pace - s.rev, true).t}</b></span></div>
-    <div class="est-bar" role="img" aria-label="${aria}"><i class="s1" style="flex-grow:${a}"></i><i class="s2" style="flex-grow:${b}"></i><i class="s3" style="flex-grow:${c}"></i></div>`;
+  const L = S(), s = cur(), g = D.goal, a = s.rev / g, b = (s.pace - s.rev) / g, c = -s.gap / g, left = D.monthDays - day;
+  const aria = fill(L.est_aria, { d: day, left, now: money(s.rev).t, rest: money(s.pace - s.rev).t, pace: money(s.pace).t, goal: money(g).t, gap: money(-s.gap).t });
+  // to date + the days left at this pace = the estimate; what is missing to the goal is the last, yellow piece
+  $('#est').innerHTML = `<div class="est-hd"><b>${L.est}</b><span>${L.est_if}</span></div>
+    <div class="est-big"><strong>${money(s.pace).h}</strong><span>${fill(L.est_vs, { gap: money(s.gap).t })}</span></div>
+    <div class="est-nums" aria-hidden="true"><span style="left:0">${fill(L.est_now, { d: day })}<b>${money(s.rev).t}</b></span><span style="right:${(c * 100).toFixed(2)}%">${fill(L.est_rest, { left })}<b>${money(s.pace - s.rev, true).t}</b></span></div>
+    <div class="est-bar" role="img" aria-label="${aria}"><i class="s1" style="flex-grow:${a}"></i><i class="s2" style="flex-grow:${b}"></i><i class="s3" style="flex-grow:${c}"></i></div>
+    <div class="est-goal" aria-hidden="true">${fill(L.est_goal, { goal: money(g).t })}</div>`;
 }
 
 /* ---------- the chart in the scene: running gap to the goal pace ---------- */
@@ -488,12 +479,14 @@ function mono(p) {
   return d;
 }
 let landState = null, landDrawn = false, landReady = false;
+const SKY_HORIZON = 0.452;   // where the horizon is in bg.webp, as a share of its height
 function renderLand() {
   const box = $('#land'), W = box.clientWidth; if (!W || !landReady) return;
-  const L = S(), s = cur(), n = s.n, N = D.monthDays, narrow = W < 520;
-  box.innerHTML = '';
+  const L = S(), s = cur(), n = s.n, N = D.monthDays, narrow = W < 520, hd = $('#landHd');
+  const old = $('svg', box); if (old) old.remove();
+  hd.innerHTML = `<b>${L.ch_title}</b><span><i class="l1"></i>${fill(L.ch_l1, { d: n })}</span><span><i class="l2"></i>${L.ch_l2}</span>`;
   // beside the right column the chart takes the height that is left, within limits
-  const H = innerWidth <= 640 ? 216 : innerWidth <= 940 ? 252 : Math.round(Math.max(252, Math.min(400, box.clientHeight - 22))), padL = 6, padR = narrow ? 100 : 122, top = 28, bot = H - 30;
+  const H = innerWidth <= 640 ? 216 : innerWidth <= 940 ? 252 : Math.round(Math.max(252, Math.min(400, box.clientHeight - 22 - hd.offsetHeight))), padL = 6, padR = narrow ? 100 : 122, top = 28, bot = H - 30;
   const x = (d) => padL + ((d - 1) / (N - 1)) * (W - padL - padR);
   const lo = -66e6, hi = 9e6, y = (v) => top + ((hi - v) / (hi - lo)) * (bot - top), y0 = y(0);
   const val = (d) => (d <= n ? CV[d - 1] : CV[n - 1] + (s.gap - CV[n - 1]) * (d - n) / (N - n));   // after today: at this pace
@@ -526,7 +519,7 @@ function renderLand() {
   svgEl('circle', { cx: xe, cy: ye, r: 4.5, fill: '#ffcc00' }, proj);
   txt(L.ch_end, { x: xe + 12, y: ye - 4 });
   const endV = txt(money(s.gap).t, { x: xe + 12, y: ye + 15, 'font-size': 16, 'font-weight': 700, fill: '#ffcc00' });
-  if (day === 18) {   // what the first step changes: fixed by the 20th
+  {   // what the first step changes: fixed by the 20th
     const xf = x(20), yf = y(val(20)), yfe = y(s.gap + D.recover);
     svgEl('line', { x1: xf, y1: yf, x2: xe, y2: yfe, stroke: '#fff', 'stroke-width': 1.75, 'stroke-dasharray': '0.1 5.5', 'stroke-linecap': 'round' }, proj);
     svgEl('circle', { cx: xe, cy: yfe, r: 4, fill: '#fff' }, proj);
@@ -538,22 +531,21 @@ function renderLand() {
   svgEl('rect', { x: xn - .75, y: 6, width: 1.5, height: bot - 6, fill: 'url(#gt)' }, svg);
   svgEl('circle', { cx: xn, cy: yn, r: 26, fill: 'url(#gf)' }, svg);
   svgEl('circle', { cx: xn, cy: yn, r: 5, fill: '#fff', stroke: '#ffcc00', 'stroke-width': 2 }, svg);
-  const tv = txt(money(CV[n - 1]).t, { x: xn + 24, y: yn - 20, 'font-size': 13, 'font-weight': 700, fill: '#fff' }), tvw = tv.getComputedTextLength();
+  const tv = txt(L.ch_today + ' ' + money(CV[n - 1]).t, { x: xn + 24, y: yn - 20, 'font-size': 13, 'font-weight': 700, fill: '#fff' }), tvw = tv.getComputedTextLength();
   svg.insertBefore(svgEl('rect', { x: xn + 14, y: yn - 35, width: tvw + 20, height: 22, rx: 11, fill: 'rgba(20,21,23,.78)', stroke: 'rgba(255,255,255,.28)' }), tv);
-  // pins: where the story turns
-  const pins = day === 18 ? [[9, L.ch_pin9]] : (narrow ? [[9, null], [20, L.ch_pin20]] : [[9, L.ch_pin9], [20, L.ch_pin20]]);
-  pins.forEach(([d, label]) => {
-    const px = x(d), py = y(CV[d - 1]), ly = bot - 15;
-    if (label) {
-      svgEl('line', { x1: px, y1: py + 9, x2: px, y2: ly - 11, stroke: '#fff', 'stroke-opacity': .45, 'stroke-dasharray': '2 3' }, svg);
-      const t = txt(label, { x: 0, y: ly + 4, fill: '#fff', 'font-weight': 500 }), tw = t.getComputedTextLength();
-      const lx = Math.max(padL, Math.min(px + (narrow ? 8 : 22) - tw - 20, W - padR - tw - 20));
-      t.setAttribute('x', lx + 10);
-      svg.insertBefore(svgEl('rect', { x: lx, y: ly - 11, width: tw + 20, height: 22, rx: 11, fill: 'rgba(20,21,23,.72)', stroke: 'rgba(255,255,255,.28)' }), t);
-    }
-    svgEl('circle', { cx: px, cy: py, r: 9, fill: '#fff', 'fill-opacity': .2 }, svg);
-    svgEl('circle', { cx: px, cy: py, r: 4, fill: '#fff' }, svg);
-  });
+  // the pin where the story turns: the day the warning began, in the warning colour
+  {
+    const px = x(9), py = y(CV[8]), ly = bot - 15;
+    svgEl('line', { x1: px, y1: py + 9, x2: px, y2: ly - 11, stroke: '#ff6a60', 'stroke-opacity': .7, 'stroke-dasharray': '2 3' }, svg);
+    const t = txt(L.ch_pin9, { x: 0, y: ly + 4, fill: '#fff', 'font-weight': 500 }), tw = t.getComputedTextLength();
+    const lx = Math.max(padL, Math.min(px + (narrow ? 8 : 22) - tw - 34, W - padR - tw - 34));
+    t.setAttribute('x', lx + 24);
+    svg.insertBefore(svgEl('rect', { x: lx, y: ly - 11, width: tw + 34, height: 22, rx: 11, fill: 'rgba(20,21,23,.78)', stroke: 'rgba(255,59,48,.75)' }), t);
+    svgEl('circle', { cx: lx + 13, cy: ly, r: 3.5, fill: '#ff3b30' }, svg);
+    if (first) svgEl('circle', { cx: px, cy: py, r: 7, fill: 'none', stroke: '#ff3b30', 'stroke-width': 2, class: 'ping' }, svg);
+    svgEl('circle', { cx: px, cy: py, r: 9, fill: '#ff3b30', 'fill-opacity': .28 }, svg);
+    svgEl('circle', { cx: px, cy: py, r: 4.5, fill: '#ff3b30', stroke: '#fff', 'stroke-width': 1.5 }, svg);
+  }
   // days
   const tl = txt(fill(L.day, { d: n }) + ' · ' + L.ch_today, { x: xn, y: H - 6, 'text-anchor': 'middle', fill: '#fff', 'font-weight': 700 }), tlw = tl.getComputedTextLength() / 2 + 10;
   (narrow ? [1, 15, 30] : [1, 8, 15, 22, 30]).forEach((d) => {
@@ -592,10 +584,11 @@ function renderLand() {
       setTimeout(() => { path.style.strokeDasharray = ''; }, 1000);
     });
   }
-  // the light in the scene sits where today is
-  const fr = $('#frame').getBoundingClientRect(), br = svg.getBoundingClientRect();
+  // the light in the scene sits where today is, and the horizon of the photograph lies on the goal pace
+  const fr = $('#frame').getBoundingClientRect(), br = svg.getBoundingClientRect(), sky = $('#sky');
+  sky.style.top = Math.round(br.top - $('.scene').getBoundingClientRect().top + y0 - SKY_HORIZON * sky.offsetHeight) + 'px'; sky.classList.add('in');
   if (fr.width) { $('#frame').style.setProperty('--hy', (((br.top - fr.top + y0) / fr.height) * 100).toFixed(1) + '%'); $('#frame').style.setProperty('--gx', (((br.left - fr.left + xn) / fr.width) * 100).toFixed(1) + '%'); $('#frame').style.setProperty('--gy', (((br.top - fr.top + yn) / fr.height) * 100).toFixed(1) + '%'); }
-  landState = W + ':' + day + ':' + lang;
+  landState = W + ':' + lang;
 }
 function tip(html, cx, cy) {
   const t = $('#tip'); if (!html) { t.classList.remove('on'); return; }
@@ -606,39 +599,41 @@ function tip(html, cx, cy) {
 }
 
 /* ---------- evidence cards ---------- */
+// The warning borrows from Vizney Blocks' Bar Overflow: a line for the limit, and the part on the wrong side of it
+// in the warning colour, which blinks three times and then stays
 function renderRate() {
-  const L = S(), s = cur(), v = vars(), ok = s.rateNow >= D.resolveRate, col = ok ? '#fff' : '#ffcc00';
-  const C1 = 2 * Math.PI * 52, C2 = 2 * Math.PI * 64;
-  $('#ev-rate').innerHTML = `<h3>${L.r_title}</h3><p class="sub">${fill(L['r_sub' + day], v)}</p>
+  const L = S(), v = vars(), C = 2 * Math.PI * 52, now = D.ratePost;
+  $('#ev-rate').innerHTML = `<h3><i class="wdot" aria-hidden="true"></i>${L.r_title}</h3><p class="sub">${fill(L.r_sub, v)}</p>
     <div class="rate"><div class="strip" id="strip"></div>
-    <div class="ring"><svg viewBox="0 0 140 140" aria-hidden="true"><g transform="rotate(-90 70 70)" fill="none" stroke-linecap="round">
+    <div class="ring"><svg viewBox="0 0 140 140" aria-hidden="true"><g transform="rotate(-90 70 70)" fill="none">
       <circle cx="70" cy="70" r="52" stroke="rgba(255,255,255,.1)" stroke-width="10"/>
-      <circle cx="70" cy="70" r="64" stroke="rgba(255,255,255,.42)" stroke-width="2" stroke-dasharray="${(C2 * D.ratePre / 100).toFixed(1)} ${C2.toFixed(1)}"/>
-      <circle cx="70" cy="70" r="52" stroke="${col}" stroke-width="10" stroke-dasharray="${(C1 * s.rateNow / 100).toFixed(1)} ${C1.toFixed(1)}"/></g></svg>
-      <div class="ring-c"><b>${s.rateNow}<i>%</i></b><span>${fill(L.r_before, v)}</span></div></div></div>
-    <p class="foot">${fill(L['r_foot' + day], v)}</p>`;
+      <circle class="sf" cx="70" cy="70" r="52" stroke="#ff3b30" stroke-width="10" stroke-dasharray="${(C * (D.limit - now) / 100).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-C * now / 100).toFixed(1)}"/>
+      <circle cx="70" cy="70" r="52" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C * now / 100).toFixed(1)} ${C.toFixed(1)}"/></g>
+      <line x1="70" y1="9" x2="70" y2="27" stroke="#fff" stroke-width="2" stroke-linecap="round" transform="rotate(${(D.limit * 3.6).toFixed(1)} 70 70)"/></svg>
+      <div class="ring-c"><b>${now}<i>%</i></b><span>${fill(L.r_cap, v)}</span></div></div></div>
+    <p class="foot">${fill(L.r_foot, v)}</p>`;
   renderStrip();
 }
 function renderStrip() {
   const box = $('#strip'); if (!box) return; const W = box.clientWidth; if (!W) return;
-  const L = S(), n = cur().n, H = 92, top = 6, bot = 66, padR = 36, step = (W - padR) / n, bw = Math.max(3, Math.min(12, step - 4));
-  const y = (r) => bot - (r / 80) * (bot - top);
+  const L = S(), v = vars(), n = day, H = 104, top = 18, bot = 78, padR = 4, step = (W - padR) / n, bw = Math.max(3, Math.min(12, step - 4));
+  const y = (r) => bot - (r / 80) * (bot - top), yl = y(D.limit);
   box.innerHTML = '';
-  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': L.r_aria + ': ' + D.rates.slice(0, n).map((r, i) => fill(L.day, { d: i + 1 }) + ' ' + r + '%').join(', ') }, box);
-  D.rates.slice(0, n).forEach((r, i) => {
-    svgEl('rect', { x: (i * step + (step - bw) / 2).toFixed(1), y: y(r).toFixed(1), width: bw.toFixed(1), height: (bot - y(r)).toFixed(1), rx: Math.min(3, bw / 2), fill: r >= D.resolveRate ? 'rgba(255,255,255,.5)' : '#ffcc00' }, svg);
+  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': fill(L.r_aria, v) + ': ' + D.rates.map((r, i) => fill(L.day, { d: i + 1 }) + ' ' + r + '%').join(', ') }, box);
+  D.rates.forEach((r, i) => {
+    const bx = (i * step + (step - bw) / 2).toFixed(1), rx = Math.min(3, bw / 2);
+    svgEl('rect', { x: bx, y: y(r).toFixed(1), width: bw.toFixed(1), height: (bot - y(r)).toFixed(1), rx, fill: 'rgba(255,255,255,.55)' }, svg);
+    if (r < D.limit) svgEl('rect', { class: 'sf', x: bx, y: (yl + 1.5).toFixed(1), width: bw.toFixed(1), height: (y(r) - yl - 3.5).toFixed(1), rx, fill: '#ff3b30' }, svg);   // short of the limit
   });
-  const yl = y(D.resolveRate);
-  svgEl('line', { x1: 0, x2: W - padR + 2, y1: yl, y2: yl, stroke: '#fff', 'stroke-opacity': .7, 'stroke-dasharray': '2 3' }, svg);
+  svgEl('line', { x1: 0, x2: W - padR, y1: yl, y2: yl, stroke: '#fff', 'stroke-opacity': .85, 'stroke-dasharray': '2 3' }, svg);
   const t = (s, a) => { const e = svgEl('text', Object.assign({ 'font-size': 11, fill: 'rgba(255,255,255,.6)', y: H - 8 }, a), svg); e.textContent = s; };
-  t(D.resolveRate + '%', { x: W - padR + 7, y: yl + 4, fill: '#fff' });
+  t(fill(L.r_line, v), { x: W - padR, y: yl - 7, 'text-anchor': 'end', fill: '#fff', 'font-size': 12 });
   t(fill(L.day, { d: 1 }), { x: 0 }); t(fill(L.day, { d: 9 }), { x: 8.5 * step, 'text-anchor': 'middle', fill: '#fff' }); t(fill(L.day, { d: n }), { x: W - padR, 'text-anchor': 'end' });
 }
 function renderCats() {
   const L = S(), cats = cur().cats.slice().sort((a, b) => a.gap - b.gap);
-  const all = [].concat(...DAYS.map((d) => D.states[d].cats.map((c) => c.gap)));   // one scale for both days, so bars can be compared
-  const lo = Math.min(0, ...all), hi = Math.max(0, ...all), span = hi - lo, z = -lo / span * 100;
-  $('#ev-cat').innerHTML = `<h3>${L.c_title}</h3><p class="sub">${L.c_sub}</p><div class="cats">` + cats.map((c) => {
+  const all = cats.map((c) => c.gap), lo = Math.min(0, ...all), hi = Math.max(0, ...all), span = hi - lo, z = -lo / span * 100;
+  $('#ev-cat').innerHTML = `<h3>${L.c_title}</h3><p class="sub">${L.c_sub}</p><div class="cats"><div class="cat ax" aria-hidden="true"><span></span><div class="trk"><em style="left:${z.toFixed(2)}%">${L.c_goal}</em></div><b></b></div>` + cats.map((c) => {
     const w = Math.abs(c.gap) / span * 100, neg = c.gap < 0;
     return `<div class="cat${neg ? ' neg' : ''}"><span>${L[c.id]}</span><div class="trk"><i class="${neg ? 'neg' : 'pos'}" style="left:${(neg ? z - w : z).toFixed(2)}%;width:${w.toFixed(2)}%"></i><u style="left:${z.toFixed(2)}%"></u></div><b>${money(c.gap, true).t}</b></div>`;
   }).join('') + '</div>';
@@ -664,26 +659,19 @@ function applyLang() {
   $$('.pg-lang a').forEach((a) => { const q = new URLSearchParams(location.search); q.set('lang', a.dataset.lang); a.href = '?' + q; if (a.dataset.lang === lang) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
 }
 function renderAll() { renderVerdict(); renderEst(); renderTodos(); renderRate(); renderCats(); renderCalm(); renderLand(); }
-function setDay(d) {
-  if (d === day || !DAYS.includes(d)) return;
-  day = d; st.open = null; renderAll();
-  if (!REDUCED) $$('#vblock, #est, #todos > *, #ev-rate, #ev-cat, #ev-calm').forEach((e) => { e.classList.remove('swap'); void e.offsetWidth; e.classList.add('swap'); });
-}
-$('#prev').addEventListener('click', () => { setDay(DAYS[DAYS.indexOf(day) - 1]); ($('#prev').disabled ? $('#next') : $('#prev')).focus(); });
-$('#next').addEventListener('click', () => { setDay(DAYS[DAYS.indexOf(day) + 1]); ($('#next').disabled ? $('#prev') : $('#next')).focus(); });
 $('#todos').addEventListener('click', onTodoClick);
 $('#todos').addEventListener('keydown', (e) => { if (e.key === 'Escape' && st.open) { const sel = `[data-item="${st.open}"] [data-act="${st.panel}"]`; st.open = null; renderTodos(); const f = $('#todos ' + sel); if (f) f.focus(); } });
 // a phrase of the verdict and a next step both point at the card that backs them
 const lit = (k, on) => { $$('.evc').forEach((c) => c.classList.toggle('on', !!on && c.dataset.evc === k)); };
 ['pointerover', 'focusin'].forEach((t) => $('#frame').addEventListener(t, (e) => { const el = e.target.closest('[data-ev]'); if (el) lit(el.dataset.ev, true); }));
 ['pointerout', 'focusout'].forEach((t) => $('#frame').addEventListener(t, (e) => { const el = e.target.closest('[data-ev]'); if (el && !el.contains(e.relatedTarget)) lit(null, false); }));
-$('#vbody').addEventListener('click', (e) => { const a = e.target.closest('a[data-ev]'); if (!a) return; e.preventDefault(); const c = $(`[data-evc="${a.dataset.ev}"]`); c.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' }); lit(a.dataset.ev, true); });
+$('#frame').addEventListener('click', (e) => { const a = e.target.closest('a[data-ev]'); if (!a) return; e.preventDefault(); const c = $(`[data-evc="${a.dataset.ev}"]`); c.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' }); lit(a.dataset.ev, true); });
 $$('.tr-c').forEach((c) => { const k = 'hl-' + c.dataset.hl, f = $('#frame'); ['pointerenter', 'focus'].forEach((t) => c.addEventListener(t, () => f.classList.add(k))); ['pointerleave', 'blur'].forEach((t) => c.addEventListener(t, () => f.classList.remove(k))); });
 $$('.pg-lang a').forEach((a) => a.addEventListener('click', (e) => {
   if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault();
   lang = a.dataset.lang; history.replaceState(null, '', a.getAttribute('href')); applyLang(); renderAll();
 }));
-new ResizeObserver(() => { const W = $('#land').clientWidth; if (landState !== W + ':' + day + ':' + lang) { renderLand(); renderStrip(); } }).observe($('#land'));
+new ResizeObserver(() => { const W = $('#land').clientWidth; if (landState !== W + ':' + lang) { renderLand(); renderStrip(); } }).observe($('#land'));
 
 // embed: tell the parent page how tall the content is (on the stage, once the web font is in)
 if (window.parent !== window) {
@@ -694,6 +682,11 @@ if (window.parent !== window) {
 }
 
 applyLang(); renderAll();
+// the warning blinks when its card comes into view: three times, then it stays
+if (!REDUCED && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); const c = $('#ev-rate'); c.classList.add('go'); setTimeout(() => c.classList.remove('go'), 2600); } }, { threshold: .5 });
+  io.observe($('#ev-rate'));
+}
 // the chart measures its labels, so it waits for the web font (or 0.9 s) and is then drawn once
 const go = () => { if (landReady) return; landReady = true; renderLand(); renderStrip(); };
 if (document.fonts) document.fonts.ready.then(go);
