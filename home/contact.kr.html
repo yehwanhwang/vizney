@@ -1,0 +1,121 @@
+<style>
+/* About and Contact pages. Loaded by page.js into the Ghost pages; home.css gives the base (type,
+   buttons, the contact band). These rules travel with the page, because home.css and page.js stay
+   in a browser's cache for hours while this file is always read fresh.
+   about.html, about.kr.html, contact.html and contact.kr.html carry the same block. */
+#vizney-home .pg-head { padding: 48px 0 56px; background: #1b1b1b; color: #ffffff; }
+#vizney-home .pg-head h1 { font-size: 48px; line-height: 1.22; font-weight: 700; letter-spacing: -0.02em; color: #ffffff; }
+#vizney-home .pg-head p { margin-top: 12px; max-width: 36em; font-size: 20px; line-height: 1.6; color: #d4d4d4; }
+#vizney-home .pg-sec { padding: 72px 0 0; }
+#vizney-home .pg-last { padding-bottom: 96px; }
+#vizney-home .pg-sec h2 { font-size: 30px; line-height: 1.3; }
+#vizney-home .pg-sec ul, #vizney-home .pg-sec ol { margin: 0; padding: 0; list-style: none; }
+#vizney-home .pg-sec li { margin: 0; padding: 0; }
+#vizney-home .pg-text { max-width: 36em; font-size: 20px; line-height: 1.75; }
+#vizney-home .pg-text + .vz-more { display: inline-block; margin-top: 20px; }
+#vizney-home .pg-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); column-gap: 72px; align-items: start; }
+#vizney-home .pg-box { padding: 28px; border-radius: 12px; background: #f5f5f5; }
+#vizney-home .pg-box-title { font-size: 20px; line-height: 1.45; font-weight: 700; }
+#vizney-home .pg-box-note { margin-top: 4px; font-size: 16px; line-height: 1.7; color: #4a4a4a; }
+#vizney-home .pg-box > .vz-btn { margin-top: 20px; width: 100%; }
+#vizney-home .pg-cols { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 28px; }
+#vizney-home .pg-cols > div { padding-top: 18px; border-top: 3px solid #ffcc00; }
+#vizney-home .pg-cols h3, #vizney-home .pg-rules h3 { margin: 0; font-size: 20px; line-height: 1.45; }
+#vizney-home .pg-cols p { margin-top: 8px; font-size: 16px; line-height: 1.7; color: #4a4a4a; }
+#vizney-home ul.pg-rules { margin-top: 28px; border-top: 2px solid #1b1b1b; }
+#vizney-home .pg-rules li { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); column-gap: 40px; padding: 22px 4px; border-bottom: 1px solid #e0e0e0; }
+#vizney-home .pg-rules p { font-size: 16px; line-height: 1.7; color: #4a4a4a; }
+#vizney-home ul.pg-open { margin-top: 24px; display: grid; row-gap: 20px; }
+#vizney-home .pg-open a { display: block; }
+#vizney-home .pg-open b { font-size: 20px; line-height: 1.45; font-weight: 700; }
+#vizney-home .pg-open a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+#vizney-home .pg-open span { display: block; margin-top: 2px; font-size: 16px; line-height: 1.7; color: #4a4a4a; }
+#vizney-home .pg-person { display: flex; gap: 20px; align-items: flex-start; }
+#vizney-home .pg-person img { flex: none; width: 72px; height: 72px; border-radius: 50%; }
+#vizney-home .pg-person-bio { margin-top: 6px; font-size: 16px; line-height: 1.7; color: #4a4a4a; }
+#vizney-home .pg-ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); column-gap: 72px; align-items: start; }
+#vizney-home .pg-ask > .pg-box { grid-column: 2; grid-row: 1 / span 2; }
+#vizney-home .pg-ask-info h2 { margin-top: 56px; }
+#vizney-home ul.pg-list { margin-top: 20px; border-top: 2px solid #1b1b1b; }
+#vizney-home .pg-list li { padding: 16px 4px; border-bottom: 1px solid #e0e0e0; font-size: 20px; line-height: 1.45; font-weight: 500; }
+#vizney-home ol.pg-steps { margin-top: 24px; display: grid; row-gap: 16px; }
+#vizney-home .pg-steps li { display: flex; align-items: flex-start; gap: 16px; }
+#vizney-home .pg-step-no { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #ffcc00; color: #1b1b1b; font-size: 14px; font-weight: 700; line-height: 1; }
+#vizney-home .pg-steps p { padding-top: 2px; font-size: 16px; line-height: 1.7; }
+#vizney-home .pg-form { margin-top: 20px; }
+#vizney-home .pg-field { display: block; margin: 0 0 20px; }
+#vizney-home .pg-field-label { display: block; margin-bottom: 8px; font-size: 14px; line-height: 1.5; font-weight: 700; }
+#vizney-home .pg-input { display: block; width: 100%; height: 48px; margin: 0; padding: 0 16px; border: 1px solid #d0d0d0; border-radius: 8px; background: #ffffff; color: #1b1b1b; font: inherit; font-size: 16px; -webkit-appearance: none; appearance: none; }
+#vizney-home textarea.pg-input { height: auto; min-height: 160px; padding: 12px 16px; line-height: 1.7; resize: vertical; }
+#vizney-home .pg-input::placeholder { color: #8c8c8c; }
+#vizney-home .pg-input:focus { outline: 2px solid #1b1b1b; outline-offset: 0; border-color: #1b1b1b; box-shadow: 0 0 0 5px #ffcc00; }
+#vizney-home .pg-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+#vizney-home .pg-form .vz-btn { width: 100%; margin-top: 4px; border: 0; font-family: inherit; cursor: pointer; }
+#vizney-home .pg-form .vz-btn:hover { background: #3a3a3a; }
+#vizney-home .vz-btn:focus-visible, #vizney-home .vz-more:focus-visible, #vizney-home .pg-open a:focus-visible { outline: 2px solid #1b1b1b; outline-offset: 2px; box-shadow: 0 0 0 5px #ffcc00; }
+@media (max-width: 959px) {
+  #vizney-home .pg-split, #vizney-home .pg-ask { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
+  #vizney-home .pg-split .pg-box { max-width: 520px; }
+  #vizney-home .pg-ask > .pg-box { grid-column: auto; grid-row: auto; }
+  #vizney-home .pg-ask-info h2:first-child { margin-top: 16px; }
+}
+@media (max-width: 767px) {
+  #vizney-home .pg-head { padding: 28px 0 36px; }
+  #vizney-home .pg-head h1 { font-size: 34px; }
+  #vizney-home .pg-head p { margin-top: 8px; font-size: 18px; }
+  #vizney-home .pg-sec { padding: 48px 0 0; }
+  #vizney-home .pg-last { padding-bottom: 64px; }
+  #vizney-home .pg-sec h2 { font-size: 24px; }
+  #vizney-home .pg-text, #vizney-home .pg-list li, #vizney-home .pg-open b { font-size: 18px; }
+  #vizney-home .pg-cols h3, #vizney-home .pg-rules h3, #vizney-home .pg-box-title { font-size: 18px; }
+  #vizney-home .pg-split, #vizney-home .pg-ask { row-gap: 32px; }
+  #vizney-home .pg-split .pg-box { max-width: none; }
+  #vizney-home .pg-box { padding: 24px 20px; }
+  #vizney-home .pg-cols { grid-template-columns: minmax(0, 1fr); margin-top: 20px; gap: 24px; }
+  #vizney-home ul.pg-rules { margin-top: 20px; }
+  #vizney-home .pg-rules li { grid-template-columns: minmax(0, 1fr); row-gap: 6px; padding: 18px 2px; }
+  #vizney-home .pg-person { flex-direction: column; gap: 14px; }
+  #vizney-home .pg-ask-info h2 { margin-top: 40px; }
+}
+</style>
+
+<header class="pg-head">
+<div class="vz-in">
+<h1>작업 문의</h1>
+<p>대시보드 기획·제작, 회사 대시보드 스타일, AI 대시보드 도입에 관한 문의를 받습니다.</p>
+</div>
+</header>
+
+<section class="pg-sec pg-last">
+<div class="vz-in pg-ask">
+<p class="pg-text">작은 작업도 괜찮습니다. 지금 쓰는 도구와 필요한 화면을 간단히 적어 주세요.</p>
+<div class="pg-box" id="ask">
+<p class="pg-box-title">문의 남기기</p>
+<p class="pg-box-note">확인 후 메일로 답변드립니다.</p>
+<form class="pg-form" action="https://formspree.io/f/xqajpzbk" method="POST" accept-charset="UTF-8">
+<input type="hidden" name="_subject" value="Vizney 문의 (kr.vizney.com)">
+<label class="pg-field"><span class="pg-field-label">이름</span><input class="pg-input" type="text" name="name" autocomplete="name" required></label>
+<label class="pg-field"><span class="pg-field-label">이메일</span><input class="pg-input" type="email" name="email" placeholder="name@company.com" autocomplete="email" required></label>
+<label class="pg-field"><span class="pg-field-label">내용</span><textarea class="pg-input" name="message" placeholder="간단히 적어 주셔도 괜찮습니다." required></textarea></label>
+<div class="pg-hp" aria-hidden="true"><label>비워 두세요 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+<button class="vz-btn vz-btn-dark" type="submit">문의하기</button>
+</form>
+</div>
+<div class="pg-ask-info">
+<h2>이런 일을 문의할 수 있습니다</h2>
+<ul class="pg-list">
+<li>새 대시보드를 기획하고 만드는 일</li>
+<li>쓰고 있는 대시보드를 고치는 일</li>
+<li>회사 대시보드 스타일을 정리하는 일</li>
+<li>직원들이 AI로 대시보드를 만들 환경을 갖추는 일</li>
+</ul>
+<h2>이렇게 진행합니다</h2>
+<ol class="pg-steps">
+<li><span class="pg-step-no">1</span><p>문의를 받으면 범위와 일정을 메일로 안내합니다.</p></li>
+<li><span class="pg-step-no">2</span><p>어떤 화면이 필요한지 함께 정합니다.</p></li>
+<li><span class="pg-step-no">3</span><p>시안을 만들어 보여 드리고, 의견을 받아 고칩니다.</p></li>
+<li><span class="pg-step-no">4</span><p>원본 숫자와 대조해 확인한 뒤 전달합니다.</p></li>
+</ol>
+</div>
+</div>
+</section>
