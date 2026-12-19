@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same data, two screens · Vizney</title>
+<meta name="description" content="A Vizney example screen: the same mid-month sales numbers in a familiar dashboard layout and in a layout that starts from the viewer's decision.">
+<meta name="robots" content="noindex">
+<style>
+@font-face { font-family: 'VZ Page Sans'; font-weight: 400; src: local('Spoqa Han Sans Neo Regular'), url(https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Regular.woff2) format('woff2'); }
+@font-face { font-family: 'VZ Page Sans'; font-weight: 500; src: local('Spoqa Han Sans Neo Medium'), url(https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Medium.woff2) format('woff2'); }
+@font-face { font-family: 'VZ Page Sans'; font-weight: 700; src: local('Spoqa Han Sans Neo Bold'), url(https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Bold.woff2) format('woff2'); }
+:root {
+  --vzb-radius: 16px; --vzb-shadow: none;
+  --ink: #1b1b1b; --ink-2: #4a4a4a; --muted: #737373; --line: #e6e6e6; --grid: #ebebeb;
+  --panel: #f4f5f7; --card: #ffffff; --blue: #007aff; --blue-ink: #0062cc; --base: #c4c4c4;
+  --good: #34c759; --good-ink: #1f7a37; --good-tint: #ebf9ee; --bad: #ff3b30; --bad-ink: #c4291f; --bad-tint: #ffebea;
+  --yellow: #ffcc00;
+  --font: 'VZ Page Sans', 'Vizney Blocks Sans', 'Spoqa Han Sans Neo', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html[lang=ko] body { word-break: keep-all; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 16px/1.6 var(--font); letter-spacing: -0.005em; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 5px var(--yellow); border-radius: 4px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 max(4vmin, 20px); }
+
+/* page head */
+.pg-head { padding-top: 40px; padding-bottom: 28px; }
+.pg-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.pg-eyebrow { font-size: 14px; font-weight: 500; color: var(--muted); }
+.pg-eyebrow a { text-decoration: none; font-weight: 700; color: var(--ink); }
+.pg-eyebrow a:hover { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 3px; }
+.pg-lang { display: inline-flex; gap: 2px; font-size: 13px; font-weight: 500; }
+.pg-lang a { padding: 4px 8px; border-radius: 6px; text-decoration: none; color: var(--muted); }
+.pg-lang a[aria-current] { color: var(--ink); background: var(--panel); font-weight: 700; }
+.pg-head h1 { margin: 0; font-size: clamp(30px, 1.4vw + 24px, 40px); line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
+.pg-sub { margin: 10px 0 0; max-width: 760px; color: var(--ink); }
+
+/* the screen */
+.screen { background: var(--panel); border-radius: 20px; padding: 20px; }
+.scr-bar { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; padding: 2px 4px 16px; }
+.scr-name { font-size: 15px; font-weight: 700; }
+.scr-name span { font-weight: 400; color: var(--ink-2); }
+.scr-period { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.view[hidden] { display: none !important; }
+.box { background: var(--card); border-radius: 16px; border: 1px solid rgba(17,24,39,.05); padding: 16px 18px; min-width: 0; }
+.box h3 { margin: 0; font-size: 15px; line-height: 1.4; font-weight: 700; }
+.box .bx-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+
+/* familiar */
+.fm { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 14px; align-items: start; }
+.fm-filters { display: flex; flex-direction: column; gap: 12px; }
+.fm-filters h3 { margin-bottom: 2px; }
+.ff label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.ff .sel { display: flex; align-items: center; justify-content: space-between; height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; background: #fff; }
+.ff .sel::after { content: ''; width: 7px; height: 7px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg) translateY(-3px); }
+.fm-apply { height: 36px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+.fm-main { display: grid; gap: 14px; min-width: 0; }
+.kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.kpi { display: grid; grid-template-rows: auto auto auto 1fr; gap: 2px; padding: 14px 16px 12px; }
+.kpi .k-name { font-size: 13px; color: var(--ink-2); font-weight: 500; }
+.kpi .k-val { font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kpi .k-val small { font-size: 14px; font-weight: 500; margin-left: 2px; letter-spacing: 0; }
+.badge { display: inline-flex; align-items: center; gap: 4px; justify-self: start; padding: 1px 7px; border-radius: 999px; font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.badge.up { background: var(--good-tint); color: var(--good-ink); }
+.badge.down { background: var(--bad-tint); color: var(--bad-ink); }
+.badge.plain { background: var(--panel); color: var(--ink-2); }
+.k-chart { margin-top: 8px; height: 34px; }
+.k-chart svg { display: block; width: 100%; height: 100%; }
+.k-prog { align-self: end; margin-top: 10px; }
+.k-prog .bar { height: 8px; border-radius: 4px; background: var(--grid); overflow: hidden; }
+.k-prog .bar i { display: block; height: 100%; background: var(--blue); border-radius: 4px; }
+.k-prog .cap { margin-top: 6px; font-size: 12px; color: var(--muted); }
+.fm-row { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 14px; }
+.chart { position: relative; margin-top: 10px; }
+.chart svg { display: block; width: 100%; overflow: visible; }
+.chart text { font: 400 12px var(--font); fill: var(--muted); }
+.chart text.val { fill: var(--ink-2); font-weight: 500; }
+.chart text.nm { fill: var(--ink-2); font-size: 13px; }
+.legend { display: flex; gap: 14px; margin-top: 8px; font-size: 12px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 14px; height: 3px; border-radius: 2px; background: var(--blue); }
+.legend i.ly { background: none; border-top: 2px dashed var(--base); height: 0; }
+.chan { margin-top: 10px; }
+.box .h3-2 { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--grid); }
+.chan .stack { display: flex; height: 28px; border-radius: 6px; overflow: hidden; gap: 2px; }
+.chan .stack div { display: flex; align-items: center; padding: 0 10px; font-size: 13px; font-weight: 500; white-space: nowrap; }
+.chan .s-app { background: var(--blue); color: #fff; }
+.chan .s-web { background: #cfe4ff; color: #003a7a; }
+.chan .names { display: flex; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.tbl { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.tbl th { text-align: right; font-weight: 500; color: var(--muted); font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.tbl td { text-align: right; padding: 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+.tbl th:first-child, .tbl td:first-child { text-align: left; padding-left: 0; }
+.tbl th:nth-child(2), .tbl td:nth-child(2) { text-align: left; color: var(--ink-2); }
+.tbl td { padding-top: 6px; padding-bottom: 6px; }
+.tbl tbody tr:not(.grp):not(.sum):not(:first-child) td { border-top: 1px solid var(--line); }
+.tbl tbody tr:not(.grp):not(.sum) td { border-bottom-color: transparent; }
+.tbl td:first-child { font-weight: 500; }
+.tbl tr.sum td { font-weight: 700; border-bottom: 0; }
+.tbl .neg { color: var(--bad-ink); }
+.tbl .pos { color: var(--good-ink); }
+
+/* what the screen is showing now: changes by itself, nobody has to press anything */
+.pg-state { display: flex; align-items: center; gap: 12px; margin-top: 24px; min-height: 36px; }
+.st { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px 0 14px; border-radius: 999px; background: var(--panel); font-size: 14px; font-weight: 700; overflow: hidden; }
+.st::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--base); transition: background .3s; }
+.st[data-v=decision]::before { background: var(--bad); }
+.st-lbl { position: relative; display: grid; }
+.st-lbl span { grid-area: 1 / 1; transition: transform .45s cubic-bezier(.3, 1.4, .5, 1), opacity .25s; white-space: nowrap; }
+.st-lbl span:last-child { transform: translateY(110%); opacity: 0; }
+.st[data-v=decision] .st-lbl span:first-child { transform: translateY(-110%); opacity: 0; }
+.st[data-v=decision] .st-lbl span:last-child { transform: none; opacity: 1; }
+.st-prog { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--ink); transform-origin: left; transform: scaleX(0); }
+.st-prog.run { transition: transform var(--dwell, 2.6s) linear; transform: scaleX(1); }
+.replay { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: 500 14px var(--font); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.replay svg { width: 16px; height: 16px; }
+.replay.on { opacity: 1; pointer-events: auto; }
+.replay:hover { border-color: var(--ink); }
+
+/* familiar, just before it changes: everything steps back, the goal tile steps forward */
+.fm .box { transition: opacity .45s ease, filter .45s ease, transform .5s cubic-bezier(.3, 1.4, .5, 1), box-shadow .45s ease; }
+.fm.reading .box:not(.kpi-goal) { opacity: .3; filter: grayscale(1); }
+.fm.reading .kpi-goal { transform: translateY(-4px) scale(1.06); box-shadow: 0 0 0 3px var(--yellow), 0 14px 34px rgba(17, 24, 39, .16); position: relative; z-index: 2; }
+.fm.reading .kpi-goal .bar i { background: var(--ink); }
+
+/* decision first */
+.dc { display: grid; gap: 14px; grid-template-rows: auto 1fr auto auto; }
+.hero { position: relative; background: #1b1b1b; color: #fff; border-radius: 20px; padding: 32px 36px 30px; overflow: hidden; }
+.v-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #ff8a82; }
+.v-eyebrow::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #ff5a4f; }
+.hero h2 { margin: 10px 0 0; font-size: 44px; line-height: 1.22; font-weight: 700; letter-spacing: -0.03em; }
+.hero h2 em { font-style: normal; color: #ff5a4f; font-variant-numeric: tabular-nums; }
+.hero .v-body { margin: 12px 0 0; font-size: 17px; line-height: 1.55; color: #bdbdbd; }
+
+/* the landing bar: where the month ends at this pace, against the goal */
+.land { position: relative; margin-top: 34px; padding-right: 108px; }
+.ld-labels { position: relative; height: 54px; }
+.ld-lbl { position: absolute; bottom: 10px; transform: translateX(-100%); text-align: right; white-space: nowrap; padding-right: 8px; border-right: 1px solid #5a5a5a; }
+.ld-lbl span { display: block; font-size: 13px; color: #a3a3a3; line-height: 1.3; }
+.ld-lbl b { display: block; font-size: 24px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.ld-lbl b small { font-size: 14px; font-weight: 500; margin-left: 1px; letter-spacing: 0; }
+.ld-lbl.pace b { color: #d9d9d9; }
+.ld-lbl i { font-style: normal; }
+.ld-lbl .ln { display: none; }
+.ld-bar { position: relative; height: 30px; border-radius: 6px; background: #2f2f2f; }
+.ld-bar i { position: absolute; top: 0; bottom: 0; display: block; transform-origin: left; }
+.ld-now { left: 0; background: #fff; border-radius: 6px 0 0 6px; }
+.ld-pace { background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, .55) 0 3px, rgba(255, 255, 255, .18) 3px 8px); }
+.ld-gap { background: #ff5a4f; border-radius: 0 6px 6px 0; }
+.ld-fix { background: var(--yellow); }
+.ld-goal { position: absolute; top: 46px; height: 46px; right: 108px; width: 2px; background: #fff; }
+.ld-goal-lbl { position: absolute; right: 0; top: 48px; width: 96px; }
+.ld-goal-lbl span { display: block; font-size: 13px; color: #a3a3a3; line-height: 1.3; }
+.ld-goal-lbl b { display: block; font-size: 24px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+.ld-goal-lbl b small { font-size: 14px; font-weight: 500; margin-left: 1px; }
+.ld-below { position: relative; height: 54px; margin-top: 10px; }
+.ld-gaplbl { position: absolute; right: 0; top: 0; text-align: right; white-space: nowrap; padding-right: 8px; border-right: 1px solid #ff5a4f; }
+.ld-gaplbl b { display: block; font-size: 24px; line-height: 1.15; font-weight: 700; color: #ff5a4f; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.ld-gaplbl span { display: block; font-size: 13px; line-height: 1.4; color: #a3a3a3; }
+.ld-gaplbl span em { font-style: normal; font-weight: 700; color: var(--yellow); }
+
+/* the evidence */
+.dc-row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; min-height: 0; }
+.fig { padding: 24px 26px 22px; display: flex; flex-direction: column; min-height: 300px; }
+.fig-hd { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.fig h3 { font-size: 18px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; }
+.fig .bx-sub { font-size: 14px; line-height: 20px; margin-top: 2px; color: var(--muted); }
+.fig .chart { flex: 1; min-height: 170px; margin-top: 12px; }
+.fig .chart svg { height: 100%; }
+.big2 { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.big2 span { font-size: 32px; line-height: 1; font-weight: 700; letter-spacing: -0.03em; }
+.big2 .was { color: var(--base); }
+.big2 .to { font-size: 20px; color: var(--muted); font-weight: 400; }
+.big2 .now { color: var(--bad-ink); }
+.fig-foot { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--grid); font-size: 14px; color: var(--ink-2); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; font-variant-numeric: tabular-nums; }
+.fig-foot b { color: var(--bad-ink); font-weight: 700; white-space: nowrap; }
+
+/* what to do */
+.acts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 0; }
+.act { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 22px 26px; }
+.act + .act { border-left: 1px solid var(--grid); }
+.act .n { width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; }
+.act .a-do { font-size: 17px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; }
+.act .a-why { margin-top: 3px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.act .a-imp { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.act .a-imp b { display: inline-block; font-size: 28px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
+.act .a-imp span { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
+.act:first-child .a-imp b { background: linear-gradient(transparent 58%, var(--yellow) 58%); padding: 0 2px; }
+.act:last-child .a-imp b { color: var(--bad-ink); }
+.calm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 2px 4px 0; font-size: 13px; color: var(--muted); }
+.calm b { font-weight: 500; color: var(--ink-2); }
+.calm span { display: inline-flex; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #fff; border: 1px solid rgba(17,24,39,.06); color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.calm span i { font-style: normal; color: var(--good-ink); font-weight: 500; }
+
+.chart .ax { font-size: 12px; fill: var(--muted); }
+.chart .lb { font-size: 13px; font-weight: 700; fill: var(--ink); }
+.chart .lb.bad { fill: var(--bad-ink); }
+.chart .lb2 { font-size: 12px; fill: var(--ink-2); font-weight: 400; }
+.chart .nm { font-size: 14px; fill: var(--ink); font-weight: 500; }
+.chart .hit { fill: transparent; }
+.tip { position: fixed; z-index: 20; pointer-events: none; background: #1b1b1b; color: #fff; border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.5; font-variant-numeric: tabular-nums; white-space: nowrap; opacity: 0; transition: opacity .12s; }
+.tip.on { opacity: 1; }
+.tip b { font-weight: 700; }
+.tip span { color: #cfcfcf; }
+
+/* arriving: the verdict lands first, then the bar tells the month, then the evidence and the steps */
+@keyframes vzDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes vzFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes vzUp { from { opacity: 0; transform: translateY(18px); } }
+@keyframes vzPop { 0% { opacity: 0; transform: translateY(22px) scale(.94); } 60% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes vzGrow { from { transform: scaleX(0); } }
+@keyframes vzGrowY { from { transform: scaleY(0); } }
+@keyframes vzFlash { 0%, 100% { filter: none; } 30% { filter: brightness(1.45) drop-shadow(0 0 10px rgba(255, 90, 79, .8)); } }
+.an-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: vzDraw .9s cubic-bezier(.3,.7,.2,1) forwards; }
+.an-fade { opacity: 0; animation: vzFade .35s ease-out forwards; }
+.an-grow { animation: vzGrow .6s cubic-bezier(.2, .8, .2, 1) both; }
+.arrive .v-eyebrow { animation: vzUp .45s cubic-bezier(.2, .8, .2, 1) .15s both; }
+.arrive .hero h2 { animation: vzPop .7s cubic-bezier(.2, 1.1, .3, 1) .25s both; }
+.arrive .hero .v-body { animation: vzUp .5s cubic-bezier(.2, .8, .2, 1) .55s both; }
+.arrive .ld-now { animation: vzGrow .7s cubic-bezier(.3, .7, .2, 1) .7s both; }
+.arrive .ld-lbl.now { animation: vzUp .4s ease-out 1.15s both; }
+.arrive .ld-pace { animation: vzGrow .6s cubic-bezier(.3, .7, .2, 1) 1.35s both; }
+.arrive .ld-lbl.pace { animation: vzUp .4s ease-out 1.75s both; }
+.arrive .ld-gap { animation: vzGrow .3s ease-out 1.95s both, vzFlash .7s ease-out 2.25s; }
+.arrive .ld-gaplbl { animation: vzUp .45s cubic-bezier(.2, 1.2, .3, 1) 2.1s both; }
+.arrive .ld-fix { animation: vzGrow .45s cubic-bezier(.3, .7, .2, 1) 2.9s both; }
+.arrive .ld-gaplbl span { animation: vzFade .4s ease-out 3.05s both; }
+.arrive .ld-goal-lbl { animation: vzFade .4s ease-out .9s both; }
+.arrive .dc-row > .box { animation: vzUp .55s cubic-bezier(.2, .8, .2, 1) both; }
+.arrive .dc-row > .box:nth-child(1) { animation-delay: .55s; }
+.arrive .dc-row > .box:nth-child(2) { animation-delay: .65s; }
+.arrive .acts { animation: vzUp .5s cubic-bezier(.2, .8, .2, 1) 3.05s both; }
+.arrive .acts .act:nth-child(2) { animation: vzFade .4s ease-out 3.3s both; }
+.arrive .calm { animation: vzFade .5s ease-out 3.5s both; }
+/* inside a change the boxes travel there themselves, so they do not also rise */
+.vt-on .arrive .dc-row > .box { animation: none; }
+
+/* ---------- one screen turns into the other ----------
+   The goal tile opens into the verdict; the charts and the table travel to their new place;
+   the filters and the other tiles leave. Names are set only while a change runs (.vt-on). */
+.vt-on .fm .kpi-goal, .vt-on .dc .hero { view-transition-name: vt-goal; }
+.vt-on .fm-filters { view-transition-name: vt-filters; }
+.vt-on .fm .kpi:nth-child(1) { view-transition-name: vt-k1; }
+.vt-on .fm .kpi:nth-child(2) { view-transition-name: vt-k2; }
+.vt-on .fm .kpi:nth-child(3) { view-transition-name: vt-k3; }
+.vt-on .fm .kpi:nth-child(4) { view-transition-name: vt-k4; }
+.vt-on .fm-row > .box:first-child, .vt-on .dc-row > .box:first-child { view-transition-name: vt-main; }
+.vt-on .fm-row > .box:last-child, .vt-on .dc-row > .box:last-child { view-transition-name: vt-cat; }
+.vt-on .dc .calm { view-transition-name: vt-calm; }
+
+::view-transition-group(*) { animation-duration: .8s; animation-timing-function: cubic-bezier(.6, 0, .15, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }
+/* the goal tile opens into the dark verdict with a small overshoot */
+::view-transition-group(vt-goal) { animation-duration: .95s; animation-timing-function: cubic-bezier(.3, 1.22, .42, 1); background: #1b1b1b; border-radius: 18px; overflow: clip; z-index: 3; }
+::view-transition-old(vt-goal) { animation: vtOut .2s ease-out both; }
+::view-transition-new(vt-goal) { animation: vzFade .25s ease-out .1s both; }
+::view-transition-old(vt-goal), ::view-transition-new(vt-goal) { width: 100%; height: 100%; object-fit: none; object-position: left top; }
+::view-transition-group(vt-main), ::view-transition-group(vt-cat) { background: #fff; border-radius: 16px; overflow: clip; }
+::view-transition-old(vt-main), ::view-transition-new(vt-main), ::view-transition-old(vt-cat), ::view-transition-new(vt-cat) { width: 100%; height: 100%; object-fit: none; object-position: left top; }
+::view-transition-old(vt-main), ::view-transition-old(vt-cat) { animation: vtOut .25s ease-out both; }
+::view-transition-new(vt-main), ::view-transition-new(vt-cat) { animation: vzFade .35s ease-out .45s both; }
+::view-transition-group(vt-main) { animation-delay: .08s; }
+::view-transition-group(vt-cat) { animation-delay: .13s; }
+@keyframes vtOut { to { opacity: 0; } }
+@keyframes vtOutLeft { to { opacity: 0; transform: translateX(-40px); } }
+@keyframes vtSink { to { opacity: 0; transform: translateY(14px) scale(.96); } }
+@keyframes vtRise { from { opacity: 0; transform: translateY(14px); } }
+::view-transition-old(vt-filters):only-child { animation: vtOutLeft .35s cubic-bezier(.5, 0, .8, .4) both; }
+::view-transition-old(vt-k1):only-child { animation: vtSink .3s ease-in both; }
+::view-transition-old(vt-k2):only-child { animation: vtSink .3s ease-in .04s both; }
+::view-transition-old(vt-k3):only-child { animation: vtSink .3s ease-in .08s both; }
+::view-transition-old(vt-k4):only-child { animation: vtSink .3s ease-in .12s both; }
+::view-transition-new(vt-calm):only-child { animation: vtRise .5s ease-out .8s both; }
+/* browsers without view transitions: the new screen fades in */
+.view.vt-plain { animation: vzFade .4s ease-out; }
+
+/* stage: the state and the screen only, at one height for both layouts (the blog home embeds this) */
+.vz-stage, .vz-stage body { background: transparent; overflow: hidden; }
+.vz-stage .wrap { max-width: none; padding: 0; }
+.vz-stage .pg-top, .vz-stage .pg-head h1, .vz-stage .pg-sub, .vz-stage .pg-foot { display: none; }
+.vz-stage .pg-head { padding: 0 0 14px; }
+.vz-stage .pg-state { margin-top: 0; }
+.vz-stage .screen { display: flex; flex-direction: column; }
+.vz-stage .view { flex: 1; }
+.vz-stage .fm { align-items: stretch; }
+.vz-stage .fm-main { grid-template-rows: auto 1fr auto; }
+.vz-stage .fm-row > .box { display: flex; flex-direction: column; }
+.vz-stage #chDaily { flex: 1 1 0; min-height: 262px; }
+.vz-stage .fm-row > .box:last-child .h3-2 { margin-top: auto; }
+
+
+/* footer */
+.pg-foot { padding-top: 22px; padding-bottom: 48px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
+.pg-foot a { color: var(--ink-2); text-underline-offset: 3px; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; }
+
+/* embed: no page chrome around the screen */
+.vz-embed .pg-head { padding-top: 8px; }
+.vz-embed .pg-foot .back { display: none; }
+
+
+@media (max-width: 1100px) {
+  .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero h2 { font-size: 38px; }
+}
+@media (max-width: 900px) {
+  .dc-row, .acts { grid-template-columns: 1fr; }
+  .act + .act { border-left: 0; border-top: 1px solid var(--grid); }
+}
+@media (max-width: 860px) {
+  .fm { grid-template-columns: 1fr; }
+  .fm-filters { flex-direction: row; flex-wrap: wrap; align-items: flex-end; }
+  .fm-filters h3 { width: 100%; }
+  .ff { flex: 1 1 140px; }
+  .fm-apply { flex: 1 1 100%; }
+  .fm-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .pg-head { padding-top: 24px; padding-bottom: 20px; }
+  .screen { padding: 12px; border-radius: 16px; margin: 0 -8px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kpi .k-val { font-size: 22px; }
+  .kpi:last-child { grid-column: 1 / -1; }
+  .tbl .hide-s { display: none; }
+  .hero { padding: 22px 20px 20px; border-radius: 16px; }
+  .hero h2 { font-size: 28px; }
+  .hero .v-body { font-size: 15px; }
+  .br-w { display: none; }
+  .land { padding-right: 0; margin-top: 26px; }
+  .ld-goal { right: 0; }
+  .ld-lbl b, .ld-goal-lbl b, .ld-gaplbl b { font-size: 19px; }
+  .ld-goal-lbl { left: 0; right: auto; top: 94px; width: auto; }
+  .ld-lbl .lw { display: none; }
+  .ld-lbl .ln { display: inline; }
+  .ld-lbl span { font-size: 12px; }
+  .ld-below { height: 50px; }
+  .fig { padding: 20px 18px 18px; }
+  .fig-hd { flex-direction: column; gap: 8px; }
+  .big2 span { font-size: 26px; }
+  .act { grid-template-columns: 32px minmax(0, 1fr); padding: 18px; }
+  .act .a-imp { grid-column: 2; text-align: left; }
+}
+</style>
+</head>
+<body>
+<header class="pg-head wrap">
+  <div class="pg-top">
+    <div class="pg-eyebrow"><a data-href="home" href="https://www.vizney.com/">Vizney</a> · <span data-t="eyebrow">Example screen</span></div>
+    <nav class="pg-lang" aria-label="Language"><a href="?lang=en" data-lang="en">EN</a><a href="?lang=ko" data-lang="ko">KO</a></nav>
+  </div>
+  <h1 data-t="title">Same data, two screens</h1>
+  <p class="pg-sub" data-t="sub"></p>
+  <div class="pg-state">
+    <div class="st" id="state" data-v="familiar" role="status" aria-live="polite"><span class="st-lbl"><span data-t="st_fam"></span><span data-t="st_dec"></span></span><i class="st-prog" id="stProg"></i></div>
+    <button class="replay" id="replay" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-t="replay"></span></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="screen">
+    <div class="scr-bar">
+      <div class="scr-name">Vizney Store <span data-t="report"></span></div>
+      <div class="scr-period" data-t="period"></div>
+    </div>
+
+    <section class="view fm" id="familiar" hidden>
+      <aside class="box fm-filters" aria-label="Filters">
+        <h3 data-t="filters"></h3>
+        <div class="ff"><label data-t="f_period"></label><div class="sel" data-t="v_period"></div></div>
+        <div class="ff"><label data-t="f_channel"></label><div class="sel" data-t="v_all"></div></div>
+        <div class="ff"><label data-t="f_category"></label><div class="sel" data-t="v_all"></div></div>
+        <div class="ff"><label data-t="f_region"></label><div class="sel" data-t="v_all"></div></div>
+        <div class="ff"><label data-t="f_compare"></label><div class="sel" data-t="v_compare"></div></div>
+        <div class="fm-apply" data-t="apply"></div>
+      </aside>
+      <div class="fm-main">
+        <div class="kpis" id="kpis"></div>
+        <div class="fm-row">
+          <div class="box"><h3 data-t="c_daily"></h3><p class="bx-sub" data-t="c_daily_sub"></p><div class="chart" id="chDaily"></div>
+            <div class="legend"><span><i></i><b data-t="lg_now" style="font-weight:400"></b></span><span><i class="ly"></i><b data-t="lg_ly" style="font-weight:400"></b></span></div></div>
+          <div class="box"><h3 data-t="c_cat"></h3><p class="bx-sub" data-t="c_cat_sub"></p><div class="chart" id="chCat"></div>
+            <h3 class="h3-2" data-t="c_chan"></h3><div class="chan" id="chan"></div></div>
+        </div>
+        <div class="box"><h3 data-t="c_table"></h3><div id="tbl"></div></div>
+      </div>
+    </section>
+
+    <section class="view dc" id="decision">
+      <div class="hero">
+        <div class="v-eyebrow" data-t="v_eyebrow"></div>
+        <h2 id="vHead"></h2>
+        <p class="v-body" data-t="v_body"></p>
+        <div class="land" id="land"></div>
+      </div>
+      <div class="dc-row">
+        <div class="box fig">
+          <div class="fig-hd"><div><h3 data-t="c_title"></h3><p class="bx-sub" data-t="c_sub"></p></div><div class="big2" id="big2"></div></div>
+          <div class="chart" id="chRate"></div>
+          <div class="fig-foot"><span data-t="c_foot"></span><b id="rLost"></b></div>
+        </div>
+        <div class="box fig">
+          <h3 data-t="w_title"></h3><p class="bx-sub" data-t="w_sub"></p>
+          <div class="chart" id="chGap"></div>
+        </div>
+      </div>
+      <div class="box acts" id="acts"></div>
+      <div class="calm" id="calm"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="pg-foot wrap">
+  <span data-t="fict"></span>
+  <a class="back" data-href="home" href="https://www.vizney.com/" data-t="back"></a>
+</footer>
+<div class="tip" id="tip" role="status"></div>
+
+<script>
+(() => {
+'use strict';
+const D = {"days":18,"total":[32400000,27100000,27600000,27100000,27800000,28700000,32300000,32300000,25500000,26200000,25500000,26100000,27900000,30700000,30900000,25300000,25400000,26400000],"ly":[30900000,26200000,27800000,25900000,26700000,27800000,29800000,31000000,24900000,26000000,23300000,24500000,25500000,30600000,30300000,22900000,25800000,24900000],"orders":[1023,863,883,877,886,927,971,1007,825,829,823,791,870,940,969,795,763,748],"conv":[3.31,3.39,3.33,3.21,3.28,3.14,3.19,3.08,3.03,3.14,3.0,2.97,3.07,3.02,2.9,2.97,2.88,2.87],"rev":505200000,"revLy":484800000,"ord":15790,"ordLy":15465,"convNow":3.1,"convLy":3.5,"goal":900000000,"cats":[{"id":"beauty","rev":117000000,"ly":121000000,"ord":3900,"goal":257000000,"pace":195000000,"gap":-62000000,"ch":{"app":{"rev":84000000,"ord":2700,"ly":92000000},"web":{"rev":33000000,"ord":1200,"ly":29000000}}},{"id":"apparel","rev":145800000,"ly":140000000,"ord":3240,"goal":264000000,"pace":243000000,"gap":-21000000,"ch":{"app":{"rev":80200000,"ord":1760,"ly":76500000},"web":{"rev":65600000,"ord":1480,"ly":63500000}}},{"id":"food","rev":158400000,"ly":146500000,"ord":6600,"goal":246000000,"pace":264000000,"gap":18000000,"ch":{"app":{"rev":86000000,"ord":3560,"ly":79000000},"web":{"rev":72400000,"ord":3040,"ly":67500000}}},{"id":"home","rev":84000000,"ly":77300000,"ord":2050,"goal":133000000,"pace":140000000,"gap":7000000,"ch":{"app":{"rev":42800000,"ord":1040,"ly":39200000},"web":{"rev":41200000,"ord":1010,"ly":38100000}}}],"channel":{"app":293000000,"web":212200000},"goalDay":30000000,"cumvar":[2400000,-500000,-2900000,-5800000,-8000000,-9300000,-7000000,-4700000,-9200000,-13000000,-17500000,-21400000,-23500000,-22800000,-21900000,-26600000,-31200000,-34800000],"needDay":32900000,"avgDay":28066667,"ckStart":[209,177,177,177,177,188,209,209,177,177,177,177,188,209,209,177,177,177],"ckPaid":[148,129,127,127,126,137,150,150,78,76,74,78,81,88,90,78,76,74],"ratePre":72,"ratePost":43,"lostOrders":53,"lostDay":1600000,"recover":18000000,"pace":842000000,"gap":-58000000,"remain":40000000};
+const STR = {"ko":{"doc":"같은 데이터, 두 화면 · Vizney","eyebrow":"예시 화면","title":"같은 데이터, 두 화면","sub":"가상의 온라인 스토어가 11월 18일에 보는 월중 매출 점검입니다. 지표를 늘어놓은 화면이, 판정 한 줄에서 시작하는 화면으로 바뀝니다.","report":"· 11월 매출 점검","period":"11월 1–18일 · 30일 중 18일","filters":"필터","f_period":"기간","v_period":"2026년 11월","f_channel":"채널","f_category":"카테고리","f_region":"지역","v_all":"전체","f_compare":"비교 기준","v_compare":"전년 동기","apply":"적용","k_rev":"매출","k_ord":"주문 수","k_aov":"객단가","k_conv":"전환율","k_goal":"목표 달성률","goal_of":"목표","goal_cap":"11월 누적 매출 ÷ 월 목표","c_daily":"일별 매출","c_daily_sub":"11월 1–18일","lg_now":"올해","lg_ly":"전년 동기","c_cat":"카테고리별 매출","c_cat_sub":"11월 누적","c_table":"카테고리·채널 상세","t_cat":"카테고리","t_yoy":"전년 대비","t_total":"합계","c_chan":"채널별 매출","c_chan_sub":"11월 누적","app":"앱","web":"웹","cat_beauty":"뷰티","cat_apparel":"의류","cat_food":"식품","cat_home":"홈","fict":"회사와 숫자는 모두 가상입니다.","back":"← Vizney 홈","href_home":"https://kr.vizney.com/","href_blocks":"https://blocks.vizney.com/ko/","v_eyebrow":"11월 18일 판정","v_head":"이대로면 11월 목표 9억 원에<br class=\"br-w\"> <em>%g 원</em> 모자랍니다.","v_body":"9일부터 뷰티 앱 결제 완료율이 72%에서 43%로 떨어졌습니다.","tt_rate":"결제 완료율","r_aria":"뷰티 앱 결제 완료율. 11월 8일까지 72% 안팎이다가 9일부터 43% 안팎입니다.","r_lost":"하루 %n건 · %m 원","calm":"이상 없음","t_ch":"채널","st_fam":"익숙한 구성","st_dec":"결정에서 시작한 구성","replay":"다시 보기","ld_now":"18일까지","ld_pace":"이 속도로 30일","ld_goal":"11월 목표","ld_fix":"결제 복구 시","ld_aria":"11월 목표 9억 원 가운데 18일까지 5.05억 원, 이 속도로 30일에 8.42억 원으로 5,800만 원 모자랍니다. 결제를 복구하면 4,000만 원 모자랍니다.","c_title":"9일부터 뷰티 앱 결제가 덜 끝납니다","c_sub":"뷰티·앱 결제 완료율(결제 시작 대비 완료)","c_break":"9일","c_foot":"평소대로였다면 더 결제됐을 주문","w_title":"모자란 금액은 뷰티가 가장 큽니다","w_sub":"이 속도로 마칠 때 카테고리별 목표 대비","w_total":"합계","w_aria":"이 속도로 마칠 때 카테고리별 목표 대비: 뷰티 -6,200만, 의류 -2,100만, 홈 +700만, 식품 +1,800만, 합계 -5,800만 원","tt_pace":"이 속도로","tt_goal":"목표","a1":"뷰티 앱 결제 오류를 20일까지 고칩니다","a1w":"완료율이 72%로 돌아오면 남은 11일 동안","a1u":"되찾는 매출","a2":"의류 기획전을 할지 정합니다","a2w":"복구해도 남는 차이 중 의류가 2,100만 원입니다","a2u":"그래도 남는 차이","ld_now_s":"18일까지","ld_pace_s":"이 속도로 30일"},"en":{"doc":"Same data, two screens · Vizney","eyebrow":"Example screen","title":"Same data, two screens","sub":"A fictional online store's mid-month sales check on November 18. Watch a screen that lists every metric turn into one that starts with a verdict.","report":"· November sales review","period":"Nov 1–18 · day 18 of 30","filters":"Filters","f_period":"Period","v_period":"November 2026","f_channel":"Channel","f_category":"Category","f_region":"Region","v_all":"All","f_compare":"Compare to","v_compare":"Last year","apply":"Apply","k_rev":"Revenue","k_ord":"Orders","k_aov":"Avg. order","k_conv":"Conversion","k_goal":"Goal attainment","goal_of":"Goal","goal_cap":"November to date ÷ monthly goal","c_daily":"Daily Revenue","c_daily_sub":"November 1–18","lg_now":"This year","lg_ly":"Last year","c_cat":"Revenue by Category","c_cat_sub":"November to date","c_table":"Category and Channel Detail","t_cat":"Category","t_yoy":"vs last year","t_total":"Total","c_chan":"Revenue by Channel","c_chan_sub":"November to date","app":"App","web":"Web","cat_beauty":"Beauty","cat_apparel":"Apparel","cat_food":"Food","cat_home":"Home","fict":"The company and all numbers are fictional.","back":"← Vizney home","href_home":"https://www.vizney.com/","href_blocks":"https://blocks.vizney.com/","v_eyebrow":"Verdict, Nov 18","v_head":"At this pace, November falls<br class=\"br-w\"> <em>%g</em> short of its $900K goal.","v_body":"Since Nov 9, Beauty app checkout completion has dropped from 72% to 43%.","tt_rate":"Completion","r_aria":"Beauty app checkout completion: about 72% through Nov 8, about 43% from Nov 9.","r_lost":"%n orders a day · %m","calm":"On track","t_ch":"Channel","st_fam":"Familiar layout","st_dec":"Decision first","replay":"Play again","ld_now":"Through Nov 18","ld_pace":"At this pace, Nov 30","ld_goal":"November goal","ld_fix":"With checkout fixed","ld_aria":"Of the $900K November goal, $505.2K through Nov 18; at this pace $842K by Nov 30, $58K short. With checkout fixed, $40K short.","c_title":"Since Nov 9, fewer Beauty app checkouts finish","c_sub":"Beauty app checkout completion (paid ÷ started)","c_break":"Nov 9","c_foot":"Orders that would have been paid at the usual rate","w_title":"Beauty is the largest part of the gap","w_sub":"Gap to each category goal at this pace","w_total":"Total","w_aria":"Gap to each category goal at this pace: Beauty -$62K, Apparel -$21K, Home +$7K, Food +$18K, total -$58K","tt_pace":"At this pace","tt_goal":"Goal","a1":"Fix the Beauty app checkout error by Nov 20","a1w":"If completion returns to 72%, over the last 11 days","a1u":"sales recovered","a2":"Decide on an Apparel promotion","a2w":"Of what remains after the fix, Apparel is $21K","a2u":"still short","ld_now_s":"Nov 18","ld_pace_s":"At pace, Nov 30"}};
+const qs = new URLSearchParams(location.search);
+let lang = qs.get('lang') === 'ko' ? 'ko' : 'en';
+if (qs.get('embed') === '1') document.documentElement.classList.add('vz-embed');
+// stage: the state line and the screen only, changing by itself again and again (for the blog home)
+const STAGE = qs.get('stage') === '1';
+if (STAGE) document.documentElement.classList.add('vz-embed', 'vz-stage');
+// the page opens on the familiar screen and changes once by itself; ?view= opens one screen and stays
+const FIXED = /^(familiar|decision)$/.test(qs.get('view') || '');
+let view = FIXED ? qs.get('view') : 'familiar';
+const $ = (s, r = document) => r.querySelector(s);
+const S = () => STR[lang];
+const NS = 'http://www.w3.org/2000/svg';
+const svgEl = (n, a = {}, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const MINUS = '-';
+
+// number formats: Korean won (억 · 만) and US dollars (KO value / 1000)
+const money = (v, trim) => {
+  if (lang === 'ko') {
+    if (Math.abs(v) >= 1e8) return (v / 1e8).toFixed(2).replace(/\.?0+$/, '') + '억';
+    return Math.round(v / 1e4).toLocaleString('ko-KR') + '만';
+  }
+  const d = v / 1000;   // KO won ÷ 1000 = US dollars
+  if (Math.abs(d) >= 1e6) return '$' + (d / 1e6).toFixed(2) + 'M';
+  const k = (d / 1000).toFixed(1);
+  return '$' + (trim ? k.replace(/\.0$/, '') : k) + 'K';
+};
+const moneyT = (v) => money(v, true);
+const num = (v) => v.toLocaleString(lang === 'ko' ? 'ko-KR' : 'en-US');
+const pct = (v, dp = 1) => (v * 100).toFixed(dp) + '%';
+const sign = (v) => (v > 0 ? '+' : v < 0 ? MINUS : '');
+
+function moneyParts(v) {   // [number, unit] for the big KPI value
+  if (lang === 'ko') return Math.abs(v) >= 1e8 ? [(v / 1e8).toFixed(2), '억'] : [num(Math.round(v)), '원'];
+  return v >= 1e6 ? ['$' + (v / 1e6).toFixed(1), 'K'] : ['$' + (v / 1e3).toFixed(1), ''];
+}
+function axisMoney(v) {
+  if (lang === 'ko') return v === 0 ? '0' : num(v / 1e4) + '만';
+  return v === 0 ? '$0' : '$' + v / 1e6 + 'K';
+}
+
+/* ---------- familiar view ---------- */
+function spark(host, vals) {
+  host.textContent = '';
+  const w = host.clientWidth || 160, h = 34, lo = Math.min(...vals), hi = Math.max(...vals), pad = 3;
+  const svg = svgEl('svg', { viewBox: `0 0 ${w} ${h}`, 'aria-hidden': 'true' }, host);
+  const x = (i) => pad + i * (w - 2 * pad) / (vals.length - 1), y = (v) => h - pad - (v - lo) / (hi - lo || 1) * (h - 2 * pad);
+  svgEl('path', { d: vals.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(''), fill: 'none', stroke: 'var(--blue)', 'stroke-width': 1.75, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+  svgEl('circle', { cx: x(vals.length - 1), cy: y(vals[vals.length - 1]), r: 2.75, fill: 'var(--blue)' }, svg);
+}
+function renderKpis() {
+  const s = S(), host = $('#kpis');
+  const aov = D.rev / D.ord, aovLy = D.revLy / D.ordLy;
+  const items = [
+    { n: s.k_rev, v: moneyParts(D.rev), ch: D.rev / D.revLy - 1, sp: D.total },
+    { n: s.k_ord, v: [num(D.ord), lang === 'ko' ? '건' : ''], ch: D.ord / D.ordLy - 1, sp: D.orders },
+    { n: s.k_aov, v: lang === 'ko' ? [num(Math.round(aov)), '원'] : ['$' + (aov / 1000).toFixed(2), ''], ch: aov / aovLy - 1, sp: D.total.map((t, i) => t / D.orders[i]) },
+    { n: s.k_conv, v: [D.convNow.toFixed(1), '%'], ch: null, pp: D.convNow - D.convLy, sp: D.conv },
+    { n: s.k_goal, v: [(D.rev / D.goal * 100).toFixed(1), '%'], goal: true },
+  ];
+  host.textContent = '';
+  items.forEach((it) => {
+    const b = document.createElement('div'); b.className = 'box kpi' + (it.goal ? ' kpi-goal' : '');
+    let badge;
+    if (it.goal) badge = `<span class="badge plain">${s.goal_of} ${lang === 'ko' ? '9억' : '$900K'}</span>`;
+    else if (it.pp != null) badge = `<span class="badge ${it.pp >= 0 ? 'up' : 'down'}">${it.pp >= 0 ? '▲' : '▼'} ${Math.abs(it.pp).toFixed(1)}%p</span>`;
+    else badge = `<span class="badge ${it.ch >= 0 ? 'up' : 'down'}">${it.ch >= 0 ? '▲' : '▼'} ${Math.abs(it.ch * 100).toFixed(1)}%</span>`;
+    b.innerHTML = `<div class="k-name">${it.n}</div><div class="k-val">${it.v[0]}<small>${it.v[1]}</small></div>${badge}` +
+      (it.goal ? `<div class="k-prog"><div class="bar"><i style="width:${(D.rev / D.goal * 100).toFixed(1)}%"></i></div><div class="cap">${s.goal_cap}</div></div>` : '<div class="k-chart"></div>');
+    host.appendChild(b);
+    if (it.sp) requestAnimationFrame(() => spark(b.querySelector('.k-chart'), it.sp));
+  });
+}
+function renderDaily() {
+  const host = $('#chDaily'), s = S(); host.textContent = '';
+  const w = host.clientWidth || 600, h = Math.max(262, host.clientHeight), L = lang === 'ko' ? 52 : 44, R = 8, T = 8, B = 24;
+  const max = 40e6, ticks = [0, 10e6, 20e6, 30e6, 40e6];
+  const svg = svgEl('svg', { viewBox: `0 0 ${w} ${h}`, height: h, role: 'img', 'aria-label': s.c_daily }, host);
+  const x = (i) => L + i * (w - L - R) / (D.days - 1), y = (v) => T + (1 - v / max) * (h - T - B);
+  ticks.forEach((t) => {
+    svgEl('line', { x1: L, x2: w - R, y1: y(t), y2: y(t), stroke: t ? 'var(--grid)' : '#d9d9d9' }, svg);
+    svgEl('text', { x: L - 8, y: y(t) + 4, 'text-anchor': 'end' }, svg).textContent = axisMoney(t);
+  });
+  [1, 5, 9, 13, 18].forEach((d) => { svgEl('text', { x: x(d - 1), y: h - 4, 'text-anchor': 'middle' }, svg).textContent = lang === 'ko' ? `11/${d}` : `Nov ${d}`; });
+  const path = (vals) => vals.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join('');
+  svgEl('path', { d: path(D.ly), fill: 'none', stroke: 'var(--base)', 'stroke-width': 1.75, 'stroke-dasharray': '4 4' }, svg);
+  svgEl('path', { d: path(D.total), fill: 'none', stroke: 'var(--blue)', 'stroke-width': 2.25, 'stroke-linejoin': 'round' }, svg);
+  const last = D.total[D.days - 1];
+  svgEl('circle', { cx: x(D.days - 1), cy: y(last), r: 3.5, fill: 'var(--blue)' }, svg);
+}
+function renderCats() {
+  const host = $('#chCat'), s = S(); host.textContent = '';
+  const cats = [...D.cats].sort((a, b) => b.rev - a.rev);
+  const w = host.clientWidth || 300, row = 44, h = cats.length * row, L = lang === 'ko' ? 40 : 64, R = 54;
+  const svg = svgEl('svg', { viewBox: `0 0 ${w} ${h}`, height: h, role: 'img', 'aria-label': s.c_cat }, host);
+  const max = Math.max(...cats.map((c) => c.rev));
+  cats.forEach((c, i) => {
+    const y0 = i * row + 10, bw = (w - L - R) * c.rev / max;
+    svgEl('text', { x: 0, y: y0 + 14, class: 'nm' }, svg).textContent = s['cat_' + c.id];
+    svgEl('rect', { x: L, y: y0 + 1, width: bw, height: 18, rx: 4, fill: 'var(--blue)' }, svg);
+    svgEl('text', { x: L + bw + 6, y: y0 + 14, class: 'val' }, svg).textContent = money(c.rev, true);
+  });
+}
+function renderTable() {
+  const s = S(), cats = [...D.cats].sort((a, b) => b.rev - a.rev);
+  const aov = (r, o) => lang === 'ko' ? num(Math.round(r / o)) + '원' : '$' + (r / o / 1000).toFixed(2);
+  const ch = (a, b) => { const v = a / b - 1; return `<span class="${v < 0 ? 'neg' : 'pos'}">${v < 0 ? MINUS : '+'}${Math.abs(v * 100).toFixed(1)}%</span>`; };
+  const row = (n, c, r, o, ly, cls = '') => `<tr class="${cls}"><td>${n}</td><td>${c}</td><td>${money(r, true)}</td><td class="hide-s">${num(o)}</td><td class="hide-s">${aov(r, o)}</td><td>${ch(r, ly)}</td></tr>`;
+  $('#tbl').innerHTML = `<table class="tbl"><thead><tr><th>${s.t_cat}</th><th>${s.t_ch}</th><th>${s.k_rev}</th><th class="hide-s">${s.k_ord}</th><th class="hide-s">${s.k_aov}</th><th>${s.t_yoy}</th></tr></thead><tbody>` +
+    cats.map((c) => ['app', 'web'].map((k, i) => row(i ? '' : s['cat_' + c.id], s[k], c.ch[k].rev, c.ch[k].ord, c.ch[k].ly, i ? 'grp' : '')).join('')).join('') +
+    row(s.t_total, '', D.rev, D.ord, D.revLy, 'sum') + '</tbody></table>';
+}
+function renderChannel() {
+  const s = S(), a = D.channel.app, b = D.channel.web, t = a + b;
+  $('#chan').innerHTML = `<div class="stack" role="img" aria-label="${s.c_chan}: ${s.app} ${pct(a / t, 0)}, ${s.web} ${pct(b / t, 0)}"><div class="s-app" style="flex:${a}">${pct(a / t, 0)}</div><div class="s-web" style="flex:${b}">${pct(b / t, 0)}</div></div>` +
+    `<div class="names"><span>${s.app} ${money(a, true)}</span><span>${s.web} ${money(b, true)}</span></div>`;
+}
+function renderFamiliar() {
+  if ($('#familiar').hidden) return;
+  renderKpis(); renderDaily(); renderCats(); renderTable(); renderChannel();
+}
+
+/* ---------- decision view ---------- */
+const tip = $('#tip');
+function showTip(ev, html) { tip.innerHTML = html; tip.classList.add('on'); const r = tip.getBoundingClientRect(); let x = ev.clientX + 14, y = ev.clientY - r.height - 12; if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14; if (y < 8) y = ev.clientY + 16; tip.style.left = x + 'px'; tip.style.top = y + 'px'; }
+function hideTip() { tip.classList.remove('on'); }
+const signed = (v) => (v > 0 ? '+' : v < 0 ? MINUS : '') + moneyT(Math.abs(v));
+const dayName = (d) => lang === 'ko' ? `11월 ${d}일` : `Nov ${d}`;
+let played = {};   // each figure draws itself once per arrival; later renders show the last frame
+let animWait = 0;  // while the screen is changing, the figures wait for their box to arrive
+const sizes = new Map();
+const gapText = (v) => lang === 'ko' ? num(Math.round(v / 1e4)) + '만' : '$' + Math.round(v / 1e6) + 'K';
+
+function renderHead() {
+  const s = S();
+  $('#vHead').innerHTML = s.v_head.replace('%g', `<span id="gapNum">${gapText(-D.gap)}</span>`);
+}
+// the shortfall counts up as the verdict lands
+let cntRaf = 0;
+function countGap(delay) {
+  cancelAnimationFrame(cntRaf);
+  const el = $('#gapNum'), to = -D.gap, t0 = performance.now() + delay, dur = 900;
+  const step = (t) => {
+    const k = Math.min(1, Math.max(0, (t - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = gapText(Math.round(to * e / 1e6) * 1e6);
+    if (k < 1) cntRaf = requestAnimationFrame(step);
+  };
+  el.textContent = gapText(0); cntRaf = requestAnimationFrame(step);
+}
+
+function renderLand() {
+  const s = S(), G = D.goal, p = (v) => (v / G * 100).toFixed(2) + '%';
+  const parts = (v) => { const m = moneyParts(v); if (lang !== 'ko') m[0] = m[0].replace(/\.0$/, ''); return m; };
+  const a = parts(D.rev), b = parts(D.pace), g = lang === 'ko' ? ['9', '억'] : ['$900', 'K'];
+  const fixEnd = D.pace + D.recover;
+  $('#land').innerHTML =
+    `<div class="ld-labels">` +
+      `<div class="ld-lbl now" style="left:${p(D.rev)}"><span><i class="lw">${s.ld_now}</i><i class="ln">${s.ld_now_s}</i></span><b>${a[0]}<small>${a[1]}</small></b></div>` +
+      `<div class="ld-lbl pace" style="left:${p(D.pace)}"><span><i class="lw">${s.ld_pace}</i><i class="ln">${s.ld_pace_s}</i></span><b>${b[0]}<small>${b[1]}</small></b></div>` +
+    `</div>` +
+    `<div class="ld-bar" role="img" aria-label="${s.ld_aria}">` +
+      `<i class="ld-now" style="width:${p(D.rev)}"></i>` +
+      `<i class="ld-pace" style="left:${p(D.rev)};width:${p(D.pace - D.rev)}"></i>` +
+      `<i class="ld-gap" style="left:${p(D.pace)};right:0"></i>` +
+      `<i class="ld-fix" style="left:${p(D.pace)};width:${p(fixEnd - D.pace)}"></i>` +
+    `</div>` +
+    `<i class="ld-goal" aria-hidden="true"></i>` +
+    `<div class="ld-goal-lbl"><span>${s.ld_goal}</span><b>${g[0]}<small>${g[1]}</small></b></div>` +
+    `<div class="ld-below"><div class="ld-gaplbl"><b>${signed(D.gap)}</b><span>${s.ld_fix} <em>${signed(D.gap + D.recover)}</em></span></div></div>`;
+}
+
+function renderRate() {
+  const host = $('#chRate'), s = S(); host.textContent = '';
+  sizes.set('r', Math.round(host.clientWidth) + 'x' + Math.round(host.clientHeight));
+  const w = Math.max(240, host.clientWidth || 520), h = Math.max(170, host.clientHeight || 200);
+  const L = 36, R = 46, T = 20, B = 24;
+  const rate = D.ckPaid.map((p, i) => p / D.ckStart[i] * 100), pre = D.ratePre, post = D.ratePost;
+  const svg = svgEl('svg', { viewBox: `0 0 ${w} ${h}`, height: h, role: 'img', 'aria-label': s.r_aria }, host);
+  const x = (d) => L + (d - 1) / 17 * (w - L - R), y = (v) => T + (100 - v) / 100 * (h - T - B);
+  const first = !played.r; played.r = true;
+  const an = (el, cls, delay) => { if (first) { el.classList.add(cls); el.style.animationDelay = (delay + animWait) + 'ms'; } return el; };
+  [0, 50, 100].forEach((t) => { svgEl('line', { x1: L, x2: w - R, y1: y(t), y2: y(t), stroke: t ? 'var(--grid)' : '#d9d9d9' }, svg); svgEl('text', { x: L - 8, y: y(t) + 4, 'text-anchor': 'end', class: 'ax' }, svg).textContent = t + '%'; });
+  // the day it broke
+  svgEl('line', { x1: x(8.5), x2: x(8.5), y1: T - 8, y2: h - B, stroke: 'var(--ink-2)', 'stroke-dasharray': '2 3' }, svg);
+  svgEl('text', { x: x(8.5) + 6, y: T - 2, class: 'lb2' }, svg).textContent = s.c_break;
+  // what the drop costs: the area between the usual rate and the rate since Nov 9
+  an(svgEl('path', { d: `M${x(8.5)} ${y(pre)}` + rate.slice(8).map((v, i) => `L${x(i + 9).toFixed(1)} ${y(v).toFixed(1)}`).join('') + `L${x(18)} ${y(pre)}Z`, fill: 'var(--bad)', 'fill-opacity': .14 }, svg), 'an-fade', 800);
+  svgEl('line', { x1: L, x2: w - R, y1: y(pre), y2: y(pre), stroke: 'var(--base)', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }, svg);
+  svgEl('text', { x: w - R + 8, y: y(pre) + 4, class: 'lb2' }, svg).textContent = pre + '%';
+  an(svgEl('path', { d: 'M' + rate.map((v, i) => x(i + 1).toFixed(1) + ' ' + y(v).toFixed(1)).join('L'), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', pathLength: 1 }, svg), 'an-draw', 150);
+  const g = an(svgEl('g', {}, svg), 'an-fade', 1000);
+  svgEl('circle', { cx: x(18), cy: y(rate[17]), r: 4.5, fill: 'var(--bad)' }, g);
+  svgEl('text', { x: w - R + 8, y: y(post) + 5, class: 'lb bad' }, g).textContent = post + '%';
+  [[1, lang === 'ko' ? '11/1' : 'Nov 1'], [9, lang === 'ko' ? '11/9' : 'Nov 9'], [18, lang === 'ko' ? '11/18' : 'Nov 18']].forEach(([d, t]) => { svgEl('text', { x: x(d), y: h - 5, 'text-anchor': d === 1 ? 'start' : d === 18 ? 'end' : 'middle', class: 'ax' }, svg).textContent = t; });
+  const rule = svgEl('line', { y1: T, y2: h - B, stroke: 'var(--ink)', opacity: 0 }, svg);
+  const hit = svgEl('rect', { x: L - 6, y: T, width: w - L - R + 12, height: h - T - B, class: 'hit' }, svg);
+  hit.addEventListener('pointermove', (ev) => {
+    const r = svg.getBoundingClientRect(), d = Math.max(1, Math.min(18, Math.round((ev.clientX - r.left - L) / (w - L - R) * 17) + 1));
+    rule.setAttribute('x1', x(d)); rule.setAttribute('x2', x(d)); rule.setAttribute('opacity', .35);
+    showTip(ev, `<span>${dayName(d)}</span><br>${s.tt_rate} <b>${rate[d - 1].toFixed(0)}%</b><br><span>${num(D.ckStart[d - 1])} → ${num(D.ckPaid[d - 1])}</span>`);
+  });
+  hit.addEventListener('pointerleave', () => { rule.setAttribute('opacity', 0); hideTip(); });
+  $('#big2').innerHTML = `<span class="was">${pre}%</span><span class="to">→</span><span class="now">${post}%</span>`;
+  $('#rLost').textContent = s.r_lost.replace('%n', num(D.lostOrders)).replace('%m', moneyT(D.lostDay));
+}
+
+// gap to each category goal at this pace: one axis at zero, shortfalls to the left
+function renderGap() {
+  const host = $('#chGap'), s = S(); host.textContent = '';
+  sizes.set('g', Math.round(host.clientWidth) + 'x' + Math.round(host.clientHeight));
+  const cats = [...D.cats].sort((a, b) => a.gap - b.gap);
+  const w = Math.max(240, host.clientWidth || 420), h = Math.max(170, host.clientHeight || 220);
+  const L = lang === 'ko' ? 44 : 70, R = 8, foot = 34, rowH = (h - foot) / cats.length;
+  // room for the value labels outside both ends: the biggest shortfall ends 78px right of the names
+  const lo = Math.min(...cats.map((c) => c.gap)), hi = Math.max(0, ...cats.map((c) => c.gap)), x0p = L + 78, x1p = w - R - 70;
+  const x = (v) => x0p + (v - lo) / (hi - lo) * (x1p - x0p);
+  const svg = svgEl('svg', { viewBox: `0 0 ${w} ${h}`, height: h, role: 'img', 'aria-label': s.w_aria }, host);
+  const first = !played.g; played.g = true;
+  svgEl('line', { x1: x(0), x2: x(0), y1: 2, y2: h - foot + 2, stroke: 'var(--ink)', 'stroke-width': 1.5 }, svg);
+  cats.forEach((c, i) => {
+    const cy = i * rowH + rowH / 2, bh = Math.min(34, rowH * .5), x0 = x(Math.min(0, c.gap)), bw = Math.abs(x(c.gap) - x(0));
+    const bad = c.gap < 0, main = i === 0;
+    svgEl('text', { x: 0, y: cy + 5, class: 'nm' }, svg).textContent = s['cat_' + c.id];
+    const r = svgEl('rect', { x: x0, y: cy - bh / 2, width: bw, height: bh, rx: 4, fill: bad ? (main ? 'var(--bad)' : '#ff9d97') : 'var(--base)' }, svg);
+    if (first) { r.style.transformBox = 'fill-box'; r.style.transformOrigin = bad ? 'right' : 'left'; r.classList.add('an-grow'); r.style.animationDelay = (400 + i * 90 + animWait) + 'ms'; }
+    const t = svgEl('text', { x: bad ? x0 - 8 : x0 + bw + 8, y: cy + 5, 'text-anchor': bad ? 'end' : 'start', class: bad ? 'lb bad' : 'lb2' }, svg);
+    t.textContent = signed(c.gap);
+    if (main) { t.style.fontSize = '15px'; }
+    const hit = svgEl('rect', { x: 0, y: i * rowH, width: w, height: rowH, class: 'hit' }, svg);
+    hit.addEventListener('pointermove', (ev) => showTip(ev, `<b>${s['cat_' + c.id]}</b><br>${s.tt_pace} <b>${moneyT(c.pace)}</b><br>${s.tt_goal} <b>${moneyT(c.goal)}</b>`));
+    hit.addEventListener('pointerleave', hideTip);
+  });
+  svgEl('line', { x1: 0, x2: w, y1: h - foot + 8, y2: h - foot + 8, stroke: 'var(--grid)' }, svg);
+  svgEl('text', { x: 0, y: h - 6, class: 'lb2' }, svg).textContent = s.w_total;
+  svgEl('text', { x: w - R, y: h - 6, 'text-anchor': 'end', class: 'lb bad' }, svg).textContent = signed(D.gap);
+}
+
+function renderActs() {
+  const s = S();
+  $('#acts').innerHTML =
+    `<div class="act"><b class="n">1</b><div><div class="a-do">${s.a1}</div><div class="a-why">${s.a1w}</div></div><div class="a-imp"><b>${signed(D.recover)}</b><span>${s.a1u}</span></div></div>` +
+    `<div class="act"><b class="n">2</b><div><div class="a-do">${s.a2}</div><div class="a-why">${s.a2w}</div></div><div class="a-imp"><b>${moneyT(D.remain)}</b><span>${s.a2u}</span></div></div>`;
+  const c = Object.fromEntries(D.cats.map((k) => [k.id, k]));
+  $('#calm').innerHTML = `<b>${s.calm}</b>` +
+    `<span>${s.cat_food} <i>${signed(c.food.gap)}</i></span><span>${s.cat_home} <i>${signed(c.home.gap)}</i></span>` +
+    `<span>${s.k_ord} <i>+${((D.ord / D.ordLy - 1) * 100).toFixed(1)}%</i></span><span>${s.k_aov} <i>+${((D.rev / D.ord) / (D.revLy / D.ordLy) * 100 - 100).toFixed(1)}%</i></span>`;
+}
+function renderDecision() {
+  if ($('#decision').hidden) return;
+  renderHead(); renderLand(); renderRate(); renderGap(); renderActs();
+}
+
+/* ---------- text ---------- */
+function applyLang() {
+  const s = S();
+  document.documentElement.lang = lang;
+  document.title = s.doc;
+  document.querySelectorAll('[data-t]').forEach((e) => { const k = e.getAttribute('data-t'); if (s[k] != null) e.innerHTML = s[k]; });
+  document.querySelectorAll('[data-href]').forEach((e) => { e.href = s['href_' + e.getAttribute('data-href')]; });
+  document.querySelectorAll('.pg-lang a').forEach((a) => {
+    const on = a.dataset.lang === lang; a.toggleAttribute('aria-current', on);
+    const p = new URLSearchParams(location.search); p.set('lang', a.dataset.lang); a.href = '?' + p.toString();
+  });
+}
+function setView(v) {
+  view = v;
+  $('#familiar').hidden = v !== 'familiar';
+  $('#decision').hidden = v !== 'decision';
+  $('#state').dataset.v = v;
+  $('#familiar').classList.remove('reading');
+  renderFamiliar(); renderDecision();
+}
+// the decision screen tells its story each time it arrives
+function arrive(wait) {
+  const dc = $('#decision');
+  dc.classList.remove('arrive'); void dc.offsetWidth; dc.classList.add('arrive');
+  countGap(250 + wait);
+}
+
+/* ---------- changing screens, by itself ---------- */
+let vtId = 0;
+function reveal() {   // familiar → decision: the goal tile opens into the verdict
+  const root = document.documentElement, id = ++vtId;
+  played = {};
+  const swap = () => { setView('decision'); arrive(0); };
+  if (!document.startViewTransition) {
+    swap(); const el = $('#decision'); el.classList.remove('vt-plain'); void el.offsetWidth; el.classList.add('vt-plain');
+    return;
+  }
+  root.classList.add('vt-on'); animWait = 450;
+  const done = () => { if (id === vtId) { root.classList.remove('vt-on'); animWait = 0; } };
+  document.startViewTransition(swap).finished.then(done, done);
+}
+function back() {   // decision → familiar, quietly
+  ++vtId; document.documentElement.classList.remove('vt-on');
+  if (document.startViewTransition) document.startViewTransition(() => setView('familiar'));
+  else setView('familiar');
+}
+
+// steps: familiar (with the countdown) → reading → decision. Once on the page; on the stage it loops.
+const DWELL = 2600, READ = 1000, HOLD = 9000;
+let step = FIXED ? 'fixed' : 'idle', stepT = 0, inView = false, started = false;
+function setProg(on) {
+  const p = $('#stProg'); p.classList.remove('run'); p.style.setProperty('--dwell', DWELL + 'ms');
+  if (on) { void p.offsetWidth; p.classList.add('run'); }
+}
+function run(st) {
+  clearTimeout(stepT); step = st;
+  if (!inView || document.hidden) return;   // resumes from this step when the screen is back in view
+  $('#replay').classList.remove('on');
+  if (st === 'familiar') {
+    if (view !== 'familiar') back();
+    setProg(true);
+    stepT = setTimeout(() => run('reading'), DWELL);
+  } else if (st === 'reading') {
+    $('#familiar').classList.add('reading');
+    stepT = setTimeout(() => run('reveal'), READ);
+  } else if (st === 'reveal') {
+    setProg(false); reveal();
+    if (STAGE) stepT = setTimeout(() => run('familiar'), HOLD);
+    else { step = 'done'; stepT = setTimeout(() => $('#replay').classList.add('on'), 3600); }
+  }
+}
+function wake() {
+  if (step === 'fixed' || step === 'done') return;
+  if (!started) { started = true; run('familiar'); return; }
+  run(step === 'reveal' ? 'reveal' : step);
+}
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver((es) => {
+    const e = es[es.length - 1]; inView = e.isIntersecting && (!STAGE || e.intersectionRatio >= .4);
+    if (inView) wake(); else { clearTimeout(stepT); setProg(false); $('#familiar').classList.remove('reading'); }
+  }, { threshold: [0, .4] }).observe($(STAGE ? '.screen' : '.scr-bar'));
+} else { inView = true; wake(); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); else clearTimeout(stepT); });
+// on the stage, while someone is reading the decision screen it stays
+if (STAGE) ['pointermove', 'pointerdown', 'keydown'].forEach((n) => document.addEventListener(n, () => {
+  if (step === 'reveal' && view === 'decision') { clearTimeout(stepT); stepT = setTimeout(() => run('familiar'), HOLD); }
+}, { passive: true }));
+$('#replay').addEventListener('click', () => { setView('familiar'); run('familiar'); });
+
+document.querySelectorAll('.pg-lang a').forEach((a) => a.addEventListener('click', (ev) => {
+  ev.preventDefault();
+  if (a.dataset.lang === lang) return;
+  lang = a.dataset.lang;
+  const p = new URLSearchParams(location.search); p.set('lang', lang); history.replaceState(null, '', '?' + p.toString());
+  applyLang(); renderFamiliar(); renderDecision();
+}));
+let rw = 0;
+window.addEventListener('resize', () => { cancelAnimationFrame(rw); rw = requestAnimationFrame(renderFamiliar); });
+// the decision figures redraw when their own box changes size
+const sizeKey = (el) => Math.round(el.clientWidth) + 'x' + Math.round(el.clientHeight);
+const ro = new ResizeObserver(() => {
+  if ($('#decision').hidden) return;
+  if (sizes.get('r') !== sizeKey($('#chRate'))) renderRate();
+  if (sizes.get('g') !== sizeKey($('#chGap'))) renderGap();
+});
+ro.observe($('#chRate')); ro.observe($('#chGap'));
+
+// embed: tell the parent page how tall the content is
+if (window.parent !== window) {
+  // on the stage the frame is as tall as the page says, so measure the content, not the frame,
+  // and wait for the web font: the height before it arrives is not the one the page settles at
+  let settled = !STAGE;
+  const post = () => { if (settled) parent.postMessage({ vizneyEmbed: true, height: STAGE ? Math.round(document.body.getBoundingClientRect().height) : document.documentElement.scrollHeight }, '*'); };
+  new ResizeObserver(post).observe(document.body); window.addEventListener('load', post);
+  if (STAGE) {
+    const settle = () => { if (!settled) { settled = true; requestAnimationFrame(post); } };
+    if (document.fonts) document.fonts.ready.then(settle);
+    setTimeout(settle, 3000);
+  }
+}
+
+// stage: both screens take the taller one's height, so the page around the frame never moves
+function level() {
+  if (!STAGE) return;
+  const scr = $('.screen'), cur = view; let h = 0;
+  scr.style.minHeight = '';
+  ['familiar', 'decision'].forEach((v) => { setView(v); h = Math.max(h, scr.offsetHeight); });
+  scr.style.minHeight = h + 'px';
+  setView(cur); played = {};
+}
+
+applyLang();
+setView(view);
+if (view === 'decision') arrive(0);
+level();
+window.addEventListener('load', level);
+if (document.fonts) document.fonts.ready.then(() => { renderFamiliar(); level(); });
+})();
+</script>
+</body>
+</html>
