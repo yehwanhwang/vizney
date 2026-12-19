@@ -41,11 +41,11 @@ routes:
     filter: tag:-hash
   /featured/:
     controller: channel
-    filter: 'featured:true+primary_tag:[tips,kb]'
+    filter: 'featured:true+primary_tag:[tips,kb,trends]'
 ```
 
 - `/blog/` is the full post list that "All posts" and "전체 글 보기" open.
-- `/featured/` lists the posts marked Featured whose primary tag is Tips & Tricks (`tips`) or Knowledge Base (`kb`). `home.js` reads its RSS and shows the six newest. To change the featured posts, change the Featured flags in Ghost; to change which kinds of posts appear, change this filter on both sites. If the feed cannot be read, the six posts written in the HTML file are shown.
+- `/featured/` lists the posts marked Featured whose primary tag is Tips & Tricks (`tips`), Knowledge Base (`kb`) or Trends (`trends`). `home.js` reads its RSS and shows the six newest. To change the featured posts, change the Featured flags in Ghost; to change which kinds of posts appear, change this filter on both sites. If the feed cannot be read, the six posts written in the HTML file are shown.
 
 GitHub Pages caches files for about 10 minutes, so a change shows up on the blog within that time.
 
