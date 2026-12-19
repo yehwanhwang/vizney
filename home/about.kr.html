@@ -1,0 +1,116 @@
+<style>
+/* About page. Loaded by page.js into the Ghost "About" page; home.css gives the shared parts
+   (hero, sections, services, contact band). The rules here travel with the page, because home.css
+   and page.js stay in a browser's cache for hours while this file is always read fresh.
+   about.html and about.kr.html carry the same block. */
+#vizney-home .vz-hero-sm { padding: 88px 20px 104px; }
+#vizney-home .vz-eyebrow { display: block; font-size: 14px; font-weight: 700; line-height: 1.5; letter-spacing: 0.08em; text-transform: uppercase; color: #ffcc00; }
+#vizney-home .vz-hero-sm h1 { margin-top: 16px; }
+#vizney-home .ab-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 72px; padding: 56px 0; border-top: 1px solid #e3e3e3; }
+#vizney-home .ab-row:first-child { padding-top: 0; border-top: 0; }
+#vizney-home .ab-row:last-child { padding-bottom: 0; }
+#vizney-home .ab-row h2 { font-size: 30px; line-height: 1.4; text-wrap: balance; }
+#vizney-home .ab-row p { font-size: 18px; line-height: 1.8; color: #4a4a4a; }
+#vizney-home .ab-row .vz-more { display: inline-block; margin-top: 20px; }
+#vizney-home .ab-links { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+#vizney-home .ab-link { display: flex; flex-direction: column; padding: 28px 28px 24px; border: 1px solid #dddddd; border-radius: 12px; background: #ffffff; transition: border-color 0.15s; }
+#vizney-home .ab-link:hover { border-color: #1b1b1b; }
+#vizney-home .ab-link .vz-title { margin-top: 6px; }
+#vizney-home .ab-link .vz-desc { margin-top: 8px; }
+#vizney-home .ab-link .vz-more { margin-top: auto; padding-top: 20px; }
+#vizney-home .ab-link:focus-visible, #vizney-home .vz-more:focus-visible { outline: 2px solid #1b1b1b; outline-offset: 2px; box-shadow: 0 0 0 5px #ffcc00; }
+@media (max-width: 960px) {
+  #vizney-home .ab-row { grid-template-columns: minmax(0, 1fr); }
+  #vizney-home .ab-links { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+@media (max-width: 767px) {
+  #vizney-home .vz-hero-sm { padding: 56px 20px 64px; }
+  #vizney-home .ab-row { padding: 40px 0; gap: 14px; }
+  #vizney-home .ab-row h2 { font-size: 24px; }
+  #vizney-home .ab-row p { font-size: 16px; }
+  #vizney-home .ab-links { margin-top: 28px; }
+  #vizney-home .ab-link { padding: 24px; }
+}
+</style>
+
+<section class="vz-hero vz-hero-sm">
+<div class="vz-hero-in">
+<span class="vz-eyebrow">About Vizney</span>
+<h1>다음 세대의 데이터 시각화를 만드는 일</h1>
+</div>
+</section>
+
+<section class="vz-sec">
+<div class="vz-in">
+<div class="ab-row">
+<h2>대시보드는 도구가 그릴 수 있는 모양에 맞춰 만들어져 왔습니다.</h2>
+<div>
+<p>AI가 화면을 직접 만들면서 그 한계가 사라졌습니다. 그래서 Vizney는 도구가 아니라 보는 사람의 결정에서 출발합니다. 결론을 먼저 보여 주고, 보는 데서 끝나지 않고 다음 할 일로 이어지는 화면을 만듭니다.</p>
+<a class="vz-more" href="https://git.vizney.com/gallery/same-data-two-screens/?lang=ko">예시 화면 보기 →</a>
+</div>
+</div>
+<div class="ab-row">
+<h2>바뀌는 것은 도구가 아니라 출발점입니다.</h2>
+<div>
+<p>출발점이 바뀌면 같은 도구로도 다른 화면이 나옵니다. Vizney는 태블로 앰버서더로 10년 넘게 대시보드를 만들어 왔고, 화면은 태블로로도 AI 웹 대시보드로도 만듭니다.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="vz-sec vz-sec-top0" id="open">
+<div class="vz-in">
+<h2>기준과 부품은 공개합니다.</h2>
+<div class="ab-links">
+<a class="ab-link" href="/chart-guide/">
+<span class="vz-label">기준</span>
+<span class="vz-title">차트 가이드</span>
+<span class="vz-desc">차트를 언제, 어떻게 쓰는지 판단하는 기준</span>
+<span class="vz-more">보기 →</span>
+</a>
+<a class="ab-link" href="https://blocks.vizney.com/ko/">
+<span class="vz-label">부품</span>
+<span class="vz-title">Vizney Blocks</span>
+<span class="vz-desc">멈춘 차트로는 읽기 어렵던 것을 움직임으로 보여 주는 대시보드 카드</span>
+<span class="vz-more">보기 →</span>
+</a>
+<a class="ab-link" href="https://styles.vizney.com/?lang=ko">
+<span class="vz-label">화면</span>
+<span class="vz-title">Vizney Styles</span>
+<span class="vz-desc">회사별 대시보드 스타일</span>
+<span class="vz-more">보기 →</span>
+</a>
+</div>
+</div>
+</section>
+
+<section class="vz-sec vz-gray" id="services">
+<div class="vz-in">
+<h2>맡길 수 있는 일</h2>
+<div class="vz-pair">
+<div class="vz-box">
+<span class="vz-num">01</span>
+<h3>대시보드 기획·제작</h3>
+<p class="vz-desc">보는 사람의 결정에서 시작해 화면을 기획하고, 태블로나 AI 웹 대시보드로 만듭니다. 쓰고 있는 대시보드도 고칩니다.</p>
+</div>
+<div class="vz-box">
+<span class="vz-num">02</span>
+<h3>회사 대시보드 스타일</h3>
+<p class="vz-desc">사람이 만들든 AI가 만들든 우리 회사 대시보드가 되도록 규칙을 정리합니다. 화면 기획과 함께할 때 효과가 큽니다.</p>
+</div>
+<div class="vz-box">
+<span class="vz-num">03</span>
+<h3>AI 대시보드 도입</h3>
+<p class="vz-desc">직원들이 AI로 대시보드를 만들 수 있게 작업 규칙, 데이터 연결, 보안 설정을 갖춥니다.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="vz-cta">
+<div class="vz-cta-in">
+<h2>이야기를 들려주세요</h2>
+<p>보고 끝나는 대시보드가 아니라 다음 일로 이어지는 대시보드가 필요하다면 문의해 주세요. 작은 범위의 작업도 환영합니다.</p>
+<a class="vz-btn vz-btn-dark" href="/contact-us/">문의하기</a>
+</div>
+</section>

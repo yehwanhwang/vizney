@@ -10,7 +10,10 @@ instead of editing the Ghost page.
 | `home.kr.html` | Korean home for kr.vizney.com, same structure and classes as `home.html` |
 | `home.css` | Styles, scoped to `#vizney-home`, plus the rules that remove the Ghost page title and padding. Shared by both sites |
 | `home.js` | Loads `home.html` or `home.kr.html` into the Ghost page, then fills the featured list from `/featured/rss/` |
-| `img/` | Images used by the home content. English images use the plain name (`styles.png`), Korean ones add `-kr` (`styles-kr.png`) |
+| `about.html`, `about.kr.html` | About page (`/about/`) for each site: hero, two statements, open standards, services, contact band |
+| `contact.html`, `contact.kr.html` | Contact page (`/contact-us/`) for each site: the Formspree form and what to write |
+| `page.js` | Loads `about` or `contact` into a Ghost page, the way `home.js` loads the home (see below) |
+| `img/` | Images used by the home content. `og-about(-kr).png` and `og-contact(-kr).png` are those pages' feature images (link previews; `home.css` hides them on the page). English images use the plain name (`styles.png`), Korean ones add `-kr` (`styles-kr.png`) |
 
 These paths are public: the Ghost pages load them by URL. Do not move or rename them without changing `home.js` and both Ghost pages.
 
@@ -45,6 +48,20 @@ routes:
 - `/featured/` lists the posts marked Featured whose primary tag is Tips & Tricks (`tips`) or Knowledge Base (`kb`). `home.js` reads its RSS and shows the six newest. To change the featured posts, change the Featured flags in Ghost; to change which kinds of posts appear, change this filter on both sites. If the feed cannot be read, the six posts written in the HTML file are shown.
 
 GitHub Pages caches files for about 10 minutes, so a change shows up on the blog within that time.
+
+## About and Contact
+
+The About and Contact pages work like the home: each Ghost page holds one HTML card and nothing else, and its feature image is used only for link previews.
+
+```html
+<link rel="stylesheet" href="https://git.vizney.com/home/home.css">
+<div id="vizney-home" data-lang="ko" data-page="about"></div>
+<script src="https://git.vizney.com/home/page.js" defer></script>
+```
+
+`data-page` is `about` or `contact`, `data-lang` is `en` or `ko`. `page.js` loads `<page>.html` or `<page>.kr.html` into the div. The pages reuse the home's classes from `home.css` and carry their own extra rules in a `<style>` block at the top of the file, for the cache reason below; the English and Korean files carry the same block. If the file cannot be read, `page.js` shows a plain form on Contact that posts to the same Formspree address, so a message can always be sent.
+
+The Contact form posts to Formspree (`https://formspree.io/f/xqajpzbk`, the same form on both sites) with the fields `name`, `email`, `type` (optional) and `message`; `_subject` tells the two sites apart in the mail and `_gotcha` is the spam trap.
 
 ## The example screen
 

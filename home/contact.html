@@ -1,0 +1,100 @@
+<style>
+/* Contact page. Loaded by page.js into the Ghost "Contact" page (/contact-us/); home.css gives the
+   shared parts. The rules here travel with the page, because home.css and page.js stay in a
+   browser's cache for hours while this file is always read fresh.
+   contact.html and contact.kr.html carry the same block. */
+#vizney-home .vz-hero-sm { padding: 88px 20px 104px; }
+#vizney-home .vz-eyebrow { display: block; font-size: 14px; font-weight: 700; line-height: 1.5; letter-spacing: 0.08em; text-transform: uppercase; color: #ffcc00; }
+#vizney-home .vz-hero-sm h1 { margin-top: 16px; }
+#vizney-home .ct-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; align-items: start; }
+#vizney-home .ct-form { background: #ffffff; border: 1px solid #dddddd; border-radius: 12px; padding: 40px; }
+#vizney-home .ct-field { display: block; margin: 28px 0 0; border: 0; padding: 0; min-width: 0; }
+#vizney-home .ct-form > div.ct-field:first-of-type { margin-top: 0; }
+#vizney-home .ct-label { display: block; margin: 0 0 10px; padding: 0; font-size: 15px; font-weight: 700; line-height: 1.5; color: #1b1b1b; }
+#vizney-home .ct-opt { margin-left: 6px; font-weight: 400; color: #737373; }
+#vizney-home .ct-input { display: block; width: 100%; height: 48px; margin: 0; padding: 0 16px; border: 1px solid #cccccc; border-radius: 8px; background: #ffffff; font: inherit; font-size: 16px; color: #1b1b1b; -webkit-appearance: none; appearance: none; }
+#vizney-home textarea.ct-input { height: auto; min-height: 200px; padding: 12px 16px; line-height: 1.7; resize: vertical; }
+#vizney-home .ct-input::placeholder { color: #8a8a8a; }
+#vizney-home .ct-input:hover { border-color: #8a8a8a; }
+#vizney-home .ct-input:focus { outline: 2px solid #1b1b1b; outline-offset: 0; border-color: #1b1b1b; box-shadow: 0 0 0 5px #ffcc00; }
+#vizney-home .ct-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+#vizney-home .ct-chip { position: relative; }
+#vizney-home .ct-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+#vizney-home .ct-chip span { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border: 1px solid #cccccc; border-radius: 20px; font-size: 15px; line-height: 1; color: #1b1b1b; cursor: pointer; transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
+#vizney-home .ct-chip:hover span { border-color: #1b1b1b; }
+#vizney-home .ct-chip input:checked + span { background: #1b1b1b; border-color: #1b1b1b; color: #ffffff; font-weight: 700; }
+#vizney-home .ct-chip input:focus-visible + span { outline: 2px solid #1b1b1b; outline-offset: 2px; box-shadow: 0 0 0 5px #ffcc00; }
+#vizney-home .ct-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+#vizney-home .ct-send { margin-top: 32px; width: 100%; border: 0; font-family: inherit; cursor: pointer; }
+#vizney-home .ct-send:hover { background: #f2c200; }
+#vizney-home .ct-send:focus-visible { outline: 2px solid #1b1b1b; outline-offset: 2px; }
+#vizney-home .ct-side { background: #f5f5f5; border-radius: 12px; padding: 36px 36px 32px; }
+#vizney-home .ct-side h2 { font-size: 22px; line-height: 1.4; }
+#vizney-home .ct-list { margin: 20px 0 0; padding: 0; list-style: none; counter-reset: ct; }
+#vizney-home .ct-list li { position: relative; margin: 0; padding: 14px 0 14px 36px; border-top: 1px solid #e3e3e3; font-size: 16px; line-height: 1.6; color: #1b1b1b; counter-increment: ct; }
+#vizney-home .ct-list li:first-child { border-top: 0; }
+#vizney-home .ct-list li::before { content: counter(ct, decimal-leading-zero); position: absolute; left: 0; top: 15px; font-size: 13px; font-weight: 700; color: #737373; }
+#vizney-home .ct-list small { display: block; margin-top: 2px; font-size: 14px; color: #737373; }
+#vizney-home .ct-after { margin-top: 20px; padding-top: 20px; border-top: 1px solid #d4d4d4; font-size: 15px; line-height: 1.7; color: #4a4a4a; }
+@media (max-width: 960px) {
+  #vizney-home .ct-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+  #vizney-home .vz-hero-sm { padding: 56px 20px 64px; }
+  #vizney-home .ct-form { padding: 24px; }
+  #vizney-home .ct-side { padding: 24px; }
+}
+</style>
+
+<section class="vz-hero vz-hero-sm">
+<div class="vz-hero-in">
+<span class="vz-eyebrow">Contact</span>
+<h1>How can we help?</h1>
+<p class="vz-lead">Get in touch about dashboard design and build, a dashboard style for your company, or adopting AI-built dashboards. Small projects are welcome.</p>
+</div>
+</section>
+
+<section class="vz-sec">
+<div class="vz-in">
+<div class="ct-grid">
+<form class="ct-form" action="https://formspree.io/f/xqajpzbk" method="POST" accept-charset="UTF-8">
+<input type="hidden" name="_subject" value="Vizney inquiry (www.vizney.com)">
+<div class="ct-field">
+<label class="ct-label" for="ct-name">Name</label>
+<input class="ct-input" type="text" id="ct-name" name="name" autocomplete="name" required>
+</div>
+<div class="ct-field">
+<label class="ct-label" for="ct-email">Email</label>
+<input class="ct-input" type="email" id="ct-email" name="email" autocomplete="email" required>
+</div>
+<fieldset class="ct-field">
+<legend class="ct-label">What is it about?<span class="ct-opt">Optional</span></legend>
+<div class="ct-chips">
+<label class="ct-chip"><input type="radio" name="type" value="Dashboard design and build"><span>Dashboard design and build</span></label>
+<label class="ct-chip"><input type="radio" name="type" value="Company dashboard style"><span>Company dashboard style</span></label>
+<label class="ct-chip"><input type="radio" name="type" value="AI dashboard adoption"><span>AI dashboard adoption</span></label>
+<label class="ct-chip"><input type="radio" name="type" value="Other"><span>Other</span></label>
+</div>
+</fieldset>
+<div class="ct-field">
+<label class="ct-label" for="ct-message">Message</label>
+<textarea class="ct-input" id="ct-message" name="message" rows="8" placeholder="Who reads the dashboards and what they decide, the tools you use now, and your timeline." required></textarea>
+</div>
+<div class="ct-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+<button class="vz-btn vz-btn-accent ct-send" type="submit">Send message</button>
+</form>
+
+<aside class="ct-side">
+<h2>What helps us reply faster</h2>
+<ol class="ct-list">
+<li>Who reads the dashboards and what they decide</li>
+<li>How many dashboards, and which ones</li>
+<li>The tools you use<small>Tableau, Excel, AI-built web pages, and so on</small></li>
+<li>Where they are read<small>Meeting screens, email snapshots, phones, and so on</small></li>
+<li>Your timeline</li>
+</ol>
+<p class="ct-after">We'll reply by email with a proposed scope and schedule. Send brand guidelines or screenshots of your current dashboards in your reply.</p>
+</aside>
+</div>
+</div>
+</section>

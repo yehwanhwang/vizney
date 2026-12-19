@@ -1,0 +1,116 @@
+<style>
+/* About page. Loaded by page.js into the Ghost "About" page; home.css gives the shared parts
+   (hero, sections, services, contact band). The rules here travel with the page, because home.css
+   and page.js stay in a browser's cache for hours while this file is always read fresh.
+   about.html and about.kr.html carry the same block. */
+#vizney-home .vz-hero-sm { padding: 88px 20px 104px; }
+#vizney-home .vz-eyebrow { display: block; font-size: 14px; font-weight: 700; line-height: 1.5; letter-spacing: 0.08em; text-transform: uppercase; color: #ffcc00; }
+#vizney-home .vz-hero-sm h1 { margin-top: 16px; }
+#vizney-home .ab-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 72px; padding: 56px 0; border-top: 1px solid #e3e3e3; }
+#vizney-home .ab-row:first-child { padding-top: 0; border-top: 0; }
+#vizney-home .ab-row:last-child { padding-bottom: 0; }
+#vizney-home .ab-row h2 { font-size: 30px; line-height: 1.4; text-wrap: balance; }
+#vizney-home .ab-row p { font-size: 18px; line-height: 1.8; color: #4a4a4a; }
+#vizney-home .ab-row .vz-more { display: inline-block; margin-top: 20px; }
+#vizney-home .ab-links { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+#vizney-home .ab-link { display: flex; flex-direction: column; padding: 28px 28px 24px; border: 1px solid #dddddd; border-radius: 12px; background: #ffffff; transition: border-color 0.15s; }
+#vizney-home .ab-link:hover { border-color: #1b1b1b; }
+#vizney-home .ab-link .vz-title { margin-top: 6px; }
+#vizney-home .ab-link .vz-desc { margin-top: 8px; }
+#vizney-home .ab-link .vz-more { margin-top: auto; padding-top: 20px; }
+#vizney-home .ab-link:focus-visible, #vizney-home .vz-more:focus-visible { outline: 2px solid #1b1b1b; outline-offset: 2px; box-shadow: 0 0 0 5px #ffcc00; }
+@media (max-width: 960px) {
+  #vizney-home .ab-row { grid-template-columns: minmax(0, 1fr); }
+  #vizney-home .ab-links { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+@media (max-width: 767px) {
+  #vizney-home .vz-hero-sm { padding: 56px 20px 64px; }
+  #vizney-home .ab-row { padding: 40px 0; gap: 14px; }
+  #vizney-home .ab-row h2 { font-size: 24px; }
+  #vizney-home .ab-row p { font-size: 16px; }
+  #vizney-home .ab-links { margin-top: 28px; }
+  #vizney-home .ab-link { padding: 24px; }
+}
+</style>
+
+<section class="vz-hero vz-hero-sm">
+<div class="vz-hero-in">
+<span class="vz-eyebrow">About Vizney</span>
+<h1>Working on the Next Generation of Data Visualization</h1>
+</div>
+</section>
+
+<section class="vz-sec">
+<div class="vz-in">
+<div class="ab-row">
+<h2>Dashboards have been shaped by what the tool could draw.</h2>
+<div>
+<p>Now that AI can build the screen itself, that limit is gone. So Vizney starts from the viewer's decision, not the tool. The screen leads with the answer and carries on to the next step instead of ending at a look.</p>
+<a class="vz-more" href="https://git.vizney.com/gallery/same-data-two-screens/?lang=en">See an example →</a>
+</div>
+</div>
+<div class="ab-row">
+<h2>What changes is the starting point, not the tool.</h2>
+<div>
+<p>Change the starting point, and the same tool produces a different screen. Vizney is run by a Tableau Ambassador with more than ten years of dashboard work, and builds screens in Tableau and as AI-built web dashboards.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="vz-sec vz-sec-top0" id="open">
+<div class="vz-in">
+<h2>The standards and parts are open.</h2>
+<div class="ab-links">
+<a class="ab-link" href="/chart-guide/">
+<span class="vz-label">Standard</span>
+<span class="vz-title">Chart Guide</span>
+<span class="vz-desc">When and how to use each chart</span>
+<span class="vz-more">Open →</span>
+</a>
+<a class="ab-link" href="https://blocks.vizney.com/">
+<span class="vz-label">Parts</span>
+<span class="vz-title">Vizney Blocks</span>
+<span class="vz-desc">Dashboard cards that show through motion what a still chart can't</span>
+<span class="vz-more">Open →</span>
+</a>
+<a class="ab-link" href="https://styles.vizney.com/">
+<span class="vz-label">Screens</span>
+<span class="vz-title">Vizney Styles</span>
+<span class="vz-desc">Dashboard styles for each company</span>
+<span class="vz-more">Open →</span>
+</a>
+</div>
+</div>
+</section>
+
+<section class="vz-sec vz-gray" id="services">
+<div class="vz-in">
+<h2>What you can hand to us</h2>
+<div class="vz-pair">
+<div class="vz-box">
+<span class="vz-num">01</span>
+<h3>Dashboard design and build</h3>
+<p class="vz-desc">We plan the screen from the viewer's decision and build it in Tableau or as an AI-built web dashboard. We also fix dashboards you already use.</p>
+</div>
+<div class="vz-box">
+<span class="vz-num">02</span>
+<h3>Company dashboard style</h3>
+<p class="vz-desc">Rules that make every dashboard look like yours, whoever builds it. It works best paired with screen planning.</p>
+</div>
+<div class="vz-box">
+<span class="vz-num">03</span>
+<h3>AI dashboard adoption</h3>
+<p class="vz-desc">The working rules, data connections and security settings your team needs to build dashboards with AI.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="vz-cta">
+<div class="vz-cta-in">
+<h2>Tell us about your data</h2>
+<p>If you need dashboards that lead to the next step, not ones that end at a look, get in touch. Small projects are welcome.</p>
+<a class="vz-btn vz-btn-dark" href="/contact-us/">Contact us</a>
+</div>
+</section>
