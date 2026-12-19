@@ -2,8 +2,8 @@
    same pattern: home.html is the English home, home.kr.html the Korean one.
    The Ghost "Home" page holds only <div id="vizney-home" data-lang="en|ko"> and this script.
    It loads the matching file from git.vizney.com into that div, then fills the featured list from
-   the blog's /featured/rss/ (Featured posts whose primary tag is Tips & Tricks or Knowledge Base,
-   as set in routes.yaml). If the feed cannot be read, the six posts written in the file stay. */
+   the blog's /featured/rss/ (Featured posts whose primary tag is Tips & Tricks, Knowledge Base or
+   Trends, as set in routes.yaml). If the feed cannot be read, the six posts written in the file stay. */
 (function () {
   var root = document.getElementById('vizney-home');
   if (!root || !window.fetch) return;
