@@ -76,13 +76,13 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
 .cd-top { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 0 10px; align-items: center; }
 .ltr { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 700; background: rgba(255,255,255,.2); color: var(--w); }
 .win .ltr { background: var(--y); color: var(--ink); }
-.cd-name { font-size: 15px; font-weight: 700; line-height: 1.3; }
-.cd-name small { display: block; font-size: 12px; font-weight: 400; color: var(--w6); }
-.rec { display: inline-block; vertical-align: 1px; margin-left: 6px; padding: 1px 7px 2px; border-radius: 9px; background: var(--y); color: var(--ink); font-size: 11px; font-weight: 700; font-style: normal; line-height: 1.4; }
+.cd-name { font-size: 16px; font-weight: 700; line-height: 1.3; }
+.cd-name small { display: block; font-size: 13px; font-weight: 400; color: var(--w6); }
+.rec { display: inline-block; vertical-align: 1px; margin-left: 6px; padding: 1px 7px 2px; border-radius: 9px; background: var(--y); color: var(--ink); font-size: 12px; font-weight: 700; font-style: normal; line-height: 1.4; }
 /* the one number per site: expected cups a day minus break-even */
 .cd-gap { text-align: right; font-size: 30px; line-height: 1; font-weight: 300; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--w8); white-space: nowrap; }
 .cd-gap small { font-size: 13px; font-weight: 400; margin-left: 2px; letter-spacing: 0; }
-.cd-gap em { display: block; margin-top: 4px; font-style: normal; font-size: 11.5px; font-weight: 400; letter-spacing: 0; color: var(--w6); }
+.cd-gap em { display: block; margin-top: 4px; font-style: normal; font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--w6); }
 .win .cd-gap { color: var(--y); font-weight: 500; }
 /* the day's demand, cut into as many pieces as there are cafés within 150 m: one scale for all three rows */
 .split { position: relative; height: 14px; margin: 12px 0 0; border-radius: 4px; background: var(--w1); }
@@ -94,10 +94,10 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
 .split u { position: absolute; top: -6px; bottom: -6px; width: 2px; margin-left: -1px; background: var(--ink); border-radius: 1px; }
 .split u { background: var(--w); }
 /* the arithmetic, shown for the chosen site */
-.cd-calc { display: none; margin: 9px 0 0; padding-top: 8px; border-top: 1px dashed var(--w2); font-size: 12.5px; line-height: 1.55; color: var(--w8); font-variant-numeric: tabular-nums; }
+.cd-calc { display: none; margin: 9px 0 0; padding-top: 8px; border-top: 1px dashed var(--w2); font-size: 13.5px; line-height: 1.55; color: var(--w8); font-variant-numeric: tabular-nums; }
 .cd-calc b { font-weight: 700; color: var(--w); }
 .cand[aria-pressed="true"] .cd-calc { display: block; }
-.c-ft { margin: 8px 4px 0; padding-top: 9px; border-top: 1px solid var(--w2); font-size: 11.5px; line-height: 1.5; color: var(--w6); }
+.c-ft { margin: 8px 4px 0; padding-top: 9px; border-top: 1px solid var(--w2); font-size: 13px; line-height: 1.5; color: var(--w6); }
 .c-ft span { display: inline-flex; align-items: center; gap: 5px; margin-right: 10px; white-space: nowrap; color: var(--w8); }
 .c-ft i { display: inline-block; width: 12px; height: 9px; border-radius: 2px; background: rgba(255,255,255,.6); }
 .c-ft i.o { background: var(--r-soft); } .c-ft i.t { width: 2.5px; height: 13px; background: var(--w); border-radius: 1px; }
@@ -108,17 +108,17 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
 .todos { position: relative; z-index: 2; margin-top: 18px; padding: 16px 22px 14px; display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; align-items: start; }
 #tdList { display: contents; }
 .td-top { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 2px 0 0; }
-.td-top h3 { margin: 0; font-size: 17px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+.td-top h3 { margin: 0; font-size: 18px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
 .td-top h3 i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: var(--y); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--ink); }
-.td-top > span { font-size: 12px; color: var(--w6); }
-.td { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; padding: 0 0 0 24px; border-left: 1px solid var(--w2); }
-.td-n { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.75); display: grid; place-items: center; font-size: 12px; font-weight: 700; transition: background .2s, color .2s; }
+.td-top > span { font-size: 13px; color: var(--w6); }
+.td { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 0 12px; padding: 0 0 0 24px; border-left: 1px solid var(--w2); }
+.td-n { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.75); display: grid; place-items: center; font-size: 13px; font-weight: 700; transition: background .2s, color .2s; }
 .td.sent .td-n { background: var(--y); border-color: var(--y); color: var(--ink); }
-.td h4 { margin: 1px 0 0; font-size: 14.5px; line-height: 1.35; font-weight: 700; }
-.td-k { font-size: 12px; margin-top: 4px; color: var(--w8); }
+.td h4 { margin: 1px 0 0; font-size: 16px; line-height: 1.35; font-weight: 700; }
+.td-k { font-size: 13px; margin-top: 4px; color: var(--w8); }
 .td-k b { font-weight: 700; }
 .td-btns { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.pb { height: 30px; border-radius: 15px; padding: 0 12px; border: 1px solid var(--w2); background: rgba(255,255,255,.08); font-size: 12.5px; font-weight: 500; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; transition: background .15s; }
+.pb { height: 32px; border-radius: 16px; padding: 0 13px; border: 1px solid var(--w2); background: rgba(255,255,255,.08); font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; transition: background .15s; }
 .pb:hover { background: rgba(255,255,255,.18); }
 .pb.next { background: var(--y); border-color: var(--y); color: var(--ink); font-weight: 700; }
 .pb.next:hover { background: #f2c200; }
@@ -128,13 +128,13 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
 .memo.on { display: flex; }
 .memo input { flex: 1; min-width: 0; height: 32px; border-radius: 10px; border: 1px solid var(--w2); background: rgba(255,255,255,.06); color: var(--w); padding: 0 10px; font: inherit; font-size: 12.5px; }
 .memo input::placeholder { color: var(--w6); }
-.log { grid-column: 2 / -1; margin: 6px 0 0; padding: 0; list-style: none; font-size: 11.5px; color: var(--w6); }
+.log { grid-column: 2 / -1; margin: 6px 0 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--w6); }
 .log li::before { content: '· '; }
 
 /* right: the map */
 .map { position: absolute; z-index: 0; top: -40px; bottom: -14px; left: -28px; right: -28px; margin: 0; }
 .map svg { display: block; overflow: visible; }
-.map-lg { position: absolute; z-index: 2; right: 0; bottom: 0; max-width: calc(100% - 420px); display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 16px; font-size: 12px; color: var(--w8); pointer-events: none; }
+.map-lg { position: absolute; z-index: 2; right: 0; bottom: 0; max-width: calc(100% - 420px); display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 16px; font-size: 13px; color: var(--w8); pointer-events: none; }
 .map-lg span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
 .sw.b { background: var(--y); } .sw.r { background: var(--r); } .sw.g { background: #9a9a9a; }
@@ -166,8 +166,8 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
 .tag .t-stem { stroke: rgba(255,255,255,.55); stroke-width: 1.5; } .tag .t-foot { fill: rgba(255,255,255,.75); }
 .tag .t-bg { fill: rgba(20,20,20,.86); stroke: rgba(255,255,255,.22); stroke-width: 1; }
 .tag.on .t-bg { stroke: #fff; stroke-width: 1.6; }
-.tag .t-c { fill: rgba(255,255,255,.22); } .tag .t-l { font-size: 12.5px; font-weight: 700; fill: #fff; }
-.tag .t-gap { font-size: 19px; font-weight: 500; fill: #fff; letter-spacing: -.02em; } .tag .t-gap tspan { font-size: 12px; font-weight: 400; letter-spacing: 0; }
+.tag .t-c { fill: rgba(255,255,255,.22); } .tag .t-l { font-size: 13px; font-weight: 700; fill: #fff; }
+.tag .t-gap { font-size: 19px; font-weight: 500; fill: #fff; letter-spacing: -.02em; } .tag .t-gap tspan { font-size: 13px; font-weight: 400; letter-spacing: 0; }
 .tag.win .t-stem { stroke: var(--y); stroke-width: 2; } .tag.win .t-foot { fill: var(--y); }
 .tag.win .t-bg { fill: var(--y); stroke: none; }
 .tag.win.on .t-bg { stroke: #fff; stroke-width: 2; }
@@ -175,8 +175,8 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
 .tag.win .t-rec { font-size: 13px; font-weight: 700; fill: var(--ink); }
 .tag.win .t-gap { font-size: 23px; font-weight: 700; fill: var(--ink); } .tag.win .t-gap tspan { font-size: 13px; font-weight: 500; }
 .cup { fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-.place { font-size: 12.5px; font-weight: 700; fill: rgba(255,255,255,.62); letter-spacing: .02em; paint-order: stroke; stroke: rgba(24,24,24,.85); stroke-width: 4px; stroke-linejoin: round; }
-.stn rect { fill: #fff; } .stn text { font-size: 12px; font-weight: 700; fill: var(--ink); } .stn circle, .stn path { fill: var(--ink); }
+.place { font-size: 13.5px; font-weight: 700; fill: rgba(255,255,255,.62); letter-spacing: .02em; paint-order: stroke; stroke: rgba(24,24,24,.85); stroke-width: 4px; stroke-linejoin: round; }
+.stn rect { fill: #fff; } .stn text { font-size: 13px; font-weight: 700; fill: var(--ink); } .stn circle, .stn path { fill: var(--ink); }
 
 .pg-foot { padding-top: 22px; padding-bottom: 44px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
 .pg-foot a { color: var(--ink2); text-underline-offset: 3px; }
@@ -192,7 +192,8 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
 .vz-stage .frame { border-radius: 28px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
 .vz-stage .scene { padding: 24px 24px 22px; }
 .vz-stage .verdict { font-size: 36px; }
-.vz-stage .v-body { font-size: 15px; margin-top: 8px; }
+.vz-stage .top .v { max-width: 980px; }
+.vz-stage .v-body { max-width: 980px; font-size: 16px; margin-top: 8px; }
 .vz-stage .todos { margin-top: 16px; padding: 14px 20px 12px; }
 .vz-stage .td-btns { margin-top: 7px; }
 .vz-stage .map-lg { display: none; }
@@ -231,7 +232,7 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
   .frame { border-radius: 24px; }
   .map { margin: -10px -16px 0; }
   .verdict { font-size: 26px; }
-  .v-body { font-size: 15px; }
+  .v-body { font-size: 16px; }
   .pg-head { grid-template-columns: 1fr; }
   .pg-lang { grid-column: 1; grid-row: auto; justify-self: start; }
 }
@@ -511,14 +512,14 @@ function drawMap(extra = 0, extraR = 0) {
   s += `</g>`;
   s += ring(sel, 'rad-top' + (sel === WIN ? ' win' : ''));
   // place names, and the station where the people come from
-  const pl = (x, y, z, t) => { const p = P(x, y, z); const hw = tw(t, 12.5, 700) / 2 + 8; p[0] = Math.max(hw, Math.min(p[0], vw - hw)); return `<text class="place" x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" text-anchor="middle">${esc(t)}</text>`; };
+  const pl = (x, y, z, t) => { const p = P(x, y, z); const hw = tw(t, 13.5, 700) / 2 + 8; p[0] = Math.max(hw, Math.min(p[0], vw - hw)); return `<text class="place" x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" text-anchor="middle">${esc(t)}</text>`; };
   s += (compact ? pl(600, 204, 0, L.off) : pl(640, 200, 0, L.off)) + pl(215, 525, 10, L.res);
-  { const p = P(261, 249, 0); const t = tight ? L.stnS : L.stn; const w = tw(t, 12, 700) + 32;
+  { const p = P(261, 249, 0); const t = tight ? L.stnS : L.stn; const w = tw(t, 13, 700) + 32;
     s += `<g class="stn"><rect x="${(p[0] - w / 2).toFixed(1)}" y="${(p[1] - 11).toFixed(1)}" width="${w.toFixed(1)}" height="22" rx="11"/><circle cx="${(p[0] - w / 2 + 12).toFixed(1)}" cy="${(p[1] - 3).toFixed(1)}" r="2.4"/><path d="M${(p[0] - w / 2 + 8).toFixed(1)} ${(p[1] + 5).toFixed(1)}a4 4 0 0 1 8 0"/><text x="${(p[0] - w / 2 + 21).toFixed(1)}" y="${(p[1] + 4.2).toFixed(1)}">${esc(t)}</text></g>`; }
   // one label per site: letter and gap to break-even. The recommended one is the only one in colour
   for (const k of ORDER.slice().sort((a, b) => (a === WIN) - (b === WIN))) {
     const st = SITES[k]; const b = byId(k); const [mx, my] = ctr(b); const roof = P(mx, my, b.h); const win = k === WIN;
-    const gs = win ? 23 : 19, us = win ? 13 : 12, r = win ? 12 : 11;
+    const gs = win ? 23 : 19, us = 13, r = win ? 12 : 11;
     const gw = tw(sg(st.gap), gs, win ? 700 : 500) + tw(L.unit, us, win ? 500 : 400) + 2;
     const rw = win ? tw(L.rec, 13, 700) + 12 : 0;
     const l1 = r * 2 + 10 + rw + gw;
