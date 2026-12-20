@@ -186,8 +186,8 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
 .vz-embed .wrap { max-width: none; padding: 0; }
 .vz-embed .frame { box-shadow: none; }
 .vz-stage .pg-foot { display: none; }
-/* stage: one screen for the blog home, laid out 1160 wide. The next steps stay beside the verdict,
-   the list drops its arithmetic and notes, and the map takes what is left */
+/* stage: one screen for the blog home, drawn at the home column's own width (never scaled, so the text stays sharp).
+   From 901 px the list and the map sit side by side with the next steps under them; narrower, they stack */
 .vz-stage, .vz-stage body { background: transparent; overflow: hidden; }
 .vz-stage .frame { border-radius: 28px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
 .vz-stage .scene { padding: 24px 24px 22px; }
@@ -212,10 +212,20 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
   .td + .td { border-top: 1px solid var(--w2); }
 }
 @media (max-width: 1100px) {
-  .map-lg { position: static; max-width: none; justify-content: flex-start; order: 1; padding: 0 4px; }
-  .body { grid-template-columns: 1fr; min-height: 0; }
-  .map { position: relative; order: -1; margin: -10px -28px 0; top: auto; bottom: auto; left: auto; right: auto; }
+  :root:not(.vz-stage) .map-lg { position: static; max-width: none; justify-content: flex-start; order: 1; padding: 0 4px; }
+  :root:not(.vz-stage) .body { grid-template-columns: 1fr; min-height: 0; }
+  :root:not(.vz-stage) .map { position: relative; order: -1; margin: -10px -28px 0; top: auto; bottom: auto; left: auto; right: auto; }
 }
+@media (max-width: 900px) {
+  .vz-stage .scene { padding: 18px 16px 18px; }
+  .vz-stage .frame { border-radius: 24px; }
+  .vz-stage .verdict { font-size: 26px; }
+  .vz-stage .todos { padding: 16px 18px 6px; }
+  .vz-stage .body { grid-template-columns: 1fr; }
+  .vz-stage .side { display: none; }   /* narrow: the verdict, the map and the next steps; the list is one tap away */
+  .vz-stage .map { position: relative; order: -1; margin: -10px -16px 0; top: auto; bottom: auto; left: auto; right: auto; }
+}
+
 @media (max-width: 900px) {
   .scene { padding: 18px 16px 18px; }
   .frame { border-radius: 24px; }
@@ -432,7 +442,7 @@ function drawMap(extra = 0, extraR = 0) {
   const L = S();
   const svg = $('#mapSvg');
   // fit the part of town that matters (the three sites and their 150 m) to the space right of the panel
-  const map = $('#map'); const wide = matchMedia('(min-width: 1101px)').matches;
+  const map = $('#map'); const wide = matchMedia(STAGE ? '(min-width: 901px)' : '(min-width: 1101px)').matches;
   const vw = map.clientWidth; const compact = vw < 520;   // on a phone the map is drawn tighter
   const left = wide ? $('.side').getBoundingClientRect().right - map.getBoundingClientRect().left + 24 : compact ? 14 : 46;
   const sc = ORDER.map((k) => { const [x, y] = ctr(byId(k)); return [(x - y) * 0.866, (x + y) * 0.5]; });
