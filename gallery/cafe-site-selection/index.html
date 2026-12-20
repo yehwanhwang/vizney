@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is the busiest corner the best one? · Vizney</title>
-<meta name="description" content="A Vizney example screen: three candidate sites for a new café on a 3D street map, with the people walking past, the cafés within 150 m, and each site's expected cups in a measuring cup marked at its break-even.">
+<meta name="description" content="A Vizney example screen: three candidate sites for a new café on a 3D street map, with the cafés within 150 m of each one, and only the site that clears its break-even in colour.">
 <meta name="robots" content="noindex">
 <style>
 @font-face { font-family: 'VZ Page Sans'; font-weight: 300; font-display: swap; src: local('Spoqa Han Sans Neo Light'), url(https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Light.woff2) format('woff2'); }
@@ -73,32 +73,41 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
 .cand { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 11px 12px 10px; border-radius: 16px; cursor: pointer; transition: background .18s; }
 .cand + .cand { margin-top: 2px; }
 .cand:hover { background: #f5f6f8; }
-.cand[aria-pressed="true"] { background: #f1f6ff; box-shadow: inset 0 0 0 1.5px rgba(0,122,255,.55); }
+.cand[aria-pressed="true"] { background: #f4f5f7; box-shadow: inset 0 0 0 1.5px rgba(27,27,27,.5); }
+.cand.win { background: #eef5ff; }
+.cand.win[aria-pressed="true"] { background: #eef5ff; box-shadow: inset 0 0 0 1.5px rgba(0,122,255,.6); }
 .cd-top { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 0 10px; align-items: center; }
-.ltr { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; font-size: 14px; font-weight: 700; background: var(--b); color: #fff; }
+.ltr { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; font-size: 14px; font-weight: 700; background: #747a85; color: #fff; }
+.win .ltr { background: var(--b); }
 .cd-name { font-size: 15px; font-weight: 700; line-height: 1.3; }
 .cd-name small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
-.cd-pct { font-size: 30px; line-height: 1; font-weight: 300; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.cd-pct small { font-size: 14px; font-weight: 400; margin-left: 1px; }
-.cd-pct.under { color: var(--r-ink); }
-/* expected cups against break-even: one scale for all three rows */
-.cd-bar { position: relative; height: 10px; margin: 11px 0 0 38px; border-radius: 5px; background: #eceef2; }
-.cd-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--b); }
-.cd-bar .gap { background: repeating-linear-gradient(135deg, rgba(255,59,48,.85) 0 3px, rgba(255,59,48,.25) 3px 6px); border-radius: 0 5px 5px 0; }
-.cd-bar u { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--ink); border-radius: 1px; }
-.cd-k { display: flex; justify-content: space-between; gap: 8px; margin: 6px 0 0 38px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rec { display: inline-block; vertical-align: 1px; margin-left: 6px; padding: 1px 7px 2px; border-radius: 9px; background: var(--b); color: #fff; font-size: 11px; font-weight: 700; font-style: normal; line-height: 1.4; }
+/* the one number per site: expected cups a day minus break-even */
+.cd-gap { text-align: right; font-size: 30px; line-height: 1; font-weight: 300; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--ink2); white-space: nowrap; }
+.cd-gap small { font-size: 13px; font-weight: 400; margin-left: 2px; letter-spacing: 0; }
+.cd-gap em { display: block; margin-top: 4px; font-style: normal; font-size: 11.5px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+.win .cd-gap { color: var(--b-ink); font-weight: 500; }
+/* the day's demand, cut into as many pieces as there are cafés within 150 m: one scale for all three rows */
+.split { position: relative; height: 14px; margin: 12px 0 0; border-radius: 4px; background: #eceef2; }
+.cand.win .split { background: #dfe8f5; }
+.split i { position: absolute; top: 0; bottom: 0; background: #ff8279; box-shadow: inset -2px 0 0 #fff; }
+.split i.me { background: #555b66; border-radius: 4px 0 0 4px; }
+.win .split i.me { background: var(--b); }
+.split i:last-of-type { border-radius: 0 4px 4px 0; box-shadow: none; }
+.split i.me:last-of-type { border-radius: 4px; }
+.split u { position: absolute; top: -6px; bottom: -6px; width: 2px; margin-left: -1px; background: var(--ink); border-radius: 1px; }
+.cd-k { display: flex; justify-content: space-between; gap: 8px; margin: 8px 0 0; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .cd-k b { color: var(--ink); font-weight: 700; }
+.cd-k span:last-child { flex: none; white-space: nowrap; }
 /* the arithmetic, shown for the chosen site */
-.cd-calc { display: none; margin: 9px 0 0 38px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 12.5px; line-height: 1.55; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.cd-calc { display: none; margin: 9px 0 0; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 12.5px; line-height: 1.55; color: var(--ink2); font-variant-numeric: tabular-nums; }
 .cd-calc b { font-weight: 700; color: var(--ink); }
 .cand[aria-pressed="true"] .cd-calc { display: block; }
-.calc { display: grid; grid-template-columns: auto auto auto; gap: 2px 8px; align-items: baseline; justify-content: start; }
-.calc span { color: var(--muted); }
-.calc b { font-weight: 700; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
-.calc .op { color: var(--muted); text-align: center; }
-.calc .res b { color: var(--b-ink); }
-.calc .res.under b { color: var(--r-ink); }
-.c-ft { margin: 6px 4px 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 11.5px; line-height: 1.45; color: var(--muted); }
+.c-ft { margin: 8px 4px 0; padding-top: 9px; border-top: 1px solid var(--line); font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+.c-ft span { display: inline-flex; align-items: center; gap: 5px; margin-right: 10px; white-space: nowrap; color: var(--ink2); }
+.c-ft i { display: inline-block; width: 12px; height: 9px; border-radius: 2px; background: #555b66; }
+.c-ft i.o { background: #ff8279; } .c-ft i.t { width: 2.5px; height: 13px; background: var(--ink); border-radius: 1px; }
+.c-ft p { margin: 4px 0 0; }
 
 /* next steps */
 .todos { padding: 14px 16px 6px; }
@@ -135,53 +144,47 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
 .map-lg { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 0 6px; font-size: 12px; color: var(--ink2); pointer-events: none; }
 .map-lg span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
-.sw.b { background: var(--b); } .sw.r { background: var(--r); }
-.sw.col { width: 12px; height: 15px; border: 1.5px solid var(--ink); border-top: 0; border-radius: 0 0 3px 3px; background: linear-gradient(180deg, #fff 0 45%, #2c80f2 45%); position: relative; }
-.sw.col::after { content: ''; position: absolute; left: -4px; right: -4px; top: 3px; height: 2px; background: var(--ink); }
+.sw.b { background: var(--b); } .sw.r { background: var(--r); } .sw.g { background: #747a85; }
+.sw.ring { border-radius: 50%; border: 1.5px dashed rgba(27,27,27,.55); width: 13px; height: 13px; }
+.sw.way { width: 20px; height: 0; border-radius: 0; border-top: 2.5px dotted var(--ink); }
 
 /* svg parts */
 .m-blk { fill: #e3e6ec; }
 .m-bt { fill: #fff; } .m-bl { fill: #eef0f5; } .m-br { fill: #dadfe8; }
 .m-edge { stroke: rgba(40,50,70,.07); stroke-width: .6; }
 .cb .m-bt { fill: #b8d6ff; } .cb .m-bl { fill: #5ea3ff; } .cb .m-br { fill: #2c80f2; }
+.cg .m-bt { fill: #b3b8c2; } .cg .m-bl { fill: #858b97; } .cg .m-br { fill: #686e7a; }
 .rb .m-bt { fill: #ffc2bd; } .rb .m-bl { fill: #ff7a71; } .rb .m-br { fill: #ec4c42; }
-.rb.dim .m-bt { fill: #ffe0dd; } .rb.dim .m-bl { fill: #ffb4ae; } .rb.dim .m-br { fill: #f39a93; }
+.far { opacity: .55; }
 .m-lane { stroke: #fff; stroke-width: 1; stroke-dasharray: 5 6; opacity: .9; }
 .m-cross { fill: #fff; opacity: .85; }
-.rad { fill: rgba(0,122,255,.0); stroke: rgba(0,122,255,.45); stroke-width: 1.3; stroke-dasharray: 4 5; transition: fill .3s, stroke .3s; }
-.rad-top { fill: none; stroke: var(--b); stroke-width: 1.4; opacity: .3; pointer-events: none; }
-.rad.on { fill: rgba(0,122,255,.09); stroke: var(--b); stroke-width: 2; stroke-dasharray: none; }
-.col-low { fill-opacity: .3; } .col-edge { fill: none; stroke: var(--b); stroke-width: 1.2; stroke-linejoin: round; }
-.col-gap { fill: rgba(255,59,48,.08); stroke: var(--r); stroke-width: 1.3; stroke-dasharray: 3 3; stroke-linejoin: round; }
-.ring { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; }
-.ring-t { font-size: 11.5px; font-weight: 500; fill: var(--ink); paint-order: stroke; stroke: rgba(255,255,255,.9); stroke-width: 3.5px; stroke-linejoin: round; }
-.col { cursor: pointer; }
-.g-stem { stroke: var(--ink); stroke-width: 1.4; } .g-foot { fill: var(--ink); }
-.g-body { fill: rgba(255,255,255,.93); }
-.g-cof { fill: #2c80f2; }
-.g-gap { fill: url(#hatch); }
-.g-tick { stroke: rgba(27,27,27,.35); stroke-width: 1; }
-.g-out { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
-.g-be { stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; }
-.glass .p-bg { fill: var(--ink); }
-.glass.on .g-out { stroke-width: 2.2; }
-
-.glass .p-bg { fill: var(--ink); }
-.glass .pl { font-size: 13px; font-weight: 700; fill: var(--ink); }
-.glass .pc { fill: var(--b); }
-.glass .pv { font-size: 17px; font-weight: 500; fill: #fff; letter-spacing: -.02em; }
-.glass .pv.under { fill: #ff8a82; }
-.glass .ps { font-size: 11.5px; fill: var(--ink2); font-weight: 500; paint-order: stroke; stroke: rgba(255,255,255,.92); stroke-width: 3.5px; stroke-linejoin: round; }
+.rad { fill: rgba(27,27,27,0); stroke: rgba(27,27,27,.38); stroke-width: 1.2; stroke-dasharray: 4 5; transition: fill .3s, stroke .3s; }
+.rad.on { fill: rgba(27,27,27,.06); stroke: rgba(27,27,27,.75); stroke-width: 1.6; stroke-dasharray: none; }
+.rad.win { fill: rgba(0,122,255,.1); stroke: var(--b); stroke-width: 1.6; stroke-dasharray: none; }
+.rad.win.on { fill: rgba(0,122,255,.16); stroke-width: 2.2; }
+.rad-top { fill: none; stroke: var(--ink); stroke-width: 1.4; opacity: .28; pointer-events: none; }
+.rad-top.win { stroke: var(--b); opacity: .4; }
+.way { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: .1 8; opacity: .7; }
+.way-h { fill: var(--ink); opacity: .7; }
+.col, .tag { cursor: pointer; }
+/* one label per site: its letter, the gap to break-even, and the reason in a line */
+.tag { filter: drop-shadow(0 8px 10px rgba(27,27,27,.16)); }
+.tag .t-stem { stroke: #747a85; stroke-width: 1.5; } .tag .t-foot { fill: #747a85; }
+.tag .t-bg { fill: #fff; stroke: rgba(27,27,27,.16); stroke-width: 1; }
+.tag.on .t-bg { stroke: var(--ink); stroke-width: 1.6; }
+.tag .t-c { fill: #747a85; } .tag .t-l { font-size: 12.5px; font-weight: 700; fill: #fff; }
+.tag .t-gap { font-size: 19px; font-weight: 500; fill: var(--ink2); letter-spacing: -.02em; } .tag .t-gap tspan { font-size: 12px; font-weight: 400; letter-spacing: 0; }
+.tag .t-why { font-size: 12px; font-weight: 500; fill: var(--muted); }
+.tag.win .t-stem { stroke: var(--b); stroke-width: 2; } .tag.win .t-foot { fill: var(--b); }
+.tag.win .t-bg { fill: var(--b); stroke: none; }
+.tag.win.on .t-bg { stroke: #fff; stroke-width: 2; }
+.tag.win .t-c { fill: #fff; } .tag.win .t-l { fill: var(--b-ink); }
+.tag.win .t-rec { font-size: 13px; font-weight: 700; fill: #fff; }
+.tag.win .t-gap { font-size: 23px; font-weight: 700; fill: #fff; } .tag.win .t-gap tspan { font-size: 13px; font-weight: 500; }
+.tag.win .t-why { fill: rgba(255,255,255,.92); }
 .cup { fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-.flow rect { fill: #fff; stroke: rgba(27,27,27,.12); }
-.flow text { font-size: 12px; font-weight: 700; fill: var(--ink); }
-.flow .fu { font-weight: 400; fill: var(--muted); }
 .place { font-size: 12.5px; font-weight: 700; fill: var(--muted); letter-spacing: .02em; paint-order: stroke; stroke: rgba(255,255,255,.85); stroke-width: 4px; stroke-linejoin: round; }
-.flow.stn rect { fill: var(--ink); stroke: none; } .flow.stn text { fill: #fff; } .flow.stn circle, .flow.stn path { fill: var(--y); }
-.rad-t rect { fill: var(--b); } .rad-t text { font-size: 12px; font-weight: 700; fill: #fff; }
-.rad-t.hot rect { fill: var(--r); }
-.rad-t:not(.on) rect { fill: #fff; stroke: var(--b); stroke-width: 1.3; } .rad-t:not(.on) text { fill: var(--b-ink); }
-.rad-t.hot:not(.on) rect { stroke: var(--r); } .rad-t.hot:not(.on) text { fill: var(--r-ink); }
+.stn rect { fill: var(--ink); } .stn text { font-size: 12px; font-weight: 700; fill: #fff; } .stn circle, .stn path { fill: var(--y); }
 
 .pg-foot { padding-top: 22px; padding-bottom: 44px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
 .pg-foot a { color: var(--ink2); text-underline-offset: 3px; }
@@ -195,14 +198,16 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
 @media (max-width: 1180px) {
   .body { grid-template-columns: 340px minmax(0, 1fr); }
 }
+@media (max-width: 1100px) {
+  .body { grid-template-columns: 1fr; min-height: 0; }
+  .map { position: relative; order: -1; margin: -10px -28px 0; top: auto; bottom: auto; left: auto; right: auto; }
+}
 @media (max-width: 900px) {
   .scene { padding: 18px 16px 18px; }
   .frame { border-radius: 24px; }
-  .body { grid-template-columns: 1fr; }
   .scene > .todos #tdList { grid-template-columns: 1fr; }
   .scene > .todos .td + .td { border-top: 1px solid var(--line); }
-  .map { position: relative; order: -1; margin: -10px -16px 0; top: auto; bottom: auto; left: auto; right: auto; }
-  .body { min-height: 0; }
+  .map { margin: -10px -16px 0; }
   .verdict { font-size: 26px; }
   .v-body { font-size: 15px; }
   .pg-head { grid-template-columns: 1fr; }
@@ -233,7 +238,7 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
           <section class="card cands" aria-labelledby="candT">
             <div class="c-hd"><h3 id="candT" data-t="cands"></h3><span data-t="cands_sub"></span></div>
             <div id="candList"></div>
-            <p class="c-ft" id="cFoot"></p>
+            <div class="c-ft" id="cFoot"></div>
           </section>
           <div class="map-lg" id="mapLg" aria-hidden="true"></div>
         </div>
@@ -265,64 +270,66 @@ const RATE = 0.08, R = 150;
 const SITES = {
   B: { pass: 5000, comp: 0, be: 300, dist: 230 },
   A: { pass: 18000, comp: 4, be: 360, dist: 20 },
-  C: { pass: 4200, comp: 1, be: 240, dist: 210 },
+  C: { pass: 4200, comp: 1, be: 260, dist: 210 },
 };
 const ORDER = ['B', 'A', 'C'];
-for (const k of ORDER) { const s = SITES[k]; s.demand = Math.round(s.pass * RATE); s.cups = Math.round(s.demand / (s.comp + 1)); s.pct = Math.round(s.cups / s.be * 100); }
+for (const k of ORDER) { const s = SITES[k]; s.demand = Math.round(s.pass * RATE); s.cups = Math.round(s.demand / (s.comp + 1)); s.gap = s.cups - s.be; }
+const WIN = ORDER.filter((k) => SITES[k].gap >= 0).sort((a, b) => SITES[b].gap - SITES[a].gap)[0];   // the site to recommend
+const sg = (v) => (v > 0 ? '+' : '') + v;
 
 const STR = {
   ko: {
     doc_title: '역 앞이 답일까: 카페 출점 후보 셋 · Vizney', pg_eyebrow: '예시 화면',
     title: '사람이 가장 많은 곳이 답일까',
-    sub: '가상의 카페 Vizney Coffee의 출점 검토입니다. 거리 지도에 지나가는 사람과 반경 150m의 카페를 얹고, 후보마다 하루 예상 잔 수를 손익분기 눈금이 있는 컵에 담았습니다.',
+    sub: '가상의 카페 Vizney Coffee의 출점 검토입니다. 거리 지도에 반경 150m의 카페를 얹고, 손익분기를 넘기는 후보 하나만 색으로 짚었습니다.',
     report: '12월 출점 검토', viewer_k: '보는 사람', viewer: '점포개발 팀장', viewer_i: '팀',
     v: '역 앞보다 <span style="white-space:nowrap"><em>오피스 길목(B)</em>이</span> 낫습니다.',
-    b: 'B는 하루 <b>{bc}잔</b>으로 손익분기를 {bd}잔 넘깁니다. 역 앞 A는 지나가는 사람이 {x}배지만 반경 150m의 카페 {an}곳이 나눠 가져 {ac}잔에 그칩니다.',
-    cands: '출점 후보 3곳', cands_sub: '하루 예상 잔 수 ÷ 손익분기',
+    b: 'B는 하루 <b>{bc}잔</b>으로 손익분기를 {bd}잔 넘깁니다. 역 앞 A는 지나가는 사람이 {x}배지만 반경 150m의 다른 카페 {an}곳과 나눠 {ac}잔에 그칩니다.',
+    cands: '출점 후보 3곳', cands_sub: '하루 예상 잔 수 - 손익분기', rec: '추천', unit: '잔',
     nm_A: '역 3번 출구 앞', nm_B: '오피스 길목', nm_C: '주택가 골목',
     ds_A: '역에서 {d}m · 모퉁이 1층', ds_B: '역에서 {d}m · 출근길 남쪽', ds_C: '역에서 {d}m · 골목 1층',
-    k_cups: '하루 <b>{c}잔</b>', k_be: '손익분기 {b}잔',
+    vs: '손익분기 {b}잔 대비', k_pass: '하루 <b>{p}명</b> · {w}', k_share: '우리 몫 <b>{c}잔</b>',
+    why_0: '150m 안 다른 카페 없음', why_n: '다른 카페 {n}곳과 나눔', whyS_0: '다른 카페 없음', whyS_n: '다른 카페 {n}곳과 나눔',
     calc: '지나가는 <b>{p}명</b> × 8% = 수요 {d}잔<br>÷ 150m 안 카페 <b>{n}곳</b>(우리 포함) = <b>{c}잔</b>',
-    foot: '8%는 지나가는 사람 가운데 카페에 들르는 비율입니다. 손익분기는 후보마다 월세에 따라 다릅니다.',
+    ft_me: '우리 몫', ft_o: '다른 카페 몫', ft_t: '손익분기',
+    foot: '막대 길이는 하루 수요(지나가는 사람의 8%)이고, 150m 안 카페 수만큼 나뉩니다. 손익분기는 월세에 따라 다릅니다.',
     todo: '다음 할 일', prog: '알림 보냄 {n}/{t}',
     t1: 'B 건물 1층 임대 조건 협의', t1w: '손익분기 300잔은 지금 호가 기준입니다', t1n: '+{n}잔', t1c: '손익분기보다', t1d: '12월 24일까지',
     t2: 'B 앞 아침 7~9시 유동인구 실측', t2w: '예상은 하루 5,000명 기준입니다. 출근길 몫을 확인합니다', t2n: '5,000명', t2c: '하루 지나감', t2d: '12월 23일까지',
     sug: '추천 담당', p1: '김도현(점포개발)', p2: '이서윤(상권 분석)', owner: '담당',
     bAssign: '담당 지정', bNotify: '알림 보내기', bMemo: '메모', bSave: '남기기', memoPh: '예: 건물주가 3년 계약을 원합니다.',
     lAssign: '담당 지정 · {p}', lSent: '알림 보냄', lMemo: '메모 · {m}', sAssigned: '맡김', sSent: '보냄',
-    lg_b: '출점 후보', lg_r: '경쟁 카페', lg_col: '컵: 하루 예상 잔 수, 검은 눈금: 손익분기',
-    stn: '지하철역 3번 출구', off: '오피스 단지', res: '주택가',
-    flow: '하루 {n}명', ring: '손익분기 {n}', ps: '하루 {n}잔',
-    radT_0: '150m 안 다른 카페 없음', radT_n: '150m 안 다른 카페 {n}곳',
-    map_desc: '거리 지도. 지하철역 3번 출구 앞 A에는 하루 18,000명이 지나가지만 반경 150m 안에 카페가 4곳 있어 하루 288잔으로 손익분기 360잔에 못 미칩니다. 역에서 오피스 단지로 가는 길목의 B는 하루 5,000명이 지나가고 반경 안에 다른 카페가 없어 400잔으로 손익분기 300잔을 넘깁니다. 주택가 골목 C는 4,200명, 카페 1곳으로 168잔, 손익분기 240잔에 못 미칩니다.',
-    sel: '{n} 선택: 하루 {c}잔, 손익분기의 {p}%',
+    lg_b: '추천 후보', lg_g: '다른 후보', lg_r: '경쟁 카페', lg_ring: '반경 150m', lg_way: '역에서 오피스로 가는 출근길',
+    stn: '지하철역 3번 출구', stnS: '3번 출구', off: '오피스 단지', res: '주택가',
+    map_desc: '거리 지도. 지하철역 3번 출구 앞 A에는 하루 {ap}명이 지나가지만 반경 150m 안의 다른 카페 {an}곳과 나눠 하루 {ac}잔으로, 손익분기 {ab}잔에 {ag}잔 모자랍니다. 역에서 오피스 단지로 가는 길목의 B는 하루 {bp}명이 지나가고 반경 안에 다른 카페가 없어 {bc}잔으로, 손익분기 {bb}잔을 {bg}잔 넘깁니다. 주택가 골목 C는 {cp}명이 지나가고 다른 카페 {cn}곳과 나눠 {cc}잔으로, 손익분기 {cb}잔에 {cg}잔 모자랍니다.',
+    sel: '{n} 선택: 하루 {c}잔, 손익분기 대비 {g}잔',
     fict: '화면의 회사와 숫자는 모두 가상입니다. 알림은 실제로 보내지지 않습니다.', back: '← Vizney 블로그로', me: '나',
   },
   en: {
     doc_title: 'Is the busiest corner the best one? · Vizney', pg_eyebrow: 'Example screen',
     title: 'Is the busiest corner the best one?',
-    sub: 'A site review for the fictional Vizney Coffee. The street map carries the people walking past and the cafés within 150 m, and each site\u2019s expected cups fill a measuring cup marked at its break-even.',
+    sub: 'A site review for the fictional Vizney Coffee. The street map carries the cafés within 150\u00a0m of each site, and only the site that clears its break-even is in colour.',
     report: 'December site review', viewer_k: 'Viewing as', viewer: 'Head of new stores', viewer_i: 'H',
     v: 'The <em>office-bound street (B)</em> beats the station corner.',
-    b: 'B sells an expected <b>{bc} cups</b> a day, {bd} over break-even. Corner A sees {x}× the people, but {an} cafés within 150\u00a0m share them, leaving it {ac} cups.',
-    cands: 'Three sites', cands_sub: 'vs break-even',
-    nm_A: 'Station exit 3', nm_B: 'Office-bound street', nm_C: 'Residential lane',
-    ds_A: '{d} m from the station · corner unit', ds_B: '{d} m from the station · on the commute', ds_C: '{d} m from the station · lane unit',
-    k_cups: '<b>{c} cups</b> a day', k_be: 'break-even {b}',
+    b: 'B sells an expected <b>{bc} cups</b> a day, {bd} over break-even. Corner A sees {x}× the people but shares them with {an} other cafés within 150\u00a0m, leaving it {ac} cups.',
+    cands: 'Three sites', cands_sub: 'Expected cups a day - break-even', rec: 'Recommended', unit: ' cups',
+    nm_A: 'Station exit 3', nm_B: 'Office street', nm_C: 'Residential lane',
+    ds_A: '{d} m from the station', ds_B: '{d} m from the station', ds_C: '{d} m from the station',
+    vs: 'vs break-even {b}', k_pass: '<b>{p}</b> a day · {w}', k_share: 'our share <b>{c}</b>',
+    why_0: 'No other café within 150\u00a0m', why_n: 'Shared with {n} other cafés', why_1: 'Shared with 1 other café', whyS_0: 'no other café', whyS_n: '{n} other cafés', whyS_1: '1 other café',
     calc: '<b>{p}</b> walking past × 8% = {d} cups of demand<br>÷ cafés within 150\u00a0m, ours included: <b>{n}</b> = <b>{c} cups</b>',
-    foot: '8% is the share of passers-by who stop for coffee. Break-even follows each site\u2019s rent.',
+    ft_me: 'Our share', ft_o: 'Other cafés', ft_t: 'Break-even',
+    foot: 'Bar length is the day\u2019s demand (8% of passers-by), cut by the number of cafés within 150\u00a0m. Break-even follows each site\u2019s rent.',
     todo: 'Next steps', prog: '{n} of {t} notified',
     t1: 'Negotiate the lease for B', t1w: 'Break-even of 300 assumes the asking rent', t1n: '+{n}', t1c: 'cups over break-even', t1d: 'Due Dec 24',
     t2: 'Count B\u2019s 7\u20139 am foot traffic', t2w: 'The estimate rests on 5,000 a day. Check the commute share', t2n: '5,000', t2c: 'walk past a day', t2d: 'Due Dec 23',
     sug: 'Suggested', p1: 'Daniel Kim', p2: 'Sophie Lee', owner: 'Owner',
     bAssign: 'Assign', bNotify: 'Notify', bMemo: 'Note', bSave: 'Add note', memoPh: 'e.g. The landlord wants a 3-year term.',
     lAssign: 'Assigned · {p}', lSent: 'Notified', lMemo: 'Note · {m}', sAssigned: 'Assigned', sSent: 'Notified',
-    lg_b: 'Candidate site', lg_r: 'Competing café', lg_col: 'Cup: expected cups a day, dark mark: break-even',
-    stn: 'Subway exit 3', off: 'Offices', res: 'Homes',
-    flow: '{n} a day', ring: 'break-even {n}', ps: '{n} cups a day',
-    radT_0: 'No other café within 150 m', radT_n: '{n} other cafés within 150 m', radT_1: '1 other café within 150 m',
-    map_desc: 'Street map. Site A, at subway exit 3, sees 18,000 people a day, but four cafés within 150 m leave it 288 cups, under its break-even of 360. Site B, on the street from the station to the offices, sees 5,000 a day with no other café within 150 m: 400 cups, over its break-even of 300. Site C, a residential lane, sees 4,200 with one café nearby: 168 cups, under its break-even of 240.',
-    sel: '{n} selected: {c} cups a day, {p}% of break-even',
+    lg_b: 'Recommended site', lg_g: 'Other site', lg_r: 'Competing café', lg_ring: '150\u00a0m radius', lg_way: 'Commute from the station to the offices',
+    stn: 'Subway exit 3', stnS: 'Exit 3', off: 'Offices', res: 'Homes',
+    map_desc: 'Street map. Site A, at subway exit 3, sees {ap} people a day but shares them with {an} other cafés within 150 m: {ac} cups a day, {ag} short of its break-even of {ab}. Site B, on the street from the station to the offices, sees {bp} a day with no other café within 150 m: {bc} cups, {bg} over its break-even of {bb}. Site C, a residential lane, sees {cp} and shares them with {cn} other café: {cc} cups, {cg} short of its break-even of {cb}.',
+    sel: '{n} selected: {c} cups a day, {g} against break-even',
     fict: 'The company and every number on this screen are fictional. Nothing is actually sent.', back: '\u2190 Back to the Vizney blog', me: 'You',
   },
 };
@@ -339,7 +346,7 @@ const S = () => STR[lang];
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const n0 = (v) => v.toLocaleString('en-US');
-let sel = 'B';
+let sel = WIN;
 
 /* ---------- the town (metres) ---------- */
 const XS = [[-140, 120], [130, 250], [272, 420], [430, 590], [600, 760], [770, 960]];   // block bands along x
@@ -354,15 +361,14 @@ let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 21474836
 
 // special lots: the three candidates and the cafés around them (target point → the lot that holds it)
 const SPECIAL = [
-  { id: 'A', kind: 'c', at: [240, 220], h: 12 },
-  { id: 'B', kind: 'c', at: [500, 262], h: 12 },
-  { id: 'C', kind: 'c', at: [140, 410], h: 12 },
+  { id: 'A', kind: 'c', at: [240, 220], h: 14 },
+  { id: 'B', kind: 'c', at: [500, 262], h: 14 },
+  { id: 'C', kind: 'c', at: [140, 410], h: 14 },
   { id: 'r1', kind: 'r', at: [285, 262], h: 16 },
   { id: 'r2', kind: 'r', at: [282, 220], h: 22 },
   { id: 'r3', kind: 'r', at: [240, 262], h: 18 },
-  { id: 'r4', kind: 'r', at: [150, 130], h: 16 },
-  { id: 'r5', kind: 'r', at: [80, 410], h: 9 },
-  { id: 'r6', kind: 'r', at: [700, 225], h: 30 },
+  { id: 'r4', kind: 'r', at: [330, 130], h: 16 },
+  { id: 'r5', kind: 'r', at: [220, 430], h: 9 },
 ];
 function zoneH(cx, cy) {
   if (cy > 400) return 5 + rnd() * 6;                       // homes
@@ -384,7 +390,7 @@ for (const [x0, x1] of XS) for (const [y0, y1] of YS) {
     const sp = SPECIAL.find((s) => s.at[0] >= lx0 && s.at[0] <= lx1 && s.at[1] >= ly0 && s.at[1] <= ly1);
     const inset = res ? 6 : 3;
     let b = { x0: lx0 + inset, y0: ly0 + inset, x1: lx1 - inset, y1: ly1 - inset };
-    if (sp) {   // the sites and the cafés get one footprint each, so only height carries a value
+    if (sp) {   // the sites and the cafés get one footprint each
       const cx = (lx0 + lx1) / 2, cy = (ly0 + ly1) / 2, hw = sp.kind === 'c' ? 20 : 15;
       b = { x0: cx - hw, y0: cy - hw, x1: cx + hw, y1: cy + hw, h: sp.h, id: sp.id, kind: sp.kind };
     }
@@ -405,9 +411,8 @@ const within = (id) => { const [cx, cy] = ctr(byId(id)); return cafes.filter((r)
 for (const k of ORDER) { const got = within(k).length; if (got !== SITES[k].comp) console.warn('cafes within 150 m of ' + k + ': map ' + got + ', data ' + SITES[k].comp); }
 
 /* ---------- drawing ---------- */
-const GMAX = 450, GH = 112, GW = 40, GF = 6;   // the cups: scale top, height, bottom width, widening per side (px)
 const cv = document.createElement('canvas').getContext('2d');
-const tw = (t, size, weight = 400) => { cv.font = `${weight} ${size}px 'VZ Page Sans', 'Spoqa Han Sans Neo', system-ui, sans-serif`; return cv.measureText(t).width; };                                    // px per cup on the map
+const tw = (t, size, weight = 400) => { cv.font = `${weight} ${size}px 'VZ Page Sans', 'Spoqa Han Sans Neo', system-ui, sans-serif`; return cv.measureText(t).width; };
 const box = (b, cls = '') => {
   const { x0, y0, x1, y1, h } = b;
   const t = [P(x0, y0, h), P(x1, y0, h), P(x1, y1, h), P(x0, y1, h)];
@@ -415,130 +420,115 @@ const box = (b, cls = '') => {
   const l = [P(x0, y1, 0), P(x1, y1, 0), P(x1, y1, h), P(x0, y1, h)];
   return `<g class="${cls}"><polygon class="m-bl m-edge" points="${pts(l)}"/><polygon class="m-br m-edge" points="${pts(r)}"/><polygon class="m-bt m-edge" points="${pts(t)}"/></g>`;
 };
-// a prism whose height is in screen px (cups), standing at (x, y)
-const prism = (x0, y0, x1, y1, z0, z1, cls) => {
-  const Q = (x, y, z) => { const p = P(x, y); return [p[0], p[1] - z]; };
-  const t = [Q(x0, y0, z1), Q(x1, y0, z1), Q(x1, y1, z1), Q(x0, y1, z1)];
-  const r = [Q(x1, y0, z0), Q(x1, y1, z0), Q(x1, y1, z1), Q(x1, y0, z1)];
-  const l = [Q(x0, y1, z0), Q(x1, y1, z0), Q(x1, y1, z1), Q(x0, y1, z1)];
-  return { t, r, l, svg: (fl, fr, ft, extra = '') => `<polygon points="${pts(l)}" fill="${fl}" ${extra}/><polygon points="${pts(r)}" fill="${fr}" ${extra}/><polygon points="${pts(t)}" fill="${ft}" ${extra}/>` };
-};
-const outline = (pr) => `<polyline points="${pts([pr.l[0], pr.l[1], pr.r[1], pr.r[2], pr.t[1], pr.t[0], pr.t[3], pr.l[0]])}"/><polyline points="${pts([pr.l[1], pr.l[2]])}"/><polyline points="${pts([pr.t[3], pr.t[2], pr.t[1]])}"/>`;
-
 function drawMap() {
   const L = S();
   const svg = $('#mapSvg');
   // fit the part of town that matters (the three sites and their 150 m) to the space right of the panel
-  const map = $('#map'); const wide = matchMedia('(min-width: 901px)').matches;
-  const vw0 = map.clientWidth;
-  const vw = wide ? vw0 : Math.max(vw0, 560);          // on a phone the map is laid out at 560 and scaled down, labels with it
-  const left = wide ? $('.side').getBoundingClientRect().right - map.getBoundingClientRect().left + 24 : 46;
+  const map = $('#map'); const wide = matchMedia('(min-width: 1101px)').matches;
+  const vw = map.clientWidth; const compact = vw < 520;   // on a phone the labels keep their size and lose their second line
+  const left = wide ? $('.side').getBoundingClientRect().right - map.getBoundingClientRect().left + 24 : compact ? 14 : 46;
   const sc = ORDER.map((k) => { const [x, y] = ctr(byId(k)); return [(x - y) * 0.866, (x + y) * 0.5]; });
   const RY = R * Math.SQRT2 * 0.5;
-  const xl = Math.min(...sc.map((c) => c[0])) - 70, xr = Math.max(...sc.map((c) => c[0])) + 30;
-  const yt = Math.min(...sc.map((c) => c[1])) - RY * 0.7, yb = Math.max(...sc.map((c) => c[1])) + RY + 16;
-  const TOP = 222, PADR = 130;                         // room above for the columns and pins, on the right for their labels
-  let vh = wide ? map.clientHeight : 0;
+  const xl = Math.min(...sc.map((c) => c[0])) - (compact ? 50 : 60), xr = Math.max(...sc.map((c) => c[0])) + (compact ? 140 : 215);
+  const yt = Math.min(...sc.map((c) => c[1])) - RY * 0.55, yb = Math.max(...sc.map((c) => c[1])) + RY + 10;
+  const TOP = compact ? 70 : 96, PADR = compact ? 14 : 36;   // room above and on the right for the labels
+  let vh = wide ? map.clientHeight : 0, BOT = 20;
   K = (vw - left - PADR) / (xr - xl);
-  if (wide) K = Math.min(K, (vh - TOP - 20) / (yb - yt));
-  K = Math.max(0.45, Math.min(K, 1.45));
-  if (!wide) vh = Math.round((yb - yt) * K + TOP + 20);
+  if (wide) K = Math.min(K, (vh - TOP - BOT) / (yb - yt));
+  K = Math.max(0.45, Math.min(K, 1.5));
+  // when the town is drawn small, the recommended site's label hangs below it so it does not cover the cafés by the station
+  const below = K < 1, tight = K < 1.1;
+  if (below) { BOT = Math.max(20, Math.round((compact ? 76 : 100) - (RY - 20) * K)); if (wide) K = Math.max(0.45, Math.min(K, (vh - TOP - BOT) / (yb - yt))); }
+  if (!wide) vh = Math.round((yb - yt) * K + TOP + BOT);
   A = 0.866 * K; Bv = 0.5 * K;
   OX = left + ((vw - left - PADR) - (xr - xl) * K) / 2 - xl * K;
-  OY = TOP + ((vh - TOP) - (yb - yt) * K) / 2 - yt * K;
-  svg.setAttribute('viewBox', `0 0 ${vw} ${vh}`); svg.setAttribute('width', vw0); svg.setAttribute('height', Math.round(vh * vw0 / vw));
+  OY = TOP + ((vh - TOP - BOT) - (yb - yt) * K) / 2 - yt * K;
+  svg.setAttribute('viewBox', `0 0 ${vw} ${vh}`); svg.setAttribute('width', vw); svg.setAttribute('height', vh);
   const corners = [P(X0, Y0), P(X0 + W, Y0), P(X0 + W, Y0 + H), P(X0, Y0 + H)];
-  let s = `<desc id="mapDesc">${esc(L.map_desc)}</desc>`;
+  const D = {}; for (const k of ORDER) { const t = SITES[k], q = k.toLowerCase(); D[q + 'p'] = n0(t.pass); D[q + 'n'] = t.comp; D[q + 'c'] = t.cups; D[q + 'b'] = t.be; D[q + 'g'] = Math.abs(t.gap); }
+  let s = `<desc id="mapDesc">${esc(fill(L.map_desc, D))}</desc>`;
   const fl = Math.max(0, left - 40) / vw;
   s += `<defs><linearGradient id="fadeX" x1="0" x2="1"><stop offset="${fl.toFixed(3)}" stop-color="#000"/><stop offset="${Math.min(1, fl + 70 / vw).toFixed(3)}" stop-color="#fff"/><stop offset=".93" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
     <linearGradient id="fadeY" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".14" stop-color="#fff"/><stop offset=".9" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
     <mask id="fy" maskUnits="userSpaceOnUse" x="0" y="0" width="${vw}" height="${vh}"><rect width="${vw}" height="${vh}" fill="url(#fadeY)"/></mask>
     <mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="${vw}" height="${vh}"><rect width="${vw}" height="${vh}" fill="url(#fadeX)" mask="url(#fy)"/></mask></defs>`;
-  s += `<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="rgba(255,59,48,.16)"/><rect width="2.6" height="6" fill="rgba(255,59,48,.8)"/></pattern></defs>`;
   s += `<g mask="url(#fade)">`;
   // ground and street markings
   s += `<polygon points="${pts(corners)}" fill="#f6f7f9"/>`;
   s += `<polyline class="m-lane" points="${pts([P(X0, 241), P(X0 + W, 241)])}"/><polyline class="m-lane" points="${pts([P(261, Y0), P(261, Y0 + H)])}"/>`;
+  { // the commute: out of the station, along the avenue, to the offices
+    const a = P(266, 241), b = P(compact ? 585 : 622, 241), d = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / d, uy = (b[1] - a[1]) / d;
+    s += `<polyline class="way" points="${pts([a, [b[0] - ux * 12, b[1] - uy * 12]])}"/><polygon class="way-h" points="${pts([b, [b[0] - ux * 13 - uy * 6, b[1] - uy * 13 + ux * 6], [b[0] - ux * 13 + uy * 6, b[1] - uy * 13 - ux * 6]])}"/>`;
+  }
   for (let i = 0; i < 6; i++) { // zebra crossings at the station
     s += `<polygon class="m-cross" points="${pts([P(252 + i * 3.4, 253), P(253.8 + i * 3.4, 253), P(253.8 + i * 3.4, 262), P(252 + i * 3.4, 262)])}"/>`;
     s += `<polygon class="m-cross" points="${pts([P(240, 232 + i * 3.4), P(249, 232 + i * 3.4), P(249, 233.8 + i * 3.4), P(240, 233.8 + i * 3.4)])}"/>`;
   }
   for (const [x0, y0, x1, y1] of plates) s += `<polygon class="m-blk" points="${pts([P(x0, y0), P(x1, y0), P(x1, y1), P(x0, y1)])}"/>`;
   // 150 m around each site, on the ground
-  for (const k of ORDER) {
-    const [cx, cy] = ctr(byId(k)); const c = P(cx, cy);
-    s += `<ellipse class="rad${k === sel ? ' on' : ''}" data-r="${k}" cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${(R * Math.SQRT2 * A).toFixed(1)}" ry="${(R * Math.SQRT2 * Bv).toFixed(1)}"/>`;
-  }
-  // buildings, back to front
+  const ring = (k, cls) => { const [cx, cy] = ctr(byId(k)); const c = P(cx, cy);
+    return `<ellipse class="${cls}" data-r="${k}" cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${(R * Math.SQRT2 * A).toFixed(1)}" ry="${(R * Math.SQRT2 * Bv).toFixed(1)}"/>`; };
+  for (const k of ORDER) s += ring(k, 'rad' + (k === WIN ? ' win' : '') + (k === sel ? ' on' : ''));
+  // buildings, back to front. Only the recommended site is in colour; the cafés are red; the rest of town steps back
   const order = blds.slice().sort((a, b) => (a.x0 + a.y0 + a.x1 + a.y1) - (b.x0 + b.y0 + b.x1 + b.y1));
-  const near = new Set(within(sel).map((b) => b.id));
+  const cs = ORDER.map((k) => ctr(byId(k)));
   for (const b of order) {
-    if (b.kind === 'c') { s += `<g class="col" data-site="${b.id}">${box(b, 'cb')}</g>`; continue; }
-    s += box(b, b.kind === 'r' ? 'rb' : '');
+    if (b.kind === 'c') { s += `<g class="col" data-site="${b.id}">${box(b, b.id === WIN ? 'cb' : 'cg')}</g>`; continue; }
+    const [cx, cy] = ctr(b);
+    const far = b.kind !== 'r' && !cs.some((c) => Math.hypot(c[0] - cx, c[1] - cy) <= R + 40);
+    s += box(b, b.kind === 'r' ? 'rb' : far ? 'far' : '');
     if (b.kind === 'r') {   // a café: a cup painted on its roof
-      const [cx, cy] = ctr(b); const [x, y] = P(cx, cy, b.h);
+      const [x, y] = P(cx, cy, b.h);
       s += `<path class="cup" d="M${(x - 5).toFixed(1)} ${(y - 4).toFixed(1)}h8v4.5a4 4 0 0 1-8 0z M${(x + 3).toFixed(1)} ${(y - 2.8).toFixed(1)}h1.4a1.8 1.8 0 0 1 0 3.6h-1.4"/>`;
     }
   }
   s += `</g>`;
-  // place names
-  const pl = (x, y, z, t) => { const p = P(x, y, z); return `<text class="place" x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" text-anchor="middle">${esc(t)}</text>`; };
-  s += pl(560, 180, 60, L.off) + pl(215, 525, 10, L.res);
-  // how many walk past each site
-  const FLOW = { A: [261, 247], B: [545, 241], C: [195, 395] };
-  for (const k of ORDER) {
-    const [x, y] = FLOW[k]; const p = P(x, y, 0); const stn = k === 'A';
-    const t = (stn ? L.stn + ' · ' : '') + fill(L.flow, { n: n0(SITES[k].pass) });
-    const w = tw(t, 12, 700) + 32;
-    s += `<g class="flow${stn ? ' stn' : ''}"><rect x="${(p[0] - w / 2).toFixed(1)}" y="${(p[1] - 11).toFixed(1)}" width="${w.toFixed(1)}" height="22" rx="11"/><circle cx="${(p[0] - w / 2 + 12).toFixed(1)}" cy="${(p[1] - 3).toFixed(1)}" r="2.4" fill="#1b1b1b"/><path d="M${(p[0] - w / 2 + 8).toFixed(1)} ${(p[1] + 5).toFixed(1)}a4 4 0 0 1 8 0" fill="#1b1b1b"/><text x="${(p[0] - w / 2 + 21).toFixed(1)}" y="${(p[1] + 4.2).toFixed(1)}">${esc(t)}</text></g>`;
-  }
-  // a measuring cup above each site: the coffee is the expected cups a day, the dark mark is break-even.
-  // All three cups use one scale (0–450 cups), so they compare with each other as well as with their own mark
-  for (const k of ORDER) {
-    const st = SITES[k]; const b = byId(k); const [mx, my] = ctr(b); const roof = P(mx, my, b.h);
-    const cx = roof[0], by = roof[1] - 30, hl = st.cups / GMAX * GH, hb = st.be / GMAX * GH;
-    const half = (h) => GW / 2 + GF * h / GH;   // half width at a height: the cup widens a little to the top
-    const band = (h0, h1) => pts([[cx - half(h0), by - h0], [cx + half(h0), by - h0], [cx + half(h1), by - h1], [cx - half(h1), by - h1]]);
-    let g = `<g class="glass${k === sel ? ' on' : ''}" data-site="${k}" style="cursor:pointer">`;
-    g += `<line class="g-stem" x1="${cx.toFixed(1)}" y1="${roof[1].toFixed(1)}" x2="${cx.toFixed(1)}" y2="${by.toFixed(1)}"/><circle class="g-foot" cx="${cx.toFixed(1)}" cy="${roof[1].toFixed(1)}" r="3"/>`;
-    g += `<polygon class="g-body" points="${band(0, GH)}"/>`;
-    g += `<polygon class="g-cof" points="${band(0, hl)}"/>`;
-    if (hl < hb) g += `<polygon class="g-gap" points="${band(hl, hb)}"/>`;
-    for (let c = 100; c < GMAX; c += 100) { const h = c / GMAX * GH; g += `<line class="g-tick" x1="${(cx - half(h)).toFixed(1)}" y1="${(by - h).toFixed(1)}" x2="${(cx - half(h) + 6).toFixed(1)}" y2="${(by - h).toFixed(1)}"/>`; }
-    g += `<polyline class="g-out" points="${pts([[cx - half(GH), by - GH], [cx - half(0), by], [cx + half(0), by], [cx + half(GH), by - GH]])}"/>`;
-    g += `<line class="g-be" x1="${(cx - half(hb) - 5).toFixed(1)}" y1="${(by - hb).toFixed(1)}" x2="${(cx + half(hb) + 5).toFixed(1)}" y2="${(by - hb).toFixed(1)}"/>`;
-    g += `<text class="ring-t" x="${(cx + half(hb) + 9).toFixed(1)}" y="${(by - hb + 4).toFixed(1)}">${esc(fill(L.ring, { n: st.be }))}</text>`;
-    // the share of break-even and the cups, on top of the cup
-    const top = by - GH - 22; const pv = st.pct + '%'; const pw = 42 + tw(pv, 17, 500);
-    g += `<rect class="p-bg" x="${(cx - pw / 2).toFixed(1)}" y="${(top - 15).toFixed(1)}" width="${pw.toFixed(1)}" height="28" rx="14"/><circle class="pc" cx="${(cx - pw / 2 + 14).toFixed(1)}" cy="${(top - 1).toFixed(1)}" r="10"/><text x="${(cx - pw / 2 + 14).toFixed(1)}" y="${(top + 3.6).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${k}</text><text class="pv${st.pct < 100 ? ' under' : ''}" x="${(cx - pw / 2 + 29).toFixed(1)}" y="${(top + 5).toFixed(1)}">${pv}</text>`;
-    g += `<text class="ps" x="${cx.toFixed(1)}" y="${(top - 22).toFixed(1)}" text-anchor="middle">${esc(fill(L.ps, { n: st.cups }))}</text></g>`;
+  s += ring(sel, 'rad-top' + (sel === WIN ? ' win' : ''));
+  // place names, and the station where the people come from
+  const pl = (x, y, z, t) => { const p = P(x, y, z); const hw = tw(t, 12.5, 700) / 2 + 8; p[0] = Math.max(hw, Math.min(p[0], vw - hw)); return `<text class="place" x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" text-anchor="middle">${esc(t)}</text>`; };
+  s += (compact ? pl(600, 204, 0, L.off) : pl(640, 200, 0, L.off)) + pl(215, 525, 10, L.res);
+  { const p = P(261, 249, 0); const t = tight ? L.stnS : L.stn; const w = tw(t, 12, 700) + 32;
+    s += `<g class="stn"><rect x="${(p[0] - w / 2).toFixed(1)}" y="${(p[1] - 11).toFixed(1)}" width="${w.toFixed(1)}" height="22" rx="11"/><circle cx="${(p[0] - w / 2 + 12).toFixed(1)}" cy="${(p[1] - 3).toFixed(1)}" r="2.4"/><path d="M${(p[0] - w / 2 + 8).toFixed(1)} ${(p[1] + 5).toFixed(1)}a4 4 0 0 1 8 0"/><text x="${(p[0] - w / 2 + 21).toFixed(1)}" y="${(p[1] + 4.2).toFixed(1)}">${esc(t)}</text></g>`; }
+  // one label per site: letter, gap to break-even, and the reason. The recommended one is the only one in colour
+  for (const k of ORDER.slice().sort((a, b) => (a === WIN) - (b === WIN))) {
+    const st = SITES[k]; const b = byId(k); const [mx, my] = ctr(b); const roof = P(mx, my, b.h); const win = k === WIN;
+    const why = !st.comp ? L.why_0 : st.comp === 1 && L.why_1 ? L.why_1 : fill(L.why_n, { n: st.comp });
+    const gs = win ? 23 : 19, us = win ? 13 : 12, r = win ? 12 : 11;
+    const gw = tw(sg(st.gap), gs, win ? 700 : 500) + tw(L.unit, us, win ? 500 : 400) + 2;
+    const rw = win ? tw(L.rec, 13, 700) + 10 : 0;
+    const l1 = r * 2 + 9 + rw + gw, l2 = compact ? 0 : tw(why, 12, 500);
+    const w = Math.max(l1, l2) + (win ? 32 : 28), h = (win ? 62 : 54) - (compact ? 20 : 0), cx = roof[0], px = win ? 16 : 14;
+    const dn = win && below, foot = dn ? P(b.x1, b.y1, 0) : roof;        // hanging below: from the front corner of the building, on the ground
+    const y0 = dn ? foot[1] + 22 : foot[1] - (win ? 30 : 26) - h, y1 = y0 + h, x0 = Math.max(8, Math.min(cx - w / 2, vw - 8 - w));
+    let g = `<g class="tag${win ? ' win' : ''}${k === sel ? ' on' : ''}" data-site="${k}">`;
+    g += `<line class="t-stem" x1="${cx.toFixed(1)}" y1="${foot[1].toFixed(1)}" x2="${cx.toFixed(1)}" y2="${(dn ? y0 : y1).toFixed(1)}"/><circle class="t-foot" cx="${cx.toFixed(1)}" cy="${foot[1].toFixed(1)}" r="${win ? 4 : 3}"/>`;
+    g += `<rect class="t-bg" x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="${win ? 18 : 16}"/>`;
+    const ly = y0 + (compact ? h / 2 : win ? 26 : 22);
+    g += `<circle class="t-c" cx="${(x0 + px + r).toFixed(1)}" cy="${ly.toFixed(1)}" r="${r}"/><text class="t-l" x="${(x0 + px + r).toFixed(1)}" y="${(ly + 4.5).toFixed(1)}" text-anchor="middle">${k}</text>`;
+    if (win) g += `<text class="t-rec" x="${(x0 + px + r * 2 + 8).toFixed(1)}" y="${(ly + 4.6).toFixed(1)}">${esc(L.rec)}</text>`;
+    g += `<text class="t-gap" x="${(x0 + px + r * 2 + 9 + rw).toFixed(1)}" y="${(ly + (win ? 8 : 6.5)).toFixed(1)}">${esc(sg(st.gap))}<tspan dx="2">${esc(L.unit.trim())}</tspan></text>`;
+    if (!compact) g += `<text class="t-why" x="${(x0 + px).toFixed(1)}" y="${(y1 - (win ? 13 : 11)).toFixed(1)}">${esc(why)}</text>`;
+    g += `</g>`;
     s += g;
   }
-  { const [cx, cy] = ctr(byId(sel)); const c = P(cx, cy);
-    s += `<ellipse class="rad-top" cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${(R * Math.SQRT2 * A).toFixed(1)}" ry="${(R * Math.SQRT2 * Bv).toFixed(1)}"/>`; }
-  // each ring's count of cafés, on its rim
-  for (const k of ORDER) { const [cx, cy] = ctr(byId(k)); const c = P(cx, cy); const n = SITES[k].comp;
-    const t = !n ? L.radT_0 : n === 1 && L.radT_1 ? L.radT_1 : fill(L.radT_n, { n }); const w = tw(t, 12, 700) + 26;
-    const y = c[1] + R * Math.SQRT2 * Bv;
-    s += `<g class="rad-t${n ? ' hot' : ''}${k === sel ? ' on' : ''}" data-site="${k}" style="cursor:pointer"><rect x="${(c[0] - w / 2).toFixed(1)}" y="${(y - 12).toFixed(1)}" width="${w.toFixed(1)}" height="24" rx="12"/><text x="${c[0].toFixed(1)}" y="${(y + 4.3).toFixed(1)}" text-anchor="middle">${esc(t)}</text></g>`; }
   svg.innerHTML = s;
 }
 /* ---------- the panel ---------- */
-const MAXC = 450;
 function renderCands() {
-  const L = S();
+  const L = S(); const SMAX = Math.max(...ORDER.map((k) => SITES[k].demand));
   $('#candList').innerHTML = ORDER.map((k) => {
-    const st = SITES[k]; const u = st.pct < 100;
-    const fillW = Math.min(st.cups, st.be) / MAXC * 100, cupW = st.cups / MAXC * 100, beW = st.be / MAXC * 100;
-    const bar = u ? `<i style="width:${cupW}%"></i><i class="gap" style="left:${cupW}%;width:${beW - cupW}%"></i>` : `<i style="width:${cupW}%"></i>`;
-    return `<button type="button" class="cand" data-site="${k}" aria-pressed="${k === sel}">
-      <div class="cd-top"><span class="ltr">${k}</span><span class="cd-name">${esc(L['nm_' + k])}<small>${esc(fill(L['ds_' + k], { d: st.dist }))}</small></span><span class="cd-pct${u ? ' under' : ''}">${st.pct}<small>%</small></span></div>
-      <div class="cd-bar" aria-hidden="true">${bar}<u style="left:${beW}%"></u></div>
-      <div class="cd-k"><span>${fill(L.k_cups, { c: st.cups })}</span><span>${fill(L.k_be, { b: st.be })}</span></div>
-      <div class="cd-calc">${fill(L.calc, { p: n0(st.pass), d: n0(st.demand), n: st.comp + 1, c: st.cups })}</div>
+    const st = SITES[k]; const win = k === WIN; const n = st.comp + 1;
+    const pw = st.cups / SMAX * 100;   // one café's piece of the day's demand
+    let bar = ''; for (let i = 0; i < n; i++) bar += `<i${i ? '' : ' class="me"'} style="left:${(pw * i).toFixed(2)}%;width:${pw.toFixed(2)}%"></i>`;
+    const why = !st.comp ? L.whyS_0 : st.comp === 1 && L.whyS_1 ? L.whyS_1 : fill(L.whyS_n, { n: st.comp });
+    return `<button type="button" class="cand${win ? ' win' : ''}" data-site="${k}" aria-pressed="${k === sel}">
+      <div class="cd-top"><span class="ltr">${k}</span><span class="cd-name">${esc(L['nm_' + k])}${win ? `<i class="rec">${esc(L.rec)}</i>` : ''}<small>${esc(fill(L['ds_' + k], { d: st.dist }))}</small></span><span class="cd-gap">${sg(st.gap)}<small>${esc(L.unit.trim())}</small><em>${esc(fill(L.vs, { b: st.be }))}</em></span></div>
+      <div class="split" aria-hidden="true">${bar}<u style="left:${(st.be / SMAX * 100).toFixed(2)}%"></u></div>
+      <div class="cd-k"><span>${fill(L.k_pass, { p: n0(st.pass), w: why })}</span><span>${fill(L.k_share, { c: st.cups })}</span></div>
+      <div class="cd-calc">${fill(L.calc, { p: n0(st.pass), d: n0(st.demand), n, c: st.cups })}</div>
     </button>`;
   }).join('');
-  $('#cFoot').textContent = L.foot;
+  $('#cFoot').innerHTML = `<span><i></i>${esc(L.ft_me)}</span><span><i class="o"></i>${esc(L.ft_o)}</span><span><i class="t"></i>${esc(L.ft_t)}</span><p>${esc(L.foot)}</p>`;
 }
 
 // next steps: assign, notify, note. Everything stays on this page
@@ -595,7 +585,7 @@ const say = (t) => { $('#live').textContent = t; };
 /* ---------- selection ---------- */
 function select(k, announce) {
   if (!SITES[k]) return; sel = k; renderCands(); drawMap();
-  if (announce) { const st = SITES[k]; say(fill(S().sel, { n: k + ' ' + S()['nm_' + k], c: st.cups, p: st.pct })); }
+  if (announce) { const st = SITES[k]; say(fill(S().sel, { n: k + ' ' + S()['nm_' + k], c: st.cups, g: sg(st.gap) })); }
 }
 $('#candList').addEventListener('click', (e) => { const b = e.target.closest('.cand'); if (b) select(b.dataset.site, true); });
 $('#mapSvg').addEventListener('click', (e) => { const g = e.target.closest('[data-site]'); if (g && g.dataset.site) select(g.dataset.site, true); });
@@ -608,8 +598,8 @@ function applyLang() {
   $$('.pg-lang a').forEach((a) => { const on = a.dataset.lang === lang; if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   const A1 = SITES.A, B1 = SITES.B;
   $('#verdict').innerHTML = L.v;
-  $('#vbody').innerHTML = fill(L.b, { bc: B1.cups, bd: B1.cups - B1.be, x: (A1.pass / B1.pass).toFixed(1), an: A1.comp + 1, ac: A1.cups });
-  $('#mapLg').innerHTML = `<span><i class="sw b"></i>${L.lg_b}</span><span><i class="sw r"></i>${L.lg_r}</span><span><i class="sw col"></i>${L.lg_col}</span>`;
+  $('#vbody').innerHTML = fill(L.b, { bc: B1.cups, bd: B1.gap, x: (A1.pass / B1.pass).toFixed(1), an: A1.comp, ac: A1.cups });
+  $('#mapLg').innerHTML = `<span><i class="sw b"></i>${L.lg_b}</span><span><i class="sw g"></i>${L.lg_g}</span><span><i class="sw r"></i>${L.lg_r}</span><span><i class="sw ring"></i>${L.lg_ring}</span><span><i class="sw way"></i>${L.lg_way}</span>`;
   renderCands(); renderTodos(); drawMap();
 }
 $$('.pg-lang a').forEach((a) => a.addEventListener('click', (e) => {
