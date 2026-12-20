@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is the busiest corner the best one? · Vizney</title>
-<meta name="description" content="A Vizney example screen: three candidate sites for a new café on a 3D street map, with the people walking past, the cafés within 150 m, and each site's expected cups against its break-even.">
+<meta name="description" content="A Vizney example screen: three candidate sites for a new café on a 3D street map, with the people walking past, the cafés within 150 m, and each site's expected cups in a measuring cup marked at its break-even.">
 <meta name="robots" content="noindex">
 <style>
 @font-face { font-family: 'VZ Page Sans'; font-weight: 300; font-display: swap; src: local('Spoqa Han Sans Neo Light'), url(https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Light.woff2) format('woff2'); }
@@ -136,8 +136,8 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
 .map-lg span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
 .sw.b { background: var(--b); } .sw.r { background: var(--r); }
-.sw.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 1.5px #fff; }
-.sw.col { width: 10px; height: 14px; border-radius: 2px; background: linear-gradient(180deg, var(--b) 0 40%, rgba(0,122,255,.3) 40%); box-shadow: 0 -2px 0 -0.5px var(--ink); }
+.sw.col { width: 12px; height: 15px; border: 1.5px solid var(--ink); border-top: 0; border-radius: 0 0 3px 3px; background: linear-gradient(180deg, #fff 0 45%, #2c80f2 45%); position: relative; }
+.sw.col::after { content: ''; position: absolute; left: -4px; right: -4px; top: 3px; height: 2px; background: var(--ink); }
 
 /* svg parts */
 .m-blk { fill: #e3e6ec; }
@@ -151,19 +151,27 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
 .rad { fill: rgba(0,122,255,.0); stroke: rgba(0,122,255,.45); stroke-width: 1.3; stroke-dasharray: 4 5; transition: fill .3s, stroke .3s; }
 .rad-top { fill: none; stroke: var(--b); stroke-width: 1.4; opacity: .3; pointer-events: none; }
 .rad.on { fill: rgba(0,122,255,.09); stroke: var(--b); stroke-width: 2; stroke-dasharray: none; }
-.ped circle { fill: var(--ink); stroke: #fff; stroke-width: 1.2; }
 .col-low { fill-opacity: .3; } .col-edge { fill: none; stroke: var(--b); stroke-width: 1.2; stroke-linejoin: round; }
 .col-gap { fill: rgba(255,59,48,.08); stroke: var(--r); stroke-width: 1.3; stroke-dasharray: 3 3; stroke-linejoin: round; }
 .ring { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; }
 .ring-t { font-size: 11.5px; font-weight: 500; fill: var(--ink); paint-order: stroke; stroke: rgba(255,255,255,.9); stroke-width: 3.5px; stroke-linejoin: round; }
-.col { cursor: pointer; transition: opacity .3s; }
+.col { cursor: pointer; }
+.g-stem { stroke: var(--ink); stroke-width: 1.4; } .g-foot { fill: var(--ink); }
+.g-body { fill: rgba(255,255,255,.93); }
+.g-cof { fill: #2c80f2; }
+.g-gap { fill: url(#hatch); }
+.g-tick { stroke: rgba(27,27,27,.35); stroke-width: 1; }
+.g-out { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+.g-be { stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; }
+.glass .p-bg { fill: var(--ink); }
+.glass.on .g-out { stroke-width: 2.2; }
 
-.pin rect { fill: var(--ink); }
-.pin .pl { font-size: 13px; font-weight: 700; fill: var(--ink); }
-.pin .pc { fill: var(--b); }
-.pin .pv { font-size: 17px; font-weight: 500; fill: #fff; letter-spacing: -.02em; }
-.pin .pv.under { fill: #ff8a82; }
-.pin .ps { font-size: 11.5px; fill: var(--ink2); font-weight: 500; paint-order: stroke; stroke: rgba(255,255,255,.92); stroke-width: 3.5px; stroke-linejoin: round; }
+.glass .p-bg { fill: var(--ink); }
+.glass .pl { font-size: 13px; font-weight: 700; fill: var(--ink); }
+.glass .pc { fill: var(--b); }
+.glass .pv { font-size: 17px; font-weight: 500; fill: #fff; letter-spacing: -.02em; }
+.glass .pv.under { fill: #ff8a82; }
+.glass .ps { font-size: 11.5px; fill: var(--ink2); font-weight: 500; paint-order: stroke; stroke: rgba(255,255,255,.92); stroke-width: 3.5px; stroke-linejoin: round; }
 .cup { fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 .flow rect { fill: #fff; stroke: rgba(27,27,27,.12); }
 .flow text { font-size: 12px; font-weight: 700; fill: var(--ink); }
@@ -266,9 +274,9 @@ const STR = {
   ko: {
     doc_title: '역 앞이 답일까: 카페 출점 후보 셋 · Vizney', pg_eyebrow: '예시 화면',
     title: '사람이 가장 많은 곳이 답일까',
-    sub: '가상의 카페 Vizney Coffee의 출점 검토입니다. 거리 지도에 지나가는 사람과 반경 150m의 카페를 얹고, 후보마다 하루 예상 잔 수를 손익분기와 같은 기둥에 세웠습니다.',
+    sub: '가상의 카페 Vizney Coffee의 출점 검토입니다. 거리 지도에 지나가는 사람과 반경 150m의 카페를 얹고, 후보마다 하루 예상 잔 수를 손익분기 눈금이 있는 컵에 담았습니다.',
     report: '12월 출점 검토', viewer_k: '보는 사람', viewer: '점포개발 팀장', viewer_i: '팀',
-    v: '역 앞보다 <em>오피스 길목(B)</em>이 낫습니다.',
+    v: '역 앞보다 <span style="white-space:nowrap"><em>오피스 길목(B)</em>이</span> 낫습니다.',
     b: 'B는 하루 <b>{bc}잔</b>으로 손익분기를 {bd}잔 넘깁니다. 역 앞 A는 지나가는 사람이 {x}배지만 반경 150m의 카페 {an}곳이 나눠 가져 {ac}잔에 그칩니다.',
     cands: '출점 후보 3곳', cands_sub: '하루 예상 잔 수 ÷ 손익분기',
     nm_A: '역 3번 출구 앞', nm_B: '오피스 길목', nm_C: '주택가 골목',
@@ -282,7 +290,7 @@ const STR = {
     sug: '추천 담당', p1: '김도현(점포개발)', p2: '이서윤(상권 분석)', owner: '담당',
     bAssign: '담당 지정', bNotify: '알림 보내기', bMemo: '메모', bSave: '남기기', memoPh: '예: 건물주가 3년 계약을 원합니다.',
     lAssign: '담당 지정 · {p}', lSent: '알림 보냄', lMemo: '메모 · {m}', sAssigned: '맡김', sSent: '보냄',
-    lg_b: '출점 후보', lg_r: '경쟁 카페', lg_col: '기둥: 하루 예상 잔 수, 테: 손익분기', lg_dot: '걷는 사람',
+    lg_b: '출점 후보', lg_r: '경쟁 카페', lg_col: '컵: 하루 예상 잔 수, 검은 눈금: 손익분기',
     stn: '지하철역 3번 출구', off: '오피스 단지', res: '주택가',
     flow: '하루 {n}명', ring: '손익분기 {n}', ps: '하루 {n}잔',
     radT_0: '150m 안 다른 카페 없음', radT_n: '150m 안 다른 카페 {n}곳',
@@ -293,7 +301,7 @@ const STR = {
   en: {
     doc_title: 'Is the busiest corner the best one? · Vizney', pg_eyebrow: 'Example screen',
     title: 'Is the busiest corner the best one?',
-    sub: 'A site review for the fictional Vizney Coffee. The street map carries the people walking past and the cafés within 150 m, and each site stands its expected cups against its break-even on one column.',
+    sub: 'A site review for the fictional Vizney Coffee. The street map carries the people walking past and the cafés within 150 m, and each site\u2019s expected cups fill a measuring cup marked at its break-even.',
     report: 'December site review', viewer_k: 'Viewing as', viewer: 'Head of new stores', viewer_i: 'H',
     v: 'The <em>office-bound street (B)</em> beats the station corner.',
     b: 'B sells an expected <b>{bc} cups</b> a day, {bd} over break-even. Corner A sees {x}× the people, but {an} cafés within 150\u00a0m share them, leaving it {ac} cups.',
@@ -309,7 +317,7 @@ const STR = {
     sug: 'Suggested', p1: 'Daniel Kim', p2: 'Sophie Lee', owner: 'Owner',
     bAssign: 'Assign', bNotify: 'Notify', bMemo: 'Note', bSave: 'Add note', memoPh: 'e.g. The landlord wants a 3-year term.',
     lAssign: 'Assigned · {p}', lSent: 'Notified', lMemo: 'Note · {m}', sAssigned: 'Assigned', sSent: 'Notified',
-    lg_b: 'Candidate site', lg_r: 'Competing café', lg_col: 'Column: expected cups, ring: break-even', lg_dot: 'People walking',
+    lg_b: 'Candidate site', lg_r: 'Competing café', lg_col: 'Cup: expected cups a day, dark mark: break-even',
     stn: 'Subway exit 3', off: 'Offices', res: 'Homes',
     flow: '{n} a day', ring: 'break-even {n}', ps: '{n} cups a day',
     radT_0: 'No other café within 150 m', radT_n: '{n} other cafés within 150 m', radT_1: '1 other café within 150 m',
@@ -346,9 +354,9 @@ let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 21474836
 
 // special lots: the three candidates and the cafés around them (target point → the lot that holds it)
 const SPECIAL = [
-  { id: 'A', kind: 'c', at: [240, 220], h: 20 },
-  { id: 'B', kind: 'c', at: [500, 262], h: 14 },
-  { id: 'C', kind: 'c', at: [140, 410], h: 8 },
+  { id: 'A', kind: 'c', at: [240, 220], h: 12 },
+  { id: 'B', kind: 'c', at: [500, 262], h: 12 },
+  { id: 'C', kind: 'c', at: [140, 410], h: 12 },
   { id: 'r1', kind: 'r', at: [285, 262], h: 16 },
   { id: 'r2', kind: 'r', at: [282, 220], h: 22 },
   { id: 'r3', kind: 'r', at: [240, 262], h: 18 },
@@ -396,25 +404,8 @@ const cafes = blds.filter((b) => b.kind === 'r');
 const within = (id) => { const [cx, cy] = ctr(byId(id)); return cafes.filter((r) => { const [x, y] = ctr(r); return Math.hypot(x - cx, y - cy) <= R; }); };
 for (const k of ORDER) { const got = within(k).length; if (got !== SITES[k].comp) console.warn('cafes within 150 m of ' + k + ': map ' + got + ', data ' + SITES[k].comp); }
 
-/* walking routes from the station exits (metres, along the pavements) */
-const ROUTES = [
-  { p: [[268, 256], [268, 300], [268, 388]], n: 7 },
-  { p: [[254, 226], [140, 226], [126, 226], [126, 120]], n: 6 },
-  { p: [[268, 226], [268, 150], [268, 104]], n: 7 },
-  { p: [[254, 256], [180, 256], [126, 256]], n: 6 },
-  { p: [[254, 226], [254, 160], [254, 104]], n: 6 },
-  { p: [[268, 226], [360, 226], [425, 226], [425, 112]], n: 7 },
-  { p: [[254, 256], [254, 330], [254, 388]], n: 5 },
-  // to the offices past B: the commute
-  { p: [[276, 248], [430, 248], [595, 248], [595, 210], [595, 120]], n: 13, slow: 1 },
-  // to the homes past C
-  { p: [[254, 256], [254, 395], [180, 395], [125, 395], [125, 470]], n: 7, slow: 1 },
-];
-for (const r of ROUTES) { r.len = [0]; for (let i = 1; i < r.p.length; i++) r.len.push(r.len[i - 1] + Math.hypot(r.p[i][0] - r.p[i - 1][0], r.p[i][1] - r.p[i - 1][1])); r.L = r.len[r.len.length - 1]; }
-const at = (r, d) => { let i = 1; while (i < r.len.length - 1 && r.len[i] < d) i++; const t = (d - r.len[i - 1]) / (r.len[i] - r.len[i - 1]); const a = r.p[i - 1], b = r.p[i]; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; };
-
 /* ---------- drawing ---------- */
-const CUP = 0.36;
+const GMAX = 450, GH = 112, GW = 40, GF = 6;   // the cups: scale top, height, bottom width, widening per side (px)
 const cv = document.createElement('canvas').getContext('2d');
 const tw = (t, size, weight = 400) => { cv.font = `${weight} ${size}px 'VZ Page Sans', 'Spoqa Han Sans Neo', system-ui, sans-serif`; return cv.measureText(t).width; };                                    // px per cup on the map
 const box = (b, cls = '') => {
@@ -434,20 +425,6 @@ const prism = (x0, y0, x1, y1, z0, z1, cls) => {
 };
 const outline = (pr) => `<polyline points="${pts([pr.l[0], pr.l[1], pr.r[1], pr.r[2], pr.t[1], pr.t[0], pr.t[3], pr.l[0]])}"/><polyline points="${pts([pr.l[1], pr.l[2]])}"/><polyline points="${pts([pr.t[3], pr.t[2], pr.t[1]])}"/>`;
 
-// a site is drawn as tall as its expected cups, with a dark ring at its break-even.
-// Above the ring: solid blue (cups over break-even). Under it: a dashed red outline up to the ring (cups missing)
-function tower(b) {
-  const st = SITES[b.id]; const zc = st.cups * CUP, zb = st.be * CUP;
-  let g = `<g class="col" data-site="${b.id}">`;
-  const low = prism(b.x0, b.y0, b.x1, b.y1, 0, Math.min(zc, zb));
-  g += low.svg('#7cb5ff', '#3d8fff', '#c4ddff');
-  if (zc > zb) g += prism(b.x0, b.y0, b.x1, b.y1, zb, zc).svg('#1f86ff', '#0064d2', '#5ea8ff');
-  g += `<g class="col-edge">${outline(prism(b.x0, b.y0, b.x1, b.y1, 0, zc))}</g>`;
-  if (zc < zb) g += `<g class="col-gap">${outline(prism(b.x0, b.y0, b.x1, b.y1, zc, zb))}</g>`;
-  g += `<polygon class="ring" points="${pts(prism(b.x0 - 3, b.y0 - 3, b.x1 + 3, b.y1 + 3, zb, zb).t)}"/>`;
-  return g + '</g>';
-}
-let peds = [];
 function drawMap() {
   const L = S();
   const svg = $('#mapSvg');
@@ -460,7 +437,7 @@ function drawMap() {
   const RY = R * Math.SQRT2 * 0.5;
   const xl = Math.min(...sc.map((c) => c[0])) - 70, xr = Math.max(...sc.map((c) => c[0])) + 30;
   const yt = Math.min(...sc.map((c) => c[1])) - RY * 0.7, yb = Math.max(...sc.map((c) => c[1])) + RY + 16;
-  const TOP = 150, PADR = 130;                         // room above for the columns and pins, on the right for their labels
+  const TOP = 222, PADR = 130;                         // room above for the columns and pins, on the right for their labels
   let vh = wide ? map.clientHeight : 0;
   K = (vw - left - PADR) / (xr - xl);
   if (wide) K = Math.min(K, (vh - TOP - 20) / (yb - yt));
@@ -477,6 +454,7 @@ function drawMap() {
     <linearGradient id="fadeY" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".14" stop-color="#fff"/><stop offset=".9" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
     <mask id="fy" maskUnits="userSpaceOnUse" x="0" y="0" width="${vw}" height="${vh}"><rect width="${vw}" height="${vh}" fill="url(#fadeY)"/></mask>
     <mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="${vw}" height="${vh}"><rect width="${vw}" height="${vh}" fill="url(#fadeX)" mask="url(#fy)"/></mask></defs>`;
+  s += `<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="rgba(255,59,48,.16)"/><rect width="2.6" height="6" fill="rgba(255,59,48,.8)"/></pattern></defs>`;
   s += `<g mask="url(#fade)">`;
   // ground and street markings
   s += `<polygon points="${pts(corners)}" fill="#f6f7f9"/>`;
@@ -491,13 +469,11 @@ function drawMap() {
     const [cx, cy] = ctr(byId(k)); const c = P(cx, cy);
     s += `<ellipse class="rad${k === sel ? ' on' : ''}" data-r="${k}" cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${(R * Math.SQRT2 * A).toFixed(1)}" ry="${(R * Math.SQRT2 * Bv).toFixed(1)}"/>`;
   }
-  // people walking: drawn under the buildings so the buildings in front hide them
-  s += `<g class="ped" id="ped"></g>`;
   // buildings, back to front
   const order = blds.slice().sort((a, b) => (a.x0 + a.y0 + a.x1 + a.y1) - (b.x0 + b.y0 + b.x1 + b.y1));
   const near = new Set(within(sel).map((b) => b.id));
   for (const b of order) {
-    if (b.kind === 'c') { s += tower(b); continue; }
+    if (b.kind === 'c') { s += `<g class="col" data-site="${b.id}">${box(b, 'cb')}</g>`; continue; }
     s += box(b, b.kind === 'r' ? 'rb' : '');
     if (b.kind === 'r') {   // a café: a cup painted on its roof
       const [cx, cy] = ctr(b); const [x, y] = P(cx, cy, b.h);
@@ -516,17 +492,26 @@ function drawMap() {
     const w = tw(t, 12, 700) + 32;
     s += `<g class="flow${stn ? ' stn' : ''}"><rect x="${(p[0] - w / 2).toFixed(1)}" y="${(p[1] - 11).toFixed(1)}" width="${w.toFixed(1)}" height="22" rx="11"/><circle cx="${(p[0] - w / 2 + 12).toFixed(1)}" cy="${(p[1] - 3).toFixed(1)}" r="2.4" fill="#1b1b1b"/><path d="M${(p[0] - w / 2 + 8).toFixed(1)} ${(p[1] + 5).toFixed(1)}a4 4 0 0 1 8 0" fill="#1b1b1b"/><text x="${(p[0] - w / 2 + 21).toFixed(1)}" y="${(p[1] + 4.2).toFixed(1)}">${esc(t)}</text></g>`;
   }
-  // pins above the sites: share of break-even, and expected cups
+  // a measuring cup above each site: the coffee is the expected cups a day, the dark mark is break-even.
+  // All three cups use one scale (0–450 cups), so they compare with each other as well as with their own mark
   for (const k of ORDER) {
-    const st = SITES[k]; const b = byId(k);
-    const zc = st.cups * CUP, zb = st.be * CUP;
-    const tp = prism(b.x0, b.y0, b.x1, b.y1, 0, Math.max(zc, zb)).t; const cx = (tp[0][0] + tp[2][0]) / 2, cy = Math.min(...tp.map((q) => q[1])) - 22;
-    const pv = st.pct + '%'; const pw = 42 + tw(pv, 17, 500);
-    let g = `<g class="pin" data-site="${k}" style="cursor:pointer"><line x1="${cx.toFixed(1)}" y1="${(cy + 13).toFixed(1)}" x2="${cx.toFixed(1)}" y2="${(cy + 22).toFixed(1)}" stroke="#1b1b1b" stroke-width="1.5"/><rect x="${(cx - pw / 2).toFixed(1)}" y="${(cy - 15).toFixed(1)}" width="${pw.toFixed(1)}" height="28" rx="14"/><circle class="pc" cx="${(cx - pw / 2 + 14).toFixed(1)}" cy="${(cy - 1).toFixed(1)}" r="10"/><text x="${(cx - pw / 2 + 14).toFixed(1)}" y="${(cy + 3.6).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${k}</text><text class="pv${st.pct < 100 ? ' under' : ''}" x="${(cx - pw / 2 + 29).toFixed(1)}" y="${(cy + 5).toFixed(1)}">${pv}</text>`;
-    g += `<text class="ps" x="${cx.toFixed(1)}" y="${(cy - 22).toFixed(1)}" text-anchor="middle">${esc(fill(L.ps, { n: st.cups }))}</text></g>`;
-    // break-even, written beside its ring
-    const ring = prism(b.x0 - 3, b.y0 - 3, b.x1 + 3, b.y1 + 3, zb, zb); const rp = ring.t[1];
-    g += `<text class="ring-t" x="${(rp[0] + 7).toFixed(1)}" y="${(rp[1] + 4).toFixed(1)}">${esc(fill(L.ring, { n: st.be }))}</text>`;
+    const st = SITES[k]; const b = byId(k); const [mx, my] = ctr(b); const roof = P(mx, my, b.h);
+    const cx = roof[0], by = roof[1] - 30, hl = st.cups / GMAX * GH, hb = st.be / GMAX * GH;
+    const half = (h) => GW / 2 + GF * h / GH;   // half width at a height: the cup widens a little to the top
+    const band = (h0, h1) => pts([[cx - half(h0), by - h0], [cx + half(h0), by - h0], [cx + half(h1), by - h1], [cx - half(h1), by - h1]]);
+    let g = `<g class="glass${k === sel ? ' on' : ''}" data-site="${k}" style="cursor:pointer">`;
+    g += `<line class="g-stem" x1="${cx.toFixed(1)}" y1="${roof[1].toFixed(1)}" x2="${cx.toFixed(1)}" y2="${by.toFixed(1)}"/><circle class="g-foot" cx="${cx.toFixed(1)}" cy="${roof[1].toFixed(1)}" r="3"/>`;
+    g += `<polygon class="g-body" points="${band(0, GH)}"/>`;
+    g += `<polygon class="g-cof" points="${band(0, hl)}"/>`;
+    if (hl < hb) g += `<polygon class="g-gap" points="${band(hl, hb)}"/>`;
+    for (let c = 100; c < GMAX; c += 100) { const h = c / GMAX * GH; g += `<line class="g-tick" x1="${(cx - half(h)).toFixed(1)}" y1="${(by - h).toFixed(1)}" x2="${(cx - half(h) + 6).toFixed(1)}" y2="${(by - h).toFixed(1)}"/>`; }
+    g += `<polyline class="g-out" points="${pts([[cx - half(GH), by - GH], [cx - half(0), by], [cx + half(0), by], [cx + half(GH), by - GH]])}"/>`;
+    g += `<line class="g-be" x1="${(cx - half(hb) - 5).toFixed(1)}" y1="${(by - hb).toFixed(1)}" x2="${(cx + half(hb) + 5).toFixed(1)}" y2="${(by - hb).toFixed(1)}"/>`;
+    g += `<text class="ring-t" x="${(cx + half(hb) + 9).toFixed(1)}" y="${(by - hb + 4).toFixed(1)}">${esc(fill(L.ring, { n: st.be }))}</text>`;
+    // the share of break-even and the cups, on top of the cup
+    const top = by - GH - 22; const pv = st.pct + '%'; const pw = 42 + tw(pv, 17, 500);
+    g += `<rect class="p-bg" x="${(cx - pw / 2).toFixed(1)}" y="${(top - 15).toFixed(1)}" width="${pw.toFixed(1)}" height="28" rx="14"/><circle class="pc" cx="${(cx - pw / 2 + 14).toFixed(1)}" cy="${(top - 1).toFixed(1)}" r="10"/><text x="${(cx - pw / 2 + 14).toFixed(1)}" y="${(top + 3.6).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${k}</text><text class="pv${st.pct < 100 ? ' under' : ''}" x="${(cx - pw / 2 + 29).toFixed(1)}" y="${(top + 5).toFixed(1)}">${pv}</text>`;
+    g += `<text class="ps" x="${cx.toFixed(1)}" y="${(top - 22).toFixed(1)}" text-anchor="middle">${esc(fill(L.ps, { n: st.cups }))}</text></g>`;
     s += g;
   }
   { const [cx, cy] = ctr(byId(sel)); const c = P(cx, cy);
@@ -537,28 +522,7 @@ function drawMap() {
     const y = c[1] + R * Math.SQRT2 * Bv;
     s += `<g class="rad-t${n ? ' hot' : ''}${k === sel ? ' on' : ''}" data-site="${k}" style="cursor:pointer"><rect x="${(c[0] - w / 2).toFixed(1)}" y="${(y - 12).toFixed(1)}" width="${w.toFixed(1)}" height="24" rx="12"/><text x="${c[0].toFixed(1)}" y="${(y + 4.3).toFixed(1)}" text-anchor="middle">${esc(t)}</text></g>`; }
   svg.innerHTML = s;
-  // people
-  const g = $('#ped'); peds = [];
-  let ps = '';
-  ROUTES.forEach((r, ri) => { for (let i = 0; i < r.n * 2; i++) { peds.push({ r, off: (i / (r.n * 2)) * r.L + rnd() * 8, side: (rnd() - .5) * 4 }); ps += '<circle r="3.2"/>'; } });
-  g.innerHTML = ps;
-  placePeds(performance.now());
 }
-const SPEED = 14; // metres a second on screen
-function placePeds(now) {
-  const cs = $('#ped') ? $('#ped').children : [];
-  peds.forEach((p, i) => {
-    const d = ((now / 1000) * SPEED * (p.r.slow ? 0.9 : 1) + p.off) % p.r.L;
-    const [x, y] = at(p.r, d); const q = P(x + p.side, y + p.side);
-    const c = cs[i]; if (!c) return;
-    c.setAttribute('cx', q[0].toFixed(1)); c.setAttribute('cy', q[1].toFixed(1));
-    const e = Math.min(d, p.r.L - d); c.setAttribute('opacity', Math.min(1, e / 18).toFixed(2));
-  });
-}
-let raf = 0, playing = false;
-const tick = (t) => { placePeds(t); raf = requestAnimationFrame(tick); };
-const play = (on) => { if (REDUCED) return; if (on && !playing) { playing = true; raf = requestAnimationFrame(tick); } else if (!on && playing) { playing = false; cancelAnimationFrame(raf); } };
-
 /* ---------- the panel ---------- */
 const MAXC = 450;
 function renderCands() {
@@ -645,7 +609,7 @@ function applyLang() {
   const A1 = SITES.A, B1 = SITES.B;
   $('#verdict').innerHTML = L.v;
   $('#vbody').innerHTML = fill(L.b, { bc: B1.cups, bd: B1.cups - B1.be, x: (A1.pass / B1.pass).toFixed(1), an: A1.comp + 1, ac: A1.cups });
-  $('#mapLg').innerHTML = `<span><i class="sw b"></i>${L.lg_b}</span><span><i class="sw r"></i>${L.lg_r}</span><span><i class="sw col"></i>${L.lg_col}</span><span><i class="sw dot"></i>${L.lg_dot}</span>`;
+  $('#mapLg').innerHTML = `<span><i class="sw b"></i>${L.lg_b}</span><span><i class="sw r"></i>${L.lg_r}</span><span><i class="sw col"></i>${L.lg_col}</span>`;
   renderCands(); renderTodos(); drawMap();
 }
 $$('.pg-lang a').forEach((a) => a.addEventListener('click', (e) => {
@@ -656,7 +620,6 @@ applyLang();
 let lastW = 0;
 new ResizeObserver(() => { const w = $('#map').clientWidth + 'x' + $('#map').clientHeight; if (w !== lastW) { lastW = w; drawMap(); } }).observe($('#map'));
 if (document.fonts) document.fonts.ready.then(drawMap);
-if ('IntersectionObserver' in window) new IntersectionObserver((es) => play(es.some((e) => e.isIntersecting))).observe($('#map')); else play(true);
 
 if (window.parent !== window) {
   const post = () => parent.postMessage({ vizneyEmbed: true, height: STAGE ? Math.round(document.body.getBoundingClientRect().height) : document.documentElement.scrollHeight }, '*');
