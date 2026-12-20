@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is the busiest corner the best one? · Vizney</title>
+<meta name="description" content="A Vizney example screen: three candidate sites for a new café on a 3D street map, with the people walking past, the cafés within 150 m, and each site's expected cups against its break-even.">
+<meta name="robots" content="noindex">
+<style>
+@font-face { font-family: 'VZ Page Sans'; font-weight: 300; font-display: swap; src: local('Spoqa Han Sans Neo Light'), url(https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Light.woff2) format('woff2'); }
+@font-face { font-family: 'VZ Page Sans'; font-weight: 400; font-display: swap; src: local('Spoqa Han Sans Neo Regular'), url(https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Regular.woff2) format('woff2'); }
+@font-face { font-family: 'VZ Page Sans'; font-weight: 500; font-display: swap; src: local('Spoqa Han Sans Neo Medium'), url(https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Medium.woff2) format('woff2'); }
+@font-face { font-family: 'VZ Page Sans'; font-weight: 700; font-display: swap; src: local('Spoqa Han Sans Neo Bold'), url(https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Bold.woff2) format('woff2'); }
+:root {
+  --y: #ffcc00; --r: #ff3b30; --r-ink: #d9271d; --b: #007aff; --b-ink: #0064d2; --ink: #1b1b1b; --ink2: #3d3d3a; --muted: #6f6f6a; --page: #eceae5;
+  --line: rgba(27,27,27,.1);
+  --font: 'VZ Page Sans', 'Spoqa Han Sans Neo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html[lang=ko] body { word-break: keep-all; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 15px/1.55 var(--font); letter-spacing: -0.005em; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 0 max(2.8vw, 14px); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* page head (outside the screen) */
+.pg-head { padding-top: 34px; padding-bottom: 24px; display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; align-items: end; }
+.pg-eyebrow { font-size: 13px; font-weight: 500; color: var(--muted); grid-column: 1 / -1; }
+.pg-eyebrow a { text-decoration: none; font-weight: 700; color: var(--ink); }
+.pg-head h1 { margin: 0; font-size: clamp(26px, 1.2vw + 20px, 36px); line-height: 1.2; font-weight: 700; letter-spacing: -0.025em; }
+.pg-sub { margin: 6px 0 0; max-width: 720px; color: var(--ink2); grid-column: 1; }
+.pg-lang { display: inline-flex; gap: 2px; font-size: 13px; font-weight: 500; grid-column: 2; grid-row: 2 / 4; align-self: end; background: rgba(27,27,27,.06); border-radius: 18px; padding: 3px; }
+.pg-lang a { padding: 5px 12px; border-radius: 15px; text-decoration: none; color: var(--muted); }
+.pg-lang a[aria-current] { color: #fff; background: var(--ink); font-weight: 700; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 5px var(--y); border-radius: 10px; }
+
+/* the screen: a light street map, like the morning outside the station */
+.frame { position: relative; isolation: isolate; overflow: hidden; border-radius: 34px;
+  background: radial-gradient(80% 70% at 70% 60%, #fbfbfd 0%, #eef0f5 70%, #e7e9ef 100%);
+  box-shadow: 0 50px 90px -56px rgba(20,22,26,.45), 0 0 0 1px rgba(27,27,27,.05); }
+.scene { position: relative; padding: 24px 28px 26px; }
+.scene > .todos { position: relative; z-index: 3; margin-top: 16px; }
+.scene > .todos #tdList { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+.scene > .todos .td + .td { border-top: 0; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.who { display: flex; align-items: center; gap: 12px; }
+.logo { width: 38px; height: 38px; border-radius: 12px; background: var(--ink); display: grid; place-items: center; }
+.logo svg { width: 22px; height: 22px; }
+.who small { display: block; font-size: 12px; line-height: 1.3; color: var(--muted); }
+.who b { display: block; font-size: 17px; line-height: 1.35; font-weight: 700; letter-spacing: -0.01em; }
+.chip { height: 44px; border-radius: 22px; padding: 0 18px 0 6px; display: inline-flex; align-items: center; gap: 10px; background: #fff; box-shadow: 0 1px 0 rgba(27,27,27,.04), 0 10px 24px -18px rgba(27,27,27,.4); }
+.chip small { display: block; font-size: 11px; line-height: 1.2; color: var(--muted); }
+.chip b { display: block; font-size: 13px; line-height: 1.3; font-weight: 500; }
+.av { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: var(--ink); color: #fff; }
+
+.verdict { margin: 22px 0 0; font-size: clamp(28px, 2.6vw, 42px); line-height: 1.22; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance; }
+html[lang=en] .verdict { letter-spacing: -0.028em; }
+.verdict em { font-style: normal; color: var(--b); white-space: nowrap; }
+.v-body { margin: 10px 0 0; max-width: 820px; font-size: 16px; line-height: 1.6; color: var(--ink2); }
+.v-body b { font-weight: 700; color: var(--ink); }
+
+.body { position: relative; display: grid; grid-template-columns: 372px minmax(0, 1fr); gap: 22px; margin-top: 18px; align-items: start; min-height: 560px; }
+
+/* left: the candidates, then the next steps */
+.side { display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 2; }
+.card { background: #fff; border-radius: 24px; box-shadow: 0 1px 0 rgba(27,27,27,.04), 0 24px 44px -30px rgba(27,27,27,.38); }
+.cands { padding: 16px 16px 10px; }
+.c-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 0 4px 10px; }
+.c-hd h3 { margin: 0; font-size: 16px; font-weight: 700; }
+.c-hd span { font-size: 12px; color: var(--muted); }
+.cand { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 11px 12px 10px; border-radius: 16px; cursor: pointer; transition: background .18s; }
+.cand + .cand { margin-top: 2px; }
+.cand:hover { background: #f5f6f8; }
+.cand[aria-pressed="true"] { background: #f1f6ff; box-shadow: inset 0 0 0 1.5px rgba(0,122,255,.55); }
+.cd-top { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 0 10px; align-items: center; }
+.ltr { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; font-size: 14px; font-weight: 700; background: var(--b); color: #fff; }
+.cd-name { font-size: 15px; font-weight: 700; line-height: 1.3; }
+.cd-name small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+.cd-pct { font-size: 30px; line-height: 1; font-weight: 300; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.cd-pct small { font-size: 14px; font-weight: 400; margin-left: 1px; }
+.cd-pct.under { color: var(--r-ink); }
+/* expected cups against break-even: one scale for all three rows */
+.cd-bar { position: relative; height: 10px; margin: 11px 0 0 38px; border-radius: 5px; background: #eceef2; }
+.cd-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--b); }
+.cd-bar .gap { background: repeating-linear-gradient(135deg, rgba(255,59,48,.85) 0 3px, rgba(255,59,48,.25) 3px 6px); border-radius: 0 5px 5px 0; }
+.cd-bar u { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--ink); border-radius: 1px; }
+.cd-k { display: flex; justify-content: space-between; gap: 8px; margin: 6px 0 0 38px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cd-k b { color: var(--ink); font-weight: 700; }
+/* the arithmetic, shown for the chosen site */
+.cd-calc { display: none; margin: 9px 0 0 38px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 12.5px; line-height: 1.55; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.cd-calc b { font-weight: 700; color: var(--ink); }
+.cand[aria-pressed="true"] .cd-calc { display: block; }
+.calc { display: grid; grid-template-columns: auto auto auto; gap: 2px 8px; align-items: baseline; justify-content: start; }
+.calc span { color: var(--muted); }
+.calc b { font-weight: 700; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+.calc .op { color: var(--muted); text-align: center; }
+.calc .res b { color: var(--b-ink); }
+.calc .res.under b { color: var(--r-ink); }
+.c-ft { margin: 6px 4px 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 11.5px; line-height: 1.45; color: var(--muted); }
+
+/* next steps */
+.todos { padding: 14px 16px 6px; }
+.td-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 4px 6px; }
+.td-top h3 { margin: 0; font-size: 16px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+.td-top h3 i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: var(--y); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+.td-top span { font-size: 12px; color: var(--muted); }
+.td { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 10px; padding: 9px 4px 11px; }
+.td + .td { border-top: 1px solid var(--line); }
+.td-n { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center; font-size: 12px; font-weight: 700; transition: background .2s, color .2s; }
+.td.sent .td-n { background: var(--ink); color: #fff; }
+.td h4 { margin: 1px 0 0; font-size: 14.5px; line-height: 1.35; font-weight: 700; }
+.td-w { font-size: 12px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+.td-k { font-size: 12px; margin-top: 4px; color: var(--ink2); }
+.td-k b { font-weight: 700; }
+.td-num { text-align: right; font-size: 22px; font-weight: 300; line-height: 1.1; letter-spacing: -0.02em; white-space: nowrap; }
+.td-num small { display: block; font-size: 11px; color: var(--muted); letter-spacing: 0; margin-top: 2px; }
+.td-btns { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.pb { height: 30px; border-radius: 15px; padding: 0 12px; border: 1px solid rgba(27,27,27,.16); background: #fff; font-size: 12.5px; font-weight: 500; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; transition: background .15s; }
+.pb:hover { background: #f4f5f7; }
+.pb.next { background: var(--y); border-color: var(--y); font-weight: 700; }
+.pb.next:hover { background: #f2c200; }
+.pb.done { background: #f1f2f4; border-color: transparent; color: var(--muted); cursor: default; }
+.pb svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.memo { grid-column: 2 / -1; display: none; gap: 6px; margin-top: 8px; }
+.memo.on { display: flex; }
+.memo input { flex: 1; min-width: 0; height: 32px; border-radius: 10px; border: 1px solid rgba(27,27,27,.18); padding: 0 10px; font: inherit; font-size: 12.5px; }
+.log { grid-column: 2 / -1; margin: 6px 0 0; padding: 0; list-style: none; font-size: 11.5px; color: var(--muted); }
+.log li::before { content: '· '; }
+
+/* right: the map */
+.map { position: absolute; z-index: 0; top: -40px; bottom: -14px; left: -28px; right: -28px; margin: 0; }
+.map svg { display: block; overflow: visible; }
+.map-lg { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 0 6px; font-size: 12px; color: var(--ink2); pointer-events: none; }
+.map-lg span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.sw.b { background: var(--b); } .sw.r { background: var(--r); }
+.sw.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 1.5px #fff; }
+.sw.col { width: 10px; height: 14px; border-radius: 2px; background: linear-gradient(180deg, var(--b) 0 40%, rgba(0,122,255,.3) 40%); box-shadow: 0 -2px 0 -0.5px var(--ink); }
+
+/* svg parts */
+.m-blk { fill: #e3e6ec; }
+.m-bt { fill: #fff; } .m-bl { fill: #eef0f5; } .m-br { fill: #dadfe8; }
+.m-edge { stroke: rgba(40,50,70,.07); stroke-width: .6; }
+.cb .m-bt { fill: #b8d6ff; } .cb .m-bl { fill: #5ea3ff; } .cb .m-br { fill: #2c80f2; }
+.rb .m-bt { fill: #ffc2bd; } .rb .m-bl { fill: #ff7a71; } .rb .m-br { fill: #ec4c42; }
+.rb.dim .m-bt { fill: #ffe0dd; } .rb.dim .m-bl { fill: #ffb4ae; } .rb.dim .m-br { fill: #f39a93; }
+.m-lane { stroke: #fff; stroke-width: 1; stroke-dasharray: 5 6; opacity: .9; }
+.m-cross { fill: #fff; opacity: .85; }
+.rad { fill: rgba(0,122,255,.0); stroke: rgba(0,122,255,.45); stroke-width: 1.3; stroke-dasharray: 4 5; transition: fill .3s, stroke .3s; }
+.rad-top { fill: none; stroke: var(--b); stroke-width: 1.4; opacity: .3; pointer-events: none; }
+.rad.on { fill: rgba(0,122,255,.09); stroke: var(--b); stroke-width: 2; stroke-dasharray: none; }
+.ped circle { fill: var(--ink); stroke: #fff; stroke-width: 1.2; }
+.col-low { fill-opacity: .3; } .col-edge { fill: none; stroke: var(--b); stroke-width: 1.2; stroke-linejoin: round; }
+.col-gap { fill: rgba(255,59,48,.08); stroke: var(--r); stroke-width: 1.3; stroke-dasharray: 3 3; stroke-linejoin: round; }
+.ring { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; }
+.ring-t { font-size: 11.5px; font-weight: 500; fill: var(--ink); paint-order: stroke; stroke: rgba(255,255,255,.9); stroke-width: 3.5px; stroke-linejoin: round; }
+.col { cursor: pointer; transition: opacity .3s; }
+
+.pin rect { fill: var(--ink); }
+.pin .pl { font-size: 13px; font-weight: 700; fill: var(--ink); }
+.pin .pc { fill: var(--b); }
+.pin .pv { font-size: 17px; font-weight: 500; fill: #fff; letter-spacing: -.02em; }
+.pin .pv.under { fill: #ff8a82; }
+.pin .ps { font-size: 11.5px; fill: var(--ink2); font-weight: 500; paint-order: stroke; stroke: rgba(255,255,255,.92); stroke-width: 3.5px; stroke-linejoin: round; }
+.cup { fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.flow rect { fill: #fff; stroke: rgba(27,27,27,.12); }
+.flow text { font-size: 12px; font-weight: 700; fill: var(--ink); }
+.flow .fu { font-weight: 400; fill: var(--muted); }
+.place { font-size: 12.5px; font-weight: 700; fill: var(--muted); letter-spacing: .02em; paint-order: stroke; stroke: rgba(255,255,255,.85); stroke-width: 4px; stroke-linejoin: round; }
+.flow.stn rect { fill: var(--ink); stroke: none; } .flow.stn text { fill: #fff; } .flow.stn circle, .flow.stn path { fill: var(--y); }
+.rad-t rect { fill: var(--b); } .rad-t text { font-size: 12px; font-weight: 700; fill: #fff; }
+.rad-t.hot rect { fill: var(--r); }
+.rad-t:not(.on) rect { fill: #fff; stroke: var(--b); stroke-width: 1.3; } .rad-t:not(.on) text { fill: var(--b-ink); }
+.rad-t.hot:not(.on) rect { stroke: var(--r); } .rad-t.hot:not(.on) text { fill: var(--r-ink); }
+
+.pg-foot { padding-top: 22px; padding-bottom: 44px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
+.pg-foot a { color: var(--ink2); text-underline-offset: 3px; }
+
+.vz-embed body { background: transparent; }
+.vz-embed .pg-head, .vz-embed .pg-foot .back { display: none; }
+.vz-embed .wrap { max-width: none; padding: 0; }
+.vz-embed .frame { box-shadow: none; }
+.vz-stage .pg-foot { display: none; }
+
+@media (max-width: 1180px) {
+  .body { grid-template-columns: 340px minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .scene { padding: 18px 16px 18px; }
+  .frame { border-radius: 24px; }
+  .body { grid-template-columns: 1fr; }
+  .scene > .todos #tdList { grid-template-columns: 1fr; }
+  .scene > .todos .td + .td { border-top: 1px solid var(--line); }
+  .map { position: relative; order: -1; margin: -10px -16px 0; top: auto; bottom: auto; left: auto; right: auto; }
+  .body { min-height: 0; }
+  .verdict { font-size: 26px; }
+  .v-body { font-size: 15px; }
+  .pg-head { grid-template-columns: 1fr; }
+  .pg-lang { grid-column: 1; grid-row: auto; justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="pg-head wrap">
+  <div class="pg-eyebrow"><a data-href="home" href="https://www.vizney.com/">Vizney</a> · <span data-t="pg_eyebrow"></span></div>
+  <h1 data-t="title"></h1>
+  <p class="pg-sub" data-t="sub"></p>
+  <nav class="pg-lang" aria-label="Language"><a href="?lang=en" data-lang="en">EN</a><a href="?lang=ko" data-lang="ko">KO</a></nav>
+</header>
+
+<main class="wrap">
+  <div class="frame">
+    <div class="scene">
+      <div class="bar">
+        <div class="who"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffcc00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5c0 1 1 1.2 1 2.2M12.5 3.5c0 1 1 1.2 1 2.2"/></svg></span><div><small data-t="report"></small><b>Vizney Coffee</b></div></div>
+        <div class="chip"><span class="av" aria-hidden="true" data-t="viewer_i"></span><div><small data-t="viewer_k"></small><b data-t="viewer"></b></div></div>
+      </div>
+      <h2 class="verdict" id="verdict"></h2>
+      <p class="v-body" id="vbody"></p>
+      <div class="body">
+        <div class="side">
+          <section class="card cands" aria-labelledby="candT">
+            <div class="c-hd"><h3 id="candT" data-t="cands"></h3><span data-t="cands_sub"></span></div>
+            <div id="candList"></div>
+            <p class="c-ft" id="cFoot"></p>
+          </section>
+          <div class="map-lg" id="mapLg" aria-hidden="true"></div>
+        </div>
+        <figure class="map" id="map">
+          <svg id="mapSvg" role="img" aria-labelledby="mapDesc"><desc id="mapDesc"></desc></svg>
+        </figure>
+      </div>
+      <section class="card todos" aria-labelledby="tdT">
+            <div class="td-top"><h3 id="tdT"><span data-t="todo"></span><i id="tdCount">2</i></h3><span id="tdProg"></span></div>
+            <div id="tdList"></div>
+          </section>
+    </div>
+  </div>
+</main>
+
+<footer class="pg-foot wrap">
+  <span data-t="fict"></span>
+  <a class="back" data-href="home" href="https://www.vizney.com/" data-t="back"></a>
+</footer>
+<div class="sr" id="live" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+/* ---------- data (fictional) ----------
+   Expected cups a day = people walking past × 8% who stop for coffee ÷ cafés within 150 m (ours included).
+   Break-even depends on each site's rent. */
+const RATE = 0.08, R = 150;
+const SITES = {
+  B: { pass: 5000, comp: 0, be: 300, dist: 230 },
+  A: { pass: 18000, comp: 4, be: 360, dist: 20 },
+  C: { pass: 4200, comp: 1, be: 240, dist: 210 },
+};
+const ORDER = ['B', 'A', 'C'];
+for (const k of ORDER) { const s = SITES[k]; s.demand = Math.round(s.pass * RATE); s.cups = Math.round(s.demand / (s.comp + 1)); s.pct = Math.round(s.cups / s.be * 100); }
+
+const STR = {
+  ko: {
+    doc_title: '역 앞이 답일까: 카페 출점 후보 셋 · Vizney', pg_eyebrow: '예시 화면',
+    title: '사람이 가장 많은 곳이 답일까',
+    sub: '가상의 카페 Vizney Coffee의 출점 검토입니다. 거리 지도에 지나가는 사람과 반경 150m의 카페를 얹고, 후보마다 하루 예상 잔 수를 손익분기와 같은 기둥에 세웠습니다.',
+    report: '12월 출점 검토', viewer_k: '보는 사람', viewer: '점포개발 팀장', viewer_i: '팀',
+    v: '역 앞보다 <em>오피스 길목(B)</em>이 낫습니다.',
+    b: 'B는 하루 <b>{bc}잔</b>으로 손익분기를 {bd}잔 넘깁니다. 역 앞 A는 지나가는 사람이 {x}배지만 반경 150m의 카페 {an}곳이 나눠 가져 {ac}잔에 그칩니다.',
+    cands: '출점 후보 3곳', cands_sub: '하루 예상 잔 수 ÷ 손익분기',
+    nm_A: '역 3번 출구 앞', nm_B: '오피스 길목', nm_C: '주택가 골목',
+    ds_A: '역에서 {d}m · 모퉁이 1층', ds_B: '역에서 {d}m · 출근길 남쪽', ds_C: '역에서 {d}m · 골목 1층',
+    k_cups: '하루 <b>{c}잔</b>', k_be: '손익분기 {b}잔',
+    calc: '지나가는 <b>{p}명</b> × 8% = 수요 {d}잔<br>÷ 150m 안 카페 <b>{n}곳</b>(우리 포함) = <b>{c}잔</b>',
+    foot: '8%는 지나가는 사람 가운데 카페에 들르는 비율입니다. 손익분기는 후보마다 월세에 따라 다릅니다.',
+    todo: '다음 할 일', prog: '알림 보냄 {n}/{t}',
+    t1: 'B 건물 1층 임대 조건 협의', t1w: '손익분기 300잔은 지금 호가 기준입니다', t1n: '+{n}잔', t1c: '손익분기보다', t1d: '12월 24일까지',
+    t2: 'B 앞 아침 7~9시 유동인구 실측', t2w: '예상은 하루 5,000명 기준입니다. 출근길 몫을 확인합니다', t2n: '5,000명', t2c: '하루 지나감', t2d: '12월 23일까지',
+    sug: '추천 담당', p1: '김도현(점포개발)', p2: '이서윤(상권 분석)', owner: '담당',
+    bAssign: '담당 지정', bNotify: '알림 보내기', bMemo: '메모', bSave: '남기기', memoPh: '예: 건물주가 3년 계약을 원합니다.',
+    lAssign: '담당 지정 · {p}', lSent: '알림 보냄', lMemo: '메모 · {m}', sAssigned: '맡김', sSent: '보냄',
+    lg_b: '출점 후보', lg_r: '경쟁 카페', lg_col: '기둥: 하루 예상 잔 수, 테: 손익분기', lg_dot: '걷는 사람',
+    stn: '지하철역 3번 출구', off: '오피스 단지', res: '주택가',
+    flow: '하루 {n}명', ring: '손익분기 {n}', ps: '하루 {n}잔',
+    radT_0: '150m 안 다른 카페 없음', radT_n: '150m 안 다른 카페 {n}곳',
+    map_desc: '거리 지도. 지하철역 3번 출구 앞 A에는 하루 18,000명이 지나가지만 반경 150m 안에 카페가 4곳 있어 하루 288잔으로 손익분기 360잔에 못 미칩니다. 역에서 오피스 단지로 가는 길목의 B는 하루 5,000명이 지나가고 반경 안에 다른 카페가 없어 400잔으로 손익분기 300잔을 넘깁니다. 주택가 골목 C는 4,200명, 카페 1곳으로 168잔, 손익분기 240잔에 못 미칩니다.',
+    sel: '{n} 선택: 하루 {c}잔, 손익분기의 {p}%',
+    fict: '화면의 회사와 숫자는 모두 가상입니다. 알림은 실제로 보내지지 않습니다.', back: '← Vizney 블로그로', me: '나',
+  },
+  en: {
+    doc_title: 'Is the busiest corner the best one? · Vizney', pg_eyebrow: 'Example screen',
+    title: 'Is the busiest corner the best one?',
+    sub: 'A site review for the fictional Vizney Coffee. The street map carries the people walking past and the cafés within 150 m, and each site stands its expected cups against its break-even on one column.',
+    report: 'December site review', viewer_k: 'Viewing as', viewer: 'Head of new stores', viewer_i: 'H',
+    v: 'The <em>office-bound street (B)</em> beats the station corner.',
+    b: 'B sells an expected <b>{bc} cups</b> a day, {bd} over break-even. Corner A sees {x}× the people, but {an} cafés within 150\u00a0m share them, leaving it {ac} cups.',
+    cands: 'Three sites', cands_sub: 'vs break-even',
+    nm_A: 'Station exit 3', nm_B: 'Office-bound street', nm_C: 'Residential lane',
+    ds_A: '{d} m from the station · corner unit', ds_B: '{d} m from the station · on the commute', ds_C: '{d} m from the station · lane unit',
+    k_cups: '<b>{c} cups</b> a day', k_be: 'break-even {b}',
+    calc: '<b>{p}</b> walking past × 8% = {d} cups of demand<br>÷ cafés within 150\u00a0m, ours included: <b>{n}</b> = <b>{c} cups</b>',
+    foot: '8% is the share of passers-by who stop for coffee. Break-even follows each site\u2019s rent.',
+    todo: 'Next steps', prog: '{n} of {t} notified',
+    t1: 'Negotiate the lease for B', t1w: 'Break-even of 300 assumes the asking rent', t1n: '+{n}', t1c: 'cups over break-even', t1d: 'Due Dec 24',
+    t2: 'Count B\u2019s 7\u20139 am foot traffic', t2w: 'The estimate rests on 5,000 a day. Check the commute share', t2n: '5,000', t2c: 'walk past a day', t2d: 'Due Dec 23',
+    sug: 'Suggested', p1: 'Daniel Kim', p2: 'Sophie Lee', owner: 'Owner',
+    bAssign: 'Assign', bNotify: 'Notify', bMemo: 'Note', bSave: 'Add note', memoPh: 'e.g. The landlord wants a 3-year term.',
+    lAssign: 'Assigned · {p}', lSent: 'Notified', lMemo: 'Note · {m}', sAssigned: 'Assigned', sSent: 'Notified',
+    lg_b: 'Candidate site', lg_r: 'Competing café', lg_col: 'Column: expected cups, ring: break-even', lg_dot: 'People walking',
+    stn: 'Subway exit 3', off: 'Offices', res: 'Homes',
+    flow: '{n} a day', ring: 'break-even {n}', ps: '{n} cups a day',
+    radT_0: 'No other café within 150 m', radT_n: '{n} other cafés within 150 m', radT_1: '1 other café within 150 m',
+    map_desc: 'Street map. Site A, at subway exit 3, sees 18,000 people a day, but four cafés within 150 m leave it 288 cups, under its break-even of 360. Site B, on the street from the station to the offices, sees 5,000 a day with no other café within 150 m: 400 cups, over its break-even of 300. Site C, a residential lane, sees 4,200 with one café nearby: 168 cups, under its break-even of 240.',
+    sel: '{n} selected: {c} cups a day, {p}% of break-even',
+    fict: 'The company and every number on this screen are fictional. Nothing is actually sent.', back: '\u2190 Back to the Vizney blog', me: 'You',
+  },
+};
+
+const qs = new URLSearchParams(location.search);
+let lang = qs.get('lang') === 'ko' ? 'ko' : 'en';
+const STAGE = qs.get('stage') === '1';
+if (STAGE || qs.get('embed') === '1') document.documentElement.classList.add('vz-embed');
+if (STAGE) document.documentElement.classList.add('vz-stage');
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const S = () => STR[lang];
+const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const n0 = (v) => v.toLocaleString('en-US');
+let sel = 'B';
+
+/* ---------- the town (metres) ---------- */
+const XS = [[-140, 120], [130, 250], [272, 420], [430, 590], [600, 760], [770, 960]];   // block bands along x
+const YS = [[-120, 100], [110, 230], [252, 390], [400, 520], [530, 700]];               // block bands along y
+const X0 = -140, Y0 = -120, W = 960, H = 700;
+// streets: avenue y 230–252 (station to the offices), avenue x 250–272, the rest are lanes
+// K (px per metre) and the origin are set from the size of the map when it is drawn
+let K = 1, A = 0.866, Bv = 0.5, OX = 0, OY = 0;
+const P = (x, y, z = 0) => [(x - y) * A + OX, (x + y) * Bv - z * K + OY];
+const pts = (a) => a.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+// special lots: the three candidates and the cafés around them (target point → the lot that holds it)
+const SPECIAL = [
+  { id: 'A', kind: 'c', at: [240, 220], h: 20 },
+  { id: 'B', kind: 'c', at: [500, 262], h: 14 },
+  { id: 'C', kind: 'c', at: [140, 410], h: 8 },
+  { id: 'r1', kind: 'r', at: [285, 262], h: 16 },
+  { id: 'r2', kind: 'r', at: [282, 220], h: 22 },
+  { id: 'r3', kind: 'r', at: [240, 262], h: 18 },
+  { id: 'r4', kind: 'r', at: [150, 130], h: 16 },
+  { id: 'r5', kind: 'r', at: [80, 410], h: 9 },
+  { id: 'r6', kind: 'r', at: [700, 225], h: 30 },
+];
+function zoneH(cx, cy) {
+  if (cy > 400) return 5 + rnd() * 6;                       // homes
+  if (cx > 600 && cy < 230) return 50 + rnd() * 45;         // office towers, at the back
+  if (cx > 430 && cy < 230) return 24 + rnd() * 20;
+  if (cx < 130 && cy > 252) return 6 + rnd() * 6;
+  if (cy < 100) return 10 + rnd() * 14;
+  return 6 + rnd() * 8;                                     // low around the sites so they and the ground show
+}
+const blds = []; const plates = [];
+for (const [x0, x1] of XS) for (const [y0, y1] of YS) {
+  plates.push([x0, y0, x1, y1]);
+  const bw = x1 - x0, bh = y1 - y0;
+  const nx = Math.max(1, Math.round(bw / 62)), ny = Math.max(1, Math.round(bh / 60));
+  const res = y0 >= 400;
+  for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+    const lx0 = x0 + 5 + i * (bw - 10) / nx, lx1 = x0 + 5 + (i + 1) * (bw - 10) / nx;
+    const ly0 = y0 + 5 + j * (bh - 10) / ny, ly1 = y0 + 5 + (j + 1) * (bh - 10) / ny;
+    const sp = SPECIAL.find((s) => s.at[0] >= lx0 && s.at[0] <= lx1 && s.at[1] >= ly0 && s.at[1] <= ly1);
+    const inset = res ? 6 : 3;
+    let b = { x0: lx0 + inset, y0: ly0 + inset, x1: lx1 - inset, y1: ly1 - inset };
+    if (sp) {   // the sites and the cafés get one footprint each, so only height carries a value
+      const cx = (lx0 + lx1) / 2, cy = (ly0 + ly1) / 2, hw = sp.kind === 'c' ? 20 : 15;
+      b = { x0: cx - hw, y0: cy - hw, x1: cx + hw, y1: cy + hw, h: sp.h, id: sp.id, kind: sp.kind };
+    }
+    else {
+      if (rnd() < (res ? 0.12 : 0.08)) continue;           // a yard or a car park
+      b.h = zoneH((lx0 + lx1) / 2, (ly0 + ly1) / 2);
+      if (rnd() < 0.35) { const s = rnd() * 0.25; b.x1 -= (b.x1 - b.x0) * s; }
+      if (rnd() < 0.35) { const s = rnd() * 0.25; b.y1 -= (b.y1 - b.y0) * s; }
+    }
+    blds.push(b);
+  }
+}
+const ctr = (b) => [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2];
+const byId = (id) => blds.find((b) => b.id === id);
+// the competing cafés within 150 m of each site are counted from the map itself
+const cafes = blds.filter((b) => b.kind === 'r');
+const within = (id) => { const [cx, cy] = ctr(byId(id)); return cafes.filter((r) => { const [x, y] = ctr(r); return Math.hypot(x - cx, y - cy) <= R; }); };
+for (const k of ORDER) { const got = within(k).length; if (got !== SITES[k].comp) console.warn('cafes within 150 m of ' + k + ': map ' + got + ', data ' + SITES[k].comp); }
+
+/* walking routes from the station exits (metres, along the pavements) */
+const ROUTES = [
+  { p: [[268, 256], [268, 300], [268, 388]], n: 7 },
+  { p: [[254, 226], [140, 226], [126, 226], [126, 120]], n: 6 },
+  { p: [[268, 226], [268, 150], [268, 104]], n: 7 },
+  { p: [[254, 256], [180, 256], [126, 256]], n: 6 },
+  { p: [[254, 226], [254, 160], [254, 104]], n: 6 },
+  { p: [[268, 226], [360, 226], [425, 226], [425, 112]], n: 7 },
+  { p: [[254, 256], [254, 330], [254, 388]], n: 5 },
+  // to the offices past B: the commute
+  { p: [[276, 248], [430, 248], [595, 248], [595, 210], [595, 120]], n: 13, slow: 1 },
+  // to the homes past C
+  { p: [[254, 256], [254, 395], [180, 395], [125, 395], [125, 470]], n: 7, slow: 1 },
+];
+for (const r of ROUTES) { r.len = [0]; for (let i = 1; i < r.p.length; i++) r.len.push(r.len[i - 1] + Math.hypot(r.p[i][0] - r.p[i - 1][0], r.p[i][1] - r.p[i - 1][1])); r.L = r.len[r.len.length - 1]; }
+const at = (r, d) => { let i = 1; while (i < r.len.length - 1 && r.len[i] < d) i++; const t = (d - r.len[i - 1]) / (r.len[i] - r.len[i - 1]); const a = r.p[i - 1], b = r.p[i]; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; };
+
+/* ---------- drawing ---------- */
+const CUP = 0.36;
+const cv = document.createElement('canvas').getContext('2d');
+const tw = (t, size, weight = 400) => { cv.font = `${weight} ${size}px 'VZ Page Sans', 'Spoqa Han Sans Neo', system-ui, sans-serif`; return cv.measureText(t).width; };                                    // px per cup on the map
+const box = (b, cls = '') => {
+  const { x0, y0, x1, y1, h } = b;
+  const t = [P(x0, y0, h), P(x1, y0, h), P(x1, y1, h), P(x0, y1, h)];
+  const r = [P(x1, y0, 0), P(x1, y1, 0), P(x1, y1, h), P(x1, y0, h)];
+  const l = [P(x0, y1, 0), P(x1, y1, 0), P(x1, y1, h), P(x0, y1, h)];
+  return `<g class="${cls}"><polygon class="m-bl m-edge" points="${pts(l)}"/><polygon class="m-br m-edge" points="${pts(r)}"/><polygon class="m-bt m-edge" points="${pts(t)}"/></g>`;
+};
+// a prism whose height is in screen px (cups), standing at (x, y)
+const prism = (x0, y0, x1, y1, z0, z1, cls) => {
+  const Q = (x, y, z) => { const p = P(x, y); return [p[0], p[1] - z]; };
+  const t = [Q(x0, y0, z1), Q(x1, y0, z1), Q(x1, y1, z1), Q(x0, y1, z1)];
+  const r = [Q(x1, y0, z0), Q(x1, y1, z0), Q(x1, y1, z1), Q(x1, y0, z1)];
+  const l = [Q(x0, y1, z0), Q(x1, y1, z0), Q(x1, y1, z1), Q(x0, y1, z1)];
+  return { t, r, l, svg: (fl, fr, ft, extra = '') => `<polygon points="${pts(l)}" fill="${fl}" ${extra}/><polygon points="${pts(r)}" fill="${fr}" ${extra}/><polygon points="${pts(t)}" fill="${ft}" ${extra}/>` };
+};
+const outline = (pr) => `<polyline points="${pts([pr.l[0], pr.l[1], pr.r[1], pr.r[2], pr.t[1], pr.t[0], pr.t[3], pr.l[0]])}"/><polyline points="${pts([pr.l[1], pr.l[2]])}"/><polyline points="${pts([pr.t[3], pr.t[2], pr.t[1]])}"/>`;
+
+// a site is drawn as tall as its expected cups, with a dark ring at its break-even.
+// Above the ring: solid blue (cups over break-even). Under it: a dashed red outline up to the ring (cups missing)
+function tower(b) {
+  const st = SITES[b.id]; const zc = st.cups * CUP, zb = st.be * CUP;
+  let g = `<g class="col" data-site="${b.id}">`;
+  const low = prism(b.x0, b.y0, b.x1, b.y1, 0, Math.min(zc, zb));
+  g += low.svg('#7cb5ff', '#3d8fff', '#c4ddff');
+  if (zc > zb) g += prism(b.x0, b.y0, b.x1, b.y1, zb, zc).svg('#1f86ff', '#0064d2', '#5ea8ff');
+  g += `<g class="col-edge">${outline(prism(b.x0, b.y0, b.x1, b.y1, 0, zc))}</g>`;
+  if (zc < zb) g += `<g class="col-gap">${outline(prism(b.x0, b.y0, b.x1, b.y1, zc, zb))}</g>`;
+  g += `<polygon class="ring" points="${pts(prism(b.x0 - 3, b.y0 - 3, b.x1 + 3, b.y1 + 3, zb, zb).t)}"/>`;
+  return g + '</g>';
+}
+let peds = [];
+function drawMap() {
+  const L = S();
+  const svg = $('#mapSvg');
+  // fit the part of town that matters (the three sites and their 150 m) to the space right of the panel
+  const map = $('#map'); const wide = matchMedia('(min-width: 901px)').matches;
+  const vw0 = map.clientWidth;
+  const vw = wide ? vw0 : Math.max(vw0, 560);          // on a phone the map is laid out at 560 and scaled down, labels with it
+  const left = wide ? $('.side').getBoundingClientRect().right - map.getBoundingClientRect().left + 24 : 46;
+  const sc = ORDER.map((k) => { const [x, y] = ctr(byId(k)); return [(x - y) * 0.866, (x + y) * 0.5]; });
+  const RY = R * Math.SQRT2 * 0.5;
+  const xl = Math.min(...sc.map((c) => c[0])) - 70, xr = Math.max(...sc.map((c) => c[0])) + 30;
+  const yt = Math.min(...sc.map((c) => c[1])) - RY * 0.7, yb = Math.max(...sc.map((c) => c[1])) + RY + 16;
+  const TOP = 150, PADR = 130;                         // room above for the columns and pins, on the right for their labels
+  let vh = wide ? map.clientHeight : 0;
+  K = (vw - left - PADR) / (xr - xl);
+  if (wide) K = Math.min(K, (vh - TOP - 20) / (yb - yt));
+  K = Math.max(0.45, Math.min(K, 1.45));
+  if (!wide) vh = Math.round((yb - yt) * K + TOP + 20);
+  A = 0.866 * K; Bv = 0.5 * K;
+  OX = left + ((vw - left - PADR) - (xr - xl) * K) / 2 - xl * K;
+  OY = TOP + ((vh - TOP) - (yb - yt) * K) / 2 - yt * K;
+  svg.setAttribute('viewBox', `0 0 ${vw} ${vh}`); svg.setAttribute('width', vw0); svg.setAttribute('height', Math.round(vh * vw0 / vw));
+  const corners = [P(X0, Y0), P(X0 + W, Y0), P(X0 + W, Y0 + H), P(X0, Y0 + H)];
+  let s = `<desc id="mapDesc">${esc(L.map_desc)}</desc>`;
+  const fl = Math.max(0, left - 40) / vw;
+  s += `<defs><linearGradient id="fadeX" x1="0" x2="1"><stop offset="${fl.toFixed(3)}" stop-color="#000"/><stop offset="${Math.min(1, fl + 70 / vw).toFixed(3)}" stop-color="#fff"/><stop offset=".93" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <linearGradient id="fadeY" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".14" stop-color="#fff"/><stop offset=".9" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <mask id="fy" maskUnits="userSpaceOnUse" x="0" y="0" width="${vw}" height="${vh}"><rect width="${vw}" height="${vh}" fill="url(#fadeY)"/></mask>
+    <mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="${vw}" height="${vh}"><rect width="${vw}" height="${vh}" fill="url(#fadeX)" mask="url(#fy)"/></mask></defs>`;
+  s += `<g mask="url(#fade)">`;
+  // ground and street markings
+  s += `<polygon points="${pts(corners)}" fill="#f6f7f9"/>`;
+  s += `<polyline class="m-lane" points="${pts([P(X0, 241), P(X0 + W, 241)])}"/><polyline class="m-lane" points="${pts([P(261, Y0), P(261, Y0 + H)])}"/>`;
+  for (let i = 0; i < 6; i++) { // zebra crossings at the station
+    s += `<polygon class="m-cross" points="${pts([P(252 + i * 3.4, 253), P(253.8 + i * 3.4, 253), P(253.8 + i * 3.4, 262), P(252 + i * 3.4, 262)])}"/>`;
+    s += `<polygon class="m-cross" points="${pts([P(240, 232 + i * 3.4), P(249, 232 + i * 3.4), P(249, 233.8 + i * 3.4), P(240, 233.8 + i * 3.4)])}"/>`;
+  }
+  for (const [x0, y0, x1, y1] of plates) s += `<polygon class="m-blk" points="${pts([P(x0, y0), P(x1, y0), P(x1, y1), P(x0, y1)])}"/>`;
+  // 150 m around each site, on the ground
+  for (const k of ORDER) {
+    const [cx, cy] = ctr(byId(k)); const c = P(cx, cy);
+    s += `<ellipse class="rad${k === sel ? ' on' : ''}" data-r="${k}" cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${(R * Math.SQRT2 * A).toFixed(1)}" ry="${(R * Math.SQRT2 * Bv).toFixed(1)}"/>`;
+  }
+  // people walking: drawn under the buildings so the buildings in front hide them
+  s += `<g class="ped" id="ped"></g>`;
+  // buildings, back to front
+  const order = blds.slice().sort((a, b) => (a.x0 + a.y0 + a.x1 + a.y1) - (b.x0 + b.y0 + b.x1 + b.y1));
+  const near = new Set(within(sel).map((b) => b.id));
+  for (const b of order) {
+    if (b.kind === 'c') { s += tower(b); continue; }
+    s += box(b, b.kind === 'r' ? 'rb' : '');
+    if (b.kind === 'r') {   // a café: a cup painted on its roof
+      const [cx, cy] = ctr(b); const [x, y] = P(cx, cy, b.h);
+      s += `<path class="cup" d="M${(x - 5).toFixed(1)} ${(y - 4).toFixed(1)}h8v4.5a4 4 0 0 1-8 0z M${(x + 3).toFixed(1)} ${(y - 2.8).toFixed(1)}h1.4a1.8 1.8 0 0 1 0 3.6h-1.4"/>`;
+    }
+  }
+  s += `</g>`;
+  // place names
+  const pl = (x, y, z, t) => { const p = P(x, y, z); return `<text class="place" x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" text-anchor="middle">${esc(t)}</text>`; };
+  s += pl(560, 180, 60, L.off) + pl(215, 525, 10, L.res);
+  // how many walk past each site
+  const FLOW = { A: [261, 247], B: [545, 241], C: [195, 395] };
+  for (const k of ORDER) {
+    const [x, y] = FLOW[k]; const p = P(x, y, 0); const stn = k === 'A';
+    const t = (stn ? L.stn + ' · ' : '') + fill(L.flow, { n: n0(SITES[k].pass) });
+    const w = tw(t, 12, 700) + 32;
+    s += `<g class="flow${stn ? ' stn' : ''}"><rect x="${(p[0] - w / 2).toFixed(1)}" y="${(p[1] - 11).toFixed(1)}" width="${w.toFixed(1)}" height="22" rx="11"/><circle cx="${(p[0] - w / 2 + 12).toFixed(1)}" cy="${(p[1] - 3).toFixed(1)}" r="2.4" fill="#1b1b1b"/><path d="M${(p[0] - w / 2 + 8).toFixed(1)} ${(p[1] + 5).toFixed(1)}a4 4 0 0 1 8 0" fill="#1b1b1b"/><text x="${(p[0] - w / 2 + 21).toFixed(1)}" y="${(p[1] + 4.2).toFixed(1)}">${esc(t)}</text></g>`;
+  }
+  // pins above the sites: share of break-even, and expected cups
+  for (const k of ORDER) {
+    const st = SITES[k]; const b = byId(k);
+    const zc = st.cups * CUP, zb = st.be * CUP;
+    const tp = prism(b.x0, b.y0, b.x1, b.y1, 0, Math.max(zc, zb)).t; const cx = (tp[0][0] + tp[2][0]) / 2, cy = Math.min(...tp.map((q) => q[1])) - 22;
+    const pv = st.pct + '%'; const pw = 42 + tw(pv, 17, 500);
+    let g = `<g class="pin" data-site="${k}" style="cursor:pointer"><line x1="${cx.toFixed(1)}" y1="${(cy + 13).toFixed(1)}" x2="${cx.toFixed(1)}" y2="${(cy + 22).toFixed(1)}" stroke="#1b1b1b" stroke-width="1.5"/><rect x="${(cx - pw / 2).toFixed(1)}" y="${(cy - 15).toFixed(1)}" width="${pw.toFixed(1)}" height="28" rx="14"/><circle class="pc" cx="${(cx - pw / 2 + 14).toFixed(1)}" cy="${(cy - 1).toFixed(1)}" r="10"/><text x="${(cx - pw / 2 + 14).toFixed(1)}" y="${(cy + 3.6).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${k}</text><text class="pv${st.pct < 100 ? ' under' : ''}" x="${(cx - pw / 2 + 29).toFixed(1)}" y="${(cy + 5).toFixed(1)}">${pv}</text>`;
+    g += `<text class="ps" x="${cx.toFixed(1)}" y="${(cy - 22).toFixed(1)}" text-anchor="middle">${esc(fill(L.ps, { n: st.cups }))}</text></g>`;
+    // break-even, written beside its ring
+    const ring = prism(b.x0 - 3, b.y0 - 3, b.x1 + 3, b.y1 + 3, zb, zb); const rp = ring.t[1];
+    g += `<text class="ring-t" x="${(rp[0] + 7).toFixed(1)}" y="${(rp[1] + 4).toFixed(1)}">${esc(fill(L.ring, { n: st.be }))}</text>`;
+    s += g;
+  }
+  { const [cx, cy] = ctr(byId(sel)); const c = P(cx, cy);
+    s += `<ellipse class="rad-top" cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${(R * Math.SQRT2 * A).toFixed(1)}" ry="${(R * Math.SQRT2 * Bv).toFixed(1)}"/>`; }
+  // each ring's count of cafés, on its rim
+  for (const k of ORDER) { const [cx, cy] = ctr(byId(k)); const c = P(cx, cy); const n = SITES[k].comp;
+    const t = !n ? L.radT_0 : n === 1 && L.radT_1 ? L.radT_1 : fill(L.radT_n, { n }); const w = tw(t, 12, 700) + 26;
+    const y = c[1] + R * Math.SQRT2 * Bv;
+    s += `<g class="rad-t${n ? ' hot' : ''}${k === sel ? ' on' : ''}" data-site="${k}" style="cursor:pointer"><rect x="${(c[0] - w / 2).toFixed(1)}" y="${(y - 12).toFixed(1)}" width="${w.toFixed(1)}" height="24" rx="12"/><text x="${c[0].toFixed(1)}" y="${(y + 4.3).toFixed(1)}" text-anchor="middle">${esc(t)}</text></g>`; }
+  svg.innerHTML = s;
+  // people
+  const g = $('#ped'); peds = [];
+  let ps = '';
+  ROUTES.forEach((r, ri) => { for (let i = 0; i < r.n * 2; i++) { peds.push({ r, off: (i / (r.n * 2)) * r.L + rnd() * 8, side: (rnd() - .5) * 4 }); ps += '<circle r="3.2"/>'; } });
+  g.innerHTML = ps;
+  placePeds(performance.now());
+}
+const SPEED = 14; // metres a second on screen
+function placePeds(now) {
+  const cs = $('#ped') ? $('#ped').children : [];
+  peds.forEach((p, i) => {
+    const d = ((now / 1000) * SPEED * (p.r.slow ? 0.9 : 1) + p.off) % p.r.L;
+    const [x, y] = at(p.r, d); const q = P(x + p.side, y + p.side);
+    const c = cs[i]; if (!c) return;
+    c.setAttribute('cx', q[0].toFixed(1)); c.setAttribute('cy', q[1].toFixed(1));
+    const e = Math.min(d, p.r.L - d); c.setAttribute('opacity', Math.min(1, e / 18).toFixed(2));
+  });
+}
+let raf = 0, playing = false;
+const tick = (t) => { placePeds(t); raf = requestAnimationFrame(tick); };
+const play = (on) => { if (REDUCED) return; if (on && !playing) { playing = true; raf = requestAnimationFrame(tick); } else if (!on && playing) { playing = false; cancelAnimationFrame(raf); } };
+
+/* ---------- the panel ---------- */
+const MAXC = 450;
+function renderCands() {
+  const L = S();
+  $('#candList').innerHTML = ORDER.map((k) => {
+    const st = SITES[k]; const u = st.pct < 100;
+    const fillW = Math.min(st.cups, st.be) / MAXC * 100, cupW = st.cups / MAXC * 100, beW = st.be / MAXC * 100;
+    const bar = u ? `<i style="width:${cupW}%"></i><i class="gap" style="left:${cupW}%;width:${beW - cupW}%"></i>` : `<i style="width:${cupW}%"></i>`;
+    return `<button type="button" class="cand" data-site="${k}" aria-pressed="${k === sel}">
+      <div class="cd-top"><span class="ltr">${k}</span><span class="cd-name">${esc(L['nm_' + k])}<small>${esc(fill(L['ds_' + k], { d: st.dist }))}</small></span><span class="cd-pct${u ? ' under' : ''}">${st.pct}<small>%</small></span></div>
+      <div class="cd-bar" aria-hidden="true">${bar}<u style="left:${beW}%"></u></div>
+      <div class="cd-k"><span>${fill(L.k_cups, { c: st.cups })}</span><span>${fill(L.k_be, { b: st.be })}</span></div>
+      <div class="cd-calc">${fill(L.calc, { p: n0(st.pass), d: n0(st.demand), n: st.comp + 1, c: st.cups })}</div>
+    </button>`;
+  }).join('');
+  $('#cFoot').textContent = L.foot;
+}
+
+// next steps: assign, notify, note. Everything stays on this page
+const TODO = [
+  { id: 1, t: 't1', w: 't1w', n: () => fill(S().t1n, { n: SITES.B.cups - SITES.B.be }), c: 't1c', d: 't1d', p: 'p1' },
+  { id: 2, t: 't2', w: 't2w', n: () => S().t2n, c: 't2c', d: 't2d', p: 'p2' },
+];
+const tdState = { 1: { owner: false, sent: false, memo: [] }, 2: { owner: false, sent: false, memo: [] } };
+const IC = {
+  assign: '<svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 19a6.5 6.5 0 0 1 13 0M18 8v6M15 11h6"/></svg>',
+  bell: '<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',
+  pen: '<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+  check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+};
+function renderTodos() {
+  const L = S();
+  $('#tdList').innerHTML = TODO.map((d) => {
+    const st = tdState[d.id];
+    const nextAssign = !st.owner, nextNotify = st.owner && !st.sent;
+    const log = [];
+    if (st.owner) log.push(fill(L.lAssign, { p: L[d.p] }));
+    if (st.sent) log.push(L.lSent);
+    st.memo.forEach((m) => log.push(fill(L.lMemo, { m: esc(m) })));
+    return `<div class="td${st.sent ? ' sent' : ''}" data-td="${d.id}">
+      <span class="td-n">${st.sent ? IC.check.replace('<svg', '<svg width="13" height="13" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"') : d.id}</span>
+      <div><h4>${esc(L[d.t])}</h4><div class="td-k"><b>${esc(L[d.d])}</b> · ${st.owner ? L.owner : L.sug} ${esc(L[d.p])}</div></div>
+      <div class="td-num">${esc(d.n())}<small>${esc(L[d.c])}</small></div>
+      <div class="td-btns">
+        <button type="button" class="pb${st.owner ? ' done' : nextAssign ? ' next' : ''}" data-act="assign" ${st.owner ? 'aria-disabled="true"' : ''}>${st.owner ? IC.check + L.sAssigned : IC.assign + L.bAssign}</button>
+        <button type="button" class="pb${st.sent ? ' done' : nextNotify ? ' next' : ''}" data-act="notify" ${st.sent ? 'aria-disabled="true"' : ''}>${st.sent ? IC.check + L.sSent : IC.bell + L.bNotify}</button>
+        <button type="button" class="pb" data-act="memo">${IC.pen + L.bMemo}</button>
+      </div>
+      <form class="memo"><input type="text" placeholder="${esc(L.memoPh)}" aria-label="${esc(L.bMemo)}"><button class="pb next" type="submit">${L.bSave}</button></form>
+      ${log.length ? `<ul class="log">${log.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}
+    </div>`;
+  }).join('');
+  const sent = TODO.filter((d) => tdState[d.id].sent).length;
+  $('#tdProg').textContent = fill(L.prog, { n: sent, t: TODO.length });
+  $('#tdCount').textContent = TODO.length - sent;
+}
+$('#tdList').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  const id = +b.closest('.td').dataset.td; const st = tdState[id]; const a = b.dataset.act;
+  if (a === 'assign' && !st.owner) { st.owner = true; renderTodos(); say(S().lAssign.replace('{p}', S()[TODO[id - 1].p])); }
+  else if (a === 'notify' && !st.sent) { if (!st.owner) st.owner = true; st.sent = true; renderTodos(); say(S().lSent); }
+  else if (a === 'memo') { const f = b.closest('.td').querySelector('.memo'); f.classList.toggle('on'); if (f.classList.contains('on')) f.querySelector('input').focus(); }
+});
+$('#tdList').addEventListener('submit', (e) => {
+  e.preventDefault(); const f = e.target; const id = +f.closest('.td').dataset.td; const v = f.querySelector('input').value.trim();
+  if (v) { tdState[id].memo.push(v); renderTodos(); say(fill(S().lMemo, { m: v })); }
+});
+const say = (t) => { $('#live').textContent = t; };
+
+/* ---------- selection ---------- */
+function select(k, announce) {
+  if (!SITES[k]) return; sel = k; renderCands(); drawMap();
+  if (announce) { const st = SITES[k]; say(fill(S().sel, { n: k + ' ' + S()['nm_' + k], c: st.cups, p: st.pct })); }
+}
+$('#candList').addEventListener('click', (e) => { const b = e.target.closest('.cand'); if (b) select(b.dataset.site, true); });
+$('#mapSvg').addEventListener('click', (e) => { const g = e.target.closest('[data-site]'); if (g && g.dataset.site) select(g.dataset.site, true); });
+
+function applyLang() {
+  const L = S();
+  document.documentElement.lang = lang; document.title = L.doc_title;
+  $$('[data-t]').forEach((el) => { el.textContent = L[el.dataset.t]; });
+  $$('[data-href="home"]').forEach((a) => { a.href = lang === 'ko' ? 'https://kr.vizney.com/' : 'https://www.vizney.com/'; });
+  $$('.pg-lang a').forEach((a) => { const on = a.dataset.lang === lang; if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  const A1 = SITES.A, B1 = SITES.B;
+  $('#verdict').innerHTML = L.v;
+  $('#vbody').innerHTML = fill(L.b, { bc: B1.cups, bd: B1.cups - B1.be, x: (A1.pass / B1.pass).toFixed(1), an: A1.comp + 1, ac: A1.cups });
+  $('#mapLg').innerHTML = `<span><i class="sw b"></i>${L.lg_b}</span><span><i class="sw r"></i>${L.lg_r}</span><span><i class="sw col"></i>${L.lg_col}</span><span><i class="sw dot"></i>${L.lg_dot}</span>`;
+  renderCands(); renderTodos(); drawMap();
+}
+$$('.pg-lang a').forEach((a) => a.addEventListener('click', (e) => {
+  e.preventDefault(); lang = a.dataset.lang; const u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(null, '', u); applyLang();
+}));
+
+applyLang();
+let lastW = 0;
+new ResizeObserver(() => { const w = $('#map').clientWidth + 'x' + $('#map').clientHeight; if (w !== lastW) { lastW = w; drawMap(); } }).observe($('#map'));
+if (document.fonts) document.fonts.ready.then(drawMap);
+if ('IntersectionObserver' in window) new IntersectionObserver((es) => play(es.some((e) => e.isIntersecting))).observe($('#map')); else play(true);
+
+if (window.parent !== window) {
+  const post = () => parent.postMessage({ vizneyEmbed: true, height: STAGE ? Math.round(document.body.getBoundingClientRect().height) : document.documentElement.scrollHeight }, '*');
+  new ResizeObserver(post).observe(document.body); window.addEventListener('load', post);
+}
+})();
+</script>
+</body>
+</html>
