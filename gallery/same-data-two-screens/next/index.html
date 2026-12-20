@@ -331,6 +331,20 @@ html[lang=en] .td-log time { min-width: 48px; }
   .zlist li.neg b, .zlist li.neg .zli-g { color: var(--y); } .zlist li.w .zli-m { color: #fff; font-weight: 700; }
 }
 
+/* label spacing: name, then the share and the gap, then the gap per square metre under a hairline */
+.zl { padding: .8cqw 1.3cqw .85cqw; border-radius: 1.4cqw; gap: 0 .8cqw; }
+.zl-n { margin-bottom: .35cqw; }
+.zl-p { line-height: 1.05; }
+.zl-m { margin-top: .6cqw; padding-top: .55cqw; border-top: 1px solid rgba(255,255,255,.14); }
+.zl.w .zl-m { border-top-color: rgba(255,255,255,.32); }
+@media (max-width: 640px) {
+  .zl { padding: 3px 7px 4px; border-radius: 8px; } .zl-n { margin-bottom: 1px; }
+  .zlist li { padding: 11px 12px 10px; gap: 0 8px; }
+  .zli-n { margin-bottom: 4px; }
+  .zli-m { margin-top: 7px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.12); }
+  .zlist li.w .zli-m { border-top-color: rgba(255,255,255,.3); }
+}
+
 /* the stage on the blog home: the whole screen in one view, 1160 wide. The evidence stays on the full page */
 @media (min-width: 1061px) {
   .vz-stage .frame { border-radius: 30px; }
@@ -732,7 +746,7 @@ const ZORDER = ['food', 'apparel', 'beauty', 'home'];   // from the far side to 
 const ZH = 84;   // how high the glass of a department rises
 const ZC = { w: '255,59,48', neg: '255,204,0', ok: '206,218,236' };
 // the spot each label stands on (x, y, height) and the spot in its department the pin rises from (x, y). Food and Apparel stand over the stock room behind them, Home hangs in front of the shop
-const ZL = { food: [150, 40, 10, 190, 270], apparel: [560, 40, 60, 600, 240], beauty: [890, 110, 140, 887, 122], home: [560, 700, 0, 590, 540] };
+const ZL = { food: [150, 40, -4, 190, 270], apparel: [560, 40, 60, 600, 240], beauty: [890, 110, 140, 887, 122], home: [560, 736, 0, 590, 540] };
 // the cause in the two departments that fall short: shoppers a day who leave without buying, numbered as the next step that answers it
 const BACK = [{ zone: 'beauty', n: 1, b: 640 }, { zone: 'apparel', n: 2, b: 290 }];
 // what stands in each department: x, y, width, depth, height
