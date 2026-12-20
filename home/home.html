@@ -5,7 +5,7 @@
 <p class="vz-meta">Tableau Ambassador · 10+ years in data visualization</p>
 <div class="vz-actions">
 <a class="vz-btn vz-btn-accent" href="/contact-us/">Work with us</a>
-<a class="vz-btn vz-btn-line" href="https://git.vizney.com/gallery/cafe-site-selection/?lang=en">See an example</a>
+<a class="vz-btn vz-btn-line" href="#example">See an example</a>
 </div>
 </div>
 </section>
@@ -15,6 +15,8 @@
 <h2>The kind of screen we build</h2>
 <p class="vz-sub">An example: a fictional café, Vizney Coffee, weighs three sites for a new store. The verdict is not the busiest corner but the one site that clears its break-even, and the next steps are assigned right beside it.</p>
 <style>
+html:has(#vizney-home) { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html:has(#vizney-home) { scroll-behavior: auto; } }
 /* The example screen is a live page in a frame, drawn at this column's own width (never scaled, so its text stays sharp).
    These rules and the sizing below travel with the page, because home.css and home.js stay in a
    browser's cache for hours while this file is always read fresh. */
