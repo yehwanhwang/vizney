@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>From the verdict to the next step · Vizney</title>
-<meta name="description" content="A Vizney example screen: a mid-month sales check that opens with the verdict, shows on a plan of the shop where shoppers turn back, and lets the viewer assign, notify and leave a note next to it.">
+<meta name="description" content="A Vizney example screen: a mid-month sales check that opens with the verdict, shows in a model of the shop where shoppers turn back, and lets the viewer assign, notify and leave a note next to it.">
 <meta name="robots" content="noindex">
 <style>
 @font-face { font-family: 'VZ Page Sans'; font-weight: 300; font-display: swap; src: local('Spoqa Han Sans Neo Light'), url(https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Light.woff2) format('woff2'); }
@@ -83,7 +83,7 @@ html[lang=en] .verdict { letter-spacing: -0.03em; }
 .basis { margin: 10px 0 0; font-size: 12px; color: var(--w5); }
 .est { align-self: end; }
 
-/* the picture: a plan of the shop. Shoppers walk it; the two places where they turn back are the causes */
+/* the picture: the shop in three dimensions. Each department is a glass volume lit by its state; shoppers walk the aisles inside */
 .shop { min-width: 0; display: flex; flex-direction: column; }
 .shop-hd { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 4px; }
 .shop-hd h3 { margin: 0; font-size: 14px; font-weight: 700; }
@@ -92,45 +92,57 @@ html[lang=en] .verdict { letter-spacing: -0.03em; }
 .seg button { height: 26px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--w7); font: inherit; font-size: 12px; font-weight: 500; cursor: pointer; transition: background .18s, color .18s; }
 .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); font-weight: 700; }
 .seg button:focus-visible { outline: 2px solid var(--y); outline-offset: 1px; }
-.shop-fig { position: relative; width: min(100%, 860px); margin: 8px auto 0; aspect-ratio: 1000 / 600; }
+.shop-fig { position: relative; width: min(100%, 860px); margin: 8px auto 0; aspect-ratio: 1210 / 684; }
 .shop-img { position: absolute; inset: 0; container-type: inline-size; }
 .zs { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.pl-wall { fill: rgba(255,255,255,.035); stroke: rgba(255,255,255,.22); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-.pl-door { fill: #fff; opacity: .7; }
-.pl-fx { fill: rgba(255,255,255,.07); }
-.pl-t { font-size: 15px; font-weight: 500; fill: var(--w5); text-anchor: middle; }
-.pl-in { text-anchor: start; }
-.zp { fill: rgba(255,255,255,.025); stroke: rgba(255,255,255,.22); stroke-width: 1.5; vector-effect: non-scaling-stroke; pointer-events: all; transition: stroke-width .18s, fill .18s; }
-.zp.neg { stroke: rgba(255,204,0,.75); fill: rgba(255,204,0,.05); }
-.zp.w { stroke: rgba(255,59,48,.85); fill: rgba(255,59,48,.07); }
-.zp.hot { stroke-width: 3; fill: rgba(255,255,255,.07); }
+.zs line, .zs polyline, .zs polygon { vector-effect: non-scaling-stroke; }
+.pl-st { fill: #222; stroke: rgba(255,255,255,.2); stroke-width: 1; }
+.pl-sl { fill: #151515; } .pl-sr { fill: #0f0f0f; }
+.pl-grid { stroke: rgba(255,255,255,.045); stroke-width: 1; }
+.pl-bw { fill: rgba(255,255,255,.05); stroke: rgba(255,255,255,.16); stroke-width: 1; }
+.pl-door { stroke: #fff; stroke-width: 4; stroke-linecap: round; opacity: .85; }
+.pl-fx .bx-t { fill: #3a3a3a; } .pl-fx .bx-l { fill: #2c2c2c; } .pl-fx .bx-r { fill: #262626; }
+.pl-t { font-size: 20px; font-weight: 500; fill: var(--w5); text-anchor: end; }
+/* a department: floor, glass walls, a glowing rim. Red is the warning, yellow is behind its goal, pale glass is on track */
+.zb.w, .zf.w { --zc: 255,59,48; } .zb.neg, .zf.neg { --zc: 255,204,0; } .zb.ok, .zf.ok { --zc: 206,218,236; }
+.zb, .zf { pointer-events: none; }
+.zp { fill: rgba(var(--zc), .13); stroke: rgba(var(--zc), .75); stroke-width: 1.2; pointer-events: all; transition: fill .18s; }
+.zb.ok .zp { fill: rgba(var(--zc), .05); stroke: rgba(var(--zc), .35); }
+.zrim { fill: none; stroke: rgb(var(--zc)); stroke-width: 1.6; stroke-linejoin: round; filter: drop-shadow(0 0 5px rgba(var(--zc), .9)); }
+.zf.ok .zrim { stroke: rgba(var(--zc), .7); filter: none; }
+.zedge { stroke: rgba(var(--zc), .55); stroke-width: 1; }
+.zb.hot .zp { fill: rgba(var(--zc), .26); } .zb.ok.hot .zp { fill: rgba(var(--zc), .14); } .zf.hot .zrim { stroke-width: 2.6; }
 /* aisles drawn as wide as the shoppers who walk them. Group opacity keeps the joins even */
-.fl-e { opacity: .26; pointer-events: none; } .fl-e line { stroke: #fff; stroke-linecap: round; transition: stroke-width .7s ease; }
-.fl-b { opacity: .45; pointer-events: none; } .fl-b polyline { fill: none; stroke: var(--r); stroke-linecap: round; stroke-linejoin: round; transition: stroke-width .7s ease; }
-.fl-d { pointer-events: none; } .fl-d circle { fill: #fff; } .fl-d circle.bk { fill: var(--r); }
-.pl-promo rect { fill: var(--y); } .pl-promo .pl-t { fill: var(--y); font-weight: 700; }
-.zs.per-a .pl-promo { opacity: 0; } .pl-promo { transition: opacity .4s; }
+.fl-e { opacity: .5; pointer-events: none; } .fl-e line { stroke: #fff; stroke-linecap: round; vector-effect: none; transition: stroke-width .7s ease; }
+.fl-b { opacity: .7; pointer-events: none; } .fl-b polyline { fill: none; stroke: var(--r); stroke-linecap: round; stroke-linejoin: round; vector-effect: none; transition: stroke-width .7s ease; }
+.fl-d { pointer-events: none; } .fl-d circle { fill: #fff; } .fl-d circle.bk { fill: #ff5a50; }
+.pl-pt .bx-t { fill: var(--y); } .pl-pt .bx-l { fill: #c79f00; } .pl-pt .bx-r { fill: #a38200; }
+.pl-promo { transition: opacity .4s; } .zs.per-a .pl-promo { opacity: 0; }
 /* Beauty's wall shelves: stocked share in white, the share missing up to the warning line in the warning colour */
 .zsh { pointer-events: none; }
-.zsh-bg { fill: rgba(12,13,14,.78); stroke: rgba(255,255,255,.5); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.zsh-on, .zsh-sf { transition: width .7s ease, x .7s ease; }
-.zsh-on { fill: #fff; } .zsh-sf { fill: var(--r); animation: zb .55s ease-in-out 1.2s 3; } .zsh-div { fill: rgba(12,13,14,.8); } .zsh-lim { fill: #fff; }
+.zsh-bg { fill: rgba(12,13,14,.8); stroke: rgba(255,255,255,.45); stroke-width: 1; }
+.zsh-on { fill: #fff; } .zsh-sf { fill: var(--r); animation: zb .55s ease-in-out 1.2s 3; } .zsh-div { stroke: rgba(12,13,14,.85); stroke-width: 1.5; } .zsh-lim { stroke: #fff; stroke-width: 2; }
 @keyframes zb { 50% { opacity: .2; } }
-.shop-lg { position: absolute; right: 3.4%; bottom: 5.5%; display: flex; flex-direction: column; gap: 4px; font-size: clamp(10px, 1.6cqw, 12px); color: var(--w7); pointer-events: none; }
+/* the pin from each cause up to its callout */
+.pin { transition: opacity .4s; } .pin.off { opacity: 0; }
+.pin-l { stroke: rgba(255,255,255,.75); stroke-width: 1; } .pin-d { fill: #fff; }
+.pin-m { display: none; } .pin-m circle { fill: var(--y); } .pin-m text { font-size: 30px; font-weight: 700; fill: var(--ink); text-anchor: middle; }
+.shop-lg { position: absolute; right: 0; bottom: 2%; display: flex; flex-direction: column; gap: 4px; font-size: clamp(10px, 1.6cqw, 12px); color: var(--w7); pointer-events: none; }
 .shop-lg span { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
 .shop-lg i { position: relative; width: 22px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.4); }
 .shop-lg i::after { content: ""; position: absolute; left: 7px; top: -2px; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
 .shop-lg i.bk { background: rgba(255,59,48,.55); } .shop-lg i.bk::after { background: var(--r); }
-/* the label on each department: its month-end estimate against its goal */
-.zl { position: absolute; transform: translate(-50%, -50%); display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 0 .9cqw; padding: .8cqw 1.4cqw .9cqw; border-radius: 1.8cqw; background: rgba(12,13,14,.82); border: 1px solid rgba(255,255,255,.22); color: #fff; white-space: nowrap; pointer-events: none; transition: border-color .18s, transform .18s; }
-.zl-n { grid-column: 1 / -1; font-size: clamp(10px, 1.7cqw, 13px); font-weight: 500; line-height: 1.3; color: var(--w9); }
-.zl-p { font-size: clamp(16px, 3.6cqw, 30px); line-height: 1.1; font-weight: 300; letter-spacing: -0.03em; }
+/* the label of each department floats in its glass: its month-end estimate against its goal */
+.zl { position: absolute; transform: translate(-50%, -50%); display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 0 .9cqw; padding: .5cqw 1.2cqw .6cqw; border-radius: 1.5cqw; background: rgba(12,13,14,.78); border: 1px solid rgba(255,255,255,.22); color: #fff; white-space: nowrap; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: border-color .18s, transform .18s; }
+.zl.w { border-color: rgba(255,59,48,.8); } .zl.neg { border-color: rgba(255,204,0,.7); }
+.zl-n { grid-column: 1 / -1; font-size: clamp(10px, 1.6cqw, 12px); font-weight: 500; line-height: 1.3; color: var(--w9); }
+.zl-p { font-size: clamp(15px, 3.2cqw, 24px); line-height: 1.1; font-weight: 300; letter-spacing: -0.03em; }
 .zl-p i { font-style: normal; font-size: .52em; font-weight: 400; letter-spacing: 0; margin-left: .06em; }
-.zl-g { font-size: clamp(10px, 1.7cqw, 13px); font-weight: 500; }
+.zl-g { font-size: clamp(10px, 1.6cqw, 12px); font-weight: 500; }
 .zl.neg .zl-g, .zl.w .zl-g, .zl.neg .zl-p, .zl.w .zl-p { color: var(--y); }
 .zl.hot { border-color: #fff; transform: translate(-50%, -50%) scale(1.05); }
-/* the two causes, numbered as the next steps that answer them */
-.zco { position: absolute; display: flex; align-items: flex-start; gap: 1.1cqw; padding: 1.1cqw 1.6cqw 1.2cqw 1.2cqw; border-radius: 1.8cqw; background: rgba(12,13,14,.9); border: 1px solid rgba(255,204,0,.7); color: #fff; text-decoration: none; white-space: nowrap; box-shadow: 0 12px 26px -12px rgba(0,0,0,.8); transition: opacity .4s, border-color .18s, background .18s; }
+/* the two causes, numbered as the next steps that answer them. Each sits on top of its pin */
+.zco { position: absolute; transform: translate(calc(-1.2cqw - clamp(9px, 1.5cqw, 12px)), -100%); display: flex; align-items: flex-start; gap: 1.1cqw; padding: 1.1cqw 1.6cqw 1.2cqw 1.2cqw; border-radius: 1.8cqw; background: rgba(12,13,14,.92); border: 1px solid rgba(255,204,0,.7); color: #fff; text-decoration: none; white-space: nowrap; box-shadow: 0 12px 26px -12px rgba(0,0,0,.8); transition: opacity .4s, border-color .18s, background .18s; }
 .zco.w { border-color: rgba(255,59,48,.9); }
 .zco.off { opacity: 0; pointer-events: none; }
 .zco-n { flex: none; display: grid; place-items: center; width: clamp(18px, 3cqw, 24px); height: clamp(18px, 3cqw, 24px); border-radius: 50%; background: var(--y); color: var(--ink); font-size: clamp(10px, 1.6cqw, 12px); font-weight: 700; }
@@ -304,9 +316,9 @@ html[lang=en] .td-log time { min-width: 48px; }
   .rate { grid-template-columns: minmax(0, 1fr) 104px; gap: 8px 12px; } .ring { width: 104px; height: 104px; } .ring-c b { font-size: 28px; }
   .tr-c { grid-template-columns: auto minmax(0, 1fr); } .tr-go { grid-column: 2; grid-row: auto; justify-self: start; margin-top: 8px; }
   .zl { padding: 2px 6px 3px; border-radius: 8px; gap: 0 4px; } .zl-p { font-size: 15px; } .zl-n, .zl-g { font-size: 10px; }
-  .shop-fig { margin-bottom: 146px; } .shop-lg { display: none; }
+  .shop-fig { margin-bottom: 146px; } .shop-lg { display: none; } .pin-l, .pin-d { display: none; } .pin-m { display: inline; }
   .zcos { position: absolute; top: calc(100% + 12px); left: 0; right: 0; display: flex; flex-direction: column; gap: 8px; }
-  .zco { position: static; gap: 10px; padding: 9px 12px 10px 10px; border-radius: 14px; white-space: normal; }
+  .zco { position: static; transform: none; gap: 10px; padding: 9px 12px 10px 10px; border-radius: 14px; white-space: normal; }
   .zco-n { width: 22px; height: 22px; font-size: 12px; } .zco-t { font-size: 12px; gap: 2px; } .zco-t b { font-size: 14px; }
 }
 
@@ -330,7 +342,7 @@ html[lang=en] .td-log time { min-width: 48px; }
   .vz-stage .td-n { width: 24px; height: 24px; font-size: 12px; }
   .vz-stage .td h4 { margin-top: 1px; font-size: 15px; } .vz-stage .td-why { font-size: 12px; } .vz-stage .td-k { margin-top: 4px; }
   .vz-stage .td-num b { font-size: 24px; } .vz-stage .td-btns { margin-top: 9px; } .vz-stage .pb { height: 30px; }
-  .vz-stage .shop-fig { flex: none; width: auto; height: 424px; margin: 8px auto 0; }
+  .vz-stage .shop-fig { flex: none; width: 100%; margin: 8px auto 0; }
 }
 </style>
 </head>
@@ -401,7 +413,7 @@ html[lang=en] .td-log time { min-width: 48px; }
 (() => {
 'use strict';
 const D = {"goal":900000000,"monthDays":30,"goalDay":30000000,"total":[32400000,27100000,27600000,27100000,27800000,28700000,32300000,32300000,25500000,26200000,25500000,26100000,27900000,30700000,30900000,25300000,25400000,26400000],"rates":[94,95,93,94,95,94,93,94,70,69,67,68,69,67,68,68,67,69],"ratePre":94,"ratePost":68,"limit":85,"below":10,"recover":18000000,"s":{"n":18,"rev":505200000,"pace":842000000,"gap":-58000000,"cats":[{"id":"beauty","rev":117000000,"goal":257000000,"pace":195000000,"gap":-62000000},{"id":"apparel","rev":145800000,"goal":264000000,"pace":243000000,"gap":-21000000},{"id":"food","rev":158400000,"goal":246000000,"pace":264000000,"gap":18000000},{"id":"home","rev":84000000,"goal":133000000,"pace":140000000,"gap":7000000}],"ord":15790,"ordLy":15465,"revLy":484800000},"wd0":6};
-const STR = {"ko":{"doc_title":"판정에서 다음 할 일까지 · Vizney","pg_eyebrow":"예시 화면","title":"판정에서 다음 할 일까지","sub":"가상의 매장 Vizney Store의 11월 월중 점검입니다. 매장 평면도에 손님 동선을 얹어, 어디서 손님을 놓치는지 바로 보입니다.","report":"11월 월중 점검","viewer_k":"보는 사람","viewer":"점장","eyebrow":"11월 {d}일 판정","est":"월말 예상","todo":"다음 할 일","i1":"뷰티 품절 상품 긴급 발주","i1w":"9일부터 재고율 {pre}% → {post}%","i1c":"채우면 되찾는 매출","i2":"의류 통로의 행사 매대 옮기기","i2w":"9일부터 손님 하루 290명이 되돌아감","i2c":"목표 대비","due":"{d}일까지","sug":"추천 담당","owner":"담당","p1":"박도윤","p1t":"뷰티 MD","p2":"이수아","p2t":"의류 MD","p3":"서지안","p3t":"입고 담당","ch1":"#뷰티","ch2":"#의류","bAssign":"담당 지정","bNotify":"알림 보내기","bMemo":"메모","bSend":"보내기","bCancel":"취소","bSave":"남기기","memoPh":"예: 인기 세럼 3종이 9일부터 입고되지 않았습니다.","sAssigned":"맡김","sSent":"알림 보냄","me":"나","lAssign":"담당 지정","lSent":"알림 보냄","lMemo":"메모","logd":"{d}일","msg1":"뷰티 코너 재고율이 9일부터 {pre}%에서 {post}%로 떨어졌습니다. 20일까지 채우면 {rec} 원을 되찾습니다.","msg2":"9일부터 의류 통로 행사 매대 앞에서 손님 하루 290명이 되돌아갑니다. 매대를 통로 밖으로 옮겨 주세요.","msg_f":"담당 {o} · 기한 11월 {d}일","msg_open":"같은 화면 열기","low":"판정의 근거","r_title":"뷰티 코너 재고율","r_aria":"뷰티 코너 재고율, 날짜별. 경고 기준 {r}%","beauty":"뷰티","apparel":"의류","food":"식품","home":"홈","k_title":"이상 없음","k_sub":"작년 같은 시점과 비교","k_ord":"구매 건수","k_aov":"객단가","k_same":"변화 없음","u_ord":"건","u_won":"원","ch_zero":"목표 속도","ch_end":"이대로면","ch_fix":"20일까지 채우면","ch_today":"오늘","ch_pin9":"9일 · 뷰티 품절 시작","ch_aria":"목표 속도 대비 누적 매출 차이, 날짜별. 좌우 화살표로 날짜를 옮깁니다.","tt_date":"11월 {d}일 ({w})","tt_behind":"목표 속도보다 {v} 뒤","tt_ahead":"목표 속도보다 {v} 앞","tt_day":"그날 매출 {v}","tt_est":"이 속도일 때의 예상","wd":["월","화","수","목","금","토","일"],"day":"{d}일","tr_title":"이 화면에 담은 Trends","tr_go":"글 읽기","tr1":"KPI 카드 트렌드","tr1p":"판정 문구를 화면 첫 줄에 두고 카드는 그 근거로 둡니다. 진행 중인 달은 속도로 판정하고, 판정 기준을 화면에 적습니다.","tr2":"대시보드 액션 트렌드","tr2p":"판정 옆에서 담당을 정하고 알림과 메모를 남깁니다. 남긴 기록은 할 일 아래에 쌓입니다.","fict":"화면의 회사와 숫자는 모두 가상입니다. 알림은 실제로 보내지지 않습니다.","back":"← Vizney 블로그로","live":"{s} 했습니다.","v":"이대로면 11월 목표에 <em>{gap} 원</em> 모자랍니다.","b":"<a href=\"#ev-rate\" data-ev=\"rate\" data-zone=\"beauty\">뷰티 코너 재고율</a>이 9일부터 {pre}%에서 {post}%로 떨어졌습니다. 20일까지 채우면 {rec} 원을 되찾습니다.","basis":"판정 기준 · {d}일까지 {rev} 원 ÷ {d}일 × 30일 = 월말 예상 {pace} 원 (목표 {goal} 원)","warn_k":"경고 1건","warn":"뷰티 코너 재고율 {post}%","warn_aria":"경고 1건. 뷰티 코너 재고율 {post}%, 경고 기준 {r}% 아래 {n}일째. 근거 카드 보기","est_if":"이 속도가 이어지면","est_vs":"목표보다 {gap}","est_now":"{d}일까지","est_rest":"남은 {left}일","est_goal":"목표 {goal}","est_aria":"{d}일까지 {now}, 남은 {left}일에 {rest}를 더해 월말 {pace}. 목표 {goal}에 {gap} 모자람","i1r":"해결 기준 · 재고율 {r}% 이상 2일","low_meta":"11월 1–{d}일 · 매장 전체","r_sub":"9일부터 {pre}% → {post}%","r_line":"경고 기준 {r}%","r_cap":"기준 -{short}%p","r_foot":"기준 아래 {n}일째 · 진열 상품 가운데 재고가 있는 비율","ch_l1":"{d}일까지","ch_l2":"이 속도가 이어지면","shop":"매장 동선","shop_sub":"하루 평균 손님 · 선 굵기가 손님 수","shop_aria":"매장 평면도. 9일부터 뷰티 코너 품절 진열대 앞에서 하루 {b1}명이 사지 않고 돌아섭니다(9일 전 {a1}명). 의류 통로에 놓인 행사 매대 앞에서도 하루 {b2}명이 되돌아갑니다.","z_of":"목표의 {p}%","g_title":"목표 속도보다 뒤처진 금액","k_wait":"계산 대기 시간","k_wait_v":"2분","todo_prog":"알림 보냄 {n}/{t}","per_a":"1~8일","per_b":"9~18일","lg_flow":"손님 동선","lg_back":"사지 않고 되돌아감","c_beauty":"품절 진열대 앞에서 돌아섬","c_apparel":"행사 매대 앞에서 되돌아감","c_n":"하루 {n}명","c_was":"9일 전 {n}명","c_since":"9일부터 {n}명","m_in":"입구","m_promo":"행사 매대","m_pay":"계산대"},"en":{"doc_title":"From the verdict to the next step · Vizney","pg_eyebrow":"Example screen","title":"From the verdict to the next step","sub":"A mid-month check for the fictional Vizney Store. Shoppers' paths run on a plan of the shop, so where it loses them shows at a glance.","report":"November mid-month check","viewer_k":"Viewing as","viewer":"Store manager","eyebrow":"Verdict, Nov {d}","est":"Month-end estimate","todo":"Next steps","i1":"Reorder Beauty stock","i1w":"In stock {pre}% → {post}% since Nov 9","i1c":"to win back","i2":"Clear the Apparel aisle","i2w":"290 a day turn back since Nov 9","i2c":"against goal","due":"Due Nov {d}","sug":"Suggested","owner":"Owner","p1":"Leo Park","p1t":"Beauty buyer","p2":"Nina Ortiz","p2t":"Apparel buyer","p3":"Maya Chen","p3t":"Receiving","ch1":"#beauty","ch2":"#apparel","bAssign":"Assign","bNotify":"Notify","bMemo":"Note","bSend":"Send","bCancel":"Cancel","bSave":"Add note","memoPh":"e.g. Three best-selling serums have not arrived since Nov 9.","sAssigned":"Assigned","sSent":"Notified","me":"You","lAssign":"Assigned","lSent":"Notified","lMemo":"Note","logd":"Nov {d}","msg1":"Beauty shelf availability has dropped from {pre}% to {post}% since Nov 9. Restocking by Nov 20 wins back {rec}.","msg2":"Since Nov 9, 290 shoppers a day turn back at the promo table on the Apparel aisle. Please move it off the aisle.","msg_f":"Owner {o} · Due Nov {d}","msg_open":"Open this view","low":"Behind the verdict","r_title":"Beauty shelf availability","r_aria":"Beauty shelf availability by day. Warning line {r}%","beauty":"Beauty","apparel":"Apparel","food":"Food","home":"Home","k_title":"On track","k_sub":"Against the same point last year","k_ord":"Purchases","k_aov":"Average order","k_same":"No change","u_ord":"","u_won":"","ch_zero":"Goal pace","ch_end":"At this pace","ch_fix":"Restocked by Nov 20","ch_today":"today","ch_pin9":"Nov 9 · Beauty runs short","ch_aria":"Running gap between sales and the goal pace, by day. Use the left and right arrow keys to move between days.","tt_date":"{w}, Nov {d}","tt_behind":"{v} behind the goal pace","tt_ahead":"{v} ahead of the goal pace","tt_day":"{v} sold that day","tt_est":"Estimate at this pace","wd":["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],"day":"Nov {d}","tr_title":"Trends on this screen","tr_go":"Read the post","tr1":"KPI Card Trends","tr1p":"The verdict comes first and the cards back it up. A month in progress is judged by its pace, and the basis is written on the screen.","tr2":"Dashboard Action Trends","tr2p":"Assign, notify, and leave a note right next to the verdict. Every action is recorded under the step.","fict":"The company and every number on this screen are fictional. Nothing is actually sent.","back":"← Back to the Vizney blog","live":"{s}.","v":"At this pace, November lands <em>{gap}</em> short of its goal.","b":"<a href=\"#ev-rate\" data-ev=\"rate\" data-zone=\"beauty\">Beauty shelf availability</a> has been down from {pre}% to {post}% since Nov 9. Restocking by Nov 20 wins back {rec}.","basis":"How it is judged · {rev} to Nov {d} ÷ {d} days × 30 = {pace} by month end (goal {goal})","warn_k":"1 warning","warn":"Beauty availability {post}%","warn_aria":"1 warning. Beauty shelf availability is {post}%, under the {r}% warning line for {n} days. See the card behind it","est_if":"If this pace holds","est_vs":"{gap} vs goal","est_now":"To Nov {d}","est_rest":"Next {left} days","est_goal":"Goal {goal}","est_aria":"{now} to Nov {d}, plus {rest} over the next {left} days, makes {pace} by month end. {gap} short of the {goal} goal","i1r":"Resolved after 2 days at {r}% or more","low_meta":"Nov 1–{d} · whole store","r_sub":"{pre}% → {post}% since Nov 9","r_line":"Warning line {r}%","r_cap":"-{short} pts","r_foot":"Under the line for {n} days · share of listed items in stock","ch_l1":"To Nov {d}","ch_l2":"If this pace holds","shop":"Customer flow","shop_sub":"Daily average · line width is shoppers","shop_aria":"Plan of the shop. Since Nov 9, {b1} shoppers a day turn back without buying at the empty Beauty shelves ({a1} before). Another {b2} a day turn back at the promo table placed in the Apparel aisle.","z_of":"{p}% of goal","g_title":"Behind the goal pace, running total","k_wait":"Checkout wait","k_wait_v":"2 min","todo_prog":"{n} of {t} notified","per_a":"Nov 1–8","per_b":"Nov 9–18","lg_flow":"Shoppers' path","lg_back":"Turned back without buying","c_beauty":"Turned back at empty shelves","c_apparel":"Turned back at the promo table","c_n":"{n} a day","c_was":"{n} before Nov 9","c_since":"{n} since Nov 9","m_in":"Entrance","m_promo":"Promo table","m_pay":"Checkout"}};
+const STR = {"ko":{"doc_title":"판정에서 다음 할 일까지 · Vizney","pg_eyebrow":"예시 화면","title":"판정에서 다음 할 일까지","sub":"가상의 매장 Vizney Store의 11월 월중 점검입니다. 매장 그림 위에 손님 동선을 얹어, 어디서 손님을 놓치는지 바로 보입니다.","report":"11월 월중 점검","viewer_k":"보는 사람","viewer":"점장","eyebrow":"11월 {d}일 판정","est":"월말 예상","todo":"다음 할 일","i1":"뷰티 품절 상품 긴급 발주","i1w":"9일부터 재고율 {pre}% → {post}%","i1c":"채우면 되찾는 매출","i2":"의류 통로의 행사 매대 옮기기","i2w":"9일부터 손님 하루 290명이 되돌아감","i2c":"목표 대비","due":"{d}일까지","sug":"추천 담당","owner":"담당","p1":"박도윤","p1t":"뷰티 MD","p2":"이수아","p2t":"의류 MD","p3":"서지안","p3t":"입고 담당","ch1":"#뷰티","ch2":"#의류","bAssign":"담당 지정","bNotify":"알림 보내기","bMemo":"메모","bSend":"보내기","bCancel":"취소","bSave":"남기기","memoPh":"예: 인기 세럼 3종이 9일부터 입고되지 않았습니다.","sAssigned":"맡김","sSent":"알림 보냄","me":"나","lAssign":"담당 지정","lSent":"알림 보냄","lMemo":"메모","logd":"{d}일","msg1":"뷰티 코너 재고율이 9일부터 {pre}%에서 {post}%로 떨어졌습니다. 20일까지 채우면 {rec} 원을 되찾습니다.","msg2":"9일부터 의류 통로 행사 매대 앞에서 손님 하루 290명이 되돌아갑니다. 매대를 통로 밖으로 옮겨 주세요.","msg_f":"담당 {o} · 기한 11월 {d}일","msg_open":"같은 화면 열기","low":"판정의 근거","r_title":"뷰티 코너 재고율","r_aria":"뷰티 코너 재고율, 날짜별. 경고 기준 {r}%","beauty":"뷰티","apparel":"의류","food":"식품","home":"홈","k_title":"이상 없음","k_sub":"작년 같은 시점과 비교","k_ord":"구매 건수","k_aov":"객단가","k_same":"변화 없음","u_ord":"건","u_won":"원","ch_zero":"목표 속도","ch_end":"이대로면","ch_fix":"20일까지 채우면","ch_today":"오늘","ch_pin9":"9일 · 뷰티 품절 시작","ch_aria":"목표 속도 대비 누적 매출 차이, 날짜별. 좌우 화살표로 날짜를 옮깁니다.","tt_date":"11월 {d}일 ({w})","tt_behind":"목표 속도보다 {v} 뒤","tt_ahead":"목표 속도보다 {v} 앞","tt_day":"그날 매출 {v}","tt_est":"이 속도일 때의 예상","wd":["월","화","수","목","금","토","일"],"day":"{d}일","tr_title":"이 화면에 담은 Trends","tr_go":"글 읽기","tr1":"KPI 카드 트렌드","tr1p":"판정 문구를 화면 첫 줄에 두고 카드는 그 근거로 둡니다. 진행 중인 달은 속도로 판정하고, 판정 기준을 화면에 적습니다.","tr2":"대시보드 액션 트렌드","tr2p":"판정 옆에서 담당을 정하고 알림과 메모를 남깁니다. 남긴 기록은 할 일 아래에 쌓입니다.","fict":"화면의 회사와 숫자는 모두 가상입니다. 알림은 실제로 보내지지 않습니다.","back":"← Vizney 블로그로","live":"{s} 했습니다.","v":"이대로면 11월 목표에 <em>{gap} 원</em> 모자랍니다.","b":"<a href=\"#ev-rate\" data-ev=\"rate\" data-zone=\"beauty\">뷰티 코너 재고율</a>이 9일부터 {pre}%에서 {post}%로 떨어졌습니다. 20일까지 채우면 {rec} 원을 되찾습니다.","basis":"판정 기준 · {d}일까지 {rev} 원 ÷ {d}일 × 30일 = 월말 예상 {pace} 원 (목표 {goal} 원)","warn_k":"경고 1건","warn":"뷰티 코너 재고율 {post}%","warn_aria":"경고 1건. 뷰티 코너 재고율 {post}%, 경고 기준 {r}% 아래 {n}일째. 근거 카드 보기","est_if":"이 속도가 이어지면","est_vs":"목표보다 {gap}","est_now":"{d}일까지","est_rest":"남은 {left}일","est_goal":"목표 {goal}","est_aria":"{d}일까지 {now}, 남은 {left}일에 {rest}를 더해 월말 {pace}. 목표 {goal}에 {gap} 모자람","i1r":"해결 기준 · 재고율 {r}% 이상 2일","low_meta":"11월 1–{d}일 · 매장 전체","r_sub":"9일부터 {pre}% → {post}%","r_line":"경고 기준 {r}%","r_cap":"기준 -{short}%p","r_foot":"기준 아래 {n}일째 · 진열 상품 가운데 재고가 있는 비율","ch_l1":"{d}일까지","ch_l2":"이 속도가 이어지면","shop":"매장 동선","shop_sub":"하루 평균 손님 · 선 굵기가 손님 수","shop_aria":"매장 그림. 9일부터 뷰티 코너 품절 진열대 앞에서 하루 {b1}명이 사지 않고 돌아섭니다(9일 전 {a1}명). 의류 통로에 놓인 행사 매대 앞에서도 하루 {b2}명이 되돌아갑니다.","z_of":"목표의 {p}%","g_title":"목표 속도보다 뒤처진 금액","k_wait":"계산 대기 시간","k_wait_v":"2분","todo_prog":"알림 보냄 {n}/{t}","per_a":"1~8일","per_b":"9~18일","lg_flow":"손님 동선","lg_back":"사지 않고 되돌아감","c_beauty":"품절 진열대 앞에서 돌아섬","c_apparel":"행사 매대 앞에서 되돌아감","c_n":"하루 {n}명","c_was":"9일 전 {n}명","c_since":"9일부터 {n}명","m_in":"입구","m_promo":"행사 매대","m_pay":"계산대"},"en":{"doc_title":"From the verdict to the next step · Vizney","pg_eyebrow":"Example screen","title":"From the verdict to the next step","sub":"A mid-month check for the fictional Vizney Store. Shoppers' paths run through a model of the shop, so where it loses them shows at a glance.","report":"November mid-month check","viewer_k":"Viewing as","viewer":"Store manager","eyebrow":"Verdict, Nov {d}","est":"Month-end estimate","todo":"Next steps","i1":"Reorder Beauty stock","i1w":"In stock {pre}% → {post}% since Nov 9","i1c":"to win back","i2":"Clear the Apparel aisle","i2w":"290 a day turn back since Nov 9","i2c":"against goal","due":"Due Nov {d}","sug":"Suggested","owner":"Owner","p1":"Leo Park","p1t":"Beauty buyer","p2":"Nina Ortiz","p2t":"Apparel buyer","p3":"Maya Chen","p3t":"Receiving","ch1":"#beauty","ch2":"#apparel","bAssign":"Assign","bNotify":"Notify","bMemo":"Note","bSend":"Send","bCancel":"Cancel","bSave":"Add note","memoPh":"e.g. Three best-selling serums have not arrived since Nov 9.","sAssigned":"Assigned","sSent":"Notified","me":"You","lAssign":"Assigned","lSent":"Notified","lMemo":"Note","logd":"Nov {d}","msg1":"Beauty shelf availability has dropped from {pre}% to {post}% since Nov 9. Restocking by Nov 20 wins back {rec}.","msg2":"Since Nov 9, 290 shoppers a day turn back at the promo table on the Apparel aisle. Please move it off the aisle.","msg_f":"Owner {o} · Due Nov {d}","msg_open":"Open this view","low":"Behind the verdict","r_title":"Beauty shelf availability","r_aria":"Beauty shelf availability by day. Warning line {r}%","beauty":"Beauty","apparel":"Apparel","food":"Food","home":"Home","k_title":"On track","k_sub":"Against the same point last year","k_ord":"Purchases","k_aov":"Average order","k_same":"No change","u_ord":"","u_won":"","ch_zero":"Goal pace","ch_end":"At this pace","ch_fix":"Restocked by Nov 20","ch_today":"today","ch_pin9":"Nov 9 · Beauty runs short","ch_aria":"Running gap between sales and the goal pace, by day. Use the left and right arrow keys to move between days.","tt_date":"{w}, Nov {d}","tt_behind":"{v} behind the goal pace","tt_ahead":"{v} ahead of the goal pace","tt_day":"{v} sold that day","tt_est":"Estimate at this pace","wd":["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],"day":"Nov {d}","tr_title":"Trends on this screen","tr_go":"Read the post","tr1":"KPI Card Trends","tr1p":"The verdict comes first and the cards back it up. A month in progress is judged by its pace, and the basis is written on the screen.","tr2":"Dashboard Action Trends","tr2p":"Assign, notify, and leave a note right next to the verdict. Every action is recorded under the step.","fict":"The company and every number on this screen are fictional. Nothing is actually sent.","back":"← Back to the Vizney blog","live":"{s}.","v":"At this pace, November lands <em>{gap}</em> short of its goal.","b":"<a href=\"#ev-rate\" data-ev=\"rate\" data-zone=\"beauty\">Beauty shelf availability</a> has been down from {pre}% to {post}% since Nov 9. Restocking by Nov 20 wins back {rec}.","basis":"How it is judged · {rev} to Nov {d} ÷ {d} days × 30 = {pace} by month end (goal {goal})","warn_k":"1 warning","warn":"Beauty availability {post}%","warn_aria":"1 warning. Beauty shelf availability is {post}%, under the {r}% warning line for {n} days. See the card behind it","est_if":"If this pace holds","est_vs":"{gap} vs goal","est_now":"To Nov {d}","est_rest":"Next {left} days","est_goal":"Goal {goal}","est_aria":"{now} to Nov {d}, plus {rest} over the next {left} days, makes {pace} by month end. {gap} short of the {goal} goal","i1r":"Resolved after 2 days at {r}% or more","low_meta":"Nov 1–{d} · whole store","r_sub":"{pre}% → {post}% since Nov 9","r_line":"Warning line {r}%","r_cap":"-{short} pts","r_foot":"Under the line for {n} days · share of listed items in stock","ch_l1":"To Nov {d}","ch_l2":"If this pace holds","shop":"Customer flow","shop_sub":"Daily average · line width is shoppers","shop_aria":"A model of the shop. Since Nov 9, {b1} shoppers a day turn back without buying at the empty Beauty shelves ({a1} before). Another {b2} a day turn back at the promo table placed in the Apparel aisle.","z_of":"{p}% of goal","g_title":"Behind the goal pace, running total","k_wait":"Checkout wait","k_wait_v":"2 min","todo_prog":"{n} of {t} notified","per_a":"Nov 1–8","per_b":"Nov 9–18","lg_flow":"Shoppers' path","lg_back":"Turned back without buying","c_beauty":"Turned back at empty shelves","c_apparel":"Turned back at the promo table","c_n":"{n} a day","c_was":"{n} before Nov 9","c_since":"{n} since Nov 9","m_in":"Entrance","m_promo":"Promo table","m_pay":"Checkout"}};
 const qs = new URLSearchParams(location.search);
 let lang = qs.get('lang') === 'ko' ? 'ko' : 'en';
 // stage: the screen only, for the blog home. embed: the screen only, inside a post
@@ -702,7 +714,7 @@ function renderStrip() {
   t(fill(L.r_line, v), { x: W - padR, y: yl - 7, 'text-anchor': 'end', fill: '#fff', 'font-size': 12 });
   t(fill(L.day, { d: 1 }), { x: 0 }); t(fill(L.day, { d: 9 }), { x: 8.5 * step, 'text-anchor': 'middle', fill: '#fff' }); t(fill(L.day, { d: n }), { x: W - padR, 'text-anchor': 'end' });
 }
-/* ---------- the picture: a plan of the shop with the shoppers' paths ---------- */
+/* ---------- the picture: the shop in three dimensions, its departments lit by their state, with the shoppers' paths ---------- */
 // plan units, 1000 × 600. The entrance is at the bottom, the main aisle runs up the middle and the cross aisle across it
 const PN = { E: [500, 594], A: [500, 520], C: [500, 300], BJ: [430, 300], L: [300, 300], FD: [300, 340], FI: [300, 438], BD: [430, 270], BW: [400, 96],
   R6: [600, 300], HD: [600, 340], HI: [662, 438], PR: [628, 300], R: [935, 300], AD: [935, 270], AI: [935, 120] };
@@ -721,13 +733,20 @@ const BACK = [
   { zone: 'apparel', n: 2, pts: [[628, 300], [628, 324], [522, 324], [522, 594]], a: 0, b: 290 },
 ];
 const ZR = { beauty: [40, 56, 420, 214], apparel: [540, 56, 420, 214], food: [40, 340, 420, 160], home: [540, 340, 420, 160] };
-const ZL = { beauty: [132, 135], apparel: [660, 104], food: [150, 425], home: [862, 425] };   // where each department's label sits
-const CO = { beauty: [60, 186], apparel: [556, 164] };   // the top left corner of each cause
+const ZH = 84;   // how high the glass of a department rises
+const ZC = { w: '255,59,48', neg: '255,204,0', ok: '206,218,236' };
+const ZL = { beauty: [150, 205, 70], apparel: [850, 185, 60], food: [150, 430, 60], home: [850, 440, 60] };   // where each department's label floats: x, y, height
+const CO = { beauty: [400, 60, 60, 150], apparel: [654, 300, 30, 178] };   // each cause: the spot (x, y, height) and how high its pin rises
 const zcls = (c) => (c.id === 'beauty' ? 'w' : c.gap < 0 ? 'neg' : 'ok');   // warning, behind its goal, at or above it
 const flow = { per: 'b', raf: 0, on: false, t0: 0, dots: [] };
+// the projection: the plan is turned 28° and laid back, height straight up
+const IA = 28 * Math.PI / 180, ICA = Math.cos(IA), ISA = Math.sin(IA), IK = 0.52, VB = [-305, -104, 1210, 684];
+const iso = (x, y, z = 0) => [x * ICA - y * ISA, (x * ISA + y * ICA) * IK - z];
+const poly = (pts) => pts.map((q) => iso(q[0], q[1], q[2] || 0).map((v) => v.toFixed(1)).join(',')).join(' ');
+const pos = (x, y, z) => { const p = iso(x, y, z); return `left:${((p[0] - VB[0]) / VB[2] * 100).toFixed(2)}%;top:${((p[1] - VB[1]) / VB[3] * 100).toFixed(2)}%`; };
+const seg = (a, b, cls, extra = '') => { const p = iso(a[0], a[1], a[2] || 0), q = iso(b[0], b[1], b[2] || 0); return `<line class="${cls}" x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}"${extra}/>`; };
 const routePts = (r) => r.path.split(' ').map((k) => PN[k]);
-const wOf = (f) => (f > 0 ? 2.5 + f / 3930 * 22 : 0);   // line width in plan units from shoppers a day
-const pctX = (x) => (x / 10).toFixed(2) + '%', pctY = (y) => (y / 6).toFixed(2) + '%';
+const wOf = (f) => (f > 0 ? 3 + f / 3930 * 24 : 0);   // line width from shoppers a day
 const polyLen = (P) => P.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - P[i][0], q[1] - P[i][1]), 0);
 const nf = (n) => n.toLocaleString('en-US');
 function along(P, d) {
@@ -740,37 +759,65 @@ function edgeFlows(per) {
   ROUTES.forEach((r) => { const ks = r.path.split(' '); for (let i = 1; i < ks.length; i++) { const k = ks[i - 1] + '-' + ks[i]; E[k] = (E[k] || 0) + r[per]; } });
   return E;
 }
+// a glass wall from a to b that rises h: brighter at the rim, fading to the floor
+let gid = 0;
+function wall(a, b, h, rgb, o1, o2, defs) {
+  const T = iso(a[0], a[1], h), T2 = iso(b[0], b[1], h), u = [T2[0] - T[0], T2[1] - T[1]], k = h * u[1] / (u[0] * u[0] + u[1] * u[1]), id = 'zg' + (gid++);
+  defs.push(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${T[0].toFixed(1)}" y1="${T[1].toFixed(1)}" x2="${(T[0] - k * u[0]).toFixed(1)}" y2="${(T[1] + h - k * u[1]).toFixed(1)}"><stop offset="0" stop-color="rgb(${rgb})" stop-opacity="${o1}"/><stop offset="1" stop-color="rgb(${rgb})" stop-opacity="${o2}"/></linearGradient>`);
+  return `<polygon fill="url(#${id})" points="${poly([[a[0], a[1], 0], [b[0], b[1], 0], [b[0], b[1], h], [a[0], a[1], h]])}"/>`;
+}
+// a solid box: its top and the two faces turned to the viewer
+const box = (x, y, w, d, h, cls) => `<g class="${cls}"><polygon class="bx-l" points="${poly([[x, y + d, 0], [x + w, y + d, 0], [x + w, y + d, h], [x, y + d, h]])}"/><polygon class="bx-r" points="${poly([[x + w, y, 0], [x + w, y + d, 0], [x + w, y + d, h], [x + w, y, h]])}"/><polygon class="bx-t" points="${poly([[x, y, h], [x + w, y, h], [x + w, y + d, h], [x, y + d, h]])}"/></g>`;
+// Beauty's wall shelves, standing on its back wall: stocked share in white, the share missing up to the warning line in the warning colour
+function shelfSvg(per) {
+  const post = (per === 'a' ? D.ratePre : D.ratePost) / 100, lim = D.limit / 100, x0 = 60, x1 = 440, y = 58, z0 = 16, z1 = 60, at = (f) => x0 + (x1 - x0) * f;
+  const band = (f0, f1, cls) => (f1 > f0 ? `<polygon class="${cls}" points="${poly([[at(f0), y, z0], [at(f1), y, z0], [at(f1), y, z1], [at(f0), y, z1]])}"/>` : '');
+  return band(0, 1, 'zsh-bg') + band(0, post, 'zsh-on') + band(post, lim, 'zsh-sf')
+    + Array.from({ length: 19 }, (_, k) => seg([at((k + 1) / 20), y, z0], [at((k + 1) / 20), y, z1], 'zsh-div')).join('')
+    + seg([at(lim), y, z0 - 8], [at(lim), y, z1 + 10], 'zsh-lim');
+}
 const causeLine = (r, per) => { const L = S(); return `<strong>${fill(L.c_n, { n: nf(r[per]) })}</strong> · ${per === 'b' ? fill(L.c_was, { n: nf(r.a) }) : fill(L.c_since, { n: nf(r.b) })}`; };
 function renderShop() {
-  const L = S(), cats = cur().cats, per = flow.per;
+  const L = S(), cats = cur().cats, per = flow.per, defs = []; gid = 0;
   $('#shopLg').innerHTML = `<span><i class="fl"></i>${L.lg_flow}</span><span><i class="bk"></i>${L.lg_back}</span>`;
   $$('#shopPer button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.per === per));
-  const E = edgeFlows(per);
-  let h = `<svg class="zs per-${per}" viewBox="0 0 1000 600" aria-hidden="true">`
-    + `<rect class="pl-wall" x="20" y="20" width="960" height="560" rx="18"/><rect class="pl-door" x="456" y="572" width="88" height="16"/>`
-    + cats.map((c) => { const r = ZR[c.id]; return `<rect class="zp ${zcls(c)}" data-zone="${c.id}" x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="10"/>`; }).join('')
-    // quiet fixtures, enough to read the plan as a shop
-    + `<rect class="pl-fx" x="80" y="530" width="300" height="22" rx="4"/><text class="pl-t" x="230" y="520">${L.m_pay}</text><text class="pl-t pl-in" x="560" y="588">${L.m_in}</text>`;
-  // Beauty's wall shelves: stocked share in white, the share missing up to the warning line in the warning colour
-  const x0 = 56, x1 = 444, sw = x1 - x0, post = (per === 'a' ? D.ratePre : D.ratePost) / 100, lim = D.limit / 100;
-  h += `<g class="zsh" data-zone="beauty"><rect class="zsh-bg" x="${x0}" y="62" width="${sw}" height="18" rx="3"/><rect class="zsh-on" x="${x0}" y="62" width="${(sw * post).toFixed(1)}" height="18"/><rect class="zsh-sf" x="${(x0 + sw * post).toFixed(1)}" y="62" width="${(sw * Math.max(0, lim - post)).toFixed(1)}" height="18"/>`
-    + Array.from({ length: 19 }, (_, k) => `<rect class="zsh-div" x="${(x0 + sw * (k + 1) / 20 - 1).toFixed(1)}" y="62" width="2" height="18"/>`).join('')
-    + `<rect class="zsh-lim" x="${(x0 + sw * lim - 1.5).toFixed(1)}" y="56" width="3" height="30"/></g>`;
+  const E = edgeFlows(per), order = ['beauty', 'food', 'apparel', 'home'].map((id) => cats.find((c) => c.id === id));
+  // the slab the shop stands on, its two far walls, and a faint grid
+  let g = `<polygon class="pl-sl" points="${poly([[0, 600, 0], [1000, 600, 0], [1000, 600, -18], [0, 600, -18]])}"/><polygon class="pl-sr" points="${poly([[1000, 0, 0], [1000, 600, 0], [1000, 600, -18], [1000, 0, -18]])}"/>`
+    + `<polygon class="pl-st" points="${poly([[0, 0], [1000, 0], [1000, 600], [0, 600]])}"/>`
+    + Array.from({ length: 9 }, (_, k) => seg([(k + 1) * 100, 0], [(k + 1) * 100, 600], 'pl-grid')).join('') + Array.from({ length: 5 }, (_, k) => seg([0, (k + 1) * 100], [1000, (k + 1) * 100], 'pl-grid')).join('')
+    + `<polygon class="pl-bw" points="${poly([[0, 0, 0], [1000, 0, 0], [1000, 0, 40], [0, 0, 40]])}"/><polygon class="pl-bw" points="${poly([[0, 0, 0], [0, 600, 0], [0, 600, 40], [0, 0, 40]])}"/>`
+    + seg([456, 600], [544, 600], 'pl-door') + box(80, 530, 300, 24, 22, 'pl-fx');
+  // each department: its floor and the two far walls first, so the paths run inside the glass
+  g += order.map((c) => { const [x, y, w, d] = ZR[c.id], k = zcls(c), rgb = ZC[k];
+    return `<g class="zb ${k}" data-zone="${c.id}"><polygon class="zp" data-zone="${c.id}" points="${poly([[x, y], [x + w, y], [x + w, y + d], [x, y + d]])}"/>${wall([x, y], [x + w, y], ZH, rgb, k === 'ok' ? .2 : .34, .03, defs)}${wall([x, y], [x, y + d], ZH, rgb, k === 'ok' ? .2 : .34, .03, defs)}</g>`; }).join('');
+  g += `<g class="zsh" data-zone="beauty">${shelfSvg(per)}</g>`;
   // the aisles, as wide as the shoppers who walk them
-  h += '<g class="fl-e">' + Object.keys(E).map((k) => { const [p, q] = k.split('-'); return `<line data-e="${k}" x1="${PN[p][0]}" y1="${PN[p][1]}" x2="${PN[q][0]}" y2="${PN[q][1]}" style="stroke-width:${wOf(E[k]).toFixed(1)}"/>`; }).join('') + '</g>';
-  h += '<g class="fl-b">' + BACK.map((r, i) => `<polyline data-b="${i}" data-zone="${r.zone}" points="${r.pts.map((q) => q.join(',')).join(' ')}" style="stroke-width:${wOf(r[per]).toFixed(1)}"/>`).join('') + '</g>';
-  h += `<g class="pl-promo"><rect x="634" y="276" width="40" height="48" rx="6"/><text class="pl-t" x="654" y="266">${L.m_promo}</text></g>`;
-  h += '<g class="fl-d" id="flDots"></g></svg>';
-  // the label of each department: its estimate as a share of its goal, and the gap in money
+  g += '<g class="fl-e">' + Object.keys(E).map((k) => { const [p, q] = k.split('-'); return seg(PN[p], PN[q], '', ` data-e="${k}" style="stroke-width:${wOf(E[k]).toFixed(1)}"`); }).join('') + '</g>';
+  g += '<g class="fl-b">' + BACK.map((r, i) => `<polyline data-b="${i}" data-zone="${r.zone}" points="${poly(r.pts)}" style="stroke-width:${wOf(r[per]).toFixed(1)}"/>`).join('') + '</g>';
+  g += '<g class="pl-promo">' + box(634, 276, 40, 48, 30, 'pl-pt') + '</g>';
+  g += '<g class="fl-d" id="flDots"></g>';
+  // then the two near walls and the rim of each department
+  g += order.map((c) => { const [x, y, w, d] = ZR[c.id], k = zcls(c), rgb = ZC[k], o = k === 'ok' ? .26 : .5;
+    return `<g class="zf ${k}" data-zone="${c.id}">${wall([x, y + d], [x + w, y + d], ZH, rgb, o, .02, defs)}${wall([x + w, y], [x + w, y + d], ZH, rgb, o * .8, .02, defs)}`
+      + [[x, y], [x + w, y], [x + w, y + d], [x, y + d]].map((q) => seg([q[0], q[1], 0], [q[0], q[1], ZH], 'zedge')).join('')
+      + `<polygon class="zrim" points="${poly([[x, y, ZH], [x + w, y, ZH], [x + w, y + d, ZH], [x, y + d, ZH]])}"/></g>`; }).join('');
+  // the pins of the two causes, and their numbers for a narrow screen
+  g += BACK.map((r) => { const q = CO[r.zone]; const m = iso(q[0], q[1], q[2]);
+    return `<g class="pin${r[per] ? '' : ' off'}" data-pin="${r.zone}">${seg([q[0], q[1], q[2]], [q[0], q[1], q[3]], 'pin-l')}<circle class="pin-d" cx="${m[0].toFixed(1)}" cy="${m[1].toFixed(1)}" r="7"/><g class="pin-m"><circle cx="${m[0].toFixed(1)}" cy="${(m[1] - 34).toFixed(1)}" r="24"/><text x="${m[0].toFixed(1)}" y="${(m[1] - 23).toFixed(1)}">${r.n}</text></g></g>`; }).join('');
+  const tIn = iso(470, 600), tPay = iso(230, 600);
+  g += `<text class="pl-t" x="${(tIn[0] - 16).toFixed(1)}" y="${(tIn[1] + 30).toFixed(1)}">${L.m_in}</text><text class="pl-t" x="${(tPay[0] - 16).toFixed(1)}" y="${(tPay[1] + 30).toFixed(1)}">${L.m_pay}</text>`;
+  let h = `<svg class="zs per-${per}" viewBox="${VB.join(' ')}" aria-hidden="true"><defs>${defs.join('')}</defs>${g}</svg>`;
+  // the label of each department floats in its glass: its estimate as a share of its goal, and the gap in money
   h += cats.map((c) => {
     const p = Math.round(c.pace / c.goal * 100), q = ZL[c.id];
-    return `<div class="zl ${zcls(c)}" data-zone="${c.id}" style="left:${pctX(q[0])};top:${pctY(q[1])}" role="img" aria-label="${L[c.id]}: ${fill(L.z_of, { p })}, ${money(c.gap, true).t}"><span class="zl-n">${L[c.id]}</span><b class="zl-p">${p}<i>%</i></b><span class="zl-g">${money(c.gap, true).t}</span></div>`;
+    return `<div class="zl ${zcls(c)}" data-zone="${c.id}" style="${pos(q[0], q[1], q[2])}" role="img" aria-label="${L[c.id]}: ${fill(L.z_of, { p })}, ${money(c.gap, true).t}"><span class="zl-n">${L[c.id]}</span><b class="zl-p">${p}<i>%</i></b><span class="zl-g">${money(c.gap, true).t}</span></div>`;
   }).join('');
   // the two causes, numbered as the next steps that answer them
   h += '<div class="zcos">' + BACK.map((r) => {
     const q = CO[r.zone], inner = `<span class="zco-n" aria-hidden="true">${r.n}</span><span class="zco-t"><b>${L['c_' + r.zone]}</b><span>${causeLine(r, per)}</span></span>`;
-    const pos = `left:${pctX(q[0])};top:${pctY(q[1])}`;
-    return r.zone === 'beauty' ? `<a class="zco w" href="#ev-rate" data-ev="rate" data-zone="beauty" style="${pos}">${inner}</a>` : `<div class="zco${r[per] ? '' : ' off'}" data-zone="${r.zone}" style="${pos}">${inner}</div>`;
+    const at = pos(q[0], q[1], q[3]);
+    return r.zone === 'beauty' ? `<a class="zco w" href="#ev-rate" data-ev="rate" data-zone="beauty" style="${at}">${inner}</a>` : `<div class="zco${r[per] ? '' : ' off'}" data-zone="${r.zone}" style="${at}">${inner}</div>`;
   }).join('') + '</div>';
   $('#zdots').innerHTML = h;
   $('#shopFig').setAttribute('aria-label', fill(L.shop_aria, { b1: nf(BACK[0].b), a1: nf(BACK[0].a), b2: nf(BACK[1].b) }));
@@ -784,10 +831,9 @@ function setPer(per) {
   $$('#zdots .fl-e line').forEach((l) => { l.style.strokeWidth = wOf(E[l.dataset.e]).toFixed(1); });
   $$('#zdots .fl-b polyline').forEach((l) => { l.style.strokeWidth = wOf(BACK[+l.dataset.b][per]).toFixed(1); });
   $$('#shopPer button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.per === per));
-  const sh = $('#zdots .zsh'), sw = 388, post = (per === 'a' ? D.ratePre : D.ratePost) / 100, lim = D.limit / 100;
-  sh.querySelector('.zsh-on').setAttribute('width', (sw * post).toFixed(1));
-  const sf = sh.querySelector('.zsh-sf'); sf.setAttribute('x', (56 + sw * post).toFixed(1)); sf.setAttribute('width', (sw * Math.max(0, lim - post)).toFixed(1));
+  $('#zdots .zsh').innerHTML = shelfSvg(per);
   $$('#zdots .zco').forEach((c, i) => { const r = BACK[i]; c.classList.toggle('off', !r[per]); c.querySelector('.zco-t > span').innerHTML = causeLine(r, per); });
+  $$('#zdots .pin').forEach((p, i) => p.classList.toggle('off', !BACK[i][per]));
   $('#live').textContent = S().shop + ': ' + (per === 'a' ? S().per_a : S().per_b);
   makeDots(); drawDots(performance.now());
 }
@@ -795,12 +841,12 @@ function setPer(per) {
 const DOT = 55, SPEED = 70;
 function makeDots() {
   const g = $('#flDots'); if (!g) return; g.innerHTML = ''; flow.dots = [];
-  const add = (P, f, cls) => { const n = Math.round(f / DOT); if (!n) return; const len = polyLen(P); for (let i = 0; i < n; i++) flow.dots.push({ P, len, off: i * len / n + (cls ? 17 : 0), el: svgEl('circle', { r: cls ? 4.4 : 3.8, class: cls }, g) }); };
+  const add = (P, f, cls) => { const n = Math.round(f / DOT); if (!n) return; const len = polyLen(P); for (let i = 0; i < n; i++) flow.dots.push({ P, len, off: i * len / n + (cls ? 17 : 0), el: svgEl('circle', { r: cls ? 5 : 4.4, class: cls }, g) }); };
   ROUTES.forEach((r) => add(routePts(r), r[flow.per], ''));
   BACK.forEach((r) => add(r.pts, r[flow.per], 'bk'));
 }
 function drawDots(t) {
-  flow.dots.forEach((d) => { const s = ((t - flow.t0) / 1000 * SPEED + d.off) % d.len, p = along(d.P, s); d.el.setAttribute('cx', p[0].toFixed(1)); d.el.setAttribute('cy', p[1].toFixed(1)); d.el.style.opacity = Math.max(0, Math.min(1, s / 30, (d.len - s) / 30)).toFixed(2); });
+  flow.dots.forEach((d) => { const s = ((t - flow.t0) / 1000 * SPEED + d.off) % d.len, a = along(d.P, s), p = iso(a[0], a[1], 3); d.el.setAttribute('cx', p[0].toFixed(1)); d.el.setAttribute('cy', p[1].toFixed(1)); d.el.style.opacity = Math.max(0, Math.min(1, s / 30, (d.len - s) / 30)).toFixed(2); });
 }
 const tick = (t) => { drawDots(t); flow.raf = flow.on ? requestAnimationFrame(tick) : 0; };
 const play = (on) => { if (REDUCED) return; flow.on = on; if (on && !flow.raf) flow.raf = requestAnimationFrame(tick); };
