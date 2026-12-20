@@ -41,9 +41,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   background: radial-gradient(80% 70% at 70% 60%, #fbfbfd 0%, #eef0f5 70%, #e7e9ef 100%);
   box-shadow: 0 50px 90px -56px rgba(20,22,26,.45), 0 0 0 1px rgba(27,27,27,.05); }
 .scene { position: relative; padding: 24px 28px 26px; }
-.scene > .todos { position: relative; z-index: 3; margin-top: 16px; }
-.scene > .todos #tdList { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
-.scene > .todos .td + .td { border-top: 0; }
+/* the verdict, and the next steps beside it: they float over the quiet top right of the map so the screen stays short */
+.top { position: relative; z-index: 3; margin-top: 20px; }
+.top .v { max-width: calc(100% - 450px); }
+.top .todos { position: absolute; top: 0; right: 0; width: 410px; }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 .who { display: flex; align-items: center; gap: 12px; }
 .logo { width: 38px; height: 38px; border-radius: 12px; background: var(--ink); display: grid; place-items: center; }
@@ -55,13 +56,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 .chip b { display: block; font-size: 13px; line-height: 1.3; font-weight: 500; }
 .av { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: var(--ink); color: #fff; }
 
-.verdict { margin: 22px 0 0; font-size: clamp(28px, 2.6vw, 42px); line-height: 1.22; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance; }
+.verdict { margin: 6px 0 0; font-size: clamp(28px, 2.6vw, 42px); line-height: 1.22; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance; }
 html[lang=en] .verdict { letter-spacing: -0.028em; }
 .verdict em { font-style: normal; color: var(--b); white-space: nowrap; }
 .v-body { margin: 10px 0 0; max-width: 820px; font-size: 16px; line-height: 1.6; color: var(--ink2); }
 .v-body b { font-weight: 700; color: var(--ink); }
 
-.body { position: relative; display: grid; grid-template-columns: 372px minmax(0, 1fr); gap: 22px; margin-top: 18px; align-items: start; min-height: 560px; }
+.body { position: relative; display: grid; grid-template-columns: 384px minmax(0, 1fr); gap: 24px; margin-top: 24px; align-items: start; min-height: 520px; }
 
 /* left: the candidates, then the next steps */
 .side { display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 2; }
@@ -77,7 +78,7 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
 .cand.win { background: #eef5ff; }
 .cand.win[aria-pressed="true"] { background: #eef5ff; box-shadow: inset 0 0 0 1.5px rgba(0,122,255,.6); }
 .cd-top { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 0 10px; align-items: center; }
-.ltr { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; font-size: 14px; font-weight: 700; background: #747a85; color: #fff; }
+.ltr { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 700; background: #747a85; color: #fff; }
 .win .ltr { background: var(--b); }
 .cd-name { font-size: 15px; font-weight: 700; line-height: 1.3; }
 .cd-name small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
@@ -110,12 +111,12 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
 .c-ft p { margin: 4px 0 0; }
 
 /* next steps */
-.todos { padding: 14px 16px 6px; }
-.td-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 4px 6px; }
-.td-top h3 { margin: 0; font-size: 16px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+.todos { padding: 16px 18px 8px; }
+.td-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 4px 8px; }
+.td-top h3 { margin: 0; font-size: 17px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
 .td-top h3 i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: var(--y); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
-.td-top span { font-size: 12px; color: var(--muted); }
-.td { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 10px; padding: 9px 4px 11px; }
+.td-top > span { font-size: 12px; color: var(--muted); }
+.td { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 12px; padding: 12px 4px 14px; }
 .td + .td { border-top: 1px solid var(--line); }
 .td-n { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center; font-size: 12px; font-weight: 700; transition: background .2s, color .2s; }
 .td.sent .td-n { background: var(--ink); color: #fff; }
@@ -141,7 +142,7 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
 /* right: the map */
 .map { position: absolute; z-index: 0; top: -40px; bottom: -14px; left: -28px; right: -28px; margin: 0; }
 .map svg { display: block; overflow: visible; }
-.map-lg { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 0 6px; font-size: 12px; color: var(--ink2); pointer-events: none; }
+.map-lg { position: absolute; z-index: 2; right: 0; bottom: 0; max-width: calc(100% - 420px); display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 16px; font-size: 12px; color: var(--ink2); pointer-events: none; }
 .map-lg span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
 .sw.b { background: var(--b); } .sw.r { background: var(--r); } .sw.g { background: #747a85; }
@@ -198,15 +199,18 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
 @media (max-width: 1180px) {
   .body { grid-template-columns: 340px minmax(0, 1fr); }
 }
+@media (max-width: 1180px) {
+  .top .v { max-width: none; }
+  .top .todos { position: static; width: auto; max-width: 620px; margin-top: 18px; }
+}
 @media (max-width: 1100px) {
+  .map-lg { position: static; max-width: none; justify-content: flex-start; order: 1; padding: 0 4px; }
   .body { grid-template-columns: 1fr; min-height: 0; }
   .map { position: relative; order: -1; margin: -10px -28px 0; top: auto; bottom: auto; left: auto; right: auto; }
 }
 @media (max-width: 900px) {
   .scene { padding: 18px 16px 18px; }
   .frame { border-radius: 24px; }
-  .scene > .todos #tdList { grid-template-columns: 1fr; }
-  .scene > .todos .td + .td { border-top: 1px solid var(--line); }
   .map { margin: -10px -16px 0; }
   .verdict { font-size: 26px; }
   .v-body { font-size: 15px; }
@@ -231,8 +235,13 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
         <div class="who"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffcc00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5c0 1 1 1.2 1 2.2M12.5 3.5c0 1 1 1.2 1 2.2"/></svg></span><div><small data-t="report"></small><b>Vizney Coffee</b></div></div>
         <div class="chip"><span class="av" aria-hidden="true" data-t="viewer_i"></span><div><small data-t="viewer_k"></small><b data-t="viewer"></b></div></div>
       </div>
-      <h2 class="verdict" id="verdict"></h2>
-      <p class="v-body" id="vbody"></p>
+      <div class="top">
+        <div class="v"><h2 class="verdict" id="verdict"></h2><p class="v-body" id="vbody"></p></div>
+        <section class="card todos" aria-labelledby="tdT">
+          <div class="td-top"><h3 id="tdT"><span data-t="todo"></span><i id="tdCount">2</i></h3><span id="tdProg"></span></div>
+          <div id="tdList"></div>
+        </section>
+      </div>
       <div class="body">
         <div class="side">
           <section class="card cands" aria-labelledby="candT">
@@ -240,16 +249,12 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
             <div id="candList"></div>
             <div class="c-ft" id="cFoot"></div>
           </section>
-          <div class="map-lg" id="mapLg" aria-hidden="true"></div>
         </div>
+        <div class="map-lg" id="mapLg" aria-hidden="true"></div>
         <figure class="map" id="map">
           <svg id="mapSvg" role="img" aria-labelledby="mapDesc"><desc id="mapDesc"></desc></svg>
         </figure>
       </div>
-      <section class="card todos" aria-labelledby="tdT">
-            <div class="td-top"><h3 id="tdT"><span data-t="todo"></span><i id="tdCount">2</i></h3><span id="tdProg"></span></div>
-            <div id="tdList"></div>
-          </section>
     </div>
   </div>
 </main>
@@ -268,12 +273,14 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
    Break-even depends on each site's rent. */
 const RATE = 0.08, R = 150;
 const SITES = {
-  B: { pass: 5000, comp: 0, be: 300, dist: 230 },
-  A: { pass: 18000, comp: 4, be: 360, dist: 20 },
-  C: { pass: 4200, comp: 1, be: 260, dist: 210 },
+  B: { pass: 5000, comp: 0, rent: 9000000, dist: 230 },
+  A: { pass: 18000, comp: 4, rent: 14400000, dist: 20 },
+  C: { pass: 4200, comp: 1, rent: 5400000, dist: 210 },
 };
+// break-even cups a day = (rent + other monthly costs) ÷ (profit a cup × 30 days). Money is in won; English shows it ÷ 1,000 as dollars
+const OTHER = 18000000, PROFIT = 3000, DAYS = 30;
 const ORDER = ['B', 'A', 'C'];
-for (const k of ORDER) { const s = SITES[k]; s.demand = Math.round(s.pass * RATE); s.cups = Math.round(s.demand / (s.comp + 1)); s.gap = s.cups - s.be; }
+for (const k of ORDER) { const s = SITES[k]; s.be = Math.round((s.rent + OTHER) / (PROFIT * DAYS)); s.demand = Math.round(s.pass * RATE); s.cups = Math.round(s.demand / (s.comp + 1)); s.gap = s.cups - s.be; }
 const WIN = ORDER.filter((k) => SITES[k].gap >= 0).sort((a, b) => SITES[b].gap - SITES[a].gap)[0];   // the site to recommend
 const sg = (v) => (v > 0 ? '+' : '') + v;
 
@@ -287,14 +294,14 @@ const STR = {
     b: 'B는 하루 <b>{bc}잔</b>으로 손익분기를 {bd}잔 넘깁니다. 역 앞 A는 지나가는 사람이 {x}배지만 반경 150m의 다른 카페 {an}곳과 나눠 {ac}잔에 그칩니다.',
     cands: '출점 후보 3곳', cands_sub: '하루 예상 잔 수 - 손익분기', rec: '추천', unit: '잔',
     nm_A: '역 3번 출구 앞', nm_B: '오피스 길목', nm_C: '주택가 골목',
-    ds_A: '역에서 {d}m · 모퉁이 1층', ds_B: '역에서 {d}m · 출근길 남쪽', ds_C: '역에서 {d}m · 골목 1층',
+    ds: '역에서 {d}m · 월세\u00a0{r}',
     vs: '손익분기 {b}잔 대비', k_pass: '하루 <b>{p}명</b> · {w}', k_share: '우리 몫 <b>{c}잔</b>',
     why_0: '150m 안 다른 카페 없음', why_n: '다른 카페 {n}곳과 나눔', whyS_0: '다른 카페 없음', whyS_n: '다른 카페 {n}곳과 나눔',
-    calc: '지나가는 <b>{p}명</b> × 8% = 수요 {d}잔<br>÷ 150m 안 카페 <b>{n}곳</b>(우리 포함) = <b>{c}잔</b>',
+    calc: '지나가는 <b>{p}명</b> × 8% = 수요 {d}잔<br>÷ 150m 안 카페 <b>{n}곳</b>(우리 포함) = 하루 <b>{c}잔</b><br>손익분기: (월세 {r} + 인건비 등 {o})<br>÷ 한 잔 이익 {m} ÷ 30일 = <b>{b}잔</b>',
     ft_me: '우리 몫', ft_o: '다른 카페 몫', ft_t: '손익분기',
-    foot: '막대 길이는 하루 수요(지나가는 사람의 8%)이고, 150m 안 카페 수만큼 나뉩니다. 손익분기는 월세에 따라 다릅니다.',
+    foot: '막대 길이는 하루 수요(지나가는 사람의 8%)이고, 150m 안 카페 수만큼 나뉩니다. 손익분기는 월세에 인건비 등 1,800만 원을 더해 한 잔 이익 3,000원 × 30일로 나눈 값입니다.',
     todo: '다음 할 일', prog: '알림 보냄 {n}/{t}',
-    t1: 'B 건물 1층 임대 조건 협의', t1w: '손익분기 300잔은 지금 호가 기준입니다', t1n: '+{n}잔', t1c: '손익분기보다', t1d: '12월 24일까지',
+    t1: 'B 건물 1층 임대 조건 협의', t1w: '월세 호가 {r} 기준입니다. 낮출수록 손익분기도 내려갑니다', t1n: '+{n}잔', t1c: '손익분기보다', t1d: '12월 24일까지',
     t2: 'B 앞 아침 7~9시 유동인구 실측', t2w: '예상은 하루 5,000명 기준입니다. 출근길 몫을 확인합니다', t2n: '5,000명', t2c: '하루 지나감', t2d: '12월 23일까지',
     sug: '추천 담당', p1: '김도현(점포개발)', p2: '이서윤(상권 분석)', owner: '담당',
     bAssign: '담당 지정', bNotify: '알림 보내기', bMemo: '메모', bSave: '남기기', memoPh: '예: 건물주가 3년 계약을 원합니다.',
@@ -314,14 +321,14 @@ const STR = {
     b: 'B sells an expected <b>{bc} cups</b> a day, {bd} over break-even. Corner A sees {x}× the people but shares them with {an} other cafés within 150\u00a0m, leaving it {ac} cups.',
     cands: 'Three sites', cands_sub: 'Expected cups a day - break-even', rec: 'Recommended', unit: ' cups',
     nm_A: 'Station exit 3', nm_B: 'Office street', nm_C: 'Residential lane',
-    ds_A: '{d} m from the station', ds_B: '{d} m from the station', ds_C: '{d} m from the station',
+    ds: '{d} m away · rent\u00a0{r}/mo',
     vs: 'vs break-even {b}', k_pass: '<b>{p}</b> a day · {w}', k_share: 'our share <b>{c}</b>',
     why_0: 'No other café within 150\u00a0m', why_n: 'Shared with {n} other cafés', why_1: 'Shared with 1 other café', whyS_0: 'no other café', whyS_n: '{n} other cafés', whyS_1: '1 other café',
-    calc: '<b>{p}</b> walking past × 8% = {d} cups of demand<br>÷ cafés within 150\u00a0m, ours included: <b>{n}</b> = <b>{c} cups</b>',
+    calc: '<b>{p}</b> walking past × 8% = {d} cups of demand<br>÷ cafés within 150\u00a0m, ours included: <b>{n}</b> = <b>{c} cups</b> a day<br>Break-even: (rent {r} + other costs {o})<br>÷ {m} profit a cup ÷ 30 days = <b>{b} cups</b>',
     ft_me: 'Our share', ft_o: 'Other cafés', ft_t: 'Break-even',
-    foot: 'Bar length is the day\u2019s demand (8% of passers-by), cut by the number of cafés within 150\u00a0m. Break-even follows each site\u2019s rent.',
+    foot: 'Bar length is the day\u2019s demand (8% of passers-by), cut by the number of cafés within 150\u00a0m. Break-even is rent plus $18,000 of other monthly costs, divided by $3 profit a cup × 30 days.',
     todo: 'Next steps', prog: '{n} of {t} notified',
-    t1: 'Negotiate the lease for B', t1w: 'Break-even of 300 assumes the asking rent', t1n: '+{n}', t1c: 'cups over break-even', t1d: 'Due Dec 24',
+    t1: 'Negotiate the lease for B', t1w: 'Assumes the asking rent of {r} a month. Less rent, lower break-even', t1n: '+{n}', t1c: 'cups over break-even', t1d: 'Due Dec 24',
     t2: 'Count B\u2019s 7\u20139 am foot traffic', t2w: 'The estimate rests on 5,000 a day. Check the commute share', t2n: '5,000', t2c: 'walk past a day', t2d: 'Due Dec 23',
     sug: 'Suggested', p1: 'Daniel Kim', p2: 'Sophie Lee', owner: 'Owner',
     bAssign: 'Assign', bNotify: 'Notify', bMemo: 'Note', bSave: 'Add note', memoPh: 'e.g. The landlord wants a 3-year term.',
@@ -346,6 +353,7 @@ const S = () => STR[lang];
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const n0 = (v) => v.toLocaleString('en-US');
+const won = (v) => (lang === 'ko' ? n0(Math.round(v / 10000)) + '만\u00a0원' : '$' + n0(Math.round(v / 1000)));
 let sel = WIN;
 
 /* ---------- the town (metres) ---------- */
@@ -420,7 +428,7 @@ const box = (b, cls = '') => {
   const l = [P(x0, y1, 0), P(x1, y1, 0), P(x1, y1, h), P(x0, y1, h)];
   return `<g class="${cls}"><polygon class="m-bl m-edge" points="${pts(l)}"/><polygon class="m-br m-edge" points="${pts(r)}"/><polygon class="m-bt m-edge" points="${pts(t)}"/></g>`;
 };
-function drawMap() {
+function drawMap(extra = 0) {
   const L = S();
   const svg = $('#mapSvg');
   // fit the part of town that matters (the three sites and their 150 m) to the space right of the panel
@@ -431,7 +439,11 @@ function drawMap() {
   const RY = R * Math.SQRT2 * 0.5;
   const xl = Math.min(...sc.map((c) => c[0])) - (compact ? 50 : 60), xr = Math.max(...sc.map((c) => c[0])) + (compact ? 140 : 215);
   const yt = Math.min(...sc.map((c) => c[1])) - RY * 0.55, yb = Math.max(...sc.map((c) => c[1])) + RY + 10;
-  const TOP = compact ? 70 : 96, PADR = compact ? 14 : 36;   // room above and on the right for the labels
+  const TOP = (compact ? 70 : 96) + extra, PADR = compact ? 14 : 36;   // room above and on the right for the labels
+  // the next steps float over the map's top right on wide screens: no site label may go under them
+  const td = $('.top .todos'), mr = map.getBoundingClientRect();
+  const block = wide && getComputedStyle(td).position === 'absolute' ? (() => { const r = td.getBoundingClientRect(); return { x0: r.left - mr.left - 12, y0: r.top - mr.top - 12, x1: r.right - mr.left + 12, y1: r.bottom - mr.top + 12 }; })() : null;
+  let push = 0;
   let vh = wide ? map.clientHeight : 0, BOT = 20;
   K = (vw - left - PADR) / (xr - xl);
   if (wide) K = Math.min(K, (vh - TOP - BOT) / (yb - yt));
@@ -495,22 +507,24 @@ function drawMap() {
     const why = !st.comp ? L.why_0 : st.comp === 1 && L.why_1 ? L.why_1 : fill(L.why_n, { n: st.comp });
     const gs = win ? 23 : 19, us = win ? 13 : 12, r = win ? 12 : 11;
     const gw = tw(sg(st.gap), gs, win ? 700 : 500) + tw(L.unit, us, win ? 500 : 400) + 2;
-    const rw = win ? tw(L.rec, 13, 700) + 10 : 0;
-    const l1 = r * 2 + 9 + rw + gw, l2 = compact ? 0 : tw(why, 12, 500);
-    const w = Math.max(l1, l2) + (win ? 32 : 28), h = (win ? 62 : 54) - (compact ? 20 : 0), cx = roof[0], px = win ? 16 : 14;
+    const rw = win ? tw(L.rec, 13, 700) + 12 : 0;
+    const l1 = r * 2 + 10 + rw + gw, l2 = compact ? 0 : tw(why, 12, 500);
+    const px = win ? 18 : 16, w = Math.max(l1, l2) + px * 2, h = compact ? (win ? 44 : 38) : (win ? 74 : 64), cx = roof[0];
     const dn = win && below, foot = dn ? P(b.x1, b.y1, 0) : roof;        // hanging below: from the front corner of the building, on the ground
     const y0 = dn ? foot[1] + 22 : foot[1] - (win ? 30 : 26) - h, y1 = y0 + h, x0 = Math.max(8, Math.min(cx - w / 2, vw - 8 - w));
+    if (block && x0 < block.x1 && x0 + w > block.x0 && y0 < block.y1 && y1 > block.y0) push = Math.max(push, block.y1 - Math.min(y0, foot[1] - 4));
     let g = `<g class="tag${win ? ' win' : ''}${k === sel ? ' on' : ''}" data-site="${k}">`;
     g += `<line class="t-stem" x1="${cx.toFixed(1)}" y1="${foot[1].toFixed(1)}" x2="${cx.toFixed(1)}" y2="${(dn ? y0 : y1).toFixed(1)}"/><circle class="t-foot" cx="${cx.toFixed(1)}" cy="${foot[1].toFixed(1)}" r="${win ? 4 : 3}"/>`;
     g += `<rect class="t-bg" x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="${win ? 18 : 16}"/>`;
-    const ly = y0 + (compact ? h / 2 : win ? 26 : 22);
+    const ly = y0 + (compact ? h / 2 : win ? 27 : 24);
     g += `<circle class="t-c" cx="${(x0 + px + r).toFixed(1)}" cy="${ly.toFixed(1)}" r="${r}"/><text class="t-l" x="${(x0 + px + r).toFixed(1)}" y="${(ly + 4.5).toFixed(1)}" text-anchor="middle">${k}</text>`;
-    if (win) g += `<text class="t-rec" x="${(x0 + px + r * 2 + 8).toFixed(1)}" y="${(ly + 4.6).toFixed(1)}">${esc(L.rec)}</text>`;
-    g += `<text class="t-gap" x="${(x0 + px + r * 2 + 9 + rw).toFixed(1)}" y="${(ly + (win ? 8 : 6.5)).toFixed(1)}">${esc(sg(st.gap))}<tspan dx="2">${esc(L.unit.trim())}</tspan></text>`;
-    if (!compact) g += `<text class="t-why" x="${(x0 + px).toFixed(1)}" y="${(y1 - (win ? 13 : 11)).toFixed(1)}">${esc(why)}</text>`;
+    if (win) g += `<text class="t-rec" x="${(x0 + px + r * 2 + 10).toFixed(1)}" y="${(ly + 4.6).toFixed(1)}">${esc(L.rec)}</text>`;
+    g += `<text class="t-gap" x="${(x0 + px + r * 2 + 10 + rw).toFixed(1)}" y="${(ly + (win ? 8 : 6.5)).toFixed(1)}">${esc(sg(st.gap))}<tspan dx="2">${esc(L.unit.trim())}</tspan></text>`;
+    if (!compact) g += `<text class="t-why" x="${(x0 + px).toFixed(1)}" y="${(y1 - (win ? 16 : 14)).toFixed(1)}">${esc(why)}</text>`;
     g += `</g>`;
     s += g;
   }
+  if (push > 0 && extra < 400) return drawMap(extra + push);
   svg.innerHTML = s;
 }
 /* ---------- the panel ---------- */
@@ -522,10 +536,10 @@ function renderCands() {
     let bar = ''; for (let i = 0; i < n; i++) bar += `<i${i ? '' : ' class="me"'} style="left:${(pw * i).toFixed(2)}%;width:${pw.toFixed(2)}%"></i>`;
     const why = !st.comp ? L.whyS_0 : st.comp === 1 && L.whyS_1 ? L.whyS_1 : fill(L.whyS_n, { n: st.comp });
     return `<button type="button" class="cand${win ? ' win' : ''}" data-site="${k}" aria-pressed="${k === sel}">
-      <div class="cd-top"><span class="ltr">${k}</span><span class="cd-name">${esc(L['nm_' + k])}${win ? `<i class="rec">${esc(L.rec)}</i>` : ''}<small>${esc(fill(L['ds_' + k], { d: st.dist }))}</small></span><span class="cd-gap">${sg(st.gap)}<small>${esc(L.unit.trim())}</small><em>${esc(fill(L.vs, { b: st.be }))}</em></span></div>
+      <div class="cd-top"><span class="ltr">${k}</span><span class="cd-name">${esc(L['nm_' + k])}${win ? `<i class="rec">${esc(L.rec)}</i>` : ''}<small>${esc(fill(L.ds, { d: st.dist, r: won(st.rent) }))}</small></span><span class="cd-gap">${sg(st.gap)}<small>${esc(L.unit.trim())}</small><em>${esc(fill(L.vs, { b: st.be }))}</em></span></div>
       <div class="split" aria-hidden="true">${bar}<u style="left:${(st.be / SMAX * 100).toFixed(2)}%"></u></div>
       <div class="cd-k"><span>${fill(L.k_pass, { p: n0(st.pass), w: why })}</span><span>${fill(L.k_share, { c: st.cups })}</span></div>
-      <div class="cd-calc">${fill(L.calc, { p: n0(st.pass), d: n0(st.demand), n, c: st.cups })}</div>
+      <div class="cd-calc">${fill(L.calc, { p: n0(st.pass), d: n0(st.demand), n, c: st.cups, r: won(st.rent), o: won(OTHER), m: lang === 'ko' ? n0(PROFIT) + '원' : '$' + PROFIT / 1000, b: st.be })}</div>
     </button>`;
   }).join('');
   $('#cFoot').innerHTML = `<span><i></i>${esc(L.ft_me)}</span><span><i class="o"></i>${esc(L.ft_o)}</span><span><i class="t"></i>${esc(L.ft_t)}</span><p>${esc(L.foot)}</p>`;
@@ -609,7 +623,7 @@ $$('.pg-lang a').forEach((a) => a.addEventListener('click', (e) => {
 applyLang();
 let lastW = 0;
 new ResizeObserver(() => { const w = $('#map').clientWidth + 'x' + $('#map').clientHeight; if (w !== lastW) { lastW = w; drawMap(); } }).observe($('#map'));
-if (document.fonts) document.fonts.ready.then(drawMap);
+if (document.fonts) document.fonts.ready.then(() => drawMap());
 
 if (window.parent !== window) {
   const post = () => parent.postMessage({ vizneyEmbed: true, height: STAGE ? Math.round(document.body.getBoundingClientRect().height) : document.documentElement.scrollHeight }, '*');
