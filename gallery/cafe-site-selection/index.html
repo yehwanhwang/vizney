@@ -94,9 +94,6 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
 .split i.me:last-of-type { border-radius: 4px; }
 .split u { position: absolute; top: -6px; bottom: -6px; width: 2px; margin-left: -1px; background: var(--ink); border-radius: 1px; }
 .split u { background: var(--w); }
-.cd-k { display: flex; justify-content: space-between; gap: 8px; margin: 8px 0 0; font-size: 12px; color: var(--w6); font-variant-numeric: tabular-nums; }
-.cd-k b { color: var(--w); font-weight: 700; }
-.cd-k span:last-child { flex: none; white-space: nowrap; }
 /* the arithmetic, shown for the chosen site */
 .cd-calc { display: none; margin: 9px 0 0; padding-top: 8px; border-top: 1px dashed var(--w2); font-size: 12.5px; line-height: 1.55; color: var(--w8); font-variant-numeric: tabular-nums; }
 .cd-calc b { font-weight: 700; color: var(--w); }
@@ -164,21 +161,19 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
 .way { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: .1 8; opacity: .7; }
 .way-h { fill: #fff; opacity: .7; }
 .col, .tag { cursor: pointer; }
-/* one label per site: its letter, the gap to break-even, and the reason in a line */
+/* one label per site: its letter and the gap to break-even */
 .tag { filter: drop-shadow(0 10px 14px rgba(0,0,0,.45)); }
 .tag .t-stem { stroke: rgba(255,255,255,.55); stroke-width: 1.5; } .tag .t-foot { fill: rgba(255,255,255,.75); }
 .tag .t-bg { fill: rgba(20,20,20,.86); stroke: rgba(255,255,255,.22); stroke-width: 1; }
 .tag.on .t-bg { stroke: #fff; stroke-width: 1.6; }
 .tag .t-c { fill: rgba(255,255,255,.22); } .tag .t-l { font-size: 12.5px; font-weight: 700; fill: #fff; }
 .tag .t-gap { font-size: 19px; font-weight: 500; fill: #fff; letter-spacing: -.02em; } .tag .t-gap tspan { font-size: 12px; font-weight: 400; letter-spacing: 0; }
-.tag .t-why { font-size: 12px; font-weight: 500; fill: rgba(255,255,255,.62); }
 .tag.win .t-stem { stroke: var(--y); stroke-width: 2; } .tag.win .t-foot { fill: var(--y); }
 .tag.win .t-bg { fill: var(--y); stroke: none; }
 .tag.win.on .t-bg { stroke: #fff; stroke-width: 2; }
 .tag.win .t-c { fill: var(--ink); } .tag.win .t-l { fill: var(--y); }
 .tag.win .t-rec { font-size: 13px; font-weight: 700; fill: var(--ink); }
 .tag.win .t-gap { font-size: 23px; font-weight: 700; fill: var(--ink); } .tag.win .t-gap tspan { font-size: 13px; font-weight: 500; }
-.tag.win .t-why { fill: rgba(27,27,27,.78); }
 .cup { fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 .place { font-size: 12.5px; font-weight: 700; fill: rgba(255,255,255,.62); letter-spacing: .02em; paint-order: stroke; stroke: rgba(24,24,24,.85); stroke-width: 4px; stroke-linejoin: round; }
 .stn rect { fill: #fff; } .stn text { font-size: 12px; font-weight: 700; fill: var(--ink); } .stn circle, .stn path { fill: var(--ink); }
@@ -303,8 +298,7 @@ const STR = {
     cands: '출점 후보 3곳', rec: '추천', unit: '잔',
     nm_A: '역 3번 출구 앞', nm_B: '오피스 길목', nm_C: '주택가 골목',
     ds: '역에서 {d}m · 월세\u00a0{r}',
-    vs: '손익분기 {b}잔 대비', k_pass: '하루 <b>{p}명</b> · {w}', k_share: '우리 몫 <b>{c}잔</b>',
-    why_0: '150m 안 다른 카페 없음', why_n: '다른 카페 {n}곳과 나눔', whyS_0: '다른 카페 없음', whyS_n: '다른 카페 {n}곳과 나눔',
+    vs: '손익분기 {b}잔 대비',
     calc: '지나가는 <b>{p}명</b> × 8% = 수요 {d}잔<br>÷ 150m 안 카페 <b>{n}곳</b>(우리 포함) = 하루 <b>{c}잔</b><br>손익분기: (월세 {r} + 인건비 등 {o})<br>÷ 한 잔 이익 {m} ÷ 30일 = <b>{b}잔</b>',
     ft_me: '우리 몫', ft_o: '다른 카페 몫', ft_t: '손익분기',
     foot: '막대 길이는 하루 수요(지나가는 사람의 8%)이고, 150m 안 카페 수만큼 나뉩니다. 손익분기는 월세에 인건비 등 1,800만 원을 더해 한 잔 이익 3,000원 × 30일로 나눈 값입니다.',
@@ -329,8 +323,7 @@ const STR = {
     cands: 'Three sites', rec: 'Recommended', unit: ' cups',
     nm_A: 'Station exit 3', nm_B: 'Office street', nm_C: 'Residential lane',
     ds: '{d} m · rent\u00a0{r}/mo',
-    vs: 'vs break-even {b}', k_pass: '<b>{p}</b> a day · {w}', k_share: 'our share <b>{c}</b>',
-    why_0: 'No other café within 150\u00a0m', why_n: 'Shared with {n} other cafés', why_1: 'Shared with 1 other café', whyS_0: 'no other café', whyS_n: '{n} other cafés', whyS_1: '1 other café',
+    vs: 'vs break-even {b}',
     calc: '<b>{p}</b> walking past × 8% = {d} cups of demand<br>÷ cafés within 150\u00a0m, ours included: <b>{n}</b> = <b>{c} cups</b> a day<br>Break-even: (rent {r} + other costs {o})<br>÷ {m} profit a cup ÷ 30 days = <b>{b} cups</b>',
     ft_me: 'Our share', ft_o: 'Other cafés', ft_t: 'Break-even',
     foot: 'Bar length is the day\u2019s demand (8% of passers-by), cut by the number of cafés within 150\u00a0m. Break-even is rent plus $18,000 of other monthly costs, divided by $3 profit a cup × 30 days.',
@@ -440,7 +433,7 @@ function drawMap(extra = 0, extraR = 0) {
   const svg = $('#mapSvg');
   // fit the part of town that matters (the three sites and their 150 m) to the space right of the panel
   const map = $('#map'); const wide = matchMedia('(min-width: 1101px)').matches;
-  const vw = map.clientWidth; const compact = vw < 520;   // on a phone the labels keep their size and lose their second line
+  const vw = map.clientWidth; const compact = vw < 520;   // on a phone the map is drawn tighter
   const left = wide ? $('.side').getBoundingClientRect().right - map.getBoundingClientRect().left + 24 : compact ? 14 : 46;
   const sc = ORDER.map((k) => { const [x, y] = ctr(byId(k)); return [(x - y) * 0.866, (x + y) * 0.5]; });
   const RY = R * Math.SQRT2 * 0.5;
@@ -494,6 +487,10 @@ function drawMap(extra = 0, extraR = 0) {
   for (const b of order) {
     if (b.kind === 'c') { s += `<g class="col" data-site="${b.id}">${box(b, b.id === WIN ? 'cb' : 'cg')}</g>`; continue; }
     const [cx, cy] = ctr(b);
+    if (b.kind === 'r' && block) {   // a café is data: it may not sit under the next steps either
+      const t = P(cx, cy, b.h), hw = (b.x1 - b.x0 + b.y1 - b.y0) / 2 * A + 4, yb1 = P(b.x1, b.y1, 0)[1];
+      if (t[0] - hw < block.x1 && t[0] + hw > block.x0 && t[1] - 14 < block.y1 && yb1 > block.y0) { push = Math.max(push, block.y1 - (t[1] - 14)); pushR = Math.max(pushR, t[0] + hw - block.x0); }
+    }
     const far = b.kind !== 'r' && !cs.some((c) => Math.hypot(c[0] - cx, c[1] - cy) <= R + 40);
     s += box(b, b.kind === 'r' ? 'rb' : far ? 'far' : '');
     if (b.kind === 'r') {   // a café: a cup painted on its roof
@@ -508,26 +505,24 @@ function drawMap(extra = 0, extraR = 0) {
   s += (compact ? pl(600, 204, 0, L.off) : pl(640, 200, 0, L.off)) + pl(215, 525, 10, L.res);
   { const p = P(261, 249, 0); const t = tight ? L.stnS : L.stn; const w = tw(t, 12, 700) + 32;
     s += `<g class="stn"><rect x="${(p[0] - w / 2).toFixed(1)}" y="${(p[1] - 11).toFixed(1)}" width="${w.toFixed(1)}" height="22" rx="11"/><circle cx="${(p[0] - w / 2 + 12).toFixed(1)}" cy="${(p[1] - 3).toFixed(1)}" r="2.4"/><path d="M${(p[0] - w / 2 + 8).toFixed(1)} ${(p[1] + 5).toFixed(1)}a4 4 0 0 1 8 0"/><text x="${(p[0] - w / 2 + 21).toFixed(1)}" y="${(p[1] + 4.2).toFixed(1)}">${esc(t)}</text></g>`; }
-  // one label per site: letter, gap to break-even, and the reason. The recommended one is the only one in colour
+  // one label per site: letter and gap to break-even. The recommended one is the only one in colour
   for (const k of ORDER.slice().sort((a, b) => (a === WIN) - (b === WIN))) {
     const st = SITES[k]; const b = byId(k); const [mx, my] = ctr(b); const roof = P(mx, my, b.h); const win = k === WIN;
-    const why = !st.comp ? L.why_0 : st.comp === 1 && L.why_1 ? L.why_1 : fill(L.why_n, { n: st.comp });
     const gs = win ? 23 : 19, us = win ? 13 : 12, r = win ? 12 : 11;
     const gw = tw(sg(st.gap), gs, win ? 700 : 500) + tw(L.unit, us, win ? 500 : 400) + 2;
     const rw = win ? tw(L.rec, 13, 700) + 12 : 0;
-    const l1 = r * 2 + 10 + rw + gw, l2 = compact ? 0 : tw(why, 12, 500);
-    const px = win ? 18 : 16, w = Math.max(l1, l2) + px * 2, h = compact ? (win ? 44 : 38) : (win ? 74 : 64), cx = roof[0];
+    const l1 = r * 2 + 10 + rw + gw;
+    const px = win ? 18 : 16, w = l1 + px * 2, h = win ? 44 : 38, cx = roof[0];
     const dn = win && below, foot = dn ? P(b.x1, b.y1, 0) : roof;        // hanging below: from the front corner of the building, on the ground
     const y0 = dn ? foot[1] + 22 : foot[1] - (win ? 30 : 26) - h, y1 = y0 + h, x0 = Math.max(wide ? left - 14 : 8, Math.min(cx - w / 2, vw - 8 - w));   // never under the list
     if (block && x0 < block.x1 && x0 + w > block.x0 && y0 < block.y1 && y1 > block.y0) { push = Math.max(push, block.y1 - Math.min(y0, foot[1] - 4)); pushR = Math.max(pushR, x0 + w - block.x0); }
     let g = `<g class="tag${win ? ' win' : ''}${k === sel ? ' on' : ''}" data-site="${k}">`;
     g += `<line class="t-stem" x1="${cx.toFixed(1)}" y1="${foot[1].toFixed(1)}" x2="${cx.toFixed(1)}" y2="${(dn ? y0 : y1).toFixed(1)}"/><circle class="t-foot" cx="${cx.toFixed(1)}" cy="${foot[1].toFixed(1)}" r="${win ? 4 : 3}"/>`;
     g += `<rect class="t-bg" x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="${win ? 18 : 16}"/>`;
-    const ly = y0 + (compact ? h / 2 : win ? 27 : 24);
+    const ly = y0 + h / 2;
     g += `<circle class="t-c" cx="${(x0 + px + r).toFixed(1)}" cy="${ly.toFixed(1)}" r="${r}"/><text class="t-l" x="${(x0 + px + r).toFixed(1)}" y="${(ly + 4.5).toFixed(1)}" text-anchor="middle">${k}</text>`;
     if (win) g += `<text class="t-rec" x="${(x0 + px + r * 2 + 10).toFixed(1)}" y="${(ly + 4.6).toFixed(1)}">${esc(L.rec)}</text>`;
     g += `<text class="t-gap" x="${(x0 + px + r * 2 + 10 + rw).toFixed(1)}" y="${(ly + (win ? 8 : 6.5)).toFixed(1)}">${esc(sg(st.gap))}<tspan dx="2">${esc(L.unit.trim())}</tspan></text>`;
-    if (!compact) g += `<text class="t-why" x="${(x0 + px).toFixed(1)}" y="${(y1 - (win ? 16 : 14)).toFixed(1)}">${esc(why)}</text>`;
     g += `</g>`;
     s += g;
   }
@@ -543,11 +538,9 @@ function renderCands() {
     const st = SITES[k]; const win = k === WIN; const n = st.comp + 1;
     const pw = st.cups / SMAX * 100;   // one café's piece of the day's demand
     let bar = ''; for (let i = 0; i < n; i++) bar += `<i${i ? '' : ' class="me"'} style="left:${(pw * i).toFixed(2)}%;width:${pw.toFixed(2)}%"></i>`;
-    const why = !st.comp ? L.whyS_0 : st.comp === 1 && L.whyS_1 ? L.whyS_1 : fill(L.whyS_n, { n: st.comp });
     return `<button type="button" class="cand${win ? ' win' : ''}" data-site="${k}" aria-pressed="${k === sel}">
       <div class="cd-top"><span class="ltr">${k}</span><span class="cd-name">${esc(L['nm_' + k])}${win ? `<i class="rec">${esc(L.rec)}</i>` : ''}<small>${esc(fill(L.ds, { d: st.dist, r: won(st.rent) }))}</small></span><span class="cd-gap">${sg(st.gap)}<small>${esc(L.unit.trim())}</small><em>${esc(fill(L.vs, { b: st.be }))}</em></span></div>
       <div class="split" aria-hidden="true">${bar}<u style="left:${(st.be / SMAX * 100).toFixed(2)}%"></u></div>
-      <div class="cd-k"><span>${fill(L.k_pass, { p: n0(st.pass), w: why })}</span><span>${fill(L.k_share, { c: st.cups })}</span></div>
       <div class="cd-calc">${fill(L.calc, { p: n0(st.pass), d: n0(st.demand), n, c: st.cups, r: won(st.rent), o: won(OTHER), m: lang === 'ko' ? n0(PROFIT) + '원' : '$' + PROFIT / 1000, b: st.be })}</div>
     </button>`;
   }).join('');
