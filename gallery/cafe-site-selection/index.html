@@ -195,6 +195,24 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
 .vz-embed .wrap { max-width: none; padding: 0; }
 .vz-embed .frame { box-shadow: none; }
 .vz-stage .pg-foot { display: none; }
+/* stage: one screen for the blog home, laid out 1160 wide. The next steps stay beside the verdict,
+   the list drops its arithmetic and notes, and the map takes what is left */
+.vz-stage, .vz-stage body { background: transparent; overflow: hidden; }
+.vz-stage .frame { border-radius: 28px; box-shadow: inset 0 0 0 1px rgba(27,27,27,.07); }
+.vz-stage .scene { padding: 20px 24px 22px; }
+.vz-stage .top { margin-top: 14px; }
+.vz-stage .top .v { max-width: calc(100% - 430px); }
+.vz-stage .top .todos { position: absolute; top: 0; right: 0; width: 400px; max-width: none; margin-top: 0; padding: 14px 16px 6px; }
+.vz-stage .verdict { font-size: 36px; margin-top: 2px; }
+.vz-stage .v-body { font-size: 15px; margin-top: 8px; }
+.vz-stage .td { padding: 10px 4px 11px; }
+.vz-stage .td-btns { margin-top: 7px; }
+.vz-stage .map-lg { display: none; }
+.vz-stage .body { grid-template-columns: 368px minmax(0, 1fr); margin-top: 18px; min-height: 0; }
+.vz-stage .cands { padding: 14px 14px 8px; }
+.vz-stage .cand { padding: 10px 12px 9px; }
+.vz-stage .cand[aria-pressed="true"] .cd-calc, .vz-stage .c-ft p { display: none; }
+.vz-stage .c-ft { padding-top: 8px; margin-top: 6px; }
 
 @media (max-width: 1180px) {
   .body { grid-template-columns: 340px minmax(0, 1fr); }
@@ -321,7 +339,7 @@ const STR = {
     b: 'B sells an expected <b>{bc} cups</b> a day, {bd} over break-even. Corner A sees {x}× the people but shares them with {an} other cafés within 150\u00a0m, leaving it {ac} cups.',
     cands: 'Three sites', cands_sub: 'Expected cups a day - break-even', rec: 'Recommended', unit: ' cups',
     nm_A: 'Station exit 3', nm_B: 'Office street', nm_C: 'Residential lane',
-    ds: '{d} m away · rent\u00a0{r}/mo',
+    ds: '{d} m · rent\u00a0{r}/mo',
     vs: 'vs break-even {b}', k_pass: '<b>{p}</b> a day · {w}', k_share: 'our share <b>{c}</b>',
     why_0: 'No other café within 150\u00a0m', why_n: 'Shared with {n} other cafés', why_1: 'Shared with 1 other café', whyS_0: 'no other café', whyS_n: '{n} other cafés', whyS_1: '1 other café',
     calc: '<b>{p}</b> walking past × 8% = {d} cups of demand<br>÷ cafés within 150\u00a0m, ours included: <b>{n}</b> = <b>{c} cups</b> a day<br>Break-even: (rent {r} + other costs {o})<br>÷ {m} profit a cup ÷ 30 days = <b>{b} cups</b>',
@@ -428,7 +446,7 @@ const box = (b, cls = '') => {
   const l = [P(x0, y1, 0), P(x1, y1, 0), P(x1, y1, h), P(x0, y1, h)];
   return `<g class="${cls}"><polygon class="m-bl m-edge" points="${pts(l)}"/><polygon class="m-br m-edge" points="${pts(r)}"/><polygon class="m-bt m-edge" points="${pts(t)}"/></g>`;
 };
-function drawMap(extra = 0) {
+function drawMap(extra = 0, extraR = 0) {
   const L = S();
   const svg = $('#mapSvg');
   // fit the part of town that matters (the three sites and their 150 m) to the space right of the panel
@@ -439,11 +457,11 @@ function drawMap(extra = 0) {
   const RY = R * Math.SQRT2 * 0.5;
   const xl = Math.min(...sc.map((c) => c[0])) - (compact ? 50 : 60), xr = Math.max(...sc.map((c) => c[0])) + (compact ? 140 : 215);
   const yt = Math.min(...sc.map((c) => c[1])) - RY * 0.55, yb = Math.max(...sc.map((c) => c[1])) + RY + 10;
-  const TOP = (compact ? 70 : 96) + extra, PADR = compact ? 14 : 36;   // room above and on the right for the labels
+  const TOP = (compact ? 70 : 96) + extra, PADR = (compact ? 14 : 36) + extraR;   // room above and on the right for the labels
   // the next steps float over the map's top right on wide screens: no site label may go under them
   const td = $('.top .todos'), mr = map.getBoundingClientRect();
   const block = wide && getComputedStyle(td).position === 'absolute' ? (() => { const r = td.getBoundingClientRect(); return { x0: r.left - mr.left - 12, y0: r.top - mr.top - 12, x1: r.right - mr.left + 12, y1: r.bottom - mr.top + 12 }; })() : null;
-  let push = 0;
+  let push = 0, pushR = 0;
   let vh = wide ? map.clientHeight : 0, BOT = 20;
   K = (vw - left - PADR) / (xr - xl);
   if (wide) K = Math.min(K, (vh - TOP - BOT) / (yb - yt));
@@ -511,8 +529,8 @@ function drawMap(extra = 0) {
     const l1 = r * 2 + 10 + rw + gw, l2 = compact ? 0 : tw(why, 12, 500);
     const px = win ? 18 : 16, w = Math.max(l1, l2) + px * 2, h = compact ? (win ? 44 : 38) : (win ? 74 : 64), cx = roof[0];
     const dn = win && below, foot = dn ? P(b.x1, b.y1, 0) : roof;        // hanging below: from the front corner of the building, on the ground
-    const y0 = dn ? foot[1] + 22 : foot[1] - (win ? 30 : 26) - h, y1 = y0 + h, x0 = Math.max(8, Math.min(cx - w / 2, vw - 8 - w));
-    if (block && x0 < block.x1 && x0 + w > block.x0 && y0 < block.y1 && y1 > block.y0) push = Math.max(push, block.y1 - Math.min(y0, foot[1] - 4));
+    const y0 = dn ? foot[1] + 22 : foot[1] - (win ? 30 : 26) - h, y1 = y0 + h, x0 = Math.max(wide ? left - 14 : 8, Math.min(cx - w / 2, vw - 8 - w));   // never under the list
+    if (block && x0 < block.x1 && x0 + w > block.x0 && y0 < block.y1 && y1 > block.y0) { push = Math.max(push, block.y1 - Math.min(y0, foot[1] - 4)); pushR = Math.max(pushR, x0 + w - block.x0); }
     let g = `<g class="tag${win ? ' win' : ''}${k === sel ? ' on' : ''}" data-site="${k}">`;
     g += `<line class="t-stem" x1="${cx.toFixed(1)}" y1="${foot[1].toFixed(1)}" x2="${cx.toFixed(1)}" y2="${(dn ? y0 : y1).toFixed(1)}"/><circle class="t-foot" cx="${cx.toFixed(1)}" cy="${foot[1].toFixed(1)}" r="${win ? 4 : 3}"/>`;
     g += `<rect class="t-bg" x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="${win ? 18 : 16}"/>`;
@@ -524,7 +542,9 @@ function drawMap(extra = 0) {
     g += `</g>`;
     s += g;
   }
-  if (push > 0 && extra < 400) return drawMap(extra + push);
+  // on the home's one-screen stage the map is short, so it narrows away from the next steps instead of moving down
+  if (push > 0 && STAGE && extraR < 600) return drawMap(extra, extraR + Math.max(8, pushR / 2));
+  if (push > 0 && extra < 400) return drawMap(extra + push, extraR);
   svg.innerHTML = s;
 }
 /* ---------- the panel ---------- */
