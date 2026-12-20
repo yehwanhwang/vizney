@@ -1,4 +1,4 @@
-<p>Map charts have long done something bar charts cannot. They put each number where it happened, so you see at once where it is high and what connects to what. Numbers from a factory, a store or a warehouse have places too, but until now they were mostly redrawn as bars and tables. Now a picture that is not a map can work as a chart in the same way. The example below shows the process at a fictional fulfillment center. Select a step in the list on the left and the picture shows where it is.</p>
+<p>Map charts put each number where it happened, so you spot the problem faster than with bars. Numbers from factories, warehouses and stores have places too, but until now they were mostly drawn as bars and tables. Now a picture that is not a map can work as a chart in the same way. Below is the process at a fictional fulfillment center.</p>
 <!--kg-card-begin: html-->
 <style>
 @import url('https://spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css');
@@ -184,26 +184,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <!--kg-card-end: html-->
-<p>The bars on the left tell you that only Packing is over capacity (140%), and stop there. The picture also holds the reason: packing stations 1 and 2 of five are off, and waiting boxes are piled up in front of them. You can see at once that the place to look is the two idle stations, not faster picking. The cells of the same picture also show how full each of the four storage racks is.</p>
+<p>The bars on the left show that only Packing is over capacity. The picture also shows why: packing stations 1 and 2 are off, and orders are piling up in front of them.</p>
 <hr>
 <h3>Maps became charts because they had a standard</h3>
-<p>Maps became charts early because of standards. Latitude, longitude and administrative boundaries are fixed, so a tool can draw a map from nothing more than a country or city name. Other pictures have no such standard, so someone had to build the boundaries and coordinates by hand. Power BI's <a href="https://learn.microsoft.com/en-us/power-bi/visuals/desktop-shape-map">shape map</a> can draw seating arrangements and floor plans, but you have to bring a map file in TopoJSON or GeoJSON format, and Tableau's <a href="https://help.tableau.com/current/pro/desktop/en-us/bkimages.htm">background images</a> need X and Y coordinates in the data for every mark placed on the picture.</p>
+<p>Latitude, longitude and administrative boundaries are standard, so a tool could draw a map from a place name alone. Other pictures needed someone to build the boundaries and coordinates by hand. Power BI's <a href="https://learn.microsoft.com/en-us/power-bi/visuals/desktop-shape-map">shape map</a> needs a floor plan map file (TopoJSON or GeoJSON), and Tableau's <a href="https://help.tableau.com/current/pro/desktop/en-us/bkimages.htm">background images</a> need X and Y coordinates for every mark.</p>
 <hr>
 <h3>Now any picture can be used like a map</h3>
-<p>With AI doing that preparation, pictures without a standard become charts too. Ask it to draw the floor as code (SVG) and each rack, packing station and connecting line gets an id, which links the picture to the data the way coordinates do on a map. What is left for a person to decide is which value goes on which part of the picture. There is no need to render a separate image. Drawing the parts that bring the floor to mind, such as racks, packing stations and boxes, in code is enough.</p>
-<pre><code>[Picture request]
-Picture: draw the fulfillment center floor from above in SVG. Place receiving pallets, storage racks, picking shelves, packing stations and shipping pallets in process order
-Steps: give each zone an id (receiving, storage, picking, packing, shipping) that matches the step names in the process table
-Flow: connect the steps with lines. Green when a step handles everything that arrives, red when it handles less than arrives
-Queue: stack waiting orders as boxes in front of the step that holds them up. One box is 20 orders
-Storage: divide each rack into cells and fill them from the bottom by how full it is against capacity in the racks table. Put the rack name and % above it
-Equipment: number each packing station. Color stations marked off in the stations table gray, label them "Off", and note beside them which numbers are off
-List: next to the picture, show each step's load (arriving ÷ capacity) as a bar, with anything over 100% in red. Selecting a step keeps only that zone lit in the picture
-Reading: add a one-line verdict, a legend and a table for screen readers</code></pre>
-<p>In Tableau, save the same picture as an image, set it as a background image, and add X and Y coordinates for each zone and packing station to the data so the marks land in place. Ask the AI that drew the picture to hand over the coordinate table with it.</p>
+<p>AI takes over that preparation. Ask it to draw the floor as code (SVG) and every part, such as a rack or a packing station, gets an id that links the picture to the data the way coordinates do on a map. So a request needs only three things: what to draw, which name in the data each part carries, and which values change its color or fill. In Tableau, set the same picture as a background image and ask the AI for a table of X and Y coordinates for each part.</p>
 <hr>
 <h3>The rules of map charts still apply</h3>
-<p>Once a picture is a chart, the rules of map charts come with it. Keep the warning color to one meaning, show quantity with something that reads at once, such as numbers, bars, filled cells or a count of boxes, and include a legend. In the example, red is used only for the backed-up segment, the queue in front of it and the stations that are off.</p>
-<p>One test decides whether the picture stays: switch the same data to bars and see whether anything disappears. If nothing does, place carries no meaning for that measure, and bars are the better choice.</p>
-<hr>
-<p>In practice, before adding a picture to a screen, ask whether there is a place to put this number, as there is on a map. For data with places and an order, such as stations, stores, warehouses and equipment, the layout itself becomes the chart.</p>
+<p>Keep the warning color to one meaning, show quantity with something that reads at once, such as numbers, bars or filled cells, and include a legend. To decide whether a picture belongs, switch the same data to bars and see whether anything disappears. If nothing does, bars are better. If the data has places and an order, the layout itself becomes the chart.</p>
