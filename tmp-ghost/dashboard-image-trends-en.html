@@ -1,0 +1,209 @@
+<p>Map charts have long done something bar charts cannot. They put each number where it happened, so you see at once where it is high and what connects to what. Numbers from a factory, a store or a warehouse have places too, but until now they were mostly redrawn as bars and tables. Now a picture that is not a map can work as a chart in the same way. The example below shows the process at a fictional fulfillment center. Select a step in the list on the left and the picture shows where it is.</p>
+<!--kg-card-begin: html-->
+<style>
+@import url('https://spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css');
+.vz-img-ex{--ink:#1b1b1b;--g:#6b6b6b;--r:#ff3b30;--rt:#c4221a;--gr:#34c759;box-sizing:border-box;font-family:'Spoqa Han Sans Neo','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef1f4 0%,#e4e8ed 100%);border-radius:24px;padding:26px 24px 20px;margin:8px 0;word-break:keep-all;line-height:1.4;font-size:15px}
+.vz-img-ex.kg-width-wide{width:100%;max-width:1040px;justify-self:center}
+.vz-img-ex *{box-sizing:border-box;margin:0}
+.vz-img-ex [hidden]{display:none!important}
+.vz-img-ex button{font-family:inherit}
+.vz-img-ex button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.vz-img-ex .vi-head{font-size:13px;font-weight:500;color:var(--g)}
+.vz-img-ex .vi-v{font-size:24px;font-weight:700;line-height:1.35;letter-spacing:-.015em;margin-top:6px}
+.vz-img-ex.vi-s .vi-v,.vz-img-ex.vi-m .vi-v{text-wrap:balance}
+.vz-img-ex.vi-s .vi-br,.vz-img-ex.vi-m .vi-br{display:none}
+.vz-img-ex .vi-v em{font-style:normal;color:var(--rt)}
+.vz-img-ex .vi-body{display:grid;grid-template-columns:244px minmax(0,1fr);gap:14px;margin-top:18px;align-items:stretch}
+.vz-img-ex .vi-pan{background:#fff;border-radius:18px;padding:16px 10px 14px;display:flex;flex-direction:column}
+.vz-img-ex .vi-pt{font-size:14px;font-weight:700;padding:0 8px 4px}
+.vz-img-ex .vi-pt small{display:block;font-size:12px;font-weight:400;color:var(--g);margin-top:2px}
+.vz-img-ex .vi-st{display:block;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:8px 8px 9px;cursor:pointer;color:inherit;line-height:1.3}
+.vz-img-ex .vi-st:hover{background:#f4f6f8}
+.vz-img-ex .vi-st[aria-pressed="true"]{background:#eceff3}
+.vz-img-ex .vi-r1{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.vz-img-ex .vi-n{width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.vz-img-ex .vi-val{margin-left:auto;font-size:20px;font-weight:300;letter-spacing:-.02em}
+.vz-img-ex .vi-bar{display:block;position:relative;height:6px;border-radius:3px;background:#e8ecf1;margin-top:6px}
+.vz-img-ex .vi-bar u{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--ink)}
+.vz-img-ex .vi-bar s{position:absolute;top:0;bottom:0;border-radius:0 3px 3px 0;background:var(--r)}
+.vz-img-ex .vi-bar em{position:absolute;top:-3px;bottom:-3px;width:1.5px;background:var(--ink)}
+.vz-img-ex .vi-sub{display:block;font-size:12px;color:var(--rt);margin-top:3px}
+.vz-img-ex .vi-sub.g{color:var(--g);margin-top:6px}
+.vz-img-ex .vi-ov .vi-val{color:var(--rt);font-weight:400}
+.vz-img-ex .vi-hint{font-size:12px;color:var(--g);padding:10px 8px 0;margin-top:auto}
+.vz-img-ex .vi-pic{background:#fff;border-radius:18px;padding:8px;min-width:0;display:flex;align-items:center}
+.vz-img-ex .vi-pic svg{flex:1}
+.vz-img-ex .vi-pic svg{display:block;width:100%;height:auto}
+.vz-img-ex svg text{font-family:inherit;fill:var(--ink)}
+.vz-img-ex .vi-floor{fill:#f8f9fb;stroke:#e3e7ec}
+.vz-img-ex .vi-door{fill:#b9c2cd}
+.vz-img-ex .vi-z{cursor:pointer;transition:opacity .2s}
+.vz-img-ex .vi-blk{filter:drop-shadow(0 5px 6px rgba(30,50,90,.14))}
+.vz-img-ex .vi-off{opacity:.22}
+.vz-img-ex .vi-cell{stroke:rgba(255,255,255,.7);stroke-width:1}
+.vz-img-ex .vi-rv{font-size:13px;font-weight:700}
+.vz-img-ex .vi-rp{font-size:26px;font-weight:700;fill:#fff}
+.vz-img-ex .vi-sn{font-size:14px;font-weight:700}
+.vz-img-ex .vi-so{font-size:12px;font-weight:700;fill:var(--rt)}
+.vz-img-ex.vi-m .vi-sn{font-size:25px}
+.vz-img-ex .vi-ln{fill:none;stroke:var(--gr);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.vz-img-ex .vi-ln.r{stroke:var(--r)}
+.vz-img-ex .vi-ln.x{stroke:#aab3bf;stroke-dasharray:5 5}
+.vz-img-ex .vi-nd{fill:#fff;stroke:var(--gr);stroke-width:2.5}
+.vz-img-ex .vi-nd.r{stroke:var(--r)}.vz-img-ex .vi-nd.x{stroke:#aab3bf}
+.vz-img-ex .vi-fd{fill:none;stroke:#178a3c;stroke-width:5.5;stroke-linecap:round;stroke-dasharray:.1 33.9;animation:vi-flow 1.3s linear infinite;animation-play-state:paused}
+.vz-img-ex .vi-fd.r{stroke:var(--rt);animation-duration:4.4s}
+.vz-img-ex.vi-on .vi-fd{animation-play-state:running}
+@keyframes vi-flow{to{stroke-dashoffset:-34}}
+.vz-img-ex .vi-bg circle{fill:var(--ink)}
+.vz-img-ex .vi-bg text{fill:#fff;font-size:11px;font-weight:700}
+.vz-img-ex .vi-zn{font-size:14px;font-weight:700}
+.vz-img-ex .vi-zv{font-size:12px;fill:var(--g);font-weight:400}
+.vz-img-ex .vi-big{font-size:15px;font-weight:700}
+.vz-img-ex .vi-sm{font-size:12px;fill:var(--g)}
+.vz-img-ex .vi-rt{fill:var(--rt)!important}
+.vz-img-ex .vi-lead{stroke:#8a97a8;stroke-width:1;stroke-dasharray:3 3;fill:none}
+.vz-img-ex .vi-card rect{fill:#fff;stroke:var(--r);stroke-width:2;filter:drop-shadow(0 6px 12px rgba(30,50,90,.14))}
+.vz-img-ex.vi-go .vi-ex{animation:vi-blink .5s ease-in-out 3}
+@keyframes vi-blink{50%{opacity:.25}}
+.vz-img-ex .vi-leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:12px;color:var(--g)}
+.vz-img-ex .vi-leg span{display:inline-flex;align-items:center;gap:6px}
+.vz-img-ex .vi-leg i{display:inline-block;width:18px;height:3px;border-radius:2px;background:var(--gr)}
+.vz-img-ex .vi-leg i.r{background:var(--r)}
+.vz-img-ex .vi-leg i.t{width:13px;height:11px;border-radius:3px;background:#ff6a60;box-shadow:0 3px 0 #d63f35;margin-bottom:3px}
+.vz-img-ex .vi-leg i.c{width:12px;height:12px;border-radius:3px;background:linear-gradient(180deg,#d9e6fb 0 35%,#3f8cff 35%)}
+.vz-img-ex .vi-leg i.o{width:16px;height:11px;border-radius:3px;background:#dde2e8;box-shadow:0 3px 0 #b4bcc7;margin-bottom:3px}
+.vz-img-ex .vi-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vz-img-ex.vi-s .vi-body,.vz-img-ex.vi-m .vi-body{grid-template-columns:minmax(0,1fr)}
+.vz-img-ex.vi-s .vi-pan,.vz-img-ex.vi-m .vi-pan{order:2}
+.vz-img-ex.vi-s .vi-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:8px;align-items:start}
+.vz-img-ex.vi-s .vi-st .vi-n{display:none}
+.vz-img-ex.vi-s .vi-val{font-size:17px}
+.vz-img-ex.vi-m .vi-bg text{font-size:21px}
+.vz-img-ex.vi-m .vi-big{font-size:27px}
+.vz-img-ex.vi-m .vi-pic{padding:5px;border-radius:14px}
+@media (max-width:600px){.vz-img-ex{padding:20px 14px 16px;border-radius:18px}.vz-img-ex .vi-v{font-size:20px}}
+@media (prefers-reduced-motion:reduce){.vz-img-ex .vi-fd{animation:none}.vz-img-ex.vi-go .vi-ex{animation:none}}
+</style>
+<div class="vz-img-ex kg-width-wide" data-lang="en"></div>
+<script>
+(function(){
+// 가상 데이터. 막대는 부하율(들어오는 양 ÷ 처리 능력)
+// 공정: 키, 시간당 들어오는 양, 시간당 처리 능력(포장은 가동 중인 3대 기준)
+var S=[['in',420,600],['store',420,700],['pick',420,560],['pack',420,300],['ship',300,500]],MAX=150;
+var T={ko:{head:'물류센터 공정 현황 · 가상 데이터',v:'포장 앞에 240건이 쌓였습니다. 포장대 5대 중 <em>2대</em>가 꺼져 있어,<br class="vi-br"> 시간당 420건이 오는데 300건만 나갑니다.',
+ pt:'공정별 부하율',ps:'시간당 들어오는 양 ÷ 처리 능력',n:{'in':'입고',store:'보관',pick:'피킹',pack:'포장',ship:'출고'},u:'/시간',
+ sub:{pack:'3대만 가동해 시간당 120건씩 밀림',ship:'목표 400보다 100 적음'},cap:function(a,b){return a+'건 / 능력 '+b+'건'},
+ q1:'대기 240건',q2:'2시간째 쌓이는 중',c1:'1·2번 포장대 꺼짐',c2:'5대 중 3대 가동',mc:'1·2번 꺼짐',off:'꺼짐',rk:function(a){return a+'동'},hint:'공정을 누르면 그림에서 그 자리가 표시됩니다.',
+ leg:['초록 선: 정상 흐름','빨간 선: 밀리는 구간','빨간 상자 하나: 대기 20건','회색: 꺼진 포장대','진한 칸: 보관 선반이 찬 만큼'],
+ th:['공정','시간당 들어오는 양','시간당 처리 능력','부하율','비고'],alt:'물류센터 평면. 왼쪽 입고에서 위쪽 보관 선반, 가운데 피킹 선반, 아래 포장대를 거쳐 오른쪽 출고로 선이 이어진다. 보관 선반 네 동은 A동 88%, B동 75%, C동 63%, D동 46%가 차 있다. 포장대 5대 중 1번과 2번이 꺼져 있고, 피킹과 포장 사이에 대기 상자 12개(240건)가 쌓여 있다. 포장은 시간당 420건이 도착하는데 가동 중인 3대의 능력은 300건이다. 들어오는 양 ÷ 처리 능력은 입고 70%, 보관 60%, 피킹 75%, 포장 140%, 출고 60%다.'},
+en:{head:'Fulfillment center process · sample data',v:'240 orders are piled up before Packing. <em>2 of 5</em> packing stations are off,<br class="vi-br"> so 420 arrive each hour and only 300 leave.',
+ pt:'Load by step',ps:'Arriving per hour ÷ capacity',n:{'in':'Receiving',store:'Storage',pick:'Picking',pack:'Packing',ship:'Shipping'},u:'/h',
+ sub:{pack:'Only 3 running, 120 an hour back up',ship:'100 below the 400 target'},cap:function(a,b){return a+' / capacity '+b},
+ q1:'240 waiting',q2:'Building up for 2 hours',c1:'Stations 1 and 2 off',c2:'3 of 5 running',mc:'1, 2 off',off:'Off',rk:function(a){return 'Rack '+a},hint:'Select a step to find it in the picture.',
+ leg:['Green line: normal flow','Red line: backed-up segment','One red box: 20 waiting','Gray: station turned off','Dark cells: how full a rack is'],
+ th:['Step','Arriving per hour','Capacity per hour','Load','Note'],alt:'Fulfillment center floor. Lines run from Receiving on the left to the Storage racks at the top, the Picking shelves in the middle, the Packing stations below and Shipping on the right. The four storage racks are 88%, 75%, 63% and 46% full. Packing stations 1 and 2 of five are off, and 12 waiting boxes (240 orders) are piled between Picking and Packing. Packing receives 420 orders an hour, and the 3 running stations can handle 300. Load (arriving ÷ capacity) is 70% at Receiving, 60% at Storage, 75% at Picking, 140% at Packing and 60% at Shipping.'}};
+function f(n){return Math.round(n*10)/10}
+function tx(cls,x,y,an,str){return '<text class="'+cls+'" x="'+f(x)+'" y="'+f(y)+'" text-anchor="'+an+'">'+str+'</text>'}
+function blk(x,y,w,h,d,ct,cf,rx){return '<rect x="'+f(x)+'" y="'+f(y+d)+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+cf+'"/><rect x="'+f(x)+'" y="'+f(y)+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+ct+'"/>'}
+// 모서리를 둥글린 꺾은선
+function rp(p,r){var d='M'+f(p[0][0])+' '+p[0][1],i;for(i=1;i<p.length-1;i++){var a=p[i-1],b=p[i],c=p[i+1],d1=Math.abs(b[0]-a[0])+Math.abs(b[1]-a[1]),d2=Math.abs(c[0]-b[0])+Math.abs(c[1]-b[1]),q=Math.min(r,d1/2,d2/2);
+ d+='L'+f(b[0]-(b[0]-a[0])/d1*q)+' '+f(b[1]-(b[1]-a[1])/d1*q)+'Q'+f(b[0])+' '+b[1]+' '+f(b[0]+(c[0]-b[0])/d2*q)+' '+f(b[1]+(c[1]-b[1])/d2*q)}
+ return d+'L'+f(p[i][0])+' '+p[i][1]}
+function line(p,c,flow){var d=rp(p,10);return '<path class="vi-ln '+c+'" d="'+d+'"/>'+(flow?'<path class="vi-fd '+c+'" d="'+d+'"/>':'')}
+function nd(x,y,c){return '<circle class="vi-nd '+c+'" cx="'+f(x)+'" cy="'+y+'" r="4"/>'}
+// 보관 선반: 동 이름, 24칸 중 찬 칸
+var RK=[['A',21],['B',18],['C',15],['D',11]],UID=0;
+var RX=[190,330.67,471.33,612],PX=[190,303.5,417,530.5,644],SX=[273,353,433,513,593],TR=463;
+function scene(t,m){
+ var uid=++UID,s='<rect class="vi-floor" x="1" y="-13" width="758" height="492" rx="16"/><rect class="vi-door" x="1" y="204" width="7" height="62" rx="3"/><rect class="vi-door" x="752" y="326" width="7" height="62" rx="3"/>',i,j,z;
+ function lab(k,x,y,two){var n=S.map(function(o){return o[0]}).indexOf(k)+1,v=S[n-1][1]+t.u;
+  if(m)return '<g class="vi-bg"><circle cx="'+(x+18)+'" cy="'+(y-6)+'" r="18"/>'+tx('',x+18,y+1.5,'middle',n)+'</g>';
+  return '<g class="vi-bg"><circle cx="'+(x+9)+'" cy="'+(y-5)+'" r="9"/>'+tx('',x+9,y-1,'middle',n)+'</g>'+tx('vi-zn',x+24,y,'start',t.n[k])}
+ // 연결선(아래 층)
+ var c1=line([[104,232],[164,232],[164,110],[186,110]],'',1)+nd(104,232,'')+nd(186,110,'');
+ var c2='';RX.forEach(function(x){c2+=line([[x+62,174],[x+62,196],[TR,196],[TR,228]],'',1)});RX.forEach(function(x){c2+=nd(x+62,174,'')});c2+=nd(TR,228,'');
+ var c3=line([[383,352],[383,368]],'x',0)+line([[TR,352],[303,352],[303,368]],'x',0)
+  +line([[TR,272],[TR,368]],'r',1)+line([[TR,272],[TR,352],[543,352],[543,368]],'r',1)+line([[TR,272],[TR,352],[623,352],[623,368]],'r',1)
+  +nd(303,368,'x')+nd(383,368,'x')+nd(TR,272,'r')+nd(TR,368,'r')+nd(543,368,'r')+nd(623,368,'r');
+ var c4='';[TR,543,623].forEach(function(x){c4+=line([[x,424],[x,440],[705,440],[705,402]],'',1)});[TR,543,623].forEach(function(x){c4+=nd(x,424,'')});c4+=nd(705,402,'');
+ s+='<g class="vi-z" data-z="in store">'+c1+'</g><g class="vi-z" data-z="store pick">'+c2+'</g><g class="vi-z" data-z="pick pack">'+c3+'</g><g class="vi-z" data-z="pack ship">'+c4+'</g>';
+ // 입고
+ z='<g class="vi-blk">';[[30,196],[68,196],[30,238],[68,238]].forEach(function(p){z+=blk(p[0],p[1],30,28,6,'#fff','#d3dae3',5)+'<rect x="'+(p[0]+12)+'" y="'+p[1]+'" width="6" height="28" fill="#e6ebf1"/>'});
+ s+='<g class="vi-z" data-z="in">'+z+'</g>'+lab('in',30,164,1)+'</g>';
+ // 보관
+ z='<g class="vi-blk">';var lb='';RX.forEach(function(x,k){var n=RK[k][1],full=Math.floor(n/4),part=n%4,id='vi-rk'+uid+k,pc=Math.round(n/24*100)+'%';
+  z+=blk(x,58,124,104,8,'#d9e6fb','#2a6fd6',6)+'<clipPath id="'+id+'"><rect x="'+f(x)+'" y="58" width="124" height="104" rx="6"/></clipPath><g clip-path="url(#'+id+')" fill="#3f8cff"><rect x="'+f(x)+'" y="'+f(162-full*17.33)+'" width="124" height="'+f(full*17.33)+'"/>'
+   +(part?'<rect x="'+f(x)+'" y="'+f(162-(full+1)*17.33)+'" width="'+(part*31)+'" height="17.4"/>':'')+'</g>';
+  lb+=m?tx('vi-rp',x+62,152,'middle',pc):tx('vi-zv',x,50,'start',t.rk(RK[k][0]))+tx('vi-rv',x+124,50,'end',pc);
+  for(i=1;i<4;i++)z+='<line class="vi-cell" x1="'+f(x+i*31)+'" y1="62" x2="'+f(x+i*31)+'" y2="158"/>';
+  for(j=1;j<6;j++)z+='<line class="vi-cell" x1="'+f(x+4)+'" y1="'+f(58+j*17.33)+'" x2="'+f(x+120)+'" y2="'+f(58+j*17.33)+'"/>'});
+ s+='<g class="vi-z" data-z="store">'+z+'</g>'+lb+lab('store',190,26)+'</g>';
+ // 피킹
+ z='<g class="vi-blk">';PX.forEach(function(x){z+=blk(x,232,92,30,6,'#a9cdff','#7fb0f2',5);for(i=1;i<4;i++)z+='<line class="vi-cell" x1="'+(x+i*23)+'" y1="236" x2="'+(x+i*23)+'" y2="258"/>'});
+ s+='<g class="vi-z" data-z="pick">'+z+'</g>'+lab('pick',190,220)+'</g>';
+ // 포장: 대기 상자, 포장대, 꺼진 포장대 카드
+ z='<g class="vi-blk vi-ex">';for(j=0;j<2;j++)for(i=0;i<6;i++)z+=blk(289+i*28,288+j*24,22,15,5,'#ff6a60','#d63f35',4);z+='</g><g class="vi-blk">';
+ SX.forEach(function(x,k){var on=k>1;z+=blk(x,372,60,40,8,on?'#34c759':'#dde2e8',on?'#22a047':'#b4bcc7',7);
+  z+=m?tx('vi-sn',x+30,401,'middle',k+1):on?tx('vi-sn',x+17,397,'middle',k+1)+'<rect x="'+(x+31)+'" y="383" width="20" height="18" rx="3" fill="#fff"/>':tx('vi-sn',x+30,389,'middle',k+1)+tx('vi-so',x+30,405,'middle',t.off)});
+ z+='</g>';
+ if(m)z+=tx('vi-big vi-rt',259,400,'end',t.mc)+tx('vi-big vi-rt',483,318,'start',t.q1);
+ else z+='<path class="vi-lead" d="M256 392H273M256 313H289"/><g class="vi-card vi-ex"><rect x="80" y="363" width="176" height="58" rx="12"/><rect x="80" y="286" width="176" height="56" rx="12"/></g>'+tx('vi-big vi-rt',96,387,'start',t.c1)+tx('vi-sm',96,407,'start',t.c2)
+  +tx('vi-big vi-rt',96,309,'start',t.q1)+tx('vi-sm',96,329,'start',t.q2);
+ s+='<g class="vi-z" data-z="pack">'+z+lab('pack',273,460)+'</g>';
+ // 출고
+ z='<g class="vi-blk">';[[672,318],[708,318],[672,360],[708,360]].forEach(function(p){z+=blk(p[0],p[1],30,28,6,'#fff','#d3dae3',5)+'<rect x="'+(p[0]+12)+'" y="'+p[1]+'" width="6" height="28" fill="#e6ebf1"/>'});
+ s+='<g class="vi-z" data-z="ship">'+z+'</g>'+lab('ship',664,m?302:288,1)+'</g>';
+ return '<svg viewBox="0 -14 760 494" role="img" aria-label="'+t.alt+'">'+s+'</svg>';
+}
+function init(root){
+ var t=T[root.getAttribute('data-lang')==='en'?'en':'ko'],mode='',sel='',hov='';
+ function row(o,i){var k=o[0],p=Math.round(o[1]/o[2]*100),ov=p>100,fl=Math.min(p,100)/MAX*100,h='<button type="button" class="vi-st'+(ov?' vi-ov':'')+'" data-k="'+k+'" aria-pressed="false"><span class="vi-r1"><span class="vi-n">'+(i+1)+'</span>'+t.n[k]+'<span class="vi-val">'+p+'%</span></span>'
+  +'<span class="vi-bar"><u style="width:'+f(fl)+'%"></u>'+(ov?'<s style="left:'+f(fl)+'%;width:'+f((p-100)/MAX*100)+'%"></s>':'')+'<em style="left:'+f(100/MAX*100)+'%"></em></span>'
+  +'<span class="vi-sub g">'+t.cap(o[1],o[2])+'</span>'+(t.sub[k]?'<span class="vi-sub">'+t.sub[k]+'</span>':'')+'</button>';return h}
+ root.innerHTML='<p class="vi-head">'+t.head+'</p><p class="vi-v">'+t.v+'</p>'
+  +'<div class="vi-body"><div class="vi-pan"><p class="vi-pt">'+t.pt+'<small>'+t.ps+'</small></p><div class="vi-steps">'+S.map(row).join('')+'</div><p class="vi-hint">'+t.hint+'</p></div><div class="vi-pic"></div></div>'
+  +'<div class="vi-leg"><span><i></i>'+t.leg[0]+'</span><span><i class="r"></i>'+t.leg[1]+'</span><span><i class="t"></i>'+t.leg[2]+'</span><span><i class="o"></i>'+t.leg[3]+'</span><span><i class="c"></i>'+t.leg[4]+'</span></div>'
+  +'<div class="vi-sr"><table><caption>'+t.pt+'</caption><tr>'+t.th.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+S.map(function(o){return '<tr><td>'+t.n[o[0]]+'</td><td>'+o[1]+'</td><td>'+o[2]+'</td><td>'+Math.round(o[1]/o[2]*100)+'%</td><td>'+(t.sub[o[0]]||'')+(o[0]==='pack'?' · '+t.c1+' · '+t.q1:'')+(o[0]==='store'?RK.map(function(r){return t.rk(r[0])+' '+Math.round(r[1]/24*100)+'%'}).join(', '):'')+'</td></tr>'}).join('')+'</table></div>';
+ var pic=root.querySelector('.vi-pic'),btns=root.querySelectorAll('.vi-st');
+ function paint(){var k=hov||sel;pic.querySelectorAll('.vi-z').forEach(function(g){g.classList.toggle('vi-off',!!k&&g.getAttribute('data-z').split(' ').indexOf(k)<0)});
+  btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-k')===sel?'true':'false')})}
+ function pick(k){sel=sel===k?'':k;paint()}
+ function size(){var w=root.clientWidth,m=w<600?'m':w<900?'s':'w';if(m===mode)return;mode=m;root.classList.toggle('vi-m',m==='m');root.classList.toggle('vi-s',m==='s');pic.innerHTML=scene(t,m==='m');paint()}
+ size();
+ if(window.ResizeObserver)new ResizeObserver(size).observe(root);else window.addEventListener('resize',size);
+ btns.forEach(function(b){var k=b.getAttribute('data-k');b.addEventListener('click',function(){pick(k)});
+  b.addEventListener('mouseenter',function(){hov=k;paint()});b.addEventListener('mouseleave',function(){hov='';paint()})});
+ pic.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('.vi-z');if(!g)return;var k=g.getAttribute('data-z');if(k.indexOf(' ')<0)pick(k)});
+ root.addEventListener('keydown',function(e){if(e.key==='Escape'&&sel){sel='';paint()}});
+ if(window.IntersectionObserver){var go=false;new IntersectionObserver(function(e){var v=e[0].isIntersecting;root.classList.toggle('vi-on',v);if(v&&!go){go=true;root.classList.add('vi-go')}},{threshold:.1}).observe(root)}
+ else root.classList.add('vi-on');
+}
+function boot(){document.querySelectorAll('.vz-img-ex').forEach(function(r){if(!r.getAttribute('data-vi')){r.setAttribute('data-vi','1');init(r)}})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script>
+<!--kg-card-end: html-->
+<p>The bars on the left tell you that only Packing is over capacity (140%), and stop there. The picture also holds the reason: packing stations 1 and 2 of five are off, and waiting boxes are piled up in front of them. You can see at once that the place to look is the two idle stations, not faster picking. The cells of the same picture also show how full each of the four storage racks is.</p>
+<hr>
+<h3>Maps became charts because they had a standard</h3>
+<p>Maps became charts early because of standards. Latitude, longitude and administrative boundaries are fixed, so a tool can draw a map from nothing more than a country or city name. Other pictures have no such standard, so someone had to build the boundaries and coordinates by hand. Power BI's <a href="https://learn.microsoft.com/en-us/power-bi/visuals/desktop-shape-map">shape map</a> can draw seating arrangements and floor plans, but you have to bring a map file in TopoJSON or GeoJSON format, and Tableau's <a href="https://help.tableau.com/current/pro/desktop/en-us/bkimages.htm">background images</a> need X and Y coordinates in the data for every mark placed on the picture.</p>
+<hr>
+<h3>Now any picture can be used like a map</h3>
+<p>With AI doing that preparation, pictures without a standard become charts too. Ask it to draw the floor as code (SVG) and each rack, packing station and connecting line gets an id, which links the picture to the data the way coordinates do on a map. What is left for a person to decide is which value goes on which part of the picture. There is no need to render a separate image. Drawing the parts that bring the floor to mind, such as racks, packing stations and boxes, in code is enough.</p>
+<pre><code>[Picture request]
+Picture: draw the fulfillment center floor from above in SVG. Place receiving pallets, storage racks, picking shelves, packing stations and shipping pallets in process order
+Steps: give each zone an id (receiving, storage, picking, packing, shipping) that matches the step names in the process table
+Flow: connect the steps with lines. Green when a step handles everything that arrives, red when it handles less than arrives
+Queue: stack waiting orders as boxes in front of the step that holds them up. One box is 20 orders
+Storage: divide each rack into cells and fill them from the bottom by how full it is against capacity in the racks table. Put the rack name and % above it
+Equipment: number each packing station. Color stations marked off in the stations table gray, label them "Off", and note beside them which numbers are off
+List: next to the picture, show each step's load (arriving ÷ capacity) as a bar, with anything over 100% in red. Selecting a step keeps only that zone lit in the picture
+Reading: add a one-line verdict, a legend and a table for screen readers</code></pre>
+<p>In Tableau, save the same picture as an image, set it as a background image, and add X and Y coordinates for each zone and packing station to the data so the marks land in place. Ask the AI that drew the picture to hand over the coordinate table with it.</p>
+<hr>
+<h3>The rules of map charts still apply</h3>
+<p>Once a picture is a chart, the rules of map charts come with it. Keep the warning color to one meaning, show quantity with something that reads at once, such as numbers, bars, filled cells or a count of boxes, and include a legend. In the example, red is used only for the backed-up segment, the queue in front of it and the stations that are off.</p>
+<p>One test decides whether the picture stays: switch the same data to bars and see whether anything disappears. If nothing does, place carries no meaning for that measure, and bars are the better choice.</p>
+<hr>
+<p>In practice, before adding a picture to a screen, ask whether there is a place to put this number, as there is on a map. For data with places and an order, such as stations, stores, warehouses and equipment, the layout itself becomes the chart.</p>

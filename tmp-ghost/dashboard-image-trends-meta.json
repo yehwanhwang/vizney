@@ -1,0 +1,14 @@
+{
+ "ko": {
+  "title": "대시보드 이미지 트렌드: 배경이 아니라 차트가 되는 그림",
+  "meta_description": "지도 차트는 숫자를 자리에 놓아 막대가 못 하는 설명을 해 왔습니다. 규격이 있는 지도에서만 되던 이 방식을 물류센터 평면 같은 그림으로 넓히는 방법과 AI 요청문을 정리했습니다.",
+  "custom_excerpt": "지도에서만 되던 '자리에 놓은 숫자'를 이제 어떤 그림으로든 만듭니다. 물류센터 공정 예시와 요청문.",
+  "feature_image_alt": "Trends 커버: Dashboard Images, Pictures as charts. 물류센터 평면을 단순화한 그림"
+ },
+ "en": {
+  "title": "Dashboard Image Trends: Pictures That Work as Charts",
+  "meta_description": "Map charts explain what bars cannot by putting numbers in place. See how the same idea now extends to any picture, such as a fulfillment center floor, with an AI request prompt.",
+  "custom_excerpt": "Putting numbers in place used to need a map. Now any picture can do it. A fulfillment center example and a request prompt.",
+  "feature_image_alt": "Trends cover: Dashboard Images, Pictures as charts, with a simplified fulfillment center floor"
+ }
+}
