@@ -12,8 +12,8 @@
 
 <section class="vz-sec" id="example">
 <div class="vz-in">
-<h2>Is the busiest corner the best one?</h2>
-<p class="vz-sub">A fictional café, Vizney Coffee, weighs three sites for a new store. On a street map, the one site that clears its break-even becomes the verdict, and the next steps are assigned right beside it.</p>
+<h2>The kind of screen we build</h2>
+<p class="vz-sub">An example: a fictional café, Vizney Coffee, weighs three sites for a new store. The verdict is not the busiest corner but the one site that clears its break-even, and the next steps are assigned right beside it.</p>
 <style>
 /* The example screen is a live page in a frame, laid out 1160px wide and scaled to this column.
    These rules and the sizing below travel with the page, because home.css and home.js stay in a
@@ -22,13 +22,14 @@
 #vizney-home .vz-stage iframe { position: absolute; left: 0; top: 0; display: block; max-width: none; margin: 0; border: 0; width: 1160px; height: calc(var(--vz-h) * 1px); transform-origin: 0 0; transform: scale(var(--vz-s, tan(atan2(100cqw, 1160px)))); }
 #vizney-home .vz-stage-open { display: none; position: absolute; inset: 0; }
 #vizney-home .vz-example-more { display: inline-block; margin-top: 20px; }
+#vizney-home #example .vz-sub { text-wrap: pretty; }
 @media (max-width: 767px) {
   #vizney-home .vz-stage { margin-top: 28px; }
   #vizney-home .vz-stage-open { display: block; }
   #vizney-home .vz-example-more { margin-top: 16px; }
 }
 </style>
-<div class="vz-stage" style="--vz-h: 719">
+<div class="vz-stage" style="--vz-h: 721">
 <iframe src="https://git.vizney.com/gallery/cafe-site-selection/?lang=en&amp;stage=1" title="Is the busiest corner the best one? An example screen that weighs three café sites on a street map" loading="lazy" scrolling="no"></iframe>
 <a class="vz-stage-open" href="https://git.vizney.com/gallery/cafe-site-selection/?lang=en" aria-label="Open the example screen"></a>
 <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" style="display:none" onload="(function(i){var b=i.parentNode,f=b.querySelector('iframe'),s=function(){var w=b.clientWidth;if(w)b.style.setProperty('--vz-s',Math.min(1,w/1160))};s();if(window.ResizeObserver)new ResizeObserver(s).observe(b);else window.addEventListener('resize',s);window.addEventListener('message',function(e){var d=e.data;if(e.source===f.contentWindow&&d&&d.vizneyEmbed&&d.height>0)b.style.setProperty('--vz-h',Math.round(d.height))})})(this)">
