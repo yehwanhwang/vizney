@@ -105,12 +105,13 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
 .c-ft p { margin: 8px 0 0; }
 
 /* the next steps: one strip under the map, the two steps side by side */
-.todos { position: relative; z-index: 2; margin-top: 28px; padding: 24px 32px 26px; display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr); gap: 0 32px; align-items: start; }
+.todos { position: relative; z-index: 2; margin-top: 28px; padding: 24px 32px 26px; display: grid; grid-template-columns: 168px minmax(0, 1fr) minmax(0, 1fr); gap: 0 32px; align-items: start; }
 #tdList { display: contents; }
 .td-top { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 3px 0 0; }
 .td-top h3 { margin: 0; font-size: 17px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
 .td-top h3 i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: var(--y); display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--ink); }
 .td-top > span { font-size: 13px; color: var(--w6); }
+.td-sub { margin: 4px 0 0; font-size: 14px; line-height: 1.55; color: var(--w6); text-wrap: pretty; }
 .td { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 14px; padding: 0 0 0 32px; border-left: 1px solid rgba(255,255,255,.1); }
 .td-n { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.6); display: grid; place-items: center; font-size: 13px; font-weight: 700; transition: background .2s, color .2s; }
 .td.sent .td-n { background: var(--y); border-color: var(--y); color: var(--ink); }
@@ -206,15 +207,17 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
 @media (max-width: 1240px) {
   :root:not(.vz-stage) .todos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 28px; }
   :root:not(.vz-stage) .td-top { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 12px; padding: 0 0 16px; }
+  :root:not(.vz-stage) .td-sub { margin: 0; }
   :root:not(.vz-stage) .td { padding-left: 28px; }
   :root:not(.vz-stage) .td:first-child { padding-left: 0; border-left: 0; }
 }
 @media (max-width: 1180px) {
   :root:not(.vz-stage) .body { grid-template-columns: 372px minmax(0, 1fr); gap: 28px; }
 }
-@media (max-width: 1140px) {
+@media (max-width: 1150px) {
   .vz-stage .todos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 26px; padding: 20px 24px 22px; }
   .vz-stage .td-top { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 12px; padding: 0 0 14px; }
+  .vz-stage .td-sub { margin: 0; }
   .vz-stage .td { padding-left: 26px; }
   .vz-stage .td:first-child { padding-left: 0; border-left: 0; }
 }
@@ -234,6 +237,7 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
   :root:not(.vz-stage) .map { position: relative; order: -1; margin: -16px -48px 0; top: auto; bottom: auto; left: auto; right: auto; }
 }
 @media (max-width: 900px) {
+  .td-sub { display: none; }
   .scene, .vz-stage .scene { padding: 26px 18px 18px; }
   .frame, .vz-stage .frame { border-radius: 24px; }
   .verdict, .vz-stage .verdict { font-size: 26px; }
@@ -288,7 +292,7 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
         </figure>
       </div>
       <section class="card todos" aria-labelledby="tdT">
-        <div class="td-top"><h3 id="tdT"><span data-t="todo"></span><i id="tdCount">2</i></h3><span id="tdProg"></span></div>
+        <div class="td-top"><h3 id="tdT"><span data-t="todo"></span><i id="tdCount">2</i></h3><p class="td-sub" data-t="todo_sub"></p><span id="tdProg"></span></div>
         <div id="tdList"></div>
       </section>
     </div>
@@ -334,7 +338,7 @@ const STR = {
     calc: '지나가는 <b>{p}명</b> × 8% = 수요 {d}잔<br>÷ 150m 안 카페 <b>{n}곳</b>(우리 포함) = 하루 <b>{c}잔</b><br>손익분기: (월세 {r} + 인건비 등 {o})<br>÷ 한 잔 이익 {m} ÷ 30일 = <b>{b}잔</b>',
     ft_me: '우리 몫', ft_o: '다른 카페 몫', ft_t: '손익분기',
     foot: '막대 길이는 하루 수요(지나가는 사람의 8%)이고, 150m 안 카페 수만큼 나뉩니다. 손익분기는 월세에 인건비 등 1,800만 원을 더해 한 잔 이익 3,000원 × 30일로 나눈 값입니다.',
-    todo: '다음 할 일', prog: '알림 보냄 {n}/{t}',
+    todo: '다음 할 일', todo_sub: 'B로 정하기 전에 이번 주 안에 끝낼 두 가지', prog: '알림 보냄 {n}/{t}',
     t1: 'B 건물 1층 임대 조건 협의', t1d: '12월 24일까지',
     t2: 'B 앞 아침 7~9시 유동인구 실측', t2d: '12월 23일까지',
     sug: '추천 담당', p1: '김도현(점포개발)', p2: '이서윤(상권 분석)', owner: '담당',
@@ -359,7 +363,7 @@ const STR = {
     calc: '<b>{p}</b> walking past × 8% = {d} cups of demand<br>÷ cafés within 150\u00a0m, ours included: <b>{n}</b> = <b>{c} cups</b> a day<br>Break-even: (rent {r} + other costs {o})<br>÷ {m} profit a cup ÷ 30 days = <b>{b} cups</b>',
     ft_me: 'Our share', ft_o: 'Other cafés', ft_t: 'Break-even',
     foot: 'Bar length is the day\u2019s demand (8% of passers-by), cut by the number of cafés within 150\u00a0m. Break-even is rent plus $18,000 of other monthly costs, divided by $3 profit a cup × 30 days.',
-    todo: 'Next steps', prog: '{n} of {t} notified',
+    todo: 'Next steps', todo_sub: 'Two things to settle this week before signing for B', prog: '{n} of {t} notified',
     t1: 'Negotiate the lease for B', t1d: 'Due Dec 24',
     t2: 'Count B\u2019s 7\u20139 am foot traffic', t2d: 'Due Dec 23',
     sug: 'Suggested', p1: 'Daniel Kim', p2: 'Sophie Lee', owner: 'Owner',
