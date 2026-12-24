@@ -18,12 +18,12 @@
 <pre><code>// 문의 유형(묶음)
 IF [상위 문의 유형] THEN [문의 유형] ELSE "기타" END</code></pre>
 <hr>
-<h3>가운데에서 흐름이 섞이면 두 단계로 줄이기</h3>
+<h3>처음과 끝의 관계가 궁금하면 가운데 단계를 생략</h3>
 <!--kg-card-begin: html-->
 <div class="vz-san-ex" data-ex="path" data-lang="ko"></div>
 <!--kg-card-end: html-->
-<p>채널, 유형, 결과를 차례로 이은 생키 차트에서는 앱으로 들어온 문의와 전화로 들어온 문의가 가운데 '반품'에서 섞입니다. 거기서 환불로 나가는 띠에는 어느 채널에서 왔는지가 남지 않습니다. 예시에서 경우를 바꾸면 앱에서 접수된 환불이 450건에서 130건으로 달라지지만, 생키 차트는 그대로입니다.</p>
-<p>채널과 결과의 관계가 질문이면 가운데 단계를 빼고 둘을 바로 잇습니다. 세 단계는 '반품 문의가 어디서 와서 어떻게 끝났는가'처럼 가운데 항목을 두고 물을 때 씁니다. 태블로에서 개발한 생키 비주얼리제이션 확장 프로그램(Tableau 2024.2 이상)에는 <a href="https://help.tableau.com/current/pro/desktop/ko-kr/viz_extensions.htm">차원을 5개까지</a> 수준으로 넣을 수 있지만, 질문에 나오는 차원만 넣는 편이 좋습니다.</p>
+<p>환불로 끝난 문의가 어느 채널로 들어왔는지 알고 싶다면, 채널 → 문의 유형 → 처리 결과로 이은 세 단계 생키 차트로는 답할 수 없습니다. 환불로 가는 띠가 문의 유형에서 시작하기 때문입니다. 반품 문의 중 430건이 환불된 것은 보이지만, 그 430건이 앱으로 들어왔는지 전화로 들어왔는지는 보이지 않습니다.</p>
+<p>문의 유형을 빼고 채널과 처리 결과를 바로 이으면, 환불 660건 중 450건이 앱으로 들어왔다는 답이 나옵니다. 세 단계는 '반품 문의는 어디로 들어와 어떻게 끝났는가'처럼 가운데 항목이 궁금할 때 씁니다. 태블로에서 개발한 생키 비주얼리제이션 확장 프로그램(Tableau 2024.2 이상)에는 <a href="https://help.tableau.com/current/pro/desktop/ko-kr/viz_extensions.htm">차원을 5개까지</a> 수준으로 넣을 수 있지만, 질문에 나오는 차원만 넣는 편이 좋습니다.</p>
 <hr>
 <h3>AI에게는 질문의 출발과 도착을 함께 전달</h3>
 <p>AI로 생키 차트를 만들 때 데이터만 주면, 있는 단계를 모두 잇고 항목마다 색을 칠한 화면이 나오기 쉽습니다. 요청에는 세 가지를 함께 적습니다. 질문의 출발과 도착(접수 채널 → 처리 결과), 묶는 기준(건수가 많은 3개와 '기타'), 색으로 남길 항목 하나(환불)입니다. 순위까지 보여야 하면 정렬한 막대 차트를 옆에 따로 두도록 적습니다.</p>
@@ -1492,28 +1492,28 @@ IF [상위 문의 유형] THEN [문의 유형] ELSE "기타" END</code></pre>
 <script>
 (function(){
 /* 가상 데이터: 11월 고객 문의 3,000건. full = 접수 채널 8 × 문의 유형 8, ct = 작은 항목을 묶은 4 × 4,
-   tr = 문의 유형 4 × 처리 결과 3, c1·c2 = ct와 tr이 모두 같을 때 가능한 환불 660건의 채널 구성 두 가지 */
-var D={"full":[[474,348,254,66,35,27,7,9],[283,212,154,66,32,18,28,7],[184,161,105,28,21,11,4,6],[66,42,37,15,12,5,2,1],[44,26,23,6,11,7,2,1],[25,19,12,4,12,5,2,1],[16,8,8,3,6,4,4,1],[8,4,7,2,1,3,1,4]],"ct":[[474,348,254,144],[283,212,154,151],[184,161,105,70],[159,99,87,115]],"tr":[[750,230,120],[185,205,430],[250,250,100],[255,215,10]],"c1":[450,94,68,48],"c2":[130,238,173,119]};
+   tr = 문의 유형 4 × 처리 결과 3, co = 접수 채널 4 × 처리 결과 3 */
+var D={"full":[[474,348,254,66,35,27,7,9],[283,212,154,66,32,18,28,7],[184,161,105,28,21,11,4,6],[66,42,37,15,12,5,2,1],[44,26,23,6,11,7,2,1],[25,19,12,4,12,5,2,1],[16,8,8,3,6,4,4,1],[8,4,7,2,1,3,1,4]],"ct":[[474,348,254,144],[283,212,154,151],[184,161,105,70],[159,99,87,115]],"tr":[[750,230,120],[185,205,430],[250,250,100],[255,215,10]],"co":[[490,280,450],[427,280,93],[273,177,70],[250,163,47]]};
 var T={ko:{
  ch:['앱','전화','이메일','웹','메신저','매장','SNS','제휴몰'],ty:['배송','반품','결제','계정','상품','쿠폰','설치','등급'],
  etcC:'기타 채널',etcT:'기타 유형',out:['바로 해결','담당자 이관','환불'],u:'건',seg:'보기',
- band:'생키 차트',bar:'막대 차트',all:'모두 그리기',grp:'작은 항목 묶기',pick:'한 유형만 짚기',c1:'경우 1',c2:'경우 2',
- h1:'문의 유형별 처리 결과',h1b:'담당자 이관 건수',h2:'접수 채널과 문의 유형',h3:'접수 채널, 문의 유형, 처리 결과',h3b:'환불 660건의 접수 채널',
+ band:'생키 차트',bar:'막대 차트',all:'모두 그리기',grp:'작은 항목 묶기',pick:'한 유형만 짚기',s3:'세 단계',s2:'두 단계',
+ h1:'문의 유형별 처리 결과',h1b:'담당자 이관 건수',h2:'접수 채널과 문의 유형',h3:'환불 660건은 어느 채널로 들어왔나',
  n1:'파란 띠 네 개가 담당자에게 이관된 문의입니다.',n1b:'결제 문의가 가장 많이 이관됩니다.',
  n2a:'띠를 누르면 건수가 보입니다.',n2g:'띠를 누르면 건수가 보입니다.',n2p:'문의 유형을 누르면 그 유형의 접수 채널만 보입니다.',
- n3:'두 경우 모두 위의 생키 차트와 숫자가 맞습니다.'},
+ n3:'환불로 가는 파란 띠가 문의 유형에서 시작해, 채널별 환불 건수를 알 수 없습니다.',n3b:'환불로 가는 파란 띠가 채널에서 시작합니다.'},
 en:{
  ch:['App','Phone','Email','Web','Messenger','Store','Social','Partner'],ty:['Delivery','Returns','Payment','Account','Product','Coupon','Setup','Tier'],
  etcC:'Other',etcT:'Other',out:['Resolved','Escalated','Refunded'],u:'',seg:'View',
- band:'Sankey chart',bar:'Bar chart',all:'Draw everything',grp:'Group the small ones',pick:'Pick one type',c1:'Case 1',c2:'Case 2',
- h1:'Outcome by inquiry type',h1b:'Escalated inquiries',h2:'Channel and inquiry type',h3:'Channel, inquiry type, and outcome',h3b:'Where the 660 refunds came in',
+ band:'Sankey chart',bar:'Bar chart',all:'Draw everything',grp:'Group the small ones',pick:'Pick one type',s3:'Three stages',s2:'Two stages',
+ h1:'Outcome by inquiry type',h1b:'Escalated inquiries',h2:'Channel and inquiry type',h3:'Which channels did the 660 refunds come from?',
  n1:'The four blue bands are the inquiries that were escalated.',n1b:'Payment inquiries are escalated the most.',
  n2a:'Select a band to see its count.',n2g:'Select a band to see its count.',n2p:'Select an inquiry type to see only its channels.',
- n3:'Both cases match every number in the Sankey chart above.'}};
+ n3:'The blue refund bands start at the inquiry type, so refunds per channel are unknown.',n3b:'The blue refund bands start at the channel.'}};
 var uid=0;
 function make(root){
  var lang=root.getAttribute('data-lang')==='en'?'en':'ko',L=T[lang],ex=root.getAttribute('data-ex');
- var opts=ex==='size'?['band','bar']:(ex==='tangle'?['all','grp','pick']:['c1','c2']);
+ var opts=ex==='size'?['band','bar']:(ex==='tangle'?['all','grp','pick']:['s3','s2']);
  var st={mode:opts[0],pick:1},note='';
  function num(v){return v.toLocaleString('en-US')+L.u}
  var ch4=L.ch.slice(0,3).concat(L.etcC),ty4=L.ty.slice(0,3).concat(L.etcT);
@@ -1524,7 +1524,7 @@ function make(root){
    var s=0;if(k<n-1)mats[k][i].forEach(function(v){s+=v});else mats[k-1].forEach(function(r){s+=r[i]});return s})});
   var tot=val[0].reduce(function(a,b){return a+b},0),maxN=Math.max.apply(null,cols.map(function(c){return c.length}));
   var gap=n>2?26:(maxN>6?12:16),top=n>2?20:2,sc=(H-top-gap*(maxN-1)-4)/tot,NW=6;
-  var L0=o.left||(small?(o.can?92:62):102),R0=o.right||(small?74:110),x=cols.map(function(_,k){return L0+(w-L0-R0-NW)*k/(n-1)});
+  var L0=o.left||(small?(o.can||o.on&&n===2?92:62):102),R0=o.right||(small?74:110),x=cols.map(function(_,k){return L0+(w-L0-R0-NW)*k/(n-1)});
   var y=cols.map(function(c,k){var h=val[k].reduce(function(a,b){return a+b},0)*sc+gap*(c.length-1),p=top+(H-top-h)/2;
    return val[k].map(function(v){var q=p;p+=v*sc+gap;return q})});
   var sr='',s='<svg viewBox="0 0 '+w+' '+H+'" role="group" aria-label="'+o.label+'">';
@@ -1561,8 +1561,8 @@ function make(root){
    return '<div class="vs-bn">'+nm+'</div><div class="vs-bt"><div class="vs-bar'+(on(i)?' vs-on':'')+'" style="width:'+(vals[i]/max*78).toFixed(1)+'%"></div><span class="vs-bv">'+num(vals[i])+'</span></div>'}).join('')+'</div>';
  }
  root.innerHTML='<div class="vs-seg" role="group" aria-label="'+L.seg+'">'+opts.map(function(o){return '<button type="button" data-v="'+o+'">'+L[o]+'</button>'}).join('')+'</div>'+
-  '<div class="vs-head vs-h1"></div><div class="vs-panel vs-p1"></div>'+(ex==='path'?'<div class="vs-head">'+L.h3b+'</div><div class="vs-panel vs-p2"></div>':'')+'<div class="vs-note" aria-live="polite"></div>';
- var h1=root.querySelector('.vs-h1'),p1=root.querySelector('.vs-p1'),p2=root.querySelector('.vs-p2'),nt=root.querySelector('.vs-note');
+  '<div class="vs-head vs-h1"></div><div class="vs-panel vs-p1"></div>'+'<div class="vs-note" aria-live="polite"></div>';
+ var h1=root.querySelector('.vs-h1'),p1=root.querySelector('.vs-p1'),nt=root.querySelector('.vs-note');
  function setNote(t){nt.textContent=t}
  function draw(){
   [].forEach.call(root.querySelectorAll('.vs-seg button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===st.mode)});
@@ -1585,11 +1585,16 @@ function make(root){
      text:function(k,i,v){return k?num(v):num(D.ct[i][j0])+' · '+Math.round(D.ct[i][j0]/sum*100)+'%'}});
    }
   }else{
-   h1.textContent=L.h3;note=L.n3;
-   if(!p1.firstChild||p1.getAttribute('data-w')!=p1.clientWidth){p1.setAttribute('data-w',p1.clientWidth);p1.innerHTML=sankey([ch4,ty4,L.out],[D.ct,D.tr],{h:400,label:L.h3})}
-   var v=D[st.mode],mx=Math.max.apply(null,D.c1.concat(D.c2));
-   if(!p2.firstChild)p2.innerHTML=bars(ch4,v,function(i){return i===0},mx);
-   else [].forEach.call(p2.querySelectorAll('.vs-bt'),function(b,i){b.firstChild.style.width=(v[i]/mx*78).toFixed(1)+'%';b.lastChild.textContent=num(v[i])});
+   h1.textContent=L.h3;
+   if(st.mode==='s3'){
+    note=L.n3;
+    p1.innerHTML=sankey([ch4,ty4,L.out],[D.ct,D.tr],{h:380,label:L.h3,on:[2,2],lit:function(k,i,j){return k===1&&j===2},
+     text:function(k,i,v){return k===0?'?'+L.u:k===1?num(D.tr[i][2]):i===2?num(v):''}});
+   }else{
+    note=L.n3b;var rs=D.co.reduce(function(a,r){return a+r[2]},0);
+    p1.innerHTML=sankey([ch4,L.out],[D.co],{h:380,label:L.h3,on:[1,2],lit:function(k,i,j){return j===2},
+     text:function(k,i,v){return k===0?num(D.co[i][2])+' · '+Math.round(D.co[i][2]/rs*100)+'%':i===2?num(v):''}});
+   }
   }
   setNote(note);
  }
