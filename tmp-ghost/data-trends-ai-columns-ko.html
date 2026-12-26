@@ -1,0 +1,101 @@
+<p>식품 매장의 판매 데이터에 상품 이름과 매출만 있다면, 냉장 상품이 매출에서 얼마나 차지하는지 계산할 수 없습니다. 상품마다 보관 방법을 찾아 적은 컬럼이 필요하기 때문입니다. 이제 표에 요청문 하나를 적으면 AI가 행마다 답을 채워 이런 컬럼을 만듭니다. 아래 가상의 판매표에서 '컬럼 채우기'를 눌러 볼 수 있습니다.</p>
+<!--kg-card-begin: html-->
+<style>
+@import url('https://spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css');
+.vz-col-ex{font-family:'Spoqa Han Sans Neo','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#1b1b1b;background:#f4f4f2;border-radius:16px;padding:20px;margin:8px 0;word-break:keep-all;line-height:1.45;font-size:15px}
+.vz-col-ex *{box-sizing:border-box;margin:0}
+.vz-col-ex .vc-ask{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #e3e3e0;border-radius:12px;padding:14px 14px 14px 18px;margin-bottom:12px}
+.vz-col-ex .vc-ask div{flex:1;min-width:0}
+.vz-col-ex .vc-l{font-size:13px;font-weight:500;color:#6b6b6b;margin-bottom:2px}
+.vz-col-ex .vc-p{font-size:15px;font-weight:500;line-height:1.5}
+.vz-col-ex .vc-go{font-family:inherit;font-size:15px;font-weight:700;line-height:1.3;color:#1b1b1b;background:#ffcc00;border:0;border-radius:9px;padding:11px 16px;min-width:116px;cursor:pointer;white-space:nowrap}
+.vz-col-ex .vc-go.vc-re{background:#ececea}
+.vz-col-ex .vc-go:focus-visible{outline:2px solid #1b1b1b;outline-offset:2px}
+.vz-col-ex .vc-card{background:#fff;border:1px solid #e3e3e0;border-radius:12px;padding:4px 18px 8px}
+.vz-col-ex table{width:100%;border-collapse:collapse;border:0;table-layout:fixed;display:table;white-space:normal;font-size:15px}
+.vz-col-ex th,.vz-col-ex td{border:0;padding:0;text-align:left;vertical-align:middle;background:none;font-family:inherit;text-transform:none;letter-spacing:0;color:#1b1b1b}
+.vz-col-ex thead th{font-size:13px;font-weight:500;color:#6b6b6b;height:38px}
+.vz-col-ex tbody tr{background:#fff;border-top:1px solid #ececea}
+.vz-col-ex tbody th,.vz-col-ex tbody td{height:44px;font-size:15px;font-weight:400;line-height:1.25}
+.vz-col-ex tbody th{font-weight:500}
+.vz-col-ex th:nth-child(2),.vz-col-ex td:nth-child(2){text-align:right;width:22%;font-variant-numeric:tabular-nums}
+.vz-col-ex th:nth-child(3),.vz-col-ex td:nth-child(3){width:30%;padding-left:32px}
+.vz-col-ex .vc-c{display:flex;align-items:center;height:32px;border-radius:7px;padding:0 12px;border:1px dashed #c9c9c4;font-weight:700}
+.vz-col-ex .vc-c.vc-in{border:1px solid transparent;background:#fff0b3}
+.vz-col-ex .vc-c.vc-q{background:#fff;border:1px solid #b02f2f;color:#a3221c}
+.vz-col-ex .vc-c.vc-new{animation:vc-in .28s ease-out}
+@keyframes vc-in{from{opacity:.2;transform:translateY(3px)}to{opacity:1;transform:none}}
+.vz-col-ex .vc-sum{margin-top:16px}
+.vz-col-ex .vc-v{font-size:20px;font-weight:700;line-height:1.4;letter-spacing:-.01em;margin-bottom:10px}
+.vz-col-ex .vc-bar{display:flex;gap:2px;height:22px;background:#e4e4e0;border-radius:5px;overflow:hidden}
+.vz-col-ex .vc-bar i{display:block;width:0;transition:width .28s ease-out}
+.vz-col-ex .vc-key{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:14px;min-height:22px}
+.vz-col-ex .vc-key span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.vz-col-ex .vc-key u{width:10px;height:10px;border-radius:3px;text-decoration:none}
+@media (max-width:600px){
+.vz-col-ex{padding:16px 12px}.vz-col-ex .vc-ask{flex-direction:column;align-items:stretch;gap:12px;padding:14px}
+.vz-col-ex .vc-card{padding:2px 12px 6px}.vz-col-ex tbody th,.vz-col-ex tbody td{font-size:14px;height:46px}
+.vz-col-ex th:nth-child(3),.vz-col-ex td:nth-child(3){padding-left:14px}.vz-col-ex .vc-c{padding:0 8px;font-size:13px}.vz-col-ex th:nth-child(3),.vz-col-ex td:nth-child(3){width:31%}
+.vz-col-ex .vc-v{font-size:18px;min-height:2.8em}.vz-col-ex .vc-key{gap:4px 14px;min-height:46px}}
+@media (max-width:360px){.vz-col-ex .vc-c{padding:0 5px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){.vz-col-ex .vc-c.vc-new{animation:none}.vz-col-ex .vc-bar i{transition:none}}
+</style>
+<div class="vz-col-ex" data-lang="ko"></div>
+<script>
+(function(){
+/* 가상 데이터. [상품, 매출, 보관 방법]. 보관 방법 0 냉장, 1 냉동, 2 상온, 3 모름. 비율은 채워진 행에서 계산한다. */
+var S=[420,380,350,310,260,240,210,200],K=[2,0,1,0,2,1,0,3],C=['#1f6fd6','#1b1b1b','#a9a9a4','#d9403a'];
+var T={
+ ko:{ask:'요청문',p:'상품 이름을 보고 보관 방법을 냉장, 냉동, 상온 중에서 골라 줘. 이름만으로 알 수 없으면 모름으로 적어 줘.',go:'컬럼 채우기',run:'채우는 중',re:'다시 비우기',h:['상품 이름','매출','보관 방법'],u:'만 원',k:['냉장','냉동','상온','모름'],
+  n:['제주 감귤 3kg','훈제 연어 200g','고기만두 1kg','유기농 우유 900ml','현미 4kg','바닐라 아이스크림','플레인 요거트','명절 선물 세트 2호'],
+  v0:'냉장 상품의 매출 비중을 계산할 수 없습니다.',v1:'매출의 %d%가 냉장 상품입니다.',w:'컬럼을 채우고 있습니다.',a:'빈칸'},
+ en:{ask:'Prompt',p:'Read the product name and choose Chilled, Frozen or Pantry. If the name is not enough to tell, write Unknown.',go:'Fill column',run:'Filling',re:'Clear column',h:['Product name','Sales','Storage'],u:'',k:['Chilled','Frozen','Pantry','Unknown'],
+  n:['Clementines, 3 lb','Smoked salmon, 8 oz','Pork dumplings, 2 lb','Organic milk, 1 qt','Brown rice, 5 lb','Vanilla ice cream','Plain yogurt','Holiday gift set No. 2'],
+  v0:'There is no way to total chilled sales yet.',v1:'%d% of sales come from chilled products.',w:'Filling the column.',a:'Empty'}};
+function make(root){
+ var en=root.getAttribute('data-lang')==='en',L=T[en?'en':'ko'],n=0,timer=null,all=S.reduce(function(a,b){return a+b},0);
+ root.innerHTML='<div class="vc-ask"><div><p class="vc-l">'+L.ask+'</p><p class="vc-p">'+L.p+'</p></div><button type="button" class="vc-go"></button></div><div class="vc-card"><table><thead><tr>'+L.h.map(function(c){return '<th scope="col">'+c+'</th>'}).join('')+'</tr></thead><tbody>'+
+ L.n.map(function(x,i){return '<tr><th scope="row">'+x+'</th><td>'+(en?'$'+(S[i]*10).toLocaleString('en-US'):S[i]+L.u)+'</td><td><span class="vc-c"></span></td></tr>'}).join('')+'</tbody></table></div><div class="vc-sum"><p class="vc-v" aria-live="polite"></p><div class="vc-bar" aria-hidden="true">'+C.map(function(c){return '<i style="background:'+c+'"></i>'}).join('')+'</div><div class="vc-key"></div></div>';
+ var go=root.querySelector('.vc-go'),cs=root.querySelectorAll('.vc-c'),bs=root.querySelectorAll('.vc-bar i');
+ function draw(){
+  var t=[0,0,0,0];
+  cs.forEach(function(c,i){
+   var on=i<n;if(on)t[K[i]]+=S[i];
+   c.className='vc-c'+(on?' vc-in'+(K[i]===3?' vc-q':'')+(timer&&i===n-1?' vc-new':''):'');
+   c.textContent=on?L.k[K[i]]:'';if(on)c.removeAttribute('aria-label');else c.setAttribute('aria-label',L.a);
+  });
+  var done=n===S.length;
+  bs.forEach(function(b,i){b.style.width=t[i]/all*100+'%'});
+  root.querySelector('.vc-v').textContent=done?L.v1.replace('%d',Math.round(t[0]/all*100)):timer?L.w:L.v0;
+  root.querySelector('.vc-key').innerHTML=done?t.map(function(x,i){return '<span><u style="background:'+C[i]+'"></u>'+L.k[i]+' '+Math.round(x/all*100)+'%</span>'}).join(''):'';
+  go.textContent=timer?L.run:done?L.re:L.go;go.classList.toggle('vc-re',!!timer||done);
+ }
+ function step(){n++;if(n===S.length){clearInterval(timer);timer=null}draw()}
+ go.addEventListener('click',function(){
+  if(timer)return;
+  if(n){n=0;draw();return}
+  timer=setInterval(step,380);draw();
+ });
+ draw();
+}
+document.querySelectorAll('.vz-col-ex:not([data-on])').forEach(function(r){r.setAttribute('data-on','1');make(r)});
+})();
+</script>
+<!--kg-card-end: html-->
+<hr>
+<h3>컬럼이 하나 늘면 질문도 늘어납니다</h3>
+<p>예시의 AI는 상품 이름을 읽고 냉장, 냉동, 상온 가운데 하나를 적습니다. 계산식으로는 '연어는 냉장', '만두는 냉동' 같은 규칙을 상품마다 만들어야 하는 일입니다. 컬럼이 모두 차면 매출의 38%가 냉장 상품이라는 것을 알 수 있고, 다음 달 보냉 포장재를 얼마나 준비할지도 정할 수 있습니다.</p>
+<hr>
+<h3>시그마와 구글 시트에 들어온 채우기 기능</h3>
+<p><strong>시그마(Sigma)의 AI 컬럼:</strong> 2026년 6월 베타로 공개된 AI 컬럼(AI Columns)은 분석용 테이블의 모든 행을 채웁니다. 시그마는 회사 이름과 도메인으로 비어 있는 업종을 채운 뒤 업종별로 집계하는 예를 소개합니다. 결과는 데이터 웨어하우스에 저장되고, 이후에는 새로 들어오거나 바뀐 행만 다시 채웁니다.</p>
+<!--BM https://www.sigmacomputing.com/blog/introducing-ai-columns-->
+<!--BM https://help.sigmacomputing.com/docs/create-ai-columns-->
+<p><strong>구글 시트(Google Sheets)의 Fill with Gemini:</strong> 2026년 4월에 나온 Fill with Gemini는 시트의 빈 셀을 채웁니다. 한 칸을 먼저 적고 아래로 끌면 표의 맥락을 읽어 나머지를 적고, 빈 셀을 선택해 요청문을 쓸 수도 있습니다. 표에 없는 정보는 웹에서 가져올 수 있고, 10월부터는 셀마다 참고한 웹 출처를 보여 줍니다.</p>
+<!--BM https://workspaceupdates.googleblog.com/2026/04/effortlessly-automate-data-entry-in-Google-Sheets-using-Fill-with-Gemini.html-->
+<!--BM https://workspaceupdates.googleblog.com/2026/10/fill-with-gemini-now-provides-cell-level-citations-for-web-sources-and-supports-larger-requests.html-->
+<p>매일 쌓이는 데이터에는 시그마처럼 새 행을 이어서 채우는 방식이, 한 번 정리할 목록에는 구글 시트처럼 그 자리에서 채우는 방식이 맞습니다.</p>
+<hr>
+<h3>요청문에 '모름'을 넣습니다</h3>
+<p>요청문에는 고를 수 있는 값과 함께, 알 수 없을 때 적을 말도 정해 줍니다. 예시에서 '명절 선물 세트 2호'는 이름만으로 내용물을 알 수 없어 '모름'으로 남았습니다. 이 조건이 없으면 AI가 짐작해 적은 값도 다른 값과 똑같아 보입니다.</p>
+<p>처음에는 100행 정도만 채워 맞는지 확인하고, 요청문을 고친 뒤 전체로 넓힙니다. 그다음 '모름'만 걸러 사람이 채우면 모든 행을 직접 찾아 적지 않아도 컬럼이 완성됩니다. 저장한 컬럼은 태블로(Tableau) 대시보드에서도 다른 필드처럼 차트와 필터에 쓸 수 있습니다.
+</p>

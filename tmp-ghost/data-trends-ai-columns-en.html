@@ -1,0 +1,101 @@
+<p>If a grocery store's sales data has only product names and sales, you can't tell how much of the total comes from chilled products. You would need a column that lists how each product is stored. Now you can write one prompt, and AI creates that column by filling in an answer for every row. Try it below: select Fill column in this fictional sales table.</p>
+<!--kg-card-begin: html-->
+<style>
+@import url('https://spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css');
+.vz-col-ex{font-family:'Spoqa Han Sans Neo','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#1b1b1b;background:#f4f4f2;border-radius:16px;padding:20px;margin:8px 0;word-break:keep-all;line-height:1.45;font-size:15px}
+.vz-col-ex *{box-sizing:border-box;margin:0}
+.vz-col-ex .vc-ask{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #e3e3e0;border-radius:12px;padding:14px 14px 14px 18px;margin-bottom:12px}
+.vz-col-ex .vc-ask div{flex:1;min-width:0}
+.vz-col-ex .vc-l{font-size:13px;font-weight:500;color:#6b6b6b;margin-bottom:2px}
+.vz-col-ex .vc-p{font-size:15px;font-weight:500;line-height:1.5}
+.vz-col-ex .vc-go{font-family:inherit;font-size:15px;font-weight:700;line-height:1.3;color:#1b1b1b;background:#ffcc00;border:0;border-radius:9px;padding:11px 16px;min-width:116px;cursor:pointer;white-space:nowrap}
+.vz-col-ex .vc-go.vc-re{background:#ececea}
+.vz-col-ex .vc-go:focus-visible{outline:2px solid #1b1b1b;outline-offset:2px}
+.vz-col-ex .vc-card{background:#fff;border:1px solid #e3e3e0;border-radius:12px;padding:4px 18px 8px}
+.vz-col-ex table{width:100%;border-collapse:collapse;border:0;table-layout:fixed;display:table;white-space:normal;font-size:15px}
+.vz-col-ex th,.vz-col-ex td{border:0;padding:0;text-align:left;vertical-align:middle;background:none;font-family:inherit;text-transform:none;letter-spacing:0;color:#1b1b1b}
+.vz-col-ex thead th{font-size:13px;font-weight:500;color:#6b6b6b;height:38px}
+.vz-col-ex tbody tr{background:#fff;border-top:1px solid #ececea}
+.vz-col-ex tbody th,.vz-col-ex tbody td{height:44px;font-size:15px;font-weight:400;line-height:1.25}
+.vz-col-ex tbody th{font-weight:500}
+.vz-col-ex th:nth-child(2),.vz-col-ex td:nth-child(2){text-align:right;width:22%;font-variant-numeric:tabular-nums}
+.vz-col-ex th:nth-child(3),.vz-col-ex td:nth-child(3){width:30%;padding-left:32px}
+.vz-col-ex .vc-c{display:flex;align-items:center;height:32px;border-radius:7px;padding:0 12px;border:1px dashed #c9c9c4;font-weight:700}
+.vz-col-ex .vc-c.vc-in{border:1px solid transparent;background:#fff0b3}
+.vz-col-ex .vc-c.vc-q{background:#fff;border:1px solid #b02f2f;color:#a3221c}
+.vz-col-ex .vc-c.vc-new{animation:vc-in .28s ease-out}
+@keyframes vc-in{from{opacity:.2;transform:translateY(3px)}to{opacity:1;transform:none}}
+.vz-col-ex .vc-sum{margin-top:16px}
+.vz-col-ex .vc-v{font-size:20px;font-weight:700;line-height:1.4;letter-spacing:-.01em;margin-bottom:10px}
+.vz-col-ex .vc-bar{display:flex;gap:2px;height:22px;background:#e4e4e0;border-radius:5px;overflow:hidden}
+.vz-col-ex .vc-bar i{display:block;width:0;transition:width .28s ease-out}
+.vz-col-ex .vc-key{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:14px;min-height:22px}
+.vz-col-ex .vc-key span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.vz-col-ex .vc-key u{width:10px;height:10px;border-radius:3px;text-decoration:none}
+@media (max-width:600px){
+.vz-col-ex{padding:16px 12px}.vz-col-ex .vc-ask{flex-direction:column;align-items:stretch;gap:12px;padding:14px}
+.vz-col-ex .vc-card{padding:2px 12px 6px}.vz-col-ex tbody th,.vz-col-ex tbody td{font-size:14px;height:46px}
+.vz-col-ex th:nth-child(3),.vz-col-ex td:nth-child(3){padding-left:14px}.vz-col-ex .vc-c{padding:0 8px;font-size:13px}.vz-col-ex th:nth-child(3),.vz-col-ex td:nth-child(3){width:31%}
+.vz-col-ex .vc-v{font-size:18px;min-height:2.8em}.vz-col-ex .vc-key{gap:4px 14px;min-height:46px}}
+@media (max-width:360px){.vz-col-ex .vc-c{padding:0 5px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){.vz-col-ex .vc-c.vc-new{animation:none}.vz-col-ex .vc-bar i{transition:none}}
+</style>
+<div class="vz-col-ex" data-lang="en"></div>
+<script>
+(function(){
+/* 가상 데이터. [상품, 매출, 보관 방법]. 보관 방법 0 냉장, 1 냉동, 2 상온, 3 모름. 비율은 채워진 행에서 계산한다. */
+var S=[420,380,350,310,260,240,210,200],K=[2,0,1,0,2,1,0,3],C=['#1f6fd6','#1b1b1b','#a9a9a4','#d9403a'];
+var T={
+ ko:{ask:'요청문',p:'상품 이름을 보고 보관 방법을 냉장, 냉동, 상온 중에서 골라 줘. 이름만으로 알 수 없으면 모름으로 적어 줘.',go:'컬럼 채우기',run:'채우는 중',re:'다시 비우기',h:['상품 이름','매출','보관 방법'],u:'만 원',k:['냉장','냉동','상온','모름'],
+  n:['제주 감귤 3kg','훈제 연어 200g','고기만두 1kg','유기농 우유 900ml','현미 4kg','바닐라 아이스크림','플레인 요거트','명절 선물 세트 2호'],
+  v0:'냉장 상품의 매출 비중을 계산할 수 없습니다.',v1:'매출의 %d%가 냉장 상품입니다.',w:'컬럼을 채우고 있습니다.',a:'빈칸'},
+ en:{ask:'Prompt',p:'Read the product name and choose Chilled, Frozen or Pantry. If the name is not enough to tell, write Unknown.',go:'Fill column',run:'Filling',re:'Clear column',h:['Product name','Sales','Storage'],u:'',k:['Chilled','Frozen','Pantry','Unknown'],
+  n:['Clementines, 3 lb','Smoked salmon, 8 oz','Pork dumplings, 2 lb','Organic milk, 1 qt','Brown rice, 5 lb','Vanilla ice cream','Plain yogurt','Holiday gift set No. 2'],
+  v0:'There is no way to total chilled sales yet.',v1:'%d% of sales come from chilled products.',w:'Filling the column.',a:'Empty'}};
+function make(root){
+ var en=root.getAttribute('data-lang')==='en',L=T[en?'en':'ko'],n=0,timer=null,all=S.reduce(function(a,b){return a+b},0);
+ root.innerHTML='<div class="vc-ask"><div><p class="vc-l">'+L.ask+'</p><p class="vc-p">'+L.p+'</p></div><button type="button" class="vc-go"></button></div><div class="vc-card"><table><thead><tr>'+L.h.map(function(c){return '<th scope="col">'+c+'</th>'}).join('')+'</tr></thead><tbody>'+
+ L.n.map(function(x,i){return '<tr><th scope="row">'+x+'</th><td>'+(en?'$'+(S[i]*10).toLocaleString('en-US'):S[i]+L.u)+'</td><td><span class="vc-c"></span></td></tr>'}).join('')+'</tbody></table></div><div class="vc-sum"><p class="vc-v" aria-live="polite"></p><div class="vc-bar" aria-hidden="true">'+C.map(function(c){return '<i style="background:'+c+'"></i>'}).join('')+'</div><div class="vc-key"></div></div>';
+ var go=root.querySelector('.vc-go'),cs=root.querySelectorAll('.vc-c'),bs=root.querySelectorAll('.vc-bar i');
+ function draw(){
+  var t=[0,0,0,0];
+  cs.forEach(function(c,i){
+   var on=i<n;if(on)t[K[i]]+=S[i];
+   c.className='vc-c'+(on?' vc-in'+(K[i]===3?' vc-q':'')+(timer&&i===n-1?' vc-new':''):'');
+   c.textContent=on?L.k[K[i]]:'';if(on)c.removeAttribute('aria-label');else c.setAttribute('aria-label',L.a);
+  });
+  var done=n===S.length;
+  bs.forEach(function(b,i){b.style.width=t[i]/all*100+'%'});
+  root.querySelector('.vc-v').textContent=done?L.v1.replace('%d',Math.round(t[0]/all*100)):timer?L.w:L.v0;
+  root.querySelector('.vc-key').innerHTML=done?t.map(function(x,i){return '<span><u style="background:'+C[i]+'"></u>'+L.k[i]+' '+Math.round(x/all*100)+'%</span>'}).join(''):'';
+  go.textContent=timer?L.run:done?L.re:L.go;go.classList.toggle('vc-re',!!timer||done);
+ }
+ function step(){n++;if(n===S.length){clearInterval(timer);timer=null}draw()}
+ go.addEventListener('click',function(){
+  if(timer)return;
+  if(n){n=0;draw();return}
+  timer=setInterval(step,380);draw();
+ });
+ draw();
+}
+document.querySelectorAll('.vz-col-ex:not([data-on])').forEach(function(r){r.setAttribute('data-on','1');make(r)});
+})();
+</script>
+<!--kg-card-end: html-->
+<hr>
+<h3>A new column lets you ask new questions</h3>
+<p>In the example, AI reads each product name and enters Chilled, Frozen or Pantry. With a formula, you would have to write a rule for every product, such as "salmon is chilled" and "dumplings are frozen." Once the column is full, you can see that chilled products make up 38% of sales and plan next month's insulated packaging around that number.</p>
+<hr>
+<h3>How Sigma and Google Sheets fill columns</h3>
+<p><strong>AI Columns in Sigma:</strong> Released in beta in June 2026, AI Columns fill every row of an analysis table. One of Sigma's own examples uses company names and domains to fill in missing industries, then totals the data by industry. Results are saved to the data warehouse, and after that only new or changed rows are filled again.</p>
+<!--BM https://www.sigmacomputing.com/blog/introducing-ai-columns-->
+<!--BM https://help.sigmacomputing.com/docs/create-ai-columns-->
+<p><strong>Fill with Gemini in Google Sheets:</strong> Launched in April 2026, Fill with Gemini fills empty cells in a sheet. Enter one value and drag down, and it uses the context of the table to complete the rest. You can also select empty cells and write a prompt. It can bring in information from the web, and since October it shows the web sources behind each cell.</p>
+<!--BM https://workspaceupdates.googleblog.com/2026/04/effortlessly-automate-data-entry-in-Google-Sheets-using-Fill-with-Gemini.html-->
+<!--BM https://workspaceupdates.googleblog.com/2026/10/fill-with-gemini-now-provides-cell-level-citations-for-web-sources-and-supports-larger-requests.html-->
+<p>For data that grows every day, Sigma's approach of filling new rows as they arrive is a good fit. For a list you need to complete once, filling it in place in Google Sheets works well.</p>
+<hr>
+<h3>Put "Unknown" in the prompt</h3>
+<p>Along with the values AI can choose from, tell it what to write when it can't tell. In the example, Holiday gift set No. 2 stays Unknown because the name doesn't say what is inside. Without that instruction, a guess looks exactly like every other value in the column.</p>
+<p>Start with about 100 rows, check the answers and adjust the prompt before you run it on the full table. Then filter for Unknown and fill in those rows yourself, and the column is complete without looking up every product. Once it is saved, you can use the column in Tableau dashboards like any other field, in charts and filters.
+</p>
