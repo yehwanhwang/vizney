@@ -2,7 +2,7 @@
 <!--kg-card-begin: html-->
 <style>
 @import url('https://spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css');
-.vz-col-ex{font-family:'Spoqa Han Sans Neo','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#1b1b1b;background:#f4f4f2;border-radius:16px;padding:20px;margin:8px 0;word-break:keep-all;line-height:1.45;font-size:15px}
+.vz-col-ex{font-family:'Spoqa Han Sans Neo','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#1b1b1b;background:#f4f4f2;border-radius:16px;padding:20px;width:100%;margin:24px 0 8px;word-break:keep-all;line-height:1.45;font-size:15px}
 .vz-col-ex *{box-sizing:border-box;margin:0}
 .vz-col-ex .vc-ask{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #e3e3e0;border-radius:12px;padding:14px 14px 14px 18px;margin-bottom:12px}
 .vz-col-ex .vc-ask div{flex:1;min-width:0}
@@ -12,14 +12,11 @@
 .vz-col-ex .vc-go.vc-re{background:#ececea}
 .vz-col-ex .vc-go:focus-visible{outline:2px solid #1b1b1b;outline-offset:2px}
 .vz-col-ex .vc-card{background:#fff;border:1px solid #e3e3e0;border-radius:12px;padding:4px 18px 8px}
-.vz-col-ex table{width:100%;border-collapse:collapse;border:0;table-layout:fixed;display:table;white-space:normal;font-size:15px}
-.vz-col-ex th,.vz-col-ex td{border:0;padding:0;text-align:left;vertical-align:middle;background:none;font-family:inherit;text-transform:none;letter-spacing:0;color:#1b1b1b}
-.vz-col-ex thead th{font-size:13px;font-weight:500;color:#6b6b6b;height:38px}
-.vz-col-ex tbody tr{background:#fff;border-top:1px solid #ececea}
-.vz-col-ex tbody th,.vz-col-ex tbody td{height:44px;font-size:15px;font-weight:400;line-height:1.25}
-.vz-col-ex tbody th{font-weight:500}
-.vz-col-ex th:nth-child(2),.vz-col-ex td:nth-child(2){text-align:right;width:22%;font-variant-numeric:tabular-nums}
-.vz-col-ex th:nth-child(3),.vz-col-ex td:nth-child(3){width:30%;padding-left:32px}
+.vz-col-ex .vc-r{display:grid;grid-template-columns:48% 22% 30%;align-items:center;min-height:45px;border-top:1px solid #ececea;font-size:15px;line-height:1.25}
+.vz-col-ex .vc-r.vc-h{min-height:38px;border-top:0;font-size:13px;color:#6b6b6b;font-weight:500}
+.vz-col-ex .vc-n{font-weight:500}
+.vz-col-ex .vc-m{text-align:right;font-variant-numeric:tabular-nums}
+.vz-col-ex .vc-f{padding-left:32px;min-width:0}
 .vz-col-ex .vc-c{display:flex;align-items:center;height:32px;border-radius:7px;padding:0 12px;border:1px dashed #c9c9c4;font-weight:700}
 .vz-col-ex .vc-c.vc-in{border:1px solid transparent;background:#fff0b3}
 .vz-col-ex .vc-c.vc-q{background:#fff;border:1px solid #b02f2f;color:#a3221c}
@@ -34,8 +31,8 @@
 .vz-col-ex .vc-key u{width:10px;height:10px;border-radius:3px;text-decoration:none}
 @media (max-width:600px){
 .vz-col-ex{padding:16px 12px}.vz-col-ex .vc-ask{flex-direction:column;align-items:stretch;gap:12px;padding:14px}
-.vz-col-ex .vc-card{padding:2px 12px 6px}.vz-col-ex tbody th,.vz-col-ex tbody td{font-size:14px;height:46px}
-.vz-col-ex th:nth-child(3),.vz-col-ex td:nth-child(3){padding-left:14px}.vz-col-ex .vc-c{padding:0 8px;font-size:13px}.vz-col-ex th:nth-child(3),.vz-col-ex td:nth-child(3){width:31%}
+.vz-col-ex .vc-card{padding:2px 12px 6px}.vz-col-ex .vc-r{grid-template-columns:47% 22% 31%;min-height:47px;font-size:14px}
+.vz-col-ex .vc-f{padding-left:14px}.vz-col-ex .vc-c{padding:0 8px;font-size:13px}
 .vz-col-ex .vc-v{font-size:18px;min-height:2.8em}.vz-col-ex .vc-key{gap:4px 14px;min-height:46px}}
 @media (max-width:360px){.vz-col-ex .vc-c{padding:0 5px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){.vz-col-ex .vc-c.vc-new{animation:none}.vz-col-ex .vc-bar i{transition:none}}
@@ -54,8 +51,8 @@ var T={
   v0:'There is no way to total chilled sales yet.',v1:'%d% of sales come from chilled products.',w:'Filling the column.',a:'Empty'}};
 function make(root){
  var en=root.getAttribute('data-lang')==='en',L=T[en?'en':'ko'],n=0,timer=null,all=S.reduce(function(a,b){return a+b},0);
- root.innerHTML='<div class="vc-ask"><div><p class="vc-l">'+L.ask+'</p><p class="vc-p">'+L.p+'</p></div><button type="button" class="vc-go"></button></div><div class="vc-card"><table><thead><tr>'+L.h.map(function(c){return '<th scope="col">'+c+'</th>'}).join('')+'</tr></thead><tbody>'+
- L.n.map(function(x,i){return '<tr><th scope="row">'+x+'</th><td>'+(en?'$'+(S[i]*10).toLocaleString('en-US'):S[i]+L.u)+'</td><td><span class="vc-c"></span></td></tr>'}).join('')+'</tbody></table></div><div class="vc-sum"><p class="vc-v" aria-live="polite"></p><div class="vc-bar" aria-hidden="true">'+C.map(function(c){return '<i style="background:'+c+'"></i>'}).join('')+'</div><div class="vc-key"></div></div>';
+ root.innerHTML='<div class="vc-ask"><div><p class="vc-l">'+L.ask+'</p><p class="vc-p">'+L.p+'</p></div><button type="button" class="vc-go"></button></div><div class="vc-card"><div role="table" aria-label="'+L.h.join(', ')+'"><div class="vc-r vc-h" role="row">'+L.h.map(function(c,i){return '<div role="columnheader" class="'+['','vc-m','vc-f'][i]+'">'+c+'</div>'}).join('')+'</div>'+
+ L.n.map(function(x,i){return '<div class="vc-r" role="row"><div class="vc-n" role="rowheader">'+x+'</div><div class="vc-m" role="cell">'+(en?'$'+(S[i]*10).toLocaleString('en-US'):S[i]+L.u)+'</div><div class="vc-f" role="cell"><span class="vc-c"></span></div></div>'}).join('')+'</div></div><div class="vc-sum"><p class="vc-v" aria-live="polite"></p><div class="vc-bar" aria-hidden="true">'+C.map(function(c){return '<i style="background:'+c+'"></i>'}).join('')+'</div><div class="vc-key"></div></div>';
  var go=root.querySelector('.vc-go'),cs=root.querySelectorAll('.vc-c'),bs=root.querySelectorAll('.vc-bar i');
  function draw(){
   var t=[0,0,0,0];
