@@ -6,10 +6,10 @@ instead of editing the Ghost page.
 
 | File | Contents |
 |---|---|
-| `home.html` | English home for www.vizney.com (hero, example screen, services, open standards, featured posts, contact band) |
+| `home.html` | English home for www.vizney.com (hero, example screen, Trends with the subscribe row, services, open standards, contact band) |
 | `home.kr.html` | Korean home for kr.vizney.com, same structure and classes as `home.html` |
 | `home.css` | Styles, scoped to `#vizney-home`, plus the rules that remove the Ghost page title and padding. Shared by both sites |
-| `home.js` | Loads `home.html` or `home.kr.html` into the Ghost page, then fills the featured list from `/featured/rss/` |
+| `home.js` | Loads `home.html` or `home.kr.html` into the Ghost page, then fills the Trends section from `/trends/rss/` |
 | `about.html`, `about.kr.html` | About page (`/about/`) for each site: a short page head, intro with a contact box, services, how we build, what we share, who makes it, contact band |
 | `contact.html`, `contact.kr.html` | Contact page (`/contact-us/`) for each site: what to ask about, how it goes, and the Formspree form |
 | `page.js` | Loads `about` or `contact` into a Ghost page, the way `home.js` loads the home (see below) |
@@ -44,8 +44,8 @@ routes:
     filter: 'featured:true+primary_tag:[tips,kb,trends]'
 ```
 
-- `/blog/` is the full post list that "All posts" and "전체 글 보기" open.
-- `/featured/` lists the posts marked Featured whose primary tag is Tips & Tricks (`tips`), Knowledge Base (`kb`) or Trends (`trends`). `home.js` reads its RSS and shows the six newest. To change the featured posts, change the Featured flags in Ghost; to change which kinds of posts appear, change this filter on both sites. If the feed cannot be read, the six posts written in the HTML file are shown.
+- `/blog/` is the full post list. The home no longer links to it (only the fallback line in `home.js` does).
+- `/featured/` lists the posts marked Featured. The home showed the six newest until 2026-12-28; nothing reads it now.
 
 GitHub Pages caches files for about 10 minutes, so a change shows up on the blog within that time.
 
@@ -62,6 +62,12 @@ The About and Contact pages work like the home: each Ghost page holds one HTML c
 `data-page` is `about` or `contact`, `data-lang` is `en` or `ko`. `page.js` loads `<page>.html` or `<page>.kr.html` into the div. The pages take their base from `home.css` and carry their own rules (`pg-*`) in a `<style>` block at the top of the file, for the cache reason below; all four files carry the same block, so change it in all four. The photo in "who makes it" is the author's profile image on the Ghost site. If the file cannot be read, `page.js` shows a plain form on Contact that posts to the same Formspree address, so a message can always be sent.
 
 The Contact form posts to Formspree (`https://formspree.io/f/xqajpzbk`, the same form on both sites) with the fields `name`, `email` and `message`; `_subject` tells the two sites apart in the mail and `_gotcha` is the spam trap.
+
+## Trends and the subscribe buttons
+
+The Trends section shows the four newest posts of `/trends/rss/`: the first large with its excerpt, the other three as a list. `home.js` fills it on every visit, so a new Trends post appears without a commit. The four posts written in `home.html` and `home.kr.html` are what a visitor sees if the feed cannot be read. Its CSS is in the page files, for the cache reason in the next section.
+
+The subscribe buttons are plain links to `#/portal/signup`, which opens Ghost's own subscribe window. A `data-members-form` form would not work here, because Ghost connects only the forms that are in the page before `home.js` runs.
 
 ## The example screen
 
