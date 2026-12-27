@@ -4,8 +4,8 @@
 <p class="vz-lead">대시보드는 도구가 그릴 수 있는 모양에 맞춰 만들어져 왔습니다. <br class="vz-br-wide">Vizney는 그 한계를 넘는 화면을 만듭니다.</p>
 <p class="vz-meta">Tableau Ambassador · 10년 이상 데이터 시각화 실무</p>
 <div class="vz-actions">
-<a class="vz-btn vz-btn-accent" href="/contact-us/">작업 문의</a>
-<a class="vz-btn vz-btn-line" href="#example">예시 화면 보기</a>
+<a class="vz-btn vz-btn-accent" href="#/portal/signup">구독하기</a>
+<a class="vz-btn vz-btn-line" href="/contact-us/">작업 문의</a>
 </div>
 </div>
 </section>
@@ -13,7 +13,7 @@
 <section class="vz-sec" id="example">
 <div class="vz-in">
 <h2>이런 화면을 만듭니다</h2>
-<p class="vz-sub">가상의 카페 Vizney Coffee가 출점 후보 세 곳을 견주는 예시입니다. 사람이 가장 많은 역 앞이 아니라 손익분기를 넘기는 한 곳이 판정이 되고, 판정 옆에서 다음 할 일을 바로 맡깁니다.</p>
+<p class="vz-sub">가상의 카페가 출점 후보 세 곳을 견주는 화면입니다. 어디가 나은지 먼저 답하고, 그 자리에서 다음 할 일을 맡깁니다.</p>
 <style>
 html:has(#vizney-home) { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html:has(#vizney-home) { scroll-behavior: auto; } }
@@ -41,20 +41,72 @@ html:has(#vizney-home) { scroll-behavior: smooth; }
 </div>
 </section>
 
-<section class="vz-sec vz-gray" id="services">
+<section class="vz-sec vz-gray" id="trends">
+<div class="vz-in">
+<div class="vz-head">
+<h2>대시보드는 이렇게 바뀌고 있습니다</h2>
+<a class="vz-more" href="/trends/">트렌드 모두 보기 →</a>
+</div>
+<style>
+/* Written here, not in home.css, because browsers keep that file for hours while this page is always read fresh. */
+#vizney-home .vz-tr { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 48px; }
+#vizney-home .vz-tr img { aspect-ratio: 20 / 11; }
+#vizney-home .vz-tr .vz-desc { display: none; }
+#vizney-home .vz-tr .vz-tr-top .vz-desc { display: block; margin-top: 8px; }
+#vizney-home .vz-tr-item { display: grid; grid-template-columns: 168px minmax(0, 1fr); column-gap: 20px; align-items: center; padding: 20px 0; border-top: 1px solid #dddddd; }
+#vizney-home .vz-tr-item:nth-child(2) { border-top: 0; padding-top: 0; }
+#vizney-home .vz-tr .vz-post-title { margin-top: 0; }
+#vizney-home .vz-tr-top { grid-row: 1 / span 4; }
+#vizney-home .vz-tr .vz-tr-top .vz-post-title { display: block; margin-top: 20px; font-size: 24px; line-height: 1.4; }
+#vizney-home .vz-tr { grid-template-rows: auto auto auto 1fr; }
+#vizney-home .vz-sub-row { margin-top: 48px; padding: 28px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; background: #ffffff; border: 1px solid #dddddd; border-radius: 12px; }
+#vizney-home .vz-sub-row h3 { margin: 0; font-size: 20px; }
+#vizney-home .vz-sub-row p { margin-top: 4px; font-size: 16px; color: #4a4a4a; }
+#vizney-home .vz-sub-row .vz-btn { flex: none; }
+@media (max-width: 960px) {
+  #vizney-home .vz-tr { column-gap: 28px; }
+  #vizney-home .vz-tr-item { grid-template-columns: 96px minmax(0, 1fr); column-gap: 14px; }
+  #vizney-home .vz-tr .vz-tr-item .vz-post-title { font-size: 16px; }
+}
+@media (max-width: 767px) {
+  #vizney-home .vz-tr { margin-top: 24px; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  #vizney-home .vz-tr-top { grid-row: auto; padding-bottom: 28px; }
+  #vizney-home .vz-tr .vz-tr-top .vz-post-title { margin-top: 16px; font-size: 20px; }
+  #vizney-home .vz-tr-item, #vizney-home .vz-tr-item:nth-child(2) { grid-template-columns: 112px minmax(0, 1fr); column-gap: 16px; padding: 16px 0; border-top: 1px solid #dddddd; }
+  #vizney-home .vz-tr-item .vz-post-title { font-size: 16px; }
+  #vizney-home .vz-sub-row { margin-top: 28px; padding: 24px; flex-direction: column; align-items: stretch; }
+}
+</style>
+<div class="vz-tr" data-trends>
+<a class="vz-tr-top" href="/data-trends-ai-columns/"><img src="https://storage.ghost.io/c/71/f6/71f6ee37-5711-4588-b703-c29372b31c0a/content/images/size/w1000/2026/12/data-trends-ai-columns-cover.png" alt=""><span><span class="vz-post-title">데이터 트렌드: 없던 컬럼을 채우는 AI</span><span class="vz-desc">데이터에 없던 컬럼을 요청문 하나로 채웁니다. 눌러 보는 예시와 함께 시그마, 구글 시트의 기능을 소개합니다.</span></span></a>
+<a class="vz-tr-item" href="/dashboard-filter-trends/"><img src="https://storage.ghost.io/c/71/f6/71f6ee37-5711-4588-b703-c29372b31c0a/content/images/size/w600/2026/12/trends-dashboard-filters-cover.png" alt=""><span><span class="vz-post-title">대시보드 필터 트렌드: 조건 대신 결론을 고릅니다</span><span class="vz-desc">평소와 비슷한 숫자 속에서 달라진 것을 AI가 먼저 찾아 필터로 올려 둡니다. 온라인 스토어 반품 예시로 보여 드립니다.</span></span></a>
+<a class="vz-tr-item" href="/dashboard-image-trends/"><img src="https://storage.ghost.io/c/71/f6/71f6ee37-5711-4588-b703-c29372b31c0a/content/images/size/w600/2026/12/trends-dashboard-images-cover.png" alt=""><span><span class="vz-post-title">대시보드 이미지 트렌드: 배경이 아니라 차트가 되는 그림</span><span class="vz-desc">지도에서만 되던 '자리에 놓은 숫자'를 이제 어떤 그림으로든 만듭니다. 물류센터 공정 예시로 보여 드립니다.</span></span></a>
+<a class="vz-tr-item" href="/dashboard-action-trends/"><img src="https://storage.ghost.io/c/71/f6/71f6ee37-5711-4588-b703-c29372b31c0a/content/images/size/w600/2026/12/trends-dashboard-actions-cover-v2.png" alt=""><span><span class="vz-post-title">대시보드 액션 트렌드: 보는 화면에서 일하는 화면으로</span><span class="vz-desc">대시보드가 판정에서 끝나지 않고 다음 액션으로 이어지고 있습니다. 할 일 옆의 담당 지정·알림·메모, 근거를 담은 알림, 조치 기록이 다음 판정으로 돌아오는 화면을 예시로 보이고 AI에게 줄 요청문을 정리했습니다.</span></span></a>
+</div>
+<div class="vz-sub-row">
+<div>
+<h3>새 글을 메일로 보내 드립니다</h3>
+<p>이름과 이메일만 적으면 됩니다. 언제든 해지할 수 있습니다.</p>
+</div>
+<a class="vz-btn vz-btn-dark" href="#/portal/signup">구독하기</a>
+</div>
+</div>
+</section>
+
+<section class="vz-sec" id="services">
 <div class="vz-in">
 <h2>맡길 수 있는 일</h2>
 <div class="vz-pair">
 <div class="vz-box">
 <span class="vz-num">01</span>
 <h3>대시보드 기획·제작</h3>
-<p class="vz-desc">화면이 답할 질문과 지표, 판정 다음에 화면에서 바로 이어 갈 일을 정하고, 태블로나 AI로 만드는 웹 대시보드로 만듭니다. 쓰고 있는 대시보드를 고치는 일도 합니다.</p>
-<a class="vz-rel" href="https://git.vizney.com/gallery/cafe-site-selection/?lang=ko"><span class="vz-label">사례</span>카페 출점 후보 비교 →</a>
+<p class="vz-desc">화면이 답할 질문부터 정하고, 태블로나 AI로 만드는 웹 대시보드로 완성합니다. 쓰고 있는 대시보드도 고칩니다.</p>
+<a class="vz-rel" href="https://git.vizney.com/gallery/store-month-check/?lang=ko"><span class="vz-label">예시</span>매장 월 매출 점검 화면 →</a>
 </div>
 <div class="vz-box">
 <span class="vz-num">02</span>
 <h3>회사 대시보드 스타일</h3>
-<p class="vz-desc">회사의 색과 서체, 숫자 표기를 규칙으로 정리합니다. 사람이 만들든 AI가 만들든 같은 회사의 대시보드가 됩니다. 화면 기획과 함께 맡기실 수 있습니다.</p>
+<p class="vz-desc">회사의 색과 서체, 숫자 표기를 규칙으로 정리합니다. 누가 만들어도 같은 회사의 대시보드가 됩니다.</p>
 <a class="vz-rel" href="https://styles.vizney.com/?lang=ko"><span class="vz-label">사례</span>Vizney Styles 카탈로그 →</a>
 </div>
 <div class="vz-box">
@@ -67,7 +119,7 @@ html:has(#vizney-home) { scroll-behavior: smooth; }
 </div>
 </section>
 
-<section class="vz-sec" id="standards">
+<section class="vz-sec vz-gray" id="standards">
 <div class="vz-in">
 <h2>공개한 기준, 부품, 화면</h2>
 <p class="vz-sub">Vizney가 일하면서 쓰는 기준과 부품, 화면은 누구나 가져다 쓸 수 있게 공개합니다.</p>
@@ -76,40 +128,23 @@ html:has(#vizney-home) { scroll-behavior: smooth; }
 <img src="https://git.vizney.com/home/img/chart-guide-kr.png" width="768" height="512" alt="같은 두 값을 축을 90에서 자른 막대와 0에서 시작한 막대로 비교한 그림">
 <span class="vz-label">기준</span>
 <span class="vz-title">Chart Guide</span>
-<span class="vz-desc">차트를 언제, 어떻게 써야 하는지에 대한 판단 기준. 예시는 태블로로 설명하지만 다른 도구에도 적용됩니다.</span>
+<span class="vz-desc">차트를 언제, 어떻게 써야 하는지 정리한 판단 기준입니다.</span>
 <span class="vz-more">차트 가이드 보기 →</span>
 </a>
 <a class="vz-card" href="https://blocks.vizney.com/ko/">
 <img src="https://git.vizney.com/home/img/blocks-kr.png?v=20261121" width="768" height="512" alt="Vizney Blocks 카드 두 장: 월 예산을 넘긴 달만 빨갛게 표시한 Bar Overflow, 2025년에서 2026년 사이 바뀐 점유율 칸을 뒤집어 보여 주는 Waffle Flip">
 <span class="vz-label">부품</span>
 <span class="vz-title">Blocks</span>
-<span class="vz-desc">움직임으로 읽는 차트와 대시보드 컨트롤. 복사해 붙이고 JSON 값만 바꾸면 넘친 양, 비중, 순위는 카드가 계산합니다.</span>
+<span class="vz-desc">움직임으로 읽는 차트와 대시보드 컨트롤입니다. 복사해 붙이고 값만 바꾸면 됩니다.</span>
 <span class="vz-more">카드 보기 →</span>
 </a>
 <a class="vz-card" href="https://styles.vizney.com/?lang=ko">
 <img src="https://git.vizney.com/home/img/styles-kr.png?v=20261121" width="768" height="512" alt="Vizney Styles 세 가지의 대표 장치: F1 스타일의 계기판으로 본 핵심 지표, Costco 스타일의 영수증으로 본 부서별 매출, Singapore Airlines 스타일의 탑승권으로 본 월간 운항 통계">
 <span class="vz-label">화면</span>
 <span class="vz-title">Styles</span>
-<span class="vz-desc">기업이 계기판, 영수증, 탑승권으로 숫자를 보여 주는 방식을 읽어 DASHBOARD.md와 Tableau·Power BI 파일로 옮긴 대시보드 스타일. 회사용은 비공개로 만들어 드립니다.</span>
+<span class="vz-desc">계기판, 영수증, 탑승권처럼 기업이 숫자를 보여 주는 방식을 대시보드로 옮긴 스타일입니다.</span>
 <span class="vz-more">스타일 보기 →</span>
 </a>
-</div>
-</div>
-</section>
-
-<section class="vz-sec vz-gray" id="posts">
-<div class="vz-in">
-<div class="vz-head">
-<h2>대표 글</h2>
-<a class="vz-more" href="/blog/">전체 글 보기 →</a>
-</div>
-<div class="vz-posts" data-featured>
-<a class="vz-post" href="/kpi-dashboard-trends/"><span class="vz-label">Trends</span><span class="vz-post-title">KPI 카드 트렌드: 카드 앞에 두는 판정 문구</span></a>
-<a class="vz-post" href="/screenshot-vs-pdf-long-web-page-ai/"><span class="vz-label">Tips &amp; Tricks</span><span class="vz-post-title">긴 웹페이지를 AI에 넣을 때 스크린샷과 PDF 고르는 기준 (feat. Fullcut)</span></a>
-<a class="vz-post" href="/claude-privacy-settings-for-work/"><span class="vz-label">Knowledge Base</span><span class="vz-post-title">회사에서 클로드(Claude)를 쓸 때 확인할 데이터 설정</span></a>
-<a class="vz-post" href="/claude-dashboards-data-security/"><span class="vz-label">Knowledge Base</span><span class="vz-post-title">Claude Data(구 Claude 대시보드) 보안: 회사 데이터는 어디까지 넘어갈까</span></a>
-<a class="vz-post" href="/analyzing-tableau-workbooks-with-fewer-tokens/"><span class="vz-label">Tips &amp; Tricks</span><span class="vz-post-title">태블로 워크북 분석에 드는 토큰 줄이기 (feat. Claude)</span></a>
-<a class="vz-post" href="/tableau-licensing-faq-sharing-dashboards/"><span class="vz-label">Knowledge Base</span><span class="vz-post-title">태블로 라이선스 약관으로 보는 대시보드 공유 FAQ</span></a>
 </div>
 </div>
 </section>

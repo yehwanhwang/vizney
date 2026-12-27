@@ -4,8 +4,8 @@
 <p class="vz-lead">Dashboards have been shaped by what the tool could draw. <br class="vz-br-wide">Vizney builds screens beyond that limit.</p>
 <p class="vz-meta">Tableau Ambassador · 10+ years in data visualization</p>
 <div class="vz-actions">
-<a class="vz-btn vz-btn-accent" href="/contact-us/">Work with us</a>
-<a class="vz-btn vz-btn-line" href="#example">See an example</a>
+<a class="vz-btn vz-btn-accent" href="#/portal/signup">Subscribe</a>
+<a class="vz-btn vz-btn-line" href="/contact-us/">Work with us</a>
 </div>
 </div>
 </section>
@@ -13,7 +13,7 @@
 <section class="vz-sec" id="example">
 <div class="vz-in">
 <h2>The kind of screen we build</h2>
-<p class="vz-sub">An example: a fictional café, Vizney Coffee, weighs three sites for a new store. The verdict is not the busiest corner but the one site that clears its break-even, and the next steps are assigned right beside it.</p>
+<p class="vz-sub">A fictional café weighs three sites for a new store. The screen says which one is better first, then lets you hand out the next steps right there.</p>
 <style>
 html:has(#vizney-home) { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html:has(#vizney-home) { scroll-behavior: auto; } }
@@ -41,20 +41,72 @@ html:has(#vizney-home) { scroll-behavior: smooth; }
 </div>
 </section>
 
-<section class="vz-sec vz-gray" id="services">
+<section class="vz-sec vz-gray" id="trends">
+<div class="vz-in">
+<div class="vz-head">
+<h2>How dashboards are changing</h2>
+<a class="vz-more" href="/trends/">All trends →</a>
+</div>
+<style>
+/* Written here, not in home.css, because browsers keep that file for hours while this page is always read fresh. */
+#vizney-home .vz-tr { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 48px; }
+#vizney-home .vz-tr img { aspect-ratio: 20 / 11; }
+#vizney-home .vz-tr .vz-desc { display: none; }
+#vizney-home .vz-tr .vz-tr-top .vz-desc { display: block; margin-top: 8px; }
+#vizney-home .vz-tr-item { display: grid; grid-template-columns: 168px minmax(0, 1fr); column-gap: 20px; align-items: center; padding: 20px 0; border-top: 1px solid #dddddd; }
+#vizney-home .vz-tr-item:nth-child(2) { border-top: 0; padding-top: 0; }
+#vizney-home .vz-tr .vz-post-title { margin-top: 0; }
+#vizney-home .vz-tr-top { grid-row: 1 / span 4; }
+#vizney-home .vz-tr .vz-tr-top .vz-post-title { display: block; margin-top: 20px; font-size: 24px; line-height: 1.4; }
+#vizney-home .vz-tr { grid-template-rows: auto auto auto 1fr; }
+#vizney-home .vz-sub-row { margin-top: 48px; padding: 28px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; background: #ffffff; border: 1px solid #dddddd; border-radius: 12px; }
+#vizney-home .vz-sub-row h3 { margin: 0; font-size: 20px; }
+#vizney-home .vz-sub-row p { margin-top: 4px; font-size: 16px; color: #4a4a4a; }
+#vizney-home .vz-sub-row .vz-btn { flex: none; }
+@media (max-width: 960px) {
+  #vizney-home .vz-tr { column-gap: 28px; }
+  #vizney-home .vz-tr-item { grid-template-columns: 96px minmax(0, 1fr); column-gap: 14px; }
+  #vizney-home .vz-tr .vz-tr-item .vz-post-title { font-size: 16px; }
+}
+@media (max-width: 767px) {
+  #vizney-home .vz-tr { margin-top: 24px; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  #vizney-home .vz-tr-top { grid-row: auto; padding-bottom: 28px; }
+  #vizney-home .vz-tr .vz-tr-top .vz-post-title { margin-top: 16px; font-size: 20px; }
+  #vizney-home .vz-tr-item, #vizney-home .vz-tr-item:nth-child(2) { grid-template-columns: 112px minmax(0, 1fr); column-gap: 16px; padding: 16px 0; border-top: 1px solid #dddddd; }
+  #vizney-home .vz-tr-item .vz-post-title { font-size: 16px; }
+  #vizney-home .vz-sub-row { margin-top: 28px; padding: 24px; flex-direction: column; align-items: stretch; }
+}
+</style>
+<div class="vz-tr" data-trends>
+<a class="vz-tr-top" href="/data-trends-ai-columns/"><img src="https://storage.ghost.io/c/6a/50/6a50f03c-1922-4e90-bf18-c5abd0f819d4/content/images/size/w1000/2026/12/data-trends-ai-columns-cover.png" alt=""><span><span class="vz-post-title">Data Trends: AI Columns Fill In the Data You Don't Have</span><span class="vz-desc">Your data doesn't have the column you need? One prompt can fill it in. Try the example and see how Sigma and Google Sheets do it.</span></span></a>
+<a class="vz-tr-item" href="/dashboard-filter-trends/"><img src="https://storage.ghost.io/c/6a/50/6a50f03c-1922-4e90-bf18-c5abd0f819d4/content/images/size/w600/2026/12/trends-dashboard-filters-cover.png" alt=""><span><span class="vz-post-title">Dashboard Filter Trends: Pick a Finding, Not a Condition</span><span class="vz-desc">AI finds what changed behind a normal-looking number and puts it where the filters were. See it in an online store’s returns.</span></span></a>
+<a class="vz-tr-item" href="/dashboard-image-trends/"><img src="https://storage.ghost.io/c/6a/50/6a50f03c-1922-4e90-bf18-c5abd0f819d4/content/images/size/w600/2026/12/trends-dashboard-images-cover.png" alt=""><span><span class="vz-post-title">Dashboard Image Trends: Pictures That Work as Charts</span><span class="vz-desc">Putting numbers in place used to need a map. Now any picture can do it. See it on a fulfillment center floor.</span></span></a>
+<a class="vz-tr-item" href="/dashboard-action-trends/"><img src="https://storage.ghost.io/c/6a/50/6a50f03c-1922-4e90-bf18-c5abd0f819d4/content/images/size/w600/2026/12/trends-dashboard-actions-cover-v2.png" alt=""><span><span class="vz-post-title">Dashboard Action Trends: From Viewing to Doing</span><span class="vz-desc">Dashboards are starting to carry the next step, not just the verdict. Example screens show assign, notify and note on each to-do, alerts that carry the evidence, and progress that flows back into the next verdict.</span></span></a>
+</div>
+<div class="vz-sub-row">
+<div>
+<h3>Get new posts by email</h3>
+<p>Just your name and email. Unsubscribe anytime.</p>
+</div>
+<a class="vz-btn vz-btn-dark" href="#/portal/signup">Subscribe</a>
+</div>
+</div>
+</section>
+
+<section class="vz-sec" id="services">
 <div class="vz-in">
 <h2>What we do</h2>
 <div class="vz-pair">
 <div class="vz-box">
 <span class="vz-num">01</span>
 <h3>Dashboard design and build</h3>
-<p class="vz-desc">We settle the questions and metrics the screen must answer and the next step a reader can take right on it, then build it in Tableau or as an AI-built web dashboard. We also improve dashboards you already use.</p>
-<a class="vz-rel" href="https://git.vizney.com/gallery/cafe-site-selection/?lang=en"><span class="vz-label">Case</span>Choosing a café site →</a>
+<p class="vz-desc">We start with the questions the screen must answer, then build it in Tableau or as an AI-built web dashboard. We also improve dashboards you already use.</p>
+<a class="vz-rel" href="https://git.vizney.com/gallery/store-month-check/?lang=en"><span class="vz-label">Example</span>A store's monthly sales check →</a>
 </div>
 <div class="vz-box">
 <span class="vz-num">02</span>
 <h3>Company dashboard style</h3>
-<p class="vz-desc">We turn your colors, type and number formats into rules, so every dashboard looks like your company's whether a person or AI builds it. Screen planning can come with it.</p>
+<p class="vz-desc">We turn your colors, type and number formats into rules, so every dashboard looks like your company's, whoever builds it.</p>
 <a class="vz-rel" href="https://styles.vizney.com/"><span class="vz-label">Case</span>Vizney Styles catalog →</a>
 </div>
 <div class="vz-box">
@@ -67,7 +119,7 @@ html:has(#vizney-home) { scroll-behavior: smooth; }
 </div>
 </section>
 
-<section class="vz-sec" id="standards">
+<section class="vz-sec vz-gray" id="standards">
 <div class="vz-in">
 <h2>Open standards, parts, and screens</h2>
 <p class="vz-sub">The standards, parts, and screens Vizney works with are open for anyone to use.</p>
@@ -76,40 +128,23 @@ html:has(#vizney-home) { scroll-behavior: smooth; }
 <img src="https://git.vizney.com/home/img/chart-guide.png" width="768" height="512" alt="The same two values drawn as bars on an axis cut at 90 and on an axis from zero">
 <span class="vz-label">Standard</span>
 <span class="vz-title">Chart Guide</span>
-<span class="vz-desc">When and how to use each chart type. Examples use Tableau, but the principles apply to any tool.</span>
+<span class="vz-desc">When and how to use each chart type.</span>
 <span class="vz-more">Read the chart guide →</span>
 </a>
 <a class="vz-card" href="https://blocks.vizney.com/">
 <img src="https://git.vizney.com/home/img/blocks.png?v=20261121" width="768" height="512" alt="Two Vizney Blocks cards: Bar Overflow, with only the months over a monthly budget in red, and Waffle Flip, flipping the share cells that changed between 2025 and 2026">
 <span class="vz-label">Parts</span>
 <span class="vz-title">Blocks</span>
-<span class="vz-desc">Charts that read through motion, plus dashboard controls. Paste a card, change only its JSON, and the card works out the overflow, share and rank.</span>
+<span class="vz-desc">Charts that read through motion, plus dashboard controls. Paste a card and change only its values.</span>
 <span class="vz-more">Browse the cards →</span>
 </a>
 <a class="vz-card" href="https://styles.vizney.com/">
 <img src="https://git.vizney.com/home/img/styles.png?v=20261121" width="768" height="512" alt="Signature devices from three Vizney Styles: the F1 style onboard display of key figures, the Costco style receipt of department sales, and the Singapore Airlines style boarding pass of monthly operating statistics">
 <span class="vz-label">Screens</span>
 <span class="vz-title">Styles</span>
-<span class="vz-desc">Dashboard styles read from how companies show numbers on gauges, receipts and boarding passes, turned into DASHBOARD.md with Tableau and Power BI files. Packages for your company are built privately.</span>
+<span class="vz-desc">Dashboard styles drawn from how companies show numbers, such as gauges, receipts and boarding passes.</span>
 <span class="vz-more">Browse the styles →</span>
 </a>
-</div>
-</div>
-</section>
-
-<section class="vz-sec vz-gray" id="posts">
-<div class="vz-in">
-<div class="vz-head">
-<h2>Featured posts</h2>
-<a class="vz-more" href="/blog/">All posts →</a>
-</div>
-<div class="vz-posts" data-featured>
-<a class="vz-post" href="/kpi-dashboard-trends/"><span class="vz-label">Trends</span><span class="vz-post-title">KPI Card Trends: Answer First, Then the Numbers</span></a>
-<a class="vz-post" href="/screenshot-vs-pdf-long-web-page-ai/"><span class="vz-label">Tips &amp; Tricks</span><span class="vz-post-title">Screenshot or PDF? How to Feed a Long Web Page to AI (feat. Fullcut)</span></a>
-<a class="vz-post" href="/claude-privacy-settings-for-work/"><span class="vz-label">Knowledge Base</span><span class="vz-post-title">Using Claude at Work: Data Settings to Check on a Personal Plan</span></a>
-<a class="vz-post" href="/claude-dashboards-data-security/"><span class="vz-label">Knowledge Base</span><span class="vz-post-title">Claude Data (formerly Claude Dashboards) Security: What Reaches Anthropic vs. Chat and MCP</span></a>
-<a class="vz-post" href="/analyzing-tableau-workbooks-with-fewer-tokens/"><span class="vz-label">Tips &amp; Tricks</span><span class="vz-post-title">Analyzing Tableau Workbooks with Fewer Tokens (feat. Claude)</span></a>
-<a class="vz-post" href="/connect-tableau-cloud-mcp-to-claude/"><span class="vz-label">Knowledge Base</span><span class="vz-post-title">How to Connect Claude to Tableau Cloud</span></a>
 </div>
 </div>
 </section>
