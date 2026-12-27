@@ -1,0 +1,109 @@
+<style>
+/* 'Ten changes in dashboards' page (kr.vizney.com/10/), the address on the seminar's QR code. Korean only.
+   Loaded by page.js; home.css gives the base. These rules travel with the page, because home.css and
+   page.js stay in a browser's cache for hours while this file is always read fresh.
+   The subscribe form itself is written in the Ghost page's HTML card, not here: Ghost's Portal script
+   connects only the forms that are in the page when it starts. page.js moves that form into .ch-slot. */
+html body .gh-head .vizney-global-switch { display: none !important; } /* there is no English page at this address */
+#vizney-home .ch-head { padding: 48px 0 56px; background: #1b1b1b; color: #ffffff; }
+#vizney-home .ch-head h1 { font-size: 48px; line-height: 1.22; font-weight: 700; letter-spacing: -0.02em; color: #ffffff; }
+#vizney-home .ch-head p { margin-top: 12px; font-size: 20px; line-height: 1.6; color: #d4d4d4; }
+#vizney-home .ch-jump { display: inline-block; margin-top: 20px; font-size: 16px; font-weight: 700; color: #ffcc00; }
+#vizney-home .ch-jump:hover { text-decoration: underline; text-underline-offset: 4px; }
+#vizney-home ol.ch-list { margin: 0; padding: 56px 0 72px; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; }
+#vizney-home .ch-list li { margin: 0; padding: 0; }
+#vizney-home .ch-list a { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 24px; align-items: center; }
+#vizney-home .ch-list img { aspect-ratio: 4 / 3; border: 1px solid #e0e0e0; border-radius: 10px; }
+#vizney-home .ch-text { display: block; }
+#vizney-home .ch-no { display: block; font-size: 15px; line-height: 1.4; font-weight: 700; color: #737373; }
+#vizney-home .ch-list b { display: block; margin-top: 4px; font-size: 22px; line-height: 1.4; font-weight: 700; }
+#vizney-home .ch-list a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+#vizney-home .ch-line { display: block; margin-top: 6px; font-size: 17px; line-height: 1.6; color: #4a4a4a; }
+#vizney-home .ch-end { padding-bottom: 96px; }
+#vizney-home .ch-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+#vizney-home .ch-box { display: flex; flex-direction: column; padding: 36px 36px 32px; border-radius: 12px; background: #f5f5f5; }
+#vizney-home .ch-box-sub { background: #ffcc00; scroll-margin-top: 16px; }
+#vizney-home .ch-box h2 { font-size: 24px; line-height: 1.4; }
+#vizney-home .ch-box > p { margin-top: 8px; font-size: 17px; line-height: 1.7; color: #4a4a4a; }
+#vizney-home .ch-box-sub > p { color: #1b1b1b; }
+#vizney-home .ch-slot, #vizney-home .ch-box > .vz-btn { margin-top: 24px; }
+#vizney-home .ch-box > .vz-btn { align-self: flex-start; padding: 0 28px; }
+#vizney-home .vz-sub-row { display: flex; gap: 8px; }
+#vizney-home .vz-sub-row input { flex: 1 1 auto; min-width: 0; height: 48px; margin: 0; padding: 0 16px; border: 1px solid #1b1b1b; border-radius: 8px; background: #ffffff; color: #1b1b1b; font: inherit; font-size: 16px; -webkit-appearance: none; appearance: none; }
+#vizney-home .vz-sub-row input::placeholder { color: #737373; }
+#vizney-home .vz-sub-row button { flex: none; border: 0; background: #1b1b1b; color: #ffffff; font-family: inherit; cursor: pointer; }
+#vizney-home .vz-sub-row button:hover, #vizney-home .ch-box > .vz-btn:hover { background: #3a3a3a; }
+#vizney-home .vz-sub-note, #vizney-home .vz-sub-done, #vizney-home .vz-sub-error { margin-top: 12px; font-size: 15px; line-height: 1.6; color: #1b1b1b; }
+#vizney-home .vz-sub-done, #vizney-home .vz-sub-error { display: none; font-weight: 700; }
+#vizney-home form.loading button { opacity: 0.6; pointer-events: none; }
+#vizney-home form.success .vz-sub-row, #vizney-home form.success .vz-sub-note { display: none; }
+#vizney-home form.success .vz-sub-done { display: block; margin-top: 0; font-size: 17px; }
+#vizney-home form.error .vz-sub-error { display: block; }
+#vizney-home .ch-list a:focus-visible, #vizney-home .ch-box .vz-btn:focus-visible { outline: 2px solid #1b1b1b; outline-offset: 3px; }
+#vizney-home .ch-jump:focus-visible { outline: 2px solid #ffcc00; outline-offset: 4px; }
+#vizney-home .vz-sub-row input:focus { outline: 2px solid #1b1b1b; outline-offset: 0; box-shadow: 0 0 0 5px #ffffff; }
+@media (max-width: 1099px) {
+  #vizney-home .ch-list a { grid-template-columns: 180px minmax(0, 1fr); column-gap: 20px; }
+  #vizney-home ol.ch-list { column-gap: 32px; }
+  #vizney-home .ch-list b { font-size: 19px; }
+  #vizney-home .ch-line { font-size: 16px; }
+}
+@media (max-width: 899px) {
+  #vizney-home ol.ch-list, #vizney-home .ch-two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+  #vizney-home .ch-head { padding: 28px 0 36px; }
+  #vizney-home .ch-head h1 { font-size: 34px; }
+  #vizney-home .ch-head p { margin-top: 8px; font-size: 18px; }
+  #vizney-home .ch-jump { margin-top: 16px; }
+  #vizney-home ol.ch-list { padding: 28px 0 48px; row-gap: 24px; }
+  #vizney-home .ch-list a { grid-template-columns: 132px minmax(0, 1fr); column-gap: 16px; }
+  #vizney-home .ch-list b { margin-top: 2px; font-size: 17px; line-height: 1.4; }
+  #vizney-home .ch-line { margin-top: 4px; font-size: 15px; line-height: 1.55; }
+  #vizney-home .ch-no { font-size: 14px; }
+  #vizney-home .ch-end { padding-bottom: 64px; }
+  #vizney-home .ch-two { gap: 16px; }
+  #vizney-home .ch-box { padding: 28px 20px 24px; }
+  #vizney-home .ch-box h2 { font-size: 21px; }
+  #vizney-home .vz-sub-row { flex-direction: column; }
+  #vizney-home .vz-sub-row input { flex: none; width: 100%; }
+  #vizney-home .ch-box > .vz-btn { align-self: stretch; }
+}
+</style>
+
+<header class="ch-head">
+<div class="vz-in">
+<h1>대시보드의 변화 10가지</h1>
+<p>요즘 대시보드는 이렇게 달라지고 있습니다. 누르면 예시 화면이 열립니다.</p>
+<a class="ch-jump" href="#subscribe">새로운 변화 메일로 받기 ↓</a>
+</div>
+</header>
+
+<div class="vz-in">
+<ol class="ch-list">
+<li><a href="https://kr.vizney.com/kpi-dashboard-trends/"><img src="https://git.vizney.com/home/img/changes/01-sentence-first-kr.webp" width="640" height="480" alt=""><span class="ch-text"><span class="ch-no">1</span><b>숫자보다 문장이 먼저 나옵니다</b><span class="ch-line">초록 화살표가 셋인데 목표에는 못 미친 달입니다.</span></span></a></li>
+<li><a href="https://kr.vizney.com/kpi-dashboard-trends/#%ED%8C%90%EC%A0%95-%EB%AC%B8%EA%B5%AC%EB%8A%94-%EB%B3%B4%EB%8A%94-%EC%82%AC%EB%9E%8C%EC%9D%98-%EA%B2%B0%EC%A0%95%EC%97%90-%EB%A7%9E%EC%B6%A5%EB%8B%88%EB%8B%A4"><img src="https://git.vizney.com/home/img/changes/02-by-role-kr.webp" width="640" height="480" alt=""><span class="ch-text"><span class="ch-no">2</span><b>사람마다 첫 문장이 다릅니다</b><span class="ch-line">같은 11월이 영업팀장에게는 미달, 경영진에게는 성장입니다.</span></span></a></li>
+<li><a href="https://kr.vizney.com/dashboard-filter-trends/"><img src="https://git.vizney.com/home/img/changes/03-conclusion-filter-kr.webp" width="640" height="480" alt=""><span class="ch-text"><span class="ch-no">3</span><b>필터에 결론이 올라옵니다</b><span class="ch-line">평소와 비슷한 반품률 속에서 급증한 반품을 찾습니다.</span></span></a></li>
+<li><a href="https://kr.vizney.com/dashboard-action-trends/"><img src="https://git.vizney.com/home/img/changes/04-assign-here-kr.webp" width="640" height="480" alt=""><span class="ch-text"><span class="ch-no">4</span><b>보던 화면에서 담당을 정합니다</b><span class="ch-line">찾은 문제 옆에 담당 지정, 알림, 메모가 있습니다.</span></span></a></li>
+<li><a href="https://kr.vizney.com/dashboard-image-trends/"><img src="https://git.vizney.com/home/img/changes/05-floor-plan-kr.webp" width="640" height="480" alt="" loading="lazy"><span class="ch-text"><span class="ch-no">5</span><b>평면도가 차트가 됩니다</b><span class="ch-line">주문이 왜 밀렸는지 그림에서 보입니다.</span></span></a></li>
+<li><a href="https://git.vizney.com/gallery/cafe-site-selection/?lang=ko"><img src="https://git.vizney.com/home/img/changes/06-street-map-kr.webp" width="640" height="480" alt="" loading="lazy"><span class="ch-text"><span class="ch-no">6</span><b>표 대신 거리를 보고 고릅니다</b><span class="ch-line">카페를 열 후보지 세 곳을 지도 위에서 견줍니다.</span></span></a></li>
+<li><a href="https://blocks.vizney.com/ko/#bar-unstack"><img src="https://git.vizney.com/home/img/changes/07-unstack-kr.webp" width="640" height="480" alt="" loading="lazy"><span class="ch-text"><span class="ch-no">7</span><b>움직여야 보이는 답이 있습니다</b><span class="ch-line">가운데 쌓인 조각을 바닥으로 내리면 추이가 보입니다.</span></span></a></li>
+<li><a href="https://kr.vizney.com/data-trends-ai-columns/"><img src="https://git.vizney.com/home/img/changes/08-ai-column-kr.webp" width="640" height="480" alt="" loading="lazy"><span class="ch-text"><span class="ch-no">8</span><b>없던 컬럼을 AI가 채웁니다</b><span class="ch-line">상품 이름만으로 냉장 상품의 매출 비중을 구합니다.</span></span></a></li>
+<li><a href="https://styles.vizney.com/?lang=ko"><img src="https://git.vizney.com/home/img/changes/09-company-look-kr.webp" width="640" height="480" alt="" loading="lazy"><span class="ch-text"><span class="ch-no">9</span><b>대시보드가 회사를 닮아 갑니다</b><span class="ch-line">영수증이나 계기판처럼 생긴 화면들입니다.</span></span></a></li>
+<li><a href="https://kr.vizney.com/update-ai-dashboard-without-tokens/"><img src="https://git.vizney.com/home/img/changes/10-drop-csv-kr.webp" width="640" height="480" alt="" loading="lazy"><span class="ch-text"><span class="ch-no">10</span><b>다음 달 업데이트에는 AI가 필요 없습니다</b><span class="ch-line">새 CSV를 끌어다 놓으면 끝납니다.</span></span></a></li>
+</ol>
+<div class="ch-end">
+<div class="ch-two">
+<section class="ch-box ch-box-sub" id="subscribe">
+<h2>새로운 변화를 메일로 받아 보세요</h2>
+<p>대시보드 트렌드를, 새 글이 나올 때만 보내 드립니다.</p>
+<div class="ch-slot" data-slot="subscribe"></div>
+</section>
+<section class="ch-box">
+<h2>우리 회사 대시보드도 바꾸고 싶다면</h2>
+<p>기획부터 제작까지 맡아 드립니다. 작은 작업도 괜찮습니다.</p>
+<a class="vz-btn vz-btn-dark" href="https://kr.vizney.com/contact-us/">문의하기</a>
+</section>
+</div>
+</div>
+</div>

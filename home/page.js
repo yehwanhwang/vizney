@@ -1,13 +1,17 @@
-/* Vizney blog pages other than the home: About (/about/) and Contact (/contact-us/).
+/* Vizney blog pages other than the home: About (/about/), Contact (/contact-us/) and
+   Ten changes in dashboards (/10/ on kr.vizney.com, data-page="changes", Korean only).
    The Ghost page holds only an HTML card:
      <link rel="stylesheet" href="https://git.vizney.com/home/home.css">
-     <div id="vizney-home" data-lang="en|ko" data-page="about|contact"></div>
+     <div id="vizney-home" data-lang="en|ko" data-page="about|contact|changes"></div>
      <script src="https://git.vizney.com/home/page.js" defer></script>
    This script loads <page>.html (English) or <page>.kr.html (Korean) from git.vizney.com into that div.
    home.css hides the Ghost title and feature image and styles the shared parts; each page file carries
    its own extra rules, because home.css and this file stay in a browser's cache for hours.
    If the file cannot be read, a short fallback is shown. For Contact it is a plain form that posts to
-   the same Formspree address, so a message can always be sent. */
+   the same Formspree address, so a message can always be sent.
+   A form with data-vz-move="subscribe" in the Ghost card is moved into the page's data-slot="subscribe".
+   Ghost's Portal script connects only the forms it finds when it starts, so that form has to be in the
+   card from the beginning; moving it keeps the connection. */
 (function () {
   var root = document.getElementById('vizney-home');
   if (!root) return;
@@ -16,6 +20,14 @@
 
   var base = 'https://git.vizney.com/home/';
   var kr = /^(ko|kr)$/.test(root.getAttribute('data-lang') || '');
+
+  function placeForms() {
+    Array.prototype.forEach.call(document.querySelectorAll('form[data-vz-move]'), function (form) {
+      var slot = root.querySelector('[data-slot="' + form.getAttribute('data-vz-move') + '"]');
+      if (slot) slot.appendChild(form);
+      form.hidden = false;
+    });
+  }
 
   function fallback() {
     if (page === 'contact') {
@@ -35,6 +47,7 @@
 
   if (!window.fetch) {
     root.innerHTML = fallback();
+    placeForms();
     root.setAttribute('data-ready', '');
     return;
   }
@@ -43,6 +56,7 @@
     .then(function (r) { return r.ok ? r.text() : Promise.reject(r.status); })
     .then(function (html) {
       root.innerHTML = html;
+      placeForms();
       root.setAttribute('data-ready', '');
       if (location.hash) {
         var target = document.getElementById(location.hash.slice(1));
@@ -51,6 +65,7 @@
     })
     .catch(function () {
       root.innerHTML = fallback();
+      placeForms();
       root.setAttribute('data-ready', '');
     });
 })();
