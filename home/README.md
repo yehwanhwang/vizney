@@ -12,8 +12,7 @@ instead of editing the Ghost page.
 | `home.js` | Loads `home.html` or `home.kr.html` into the Ghost page, then fills the featured list from `/featured/rss/` |
 | `about.html`, `about.kr.html` | About page (`/about/`) for each site: a short page head, intro with a contact box, services, how we build, what we share, who makes it, contact band |
 | `contact.html`, `contact.kr.html` | Contact page (`/contact-us/`) for each site: what to ask about, how it goes, and the Formspree form |
-| `changes.kr.html` | 'Ten changes in dashboards' (`kr.vizney.com/10/`, Korean only), the page behind the seminar's QR code: ten example screens, then the subscribe form and the contact link |
-| `page.js` | Loads `about`, `contact` or `changes` into a Ghost page, the way `home.js` loads the home (see below) |
+| `page.js` | Loads `about` or `contact` into a Ghost page, the way `home.js` loads the home (see below) |
 | `img/` | Images used by the home content. `og-about(-kr).png` and `og-contact(-kr).png` are those pages' feature images (link previews; `home.css` hides them on the page). English images use the plain name (`styles.png`), Korean ones add `-kr` (`styles-kr.png`) |
 
 These paths are public: the Ghost pages load them by URL. Do not move or rename them without changing `home.js` and both Ghost pages.
@@ -71,25 +70,3 @@ The example section shows `gallery/cafe-site-selection/?stage=1` in a frame (`.v
 The frame's CSS and its sizing script are written in `home.html` and `home.kr.html`, beside the frame (a `<style>` block and the `onload` of a 1px image, which runs when `home.js` inserts the page). Inside such an attribute a bare `addEventListener` means the image's own, so the script says `window.addEventListener`. They are not in `home.css` or `home.js` on purpose: git.vizney.com sends those with a four-hour browser cache, while the page files are read fresh on every visit, so anything a new section needs must travel with the page. `--vz-h` on `.vz-stage` is the frame's height on a wide screen (Korean 798, English 825) and below 768px the CSS starts from 850px; the page inside reports its real height and the script corrects it.
 
 For the same reason, treat `home.css` and `home.js` changes as reaching returning visitors up to four hours late, and keep each change compatible with the page files of both before and after.
-
-## Ten changes (kr.vizney.com/10/)
-
-The Ghost page with the slug `10` holds one HTML card. The subscribe form is in the card, because Ghost's Portal script connects only the forms that are in the page when it starts. `page.js` then moves it into the yellow box. The `세미나` label marks the people who subscribed here.
-
-```html
-<link rel="stylesheet" href="https://git.vizney.com/home/home.css">
-<div id="vizney-home" data-lang="ko" data-page="changes"></div>
-<form data-vz-move="subscribe" data-members-form="subscribe" hidden>
-<input type="hidden" data-members-label value="세미나">
-<div class="vz-sub-row">
-<input type="email" data-members-email placeholder="이메일 주소" aria-label="이메일 주소" autocomplete="email" required>
-<button class="vz-btn" type="submit">메일로 받기</button>
-</div>
-<p class="vz-sub-note">확인 메일의 링크를 눌러야 구독이 시작됩니다. 언제든 해지할 수 있습니다.</p>
-<p class="vz-sub-done" role="status">확인 메일을 보냈습니다. 메일의 링크를 누르면 구독이 시작됩니다.</p>
-<p class="vz-sub-error" data-members-error role="alert"></p>
-</form>
-<script src="https://git.vizney.com/home/page.js" defer></script>
-```
-
-The QR code points to `https://kr.vizney.com/10/?utm_source=seminar&utm_medium=qr`. The ten items and their order match the seminar talk. The pictures in `img/changes/` are crops of the example screens each item links to.
