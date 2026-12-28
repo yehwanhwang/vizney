@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tallest stack runs out first · Vizney</title>
+<meta name="claude:search" content="An example inventory screen: five stacks of boxes in a small 3D warehouse, a day slider that empties them at the speed they sell, and order buttons that send a truck and change the verdict. Dark, with one yellow. Also: stock check, reorder point, stockout.">
+<meta name="description" content="A Vizney example screen: a small warehouse where every box in stock is drawn. Move the day and the stacks empty at the speed they sell; place an order and a truck brings the boxes in.">
+<meta name="robots" content="noindex">
+<style>
+@font-face { font-family: 'VZ Page Sans'; font-weight: 300; font-display: swap; src: local('Spoqa Han Sans Neo Light'), url(https://cdn.jsdelivr.net/npm/spoqa-han-sans@3.3.0/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Light.woff2) format('woff2'); }
+@font-face { font-family: 'VZ Page Sans'; font-weight: 400; font-display: swap; src: local('Spoqa Han Sans Neo Regular'), url(https://cdn.jsdelivr.net/npm/spoqa-han-sans@3.3.0/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Regular.woff2) format('woff2'); }
+@font-face { font-family: 'VZ Page Sans'; font-weight: 500; font-display: swap; src: local('Spoqa Han Sans Neo Medium'), url(https://cdn.jsdelivr.net/npm/spoqa-han-sans@3.3.0/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Medium.woff2) format('woff2'); }
+@font-face { font-family: 'VZ Page Sans'; font-weight: 700; font-display: swap; src: local('Spoqa Han Sans Neo Bold'), url(https://cdn.jsdelivr.net/npm/spoqa-han-sans@3.3.0/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Bold.woff2) format('woff2'); }
+:root {
+  --y: #ffcc00; --r: #ff3b30; --r-t: #ff7a71; --ink: #1b1b1b; --ink2: #3d3d3a; --muted: #6f6f6a; --page: #eceae5;
+  --w: #fff; --w8: rgba(255,255,255,.82); --w6: rgba(255,255,255,.64); --w2: rgba(255,255,255,.16);
+  --font: 'VZ Page Sans', 'Spoqa Han Sans Neo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html[lang=ko] body { word-break: keep-all; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 15px/1.55 var(--font); letter-spacing: -0.005em; }
+button, input { font: inherit; color: inherit; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 max(2.8vw, 14px); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* page head, outside the screen */
+.pg-head { padding-top: 34px; padding-bottom: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px; }
+.pg-eyebrow { font-size: 13px; font-weight: 500; color: var(--muted); }
+.pg-eyebrow a { text-decoration: none; font-weight: 700; color: var(--ink); }
+.pg-head h1 { margin: 4px 0 0; font-size: clamp(26px, 1.2vw + 20px, 36px); line-height: 1.2; font-weight: 700; letter-spacing: -0.025em; }
+.pg-sub { margin: 6px 0 0; max-width: 720px; color: var(--ink2); }
+.pg-lang { display: inline-flex; gap: 2px; font-size: 13px; font-weight: 500; background: rgba(27,27,27,.06); border-radius: 18px; padding: 3px; }
+.pg-lang a { padding: 5px 12px; border-radius: 15px; text-decoration: none; color: var(--muted); }
+.pg-lang a[aria-current] { color: #fff; background: var(--ink); font-weight: 700; }
+
+/* the screen */
+.frame { position: relative; isolation: isolate; overflow: hidden; border-radius: 28px; color: var(--w); height: 740px;
+  background:
+    radial-gradient(56% 60% at 34% 58%, rgba(255,255,255,.10), transparent 70%),
+    linear-gradient(180deg, #2b2b2b 0%, #202020 45%, #151515 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
+.frame :focus-visible { outline: 2px solid var(--y); outline-offset: 3px; }
+.stagebox { position: absolute; inset: 0; z-index: 0; }
+.stagebox canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.top { position: absolute; z-index: 3; left: 40px; top: 38px; width: 690px; pointer-events: none; }
+.verdict { margin: 0; font-size: 36px; line-height: 1.25; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance; }
+html[lang=en] .verdict { letter-spacing: -0.028em; }
+.verdict em { font-style: normal; color: var(--y); }
+.verdict em.bad { color: var(--r-t); }
+.v-body { margin: 12px 0 0; max-width: 680px; font-size: 16px; line-height: 1.6; color: var(--w6); text-wrap: pretty; }
+.swap { animation: swap .4s both; }
+@keyframes swap { from { opacity: 0; transform: translateY(5px); } }
+
+/* one label per stack: how many days it will last */
+.tag { position: absolute; left: 0; top: 0; z-index: 2; border: 1px solid rgba(255,255,255,.16); background: rgba(20,20,20,.88); border-radius: 19px; padding: 0 14px; min-height: 38px; white-space: nowrap; cursor: pointer; display: block; text-align: center; box-shadow: 0 14px 22px -10px rgba(0,0,0,.7); transition: background .25s, border-color .25s, color .25s; }
+.tag .t1 { display: flex; align-items: baseline; justify-content: center; gap: 7px; line-height: 36px; }
+.tag .nm { font-size: 14px; font-weight: 500; color: var(--w8); }
+.tag b { font-size: 20px; font-weight: 400; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.sm { display: none; } .tag b small { font-size: 13px; font-weight: 400; margin-left: 1px; letter-spacing: 0; }
+.tag .t2 { display: none; font-size: 13px; line-height: 1.4; padding: 0 0 9px; margin-top: -3px; color: var(--w6); }
+.tag:hover, .tag:focus-visible, .tag.open { z-index: 4; }
+.tag:hover .t2, .tag:focus-visible .t2, .tag.open .t2 { display: block; }
+.tag.hot { background: var(--y); border-color: var(--y); color: var(--ink); }
+.tag.hot .nm { color: var(--ink); font-weight: 700; } .tag.hot b { font-weight: 700; font-size: 22px; } .tag.hot .t2 { color: var(--ink); }
+.tag.out { background: var(--r); border-color: var(--r); color: #fff; }
+.tag.out .nm { color: #fff; font-weight: 700; } .tag.out b { font-weight: 700; font-size: 16px; } .tag.out .t2 { color: #fff; }
+.truck { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; padding: 4px 11px 5px; border-radius: 14px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.4; white-space: nowrap; transition: opacity .2s; }
+
+/* the days */
+.days { position: absolute; z-index: 3; left: 40px; right: 40px; bottom: 28px; height: 100px; }
+.days::before { content: ''; position: absolute; left: -40px; right: -40px; top: 6px; bottom: -28px; background: linear-gradient(180deg, rgba(21,21,21,0), rgba(21,21,21,.86) 48%, #151515); }
+.rail { position: absolute; left: 46px; right: 46px; top: 58px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.18); }
+.rail .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: rgba(255,255,255,.7); }
+.rail .tick { position: absolute; top: 28px; transform: translateX(-50%); font-size: 13px; line-height: 1; color: var(--w6); white-space: nowrap; }
+.rail .dot { position: absolute; top: -1px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: rgba(255,255,255,.4); }
+.flag { position: absolute; z-index: 2; bottom: 28px; transform: translateX(-50%); padding: 3px 10px 4px; border-radius: 12px; font-size: 13px; line-height: 1.35; font-weight: 700; white-space: nowrap; background: var(--r); color: #fff; }
+.flag::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1.5px; margin-left: -.75px; height: 28px; background: inherit; }
+.flag.in { background: var(--y); color: var(--ink); }
+.flag.up { z-index: 1; bottom: 56px; } .flag.up::after { height: 55px; }
+.knob { position: absolute; z-index: 3; top: -20px; height: 44px; min-width: 92px; transform: translateX(-50%); display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px; border-radius: 22px; background: #fff; color: var(--ink); font-size: 15px; font-weight: 700; white-space: nowrap; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; box-shadow: 0 10px 24px -6px rgba(0,0,0,.6); }
+.knob:active { cursor: grabbing; }
+.knob svg { width: 8px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
+.railhit { position: absolute; left: -46px; right: -46px; top: -20px; height: 44px; cursor: pointer; touch-action: none; }
+.hint { position: absolute; left: 62px; top: -46px; font-size: 14px; font-weight: 500; color: var(--w8); white-space: nowrap; transition: opacity .3s; pointer-events: none; }
+html[data-used] .hint { opacity: 0; }
+
+/* the next steps */
+.todos { position: absolute; z-index: 3; right: 40px; top: 40px; width: 330px; padding: 18px 22px 6px; border-radius: 24px; background: linear-gradient(180deg, rgba(48,48,48,.82), rgba(28,28,28,.82)); border: 1px solid rgba(255,255,255,.1); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 30px 60px -36px rgba(0,0,0,.85); }
+.todos h3 { margin: 0; font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.todos h3 i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: var(--y); display: grid; place-items: center; font-size: 13px; color: var(--ink); }
+.td { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 12px; padding: 14px 0 16px; }
+.td + .td { border-top: 1px solid rgba(255,255,255,.1); }
+.td-n { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.6); display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+.td.ok .td-n { background: var(--y); border-color: var(--y); color: var(--ink); }
+.td h4 { margin: 2px 0 0; font-size: 16px; line-height: 1.4; font-weight: 700; }
+.td p { margin: 3px 0 0; font-size: 14px; line-height: 1.5; color: var(--w6); min-height: 21px; text-wrap: pretty; }
+.td p b { color: var(--w); font-weight: 700; } .td p.bad, .td p.bad b { color: var(--r-t); }
+.td-btns { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+.pb { height: 36px; border-radius: 18px; padding: 0 14px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06); font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; transition: background .15s; }
+.pb:hover { background: rgba(255,255,255,.13); }
+.pb.next { background: var(--y); border-color: var(--y); color: var(--ink); font-weight: 700; }
+.pb.next:hover { background: #f2c200; }
+.pb[aria-pressed=true] { background: rgba(255,255,255,.9); color: var(--ink); font-weight: 700; }
+.memo { grid-column: 1 / -1; margin-top: 8px; width: 100%; height: 36px; border-radius: 12px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05); padding: 0 12px; font-size: 16px; }
+.memo::placeholder { color: var(--w6); font-size: 13px; }
+.memo[hidden] { display: none; }
+
+/* full page only: the arithmetic */
+.calc { margin-top: 28px; }
+.calc h2 { margin: 0 0 10px; font-size: 20px; letter-spacing: -.02em; }
+.calc .scroll { overflow-x: auto; }
+.calc table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.calc th, .calc td { padding: 11px 10px; text-align: right; border-bottom: 1px solid rgba(27,27,27,.12); white-space: nowrap; }
+.calc th { font-size: 13px; font-weight: 500; color: var(--muted); } .calc th:first-child, .calc td:first-child { text-align: left; padding-left: 0; font-weight: 700; }
+.calc tr.hot td { font-weight: 700; }
+.calc p { margin: 12px 0 0; font-size: 14px; color: var(--ink2); }
+.pg-foot { padding-top: 22px; padding-bottom: 44px; font-size: 13px; color: var(--muted); }
+
+.vz-embed .pg-head, .vz-stage .pg-foot, .vz-stage .calc { display: none; }
+.vz-embed body, .vz-stage body { background: transparent; }
+.vz-embed .wrap, .vz-stage .wrap { max-width: none; padding: 0; }
+.vz-stage, .vz-stage body { overflow: hidden; }
+
+@media (max-width: 1080px) { .top { width: 560px; } .verdict { font-size: 30px; } .todos { width: 306px; padding: 16px 18px 4px; } }
+@media (max-width: 900px) {   /* stacked: the verdict, the warehouse, the days, the next steps */
+  .frame { height: auto; border-radius: 24px; padding: 26px 18px 10px; }
+  .top { position: static; width: auto; } .verdict { font-size: 26px; } .v-body { margin-top: 10px; font-size: 15px; }
+  .top { min-height: var(--top-h, 0); }
+  .stagebox { position: relative; inset: auto; height: 420px; margin: 0 -18px; }
+  .stagebox canvas { -webkit-mask: linear-gradient(#000 80%, transparent); mask: linear-gradient(#000 80%, transparent); }
+  .days::before { display: none; }
+  .days { position: relative; left: auto; right: auto; bottom: auto; height: 98px; margin-top: 8px; }
+  .todos { position: static; width: auto; padding: 18px 0 0; margin-top: 14px; border: 0; border-top: 1px solid rgba(255,255,255,.1); border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .td p { min-height: 0; }
+}
+@media (max-width: 600px) {
+  .stagebox { height: 345px; }
+  .rail .tick.odd { display: none; }
+  .tag { padding: 4px 9px 5px; border-radius: 14px; min-height: 0; } .tag .t1 { flex-direction: column; align-items: center; gap: 0; line-height: 1.25; }
+  .tag .nm { font-size: 12px; } .tag b { font-size: 17px; } .tag.hot b { font-size: 18px; } .tag.out b { font-size: 14px; } .sm { display: none; } .tag b small { font-size: 12px; } .tag .t2 { margin: 3px 0 0; padding: 0; font-size: 12px; }
+  .lg { display: none; } .sm { display: inline; }
+  .rail { left: 34px; right: 34px; } .railhit { left: -34px; right: -34px; } .knob { min-width: 82px; padding: 0 9px; font-size: 14px; gap: 6px; }
+  .hint { left: 0; } .flag { font-size: 12px; padding: 3px 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .swap { animation: none; } }
+</style>
+</head>
+<body>
+<header class="pg-head wrap">
+  <div>
+    <div class="pg-eyebrow"><a id="homeLink" href="https://www.vizney.com/">Vizney</a> · <span data-t="eyebrow"></span></div>
+    <h1 data-t="title"></h1>
+    <p class="pg-sub" data-t="sub"></p>
+  </div>
+  <nav class="pg-lang" aria-label="Language"><a href="?lang=en" data-lang="en">EN</a><a href="?lang=ko" data-lang="ko">KO</a></nav>
+</header>
+<main class="wrap">
+  <div class="frame" id="frame">
+    <div class="top" id="top"><h2 class="verdict" id="verdict"></h2><p class="v-body" id="vbody"></p></div>
+    <div class="stagebox" id="box"></div>
+    <div class="days">
+      <div class="rail" id="rail">
+        <div class="fill" id="fill"></div>
+        <div id="ticks"></div><div id="flags"></div>
+        <div class="railhit" id="railhit"></div>
+        <div class="knob" id="knob" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="10"><svg viewBox="0 0 8 12"><path d="M6 1 1 6l5 5"/></svg><span id="knobT"></span><svg viewBox="0 0 8 12"><path d="m2 1 5 5-5 5"/></svg></div>
+        <span class="hint" data-t="hint"></span>
+      </div>
+    </div>
+    <section class="todos" aria-labelledby="tdT"><h3 id="tdT"><span data-t="todo"></span><i id="tdC"></i></h3><div id="tdList"></div></section>
+  </div>
+  <section class="calc"><h2 data-t="calc_t"></h2><div class="scroll"><table id="tbl"></table></div><p data-t="calc_n"></p></section>
+</main>
+<footer class="pg-foot wrap" data-t="fict"></footer>
+<div class="sr" id="live" aria-live="polite"></div>
+
+<script type="module">
+/* ---------- data (fictional) ----------
+   stock: boxes on the floor today, rate: boxes sold a day, lead: days from order to arrival, qty: boxes in one order.
+   Every box is drawn, so a stack's height is its stock. Only the two that run out within HORIZON days can be ordered. */
+const HORIZON = 10;
+const P = [
+  { id: 'noodle', stock: 48, rate: 6, lead: 3, qty: 48 },
+  { id: 'water',  stock: 96, rate: 16, lead: 5, qty: 96 },
+  { id: 'paper',  stock: 64, rate: 4, lead: 4 },
+  { id: 'coffee', stock: 18, rate: 1, lead: 7 },
+  { id: 'soap',   stock: 28, rate: 2, lead: 4 },
+];
+const by = Object.fromEntries(P.map((p) => [p.id, p]));
+for (const p of P) { p.out = p.stock / p.rate; p.last = p.out - p.lead; }   // the day it runs out, the last day to order
+const TODO = P.filter((p) => p.out <= HORIZON).sort((a, b) => a.out - b.out);
+const order = {};   // id → the day the order is placed
+const arr = (p) => order[p.id] == null ? null : order[p.id] + p.lead;
+const gapOf = (p) => order[p.id] == null ? 0 : Math.max(0, arr(p) - p.out);
+function stockAt(p, t) {
+  const a = arr(p);
+  if (a == null || t < a) return Math.max(0, p.stock - p.rate * t);
+  return Math.max(0, Math.max(0, p.stock - p.rate * a) + p.qty - p.rate * (t - a));
+}
+/* what to look at first: an order that comes too late, then the earliest stack with no order */
+function solve() {
+  const late = TODO.filter((p) => gapOf(p) > 0).sort((a, b) => gapOf(b) - gapOf(a))[0] || null;
+  const open = TODO.filter((p) => order[p.id] == null);
+  return { late, open, hot: late || open[0] || null };
+}
+
+/* ---------- text ---------- */
+const Q = new URLSearchParams(location.search);
+const LANG = Q.get('lang') === 'ko' ? 'ko' : 'en';
+const root = document.documentElement;
+root.lang = LANG;
+if (Q.get('stage') === '1') root.classList.add('vz-stage');
+if (Q.get('embed') === '1' || Q.get('stage') === '1') root.classList.add('vz-embed');
+const pl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const STR = {
+  ko: {
+    doc: '가장 많이 쌓인 상품이 가장 먼저 떨어진다 · Vizney', eyebrow: '예시 화면', title: '가장 많이 쌓인 상품이 가장 먼저 떨어진다',
+    sub: '가상의 온라인 스토어 Vizney Store의 발주 점검입니다. 날짜를 옮기면 팔리는 속도대로 상자가 줄고, 발주하면 트럭이 들어옵니다.',
+    noodle: '라면', water: '생수', coffee: '커피', paper: '화장지', soap: '세제',
+    day: (d) => d === 0 ? '오늘' : d === 1 ? '내일' : `${d}일 뒤`, tick: (d) => d === 0 ? '오늘' : `${d}일 뒤`,
+    left: (n) => `${n}<small>일</small>`, out: '품절', detail: (s, r) => `재고 ${s}상자 · 하루 ${r}상자`,
+    v0: '가장 많이 쌓인 <em>생수</em>가 가장 먼저 떨어집니다.',
+    r0: () => `${by.water.stock}상자가 있지만 하루 ${by.water.rate}상자씩 나가 ${by.water.out}일이면 바닥납니다. 커피는 ${by.coffee.stock}상자로도 ${by.coffee.out}일을 갑니다.`,
+    v_late: (p, g) => `<em class="bad">${S[p.id]}</em>${p.id === 'water' ? '가' : '이'} ${g}일 동안 품절됩니다.`,
+    r_late: (p, g) => `${S.day(order[p.id])} 발주하면 ${arr(p)}일 뒤에 들어옵니다. 그사이 ${g * p.rate}상자를 못 팝니다.`,
+    v_next: (p) => `이제 <em>${S[p.id]}</em> 차례입니다. ${p.out}일 뒤에 떨어집니다.`,
+    r_next: (p, o) => `${S[o.id]}${o.id === 'water' ? '는' : '은'} ${arr(o)}일 뒤에 들어와 품절을 피합니다.`,
+    v_ok: `앞으로 ${HORIZON}일 동안 품절이 없습니다.`,
+    r_ok: () => `생수는 ${arr(by.water)}일 뒤, 라면은 ${arr(by.noodle)}일 뒤에 들어옵니다.`,
+    todo: '다음 할 일', t: (p) => `${S[p.id]} ${p.qty}상자 발주`,
+    k: (p) => `<b>늦어도 ${S.day(p.last)}까지.</b> 도착까지 ${p.lead}일 걸립니다.`,
+    k_warn: (p, d, g) => `이날 발주하면 <b>${g}일 동안 품절</b>됩니다.`,
+    k_done: (p) => `${S.day(order[p.id])} 발주, <b>${arr(p)}일 뒤 도착</b>`,
+    btn: (d) => `${S.day(d)} 발주하기`, undo: '발주 취소', who: '담당 지정', whoOn: { water: '김도현 담당', noodle: '이서윤 담당' }, memo: '메모', memo_ph: '남길 말을 적어 주세요',
+    f_out: (p) => `${S[p.id]} 품절`, f_in: (p) => `${S[p.id]} 도착`,
+    truck: (p, n, slim) => n > 0 ? (slim ? `${n}일 남음` : `${S[p.id]} ${p.qty}상자 · ${n}일 남음`) : `${S[p.id]} 도착`,
+    hint: '날짜를 끌어 보세요', slider: '날짜', scene: '창고에 쌓인 상품 다섯 가지. 상자 하나가 재고 한 상자입니다.',
+    calc_t: '언제 떨어지나', th: ['상품', '재고', '하루 판매', '떨어지는 날', '도착까지', '늦어도'], bx: (n) => `${n}상자`, dd: (n) => `${n}일`, none: '-',
+    calc_n: `떨어지는 날 = 재고 ÷ 하루 판매. 늦어도 = 떨어지는 날 - 도착까지 걸리는 날. ${HORIZON}일 안에 떨어지는 상품만 할 일에 올립니다.`,
+    fict: '상점, 상품, 사람과 숫자는 모두 가상이며 단추를 눌러도 실제로 발주되지 않습니다.',
+  },
+  en: {
+    doc: 'The tallest stack runs out first · Vizney', eyebrow: 'Example screen', title: 'The tallest stack runs out first',
+    sub: 'A reorder check for Vizney Store, a fictional online shop. Move the day and the boxes go at the speed they sell; place an order and a truck brings more.',
+    noodle: 'Ramen', water: 'Water', coffee: 'Coffee', paper: 'Tissue', soap: 'Soap',
+    day: (d) => d === 0 ? 'today' : d === 1 ? 'tomorrow' : `in ${d} days`, tick: (d) => d === 0 ? 'Today' : `Day ${d}`,
+    left: (n) => `${n}<small><span class="lg"> ${n === 1 ? 'day' : 'days'}</span><span class="sm">d</span></small>`, out: 'Sold out', detail: (s, r) => `${pl(s, 'box').replace('boxs', 'boxes')} · ${r} sold a day`,
+    v0: '<em>Water</em>, the tallest stack, runs out first.',
+    r0: () => `${by.water.stock} boxes, but ${by.water.rate} go out every day, so they last ${by.water.out} days. Coffee has only ${by.coffee.stock} boxes and lasts ${by.coffee.out}.`,
+    v_late: (p, g) => `<em class="bad">${S[p.id]}</em> will be sold out for ${pl(g, 'day')}.`,
+    r_late: (p, g) => `Ordered ${S.day(order[p.id])}, it arrives on day ${arr(p)}. That is ${g * p.rate} boxes you cannot sell.`,
+    v_next: (p) => `<em>${S[p.id]}</em> is next, sold out in ${p.out} days.`,
+    r_next: (p, o) => `${S[o.id]} arrives on day ${arr(o)}, in time.`,
+    v_ok: `Nothing sells out in the next ${HORIZON} days.`,
+    r_ok: () => `Water arrives on day ${arr(by.water)}, ramen on day ${arr(by.noodle)}.`,
+    todo: 'Next steps', t: (p) => `Order ${p.qty} boxes of ${S[p.id].toLowerCase()}`,
+    k: (p) => `<b>By ${p.last === 1 ? 'tomorrow' : 'day ' + p.last}.</b> Delivery takes ${p.lead} days.`,
+    k_warn: (p, d, g) => `Too late: <b>sold out for ${pl(g, 'day')}</b>.`,
+    k_done: (p) => `Ordered ${S.day(order[p.id])}, <b>arrives on day ${arr(p)}</b>`,
+    btn: (d) => d === 0 ? 'Order today' : d === 1 ? 'Order tomorrow' : `Order on day ${d}`, undo: 'Cancel order', who: 'Assign', whoOn: { water: 'Daniel', noodle: 'Emma' }, memo: 'Note', memo_ph: 'Leave a note',
+    f_out: (p) => `${S[p.id]} out`, f_in: (p) => `${S[p.id]} in`,
+    truck: (p, n, slim) => n > 0 ? (slim ? `${n}d away` : `${p.qty} boxes of ${S[p.id].toLowerCase()} · ${pl(n, 'day')} away`) : `${S[p.id]} in`,
+    hint: 'Drag the day', slider: 'Day', scene: 'Five products stacked in a warehouse. One box drawn is one box in stock.',
+    calc_t: 'When each one runs out', th: ['Product', 'In stock', 'Sold a day', 'Runs out', 'Delivery', 'Order by'], bx: (n) => `${n} boxes`, dd: (n) => pl(n, 'day'), none: '-',
+    calc_n: `Runs out = in stock ÷ sold a day. Order by = runs out - delivery. Only products that run out within ${HORIZON} days become next steps.`,
+    fict: 'The shop, products, people and numbers are fictional, and the buttons place no real order.',
+  },
+};
+const S = STR[LANG];
+const $ = (id) => document.getElementById(id);
+document.title = S.doc;
+for (const el of document.querySelectorAll('[data-t]')) el.textContent = S[el.dataset.t];
+if (LANG === 'ko') $('homeLink').href = 'https://kr.vizney.com/';
+for (const a of document.querySelectorAll('.pg-lang a')) if (a.dataset.lang === LANG) a.setAttribute('aria-current', 'true');
+$('tbl').innerHTML = `<thead><tr>${S.th.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>` + [...P].sort((a, b) => a.out - b.out).map((p) =>
+  `<tr${p.out <= HORIZON ? ' class="hot"' : ''}><td>${S[p.id]}</td><td>${S.bx(p.stock)}</td><td>${S.bx(p.rate).replace('1 boxes', '1 box')}</td><td>${S.dd(p.out)}</td><td>${S.dd(p.lead)}</td><td>${p.out <= HORIZON ? S.day(p.last) : S.none}</td></tr>`).join('') + '</tbody>';
+
+/* ---------- state ---------- */
+let day = 0;      // where the slider stands (a fraction while it is dragged)
+let shown = 0;    // the day drawn, following it
+const whole = () => Math.round(day);
+const who = {}, memo = {};
+
+function setVerdict(html, body) {
+  if ($('verdict').dataset.h === html + body) return;
+  const first = !$('verdict').dataset.h;
+  $('verdict').dataset.h = html + body;
+  $('verdict').innerHTML = html; $('vbody').textContent = body;
+  if (!first) { for (const el of [$('verdict'), $('vbody')]) { el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); } $('live').textContent = $('verdict').textContent + ' ' + body; }
+}
+function verdictText() {
+  const { late, open } = solve();
+  if (late) return [S.v_late(late, gapOf(late)), S.r_late(late, gapOf(late))];
+  if (open.length === TODO.length) return [S.v0, S.r0()];
+  if (open.length) return [S.v_next(open[0]), S.r_next(open[0], TODO.find((p) => order[p.id] != null))];
+  return [S.v_ok, S.r_ok()];
+}
+function renderText() {
+  setVerdict(...verdictText());
+  $('tdC').textContent = TODO.filter((p) => order[p.id] == null).length || '✓';
+  const d = whole();
+  TODO.forEach((p, i) => {
+    let el = $('td-' + p.id);
+    if (!el) {
+      el = document.createElement('div'); el.className = 'td'; el.id = 'td-' + p.id;
+      el.innerHTML = `<div class="td-n"></div><div><h4>${S.t(p)}</h4><p></p></div><div class="td-btns"><button class="pb a" type="button"></button><button class="pb w" type="button"></button><button class="pb m" type="button" aria-expanded="false">${S.memo}</button></div><input class="memo" id="memo-${p.id}" aria-label="${S.memo}" placeholder="${S.memo_ph}" hidden>`;
+      $('tdList').append(el);
+      el.querySelector('.a').onclick = () => { if (order[p.id] == null) order[p.id] = whole(); else delete order[p.id]; update(); };
+      el.querySelector('.w').onclick = () => { who[p.id] = !who[p.id]; renderText(); };
+      el.querySelector('.m').onclick = (e) => { const m = el.querySelector('.memo'); m.hidden = !m.hidden; e.currentTarget.setAttribute('aria-expanded', String(!m.hidden)); if (!m.hidden) m.focus({ preventScroll: true }); post(); };
+    }
+    const done = order[p.id] != null, g = Math.max(0, d + p.lead - p.out), k = el.querySelector('p'), a = el.querySelector('.a'), w = el.querySelector('.w');
+    el.classList.toggle('ok', done && gapOf(p) === 0);
+    el.querySelector('.td-n').textContent = done && gapOf(p) === 0 ? '✓' : i + 1;
+    k.innerHTML = done ? S.k_done(p) : g > 0 ? S.k_warn(p, d, g) : S.k(p);
+    k.classList.toggle('bad', done ? gapOf(p) > 0 : g > 0);
+    a.textContent = done ? S.undo : S.btn(d); a.classList.toggle('next', !done);
+    w.textContent = who[p.id] ? S.whoOn[p.id] : S.who; w.setAttribute('aria-pressed', String(!!who[p.id]));
+  });
+  // what happens on the way: runs out, comes in
+  const ev = [];
+  for (const p of TODO) {
+    if (order[p.id] == null || gapOf(p) > 0) ev.push({ d: p.out, t: S.f_out(p) });
+    if (order[p.id] != null && arr(p) <= HORIZON) ev.push({ d: arr(p), t: S.f_in(p), c: ' in' });
+  }
+  ev.sort((a, b) => a.d - b.d);
+  $('flags').innerHTML = ev.map((e) => `<span class="flag${e.c || ''}" style="left:${e.d / HORIZON * 100}%">${e.t}</span>`).join('');
+  let right = -1e9;   // a flag that would touch the one before it goes up a row
+  for (const f of $('flags').children) { const r = f.getBoundingClientRect(); if (r.left < right + 6) f.classList.add('up'); else right = r.right; }
+}
+$('ticks').innerHTML = Array.from({ length: HORIZON + 1 }, (_, d) => `<i class="dot" style="left:${d * 10}%"></i>` + `<span class="tick${d % 5 ? ' odd' : ''}" style="left:${d * 10}%">${S.tick(d)}</span>`).join('');
+$('knob').setAttribute('aria-label', S.slider);
+function renderDay() {
+  const pc = day / HORIZON * 100 + '%';
+  $('knob').style.left = pc; $('fill').style.width = pc;
+  if ($('knobT').textContent !== S.tick(whole())) $('knobT').textContent = S.tick(whole());
+  $('knob').setAttribute('aria-valuenow', whole()); $('knob').setAttribute('aria-valuetext', S.tick(whole()));
+}
+let lastWhole = -1;
+function setDay(v, used = true) {
+  day = Math.min(HORIZON, Math.max(0, v));
+  if (used) root.dataset.used = '1';
+  renderDay();
+  if (whole() !== lastWhole) { lastWhole = whole(); renderText(); }
+  wake();
+}
+function update() { root.dataset.used = '1'; renderText(); wake(); post(); }
+
+/* drag, tap and keys */
+{
+  const at = (x) => { const r = $('rail').getBoundingClientRect(); return (x - r.left) / r.width * HORIZON; };
+  let off = null;
+  const down = (e, o) => { off = o; e.currentTarget.setPointerCapture(e.pointerId); };
+  $('knob').addEventListener('pointerdown', (e) => down(e, at(e.clientX) - day));
+  $('railhit').addEventListener('pointerdown', (e) => { down(e, 0); setDay(at(e.clientX)); });
+  for (const el of [$('knob'), $('railhit')]) {
+    el.addEventListener('pointermove', (e) => { if (off != null) setDay(at(e.clientX) - off); });
+    for (const n of ['pointerup', 'pointercancel']) el.addEventListener(n, () => { if (off != null) { off = null; setDay(whole()); } });
+  }
+  $('knob').addEventListener('keydown', (e) => {
+    const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 5, PageDown: -5 }[e.key];
+    const to = k ? whole() + k : e.key === 'Home' ? 0 : e.key === 'End' ? HORIZON : null;
+    if (to != null) { e.preventDefault(); setDay(to); }
+  });
+}
+
+/* ---------- labels over the warehouse ---------- */
+const box = $('box');
+for (const p of P) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'tag'; b.innerHTML = `<span class="t1"><span class="nm">${S[p.id]}</span><b></b></span><span class="t2"></span>`;
+  b.addEventListener('click', () => { const on = b.classList.contains('open'); for (const q of P) q.tag.classList.remove('open'); if (!on) b.classList.add('open'); wake(); });
+  for (const n of ['pointerenter', 'pointerleave', 'focus', 'blur']) b.addEventListener(n, () => wake());
+  p.tag = b; box.append(b);
+  if (p.qty) { p.lab = document.createElement('span'); p.lab.className = 'truck'; p.lab.style.opacity = 0; box.append(p.lab); }
+}
+function renderTags(t) {
+  const hot = solve().hot;
+  for (const p of P) {
+    const st = Math.ceil(stockAt(p, t) - 1e-6), n = Math.ceil(stockAt(p, t) / p.rate - 1e-6), key = `${st}|${hot === p}`;
+    if (p.tagKey === key) continue; p.tagKey = key;
+    p.tag.classList.toggle('out', st === 0); p.tag.classList.toggle('hot', st > 0 && hot === p);
+    p.tag.querySelector('b').innerHTML = st === 0 ? S.out : S.left(n);
+    p.tag.querySelector('.t2').textContent = S.detail(st, p.rate);
+  }
+}
+
+/* ---------- the warehouse ---------- */
+let wake = () => {}, layout = () => {};
+async function warehouse() {
+  const T = await import('./three.module.min.js').catch(() => import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'));
+  const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+  const cv = renderer.domElement; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', S.scene);
+  box.prepend(cv);
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(22, 1, 1, 400);
+
+  scene.add(new T.HemisphereLight(0xffffff, 0x555555, 1.5));
+  const sun = new T.DirectionalLight(0xffffff, 2.5);
+  sun.position.set(-17, 32, 30); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
+  Object.assign(sun.shadow.camera, { left: -34, right: 34, top: 24, bottom: -24, near: 5, far: 90 });
+  scene.add(sun);
+
+  const H = .82, COLS = 4, GAP = 5.8, X = (i) => (i - 2) * GAP;   // a box is 1 × 0.82 × 1; four by four to a layer
+  const flat = (w, d, mat, x, y, z) => { const m = new T.Mesh(new T.PlaneGeometry(w, d), mat); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); scene.add(m); return m; };
+  const floor = flat(300, 200, new T.ShadowMaterial({ opacity: .55 }), 0, 0, 0); floor.receiveShadow = true;
+  // the road in front, one lane to a delivery
+  const fade = document.createElement('canvas'); fade.width = 1024; fade.height = 64;
+  { const g = fade.getContext('2d'), l = g.createLinearGradient(0, 0, 1024, 0); l.addColorStop(0, 'rgba(255,255,255,0)'); l.addColorStop(.18, '#fff'); l.addColorStop(.8, '#fff'); l.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = l; g.fillRect(0, 0, 1024, 64); }
+  const fadeT = new T.CanvasTexture(fade);
+  const LANE = { water: 6.1, noodle: 11.2 };
+  const road = flat(96, 10.6, new T.MeshBasicMaterial({ map: fadeT, color: 0x0f0f0f, transparent: true, opacity: .75 }), 8, .01, 8.7); road.renderOrder = -1;
+  for (let i = 0; i < 26; i++) flat(1.6, .14, new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .2 * Math.max(0, 1 - Math.abs(i - 12) / 14) }), -30 + i * 3, .02, 8.7);
+
+  /* a box: paper, a strip of tape, and a small print of what is in it */
+  const icons = {
+    water: (g) => { g.beginPath(); g.roundRect(-9, -34, 18, 10, 3); g.fill(); g.beginPath(); g.moveTo(-9, -20); g.quadraticCurveTo(-20, -10, -20, 0); g.lineTo(-20, 30); g.quadraticCurveTo(-20, 36, -14, 36); g.lineTo(14, 36); g.quadraticCurveTo(20, 36, 20, 30); g.lineTo(20, 0); g.quadraticCurveTo(20, -10, 9, -20); g.fill(); },
+    noodle: (g) => { g.beginPath(); g.moveTo(-34, 0); g.lineTo(34, 0); g.quadraticCurveTo(30, 34, 0, 34); g.quadraticCurveTo(-30, 34, -34, 0); g.fill(); g.lineWidth = 6; g.lineCap = 'round'; for (const x of [-16, 0, 16]) { g.beginPath(); g.moveTo(x, -10); g.quadraticCurveTo(x + 9, -18, x, -25); g.quadraticCurveTo(x - 7, -31, x, -38); g.stroke(); } },
+    coffee: (g) => { g.save(); g.rotate(.6); g.beginPath(); g.ellipse(0, 0, 22, 33, 0, 0, 7); g.fill(); g.strokeStyle = '#dcdcd8'; g.lineWidth = 6; g.beginPath(); g.moveTo(0, -32); g.quadraticCurveTo(14, -10, 0, 0); g.quadraticCurveTo(-14, 10, 0, 32); g.stroke(); g.restore(); },
+    paper: (g) => { g.beginPath(); g.roundRect(-28, -28, 44, 58, 6); g.fill(); g.beginPath(); g.ellipse(16, 1, 15, 29, 0, 0, 7); g.fill(); g.fillStyle = '#dcdcd8'; g.beginPath(); g.ellipse(17, 1, 5, 10, 0, 0, 7); g.fill(); },
+    soap: (g) => { g.beginPath(); g.roundRect(-4, -37, 18, 12, 3); g.fill(); g.beginPath(); g.roundRect(-24, -20, 46, 56, 9); g.fill(); g.strokeStyle = '#dcdcd8'; g.lineWidth = 6; g.beginPath(); g.arc(0, 8, 11, 0, 7); g.stroke(); },
+  };
+  const face = (draw, top) => {
+    const c = document.createElement('canvas'); c.width = 256; c.height = top ? 256 : 210; const g = c.getContext('2d'), h = c.height;
+    g.fillStyle = '#fff'; g.fillRect(0, 0, 256, h);
+    g.fillStyle = 'rgba(0,0,0,.1)'; g.fillRect(108, 0, 40, top ? h : 46);
+    if (draw) { g.save(); g.translate(128, 122); g.scale(1.55, 1.55); g.fillStyle = g.strokeStyle = 'rgba(20,20,20,.72)'; draw(g); g.restore(); }
+    g.strokeStyle = 'rgba(0,0,0,.34)'; g.lineWidth = 7; g.strokeRect(0, 0, 256, h);
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return new T.MeshStandardMaterial({ map: t, roughness: .82 });
+  };
+  const geo = new T.BoxGeometry(.96, H * .97, .96), topM = face(null, true);
+  const mats = Object.fromEntries(P.map((p) => { const s = face(icons[p.id]); return [p.id, [s, s, topM, topM, s, s]]; }));
+  const BASE = new T.Color(0xd6d6d2), YEL = new T.Color(0xffcc00), dum = new T.Object3D(), tmp = new T.Color();
+  const slot = (i, n = COLS) => [(i % n) - (n - 1) / 2, Math.floor(i / 16) * H + H / 2, Math.floor((i % 16) / 4) - 1.5];
+
+  // red ground for a stack that is gone
+  const glowC = document.createElement('canvas'); glowC.width = glowC.height = 256;
+  { const g = glowC.getContext('2d'), l = g.createRadialGradient(128, 128, 10, 128, 128, 128); l.addColorStop(0, 'rgba(255,59,48,.95)'); l.addColorStop(.45, 'rgba(255,59,48,.42)'); l.addColorStop(1, 'rgba(255,59,48,0)'); g.fillStyle = l; g.fillRect(0, 0, 256, 256); }
+  const glowT = new T.CanvasTexture(glowC); glowT.colorSpace = T.SRGBColorSpace;
+  const wood = new T.MeshStandardMaterial({ color: 0x4a4a48, roughness: .9 });
+  P.forEach((p, i) => {
+    const x = X(i), CAP = 144;
+    p.x = x;
+    // painted bay and pallet
+    const pts = [[-2.7, -2.7], [2.7, -2.7], [2.7, 2.7], [-2.7, 2.7], [-2.7, -2.7]];
+    p.bay = new T.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .22 });
+    scene.add(new T.Line(new T.BufferGeometry().setFromPoints(pts.map(([a, b]) => new T.Vector3(x + a, .02, b))), p.bay));
+    for (let k = 0; k < 5; k++) { const s = new T.Mesh(new T.BoxGeometry(4.3, .1, .56), wood); s.position.set(x, .3, -1.86 + k * .93); s.castShadow = s.receiveShadow = true; scene.add(s); }
+    for (const k of [-1.8, 0, 1.8]) { const s = new T.Mesh(new T.BoxGeometry(.35, .25, 4.2), wood); s.position.set(x + k, .125, 0); s.castShadow = true; scene.add(s); }
+    p.glow = flat(13, 13, new T.MeshBasicMaterial({ map: glowT, transparent: true, opacity: 0, depthWrite: false }), x, .03, 0);
+    p.m = new T.InstancedMesh(geo, mats[p.id], CAP); p.m.castShadow = p.m.receiveShadow = true; p.m.frustumCulled = false;
+    p.s = new Float32Array(CAP).fill(1).map((_, k) => k < p.stock ? 1 : 0); p.c = new Float32Array(CAP); p.h = Math.ceil(p.stock / 16) * H;
+    scene.add(p.m);
+    if (p.qty) scene.add(p.truck = truck(p));
+  });
+
+  /* a truck with see-through sides: the boxes in it are the boxes ordered */
+  function truck(p) {
+    const g = new T.Group(), dark = new T.MeshStandardMaterial({ color: 0x2c2c2c, roughness: .6 }), white = new T.MeshStandardMaterial({ color: 0xe9e9e6, roughness: .5 });
+    const add = (w, h, d, m, x, y, z, cast = true) => { const o = new T.Mesh(new T.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = cast; g.add(o); return o; };
+    const L = 6.5, hc = 3.7;
+    add(L + 3.2, .3, 3.6, dark, -1.2, .85, 0);
+    add(2.1, 2.9, 4, white, -L / 2 - 1.55, 2.2, 0);
+    add(.12, 1.1, 3.5, dark, -L / 2 - 2.62, 2.85, 0, false); add(1.1, .95, 4.06, dark, -L / 2 - 1.75, 2.9, 0, false);
+    const glass = new T.Mesh(new T.BoxGeometry(L, hc, 4.3), new T.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: .1, roughness: .1, depthWrite: false })); glass.position.set(0, 1 + hc / 2, 0); glass.renderOrder = 2; g.add(glass);
+    const e = new T.LineSegments(new T.EdgesGeometry(glass.geometry), new T.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .75 })); e.position.copy(glass.position); g.add(e);
+    const wg = new T.CylinderGeometry(.62, .62, .5, 24), wm = new T.MeshStandardMaterial({ color: 0x101010, roughness: .8 });
+    for (const x of [-L / 2 - 1.6, 1.2, 2.6]) for (const z of [-1.85, 1.85]) { const w = new T.Mesh(wg, wm); w.rotation.x = Math.PI / 2; w.position.set(x, .62, z); w.castShadow = true; g.add(w); }
+    const load = new T.InstancedMesh(geo, mats[p.id], p.qty);
+    for (let i = 0; i < p.qty; i++) { dum.position.set((i % 6) - 2.5, 1.02 + Math.floor(i / 24) * H + H / 2, Math.floor((i % 24) / 6) - 1.5); dum.scale.setScalar(1); dum.rotation.set(0, 0, 0); dum.updateMatrix(); load.setMatrixAt(i, dum.matrix); load.setColorAt(i, YEL); }
+    load.castShadow = true; g.add(load); g.load = load;
+    g.position.set(60, 0, LANE[p.id]); g.visible = false; return g;
+  }
+
+  /* camera: turn first, then move back and shift until the five stacks fill the space the text leaves free */
+  let W = 0, Hh = 0;
+  const v = new T.Vector3();
+  layout = () => {
+    const r = box.getBoundingClientRect(); if (!r.width) return;
+    W = r.width; Hh = r.height; renderer.setSize(W, Hh, false); cam.aspect = W / Hh; cam.clearViewOffset();
+    const stacked = matchMedia('(max-width: 900px)').matches, slim = W < 600;
+    const az = (slim ? 40 : 24) * Math.PI / 180, el = (slim ? 34 : 28) * Math.PI / 180;
+    const rect = stacked ? { l: slim ? 8 : 60, r: W - (slim ? 8 : 60), t: slim ? 58 : 56, b: Hh - 16 } : { l: 48, r: W - 136, t: 200, b: Hh - 118 };
+    const pts = [];
+    for (const p of P) for (const a of [-2.2, 2.2]) for (const b of [-2.2, 2.2]) pts.push([p.x + a, 0, b], [p.x + a, .35 + Math.ceil(p.stock / 16) * H, b]);
+    pts.push([X(0), 0, 13.4], [X(3), 0, slim ? 6 : 8.4]);
+    let dist = 90, cx = 0, cy = 0;
+    for (let k = 0; k < 6; k++) {
+      cam.position.set(Math.sin(az) * Math.cos(el) * dist, Math.sin(el) * dist + 2, Math.cos(az) * Math.cos(el) * dist); cam.lookAt(0, 2, 0); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      for (const q of pts) { v.set(...q).project(cam); const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * Hh; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+      cx = (x0 + x1) / 2; cy = (y0 + y1) / 2;
+      if (k < 5) dist /= Math.min((rect.r - rect.l) / (x1 - x0), (rect.b - rect.t) / (y1 - y0));
+    }
+    cam.setViewOffset(W, Hh, cx - (rect.l + rect.r) / 2, cy - (rect.t + rect.b) / 2, W, Hh); cam.updateProjectionMatrix();
+    wake();
+  };
+
+  const at = (x, y, z) => { v.set(x, y, z).project(cam); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * Hh]; };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let raf = 0, last = 0;
+  function frame(now) {
+    raf = 0;
+    const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
+    const ease = (r) => calm ? 1 : 1 - Math.exp(-dt * r);
+    let moving = false;
+    shown += (day - shown) * ease(9); if (Math.abs(day - shown) < .004) shown = day; else moving = true;
+    const t = shown, hot = solve().hot;
+    renderTags(t);
+    for (const p of P) {
+      const a = arr(p), n = Math.ceil(stockAt(p, t) - 1e-6), old = a != null && t >= a ? Math.ceil(Math.max(0, p.stock - p.rate * a)) : 1e9;
+      let changed = !p.drawn;
+      for (let i = 0; i < p.s.length; i++) {
+        const to = i < n ? 1 : 0, col = (a == null && hot === p) || i >= old ? 1 : 0;
+        if (p.s[i] !== to) { p.s[i] += (to - p.s[i]) * ease(to ? 11 : 16); if (Math.abs(p.s[i] - to) < .01) p.s[i] = to; changed = true; }
+        if (p.s[i] < .05) p.c[i] = col; else if (p.c[i] !== col) { p.c[i] += (col - p.c[i]) * ease(9); if (Math.abs(p.c[i] - col) < .01) p.c[i] = col; changed = true; }
+        if (!changed) continue;
+        const [x, y, z] = slot(i), s = p.s[i];
+        dum.position.set(p.x + x, .35 + y + (1 - s) * (to ? 3 : .5), z); dum.rotation.set(0, ((i * 37) % 11 - 5) * .006, 0); dum.scale.setScalar(Math.max(.0001, s)); dum.updateMatrix();
+        p.m.setMatrixAt(i, dum.matrix); p.m.setColorAt(i, tmp.copy(BASE).lerp(YEL, p.c[i]));
+      }
+      if (changed) { p.m.instanceMatrix.needsUpdate = true; p.m.instanceColor.needsUpdate = true; moving = moving || p.drawn; p.drawn = true; }
+      const g = p.glow.material, go = n === 0 ? 1 : 0; if (g.opacity !== go) { g.opacity += (go - g.opacity) * ease(8); if (Math.abs(g.opacity - go) < .01) g.opacity = go; moving = true; }
+      p.bay.color.set(n === 0 ? 0xff3b30 : 0xffffff); p.bay.opacity = n === 0 ? 1 : .22;
+      const h = Math.max(0, Math.ceil(n / 16)) * H; if (p.h !== h) { p.h += (h - p.h) * ease(9); if (Math.abs(p.h - h) < .01) p.h = h; moving = true; }
+      if (p.truck) {
+        const on = a != null && t < a + .5;
+        p.truck.visible = on; p.truck.load.visible = a != null && t < a;
+        if (on) {
+          const away = Math.min(p.lead, Math.max(0, a - t)), tx = p.x + 1.6 + away * 3.6;
+          p.tx = p.tx == null ? tx + 9 : p.tx + (tx - p.tx) * ease(10); if (Math.abs(p.tx - tx) < .01) p.tx = tx; else moving = true;
+          p.truck.position.x = p.tx;
+          const txt = S.truck(p, Math.ceil(away - .01), W < 600); if (p.lab.textContent !== txt) p.lab.textContent = txt;
+          const [px, py] = at(p.tx, 4.7, LANE[p.id] + 2.15), w = p.lab.offsetWidth;
+          p.lab.style.transform = `translate(${Math.round(Math.min(W - w - 6, Math.max(6, px - w / 2)))}px, ${Math.round(py - 13)}px)`; p.lab.style.opacity = px > W + 10 ? 0 : 1;
+        } else { p.tx = null; p.lab.style.opacity = 0; }
+      }
+    }
+    let nx = null;   // right to left: a label that would slip under its neighbour moves aside
+    for (const p of [...P].reverse()) {
+      const c = at(p.x, .35 + Math.max(p.h, .2) + .9, 0), w = p.tag.offsetWidth, h = p.tag.offsetHeight;
+      let x = Math.min(W - w - 6, Math.max(6, c[0] - w / 2)), y = Math.max(4, c[1] - h);
+      if (nx && y < nx.y + nx.h && nx.y < y + h) x = Math.max(6, Math.min(x, nx.x - w - 2));
+      nx = { x, y, h }; p.tag.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+    }
+    renderer.render(scene, cam);
+    if (moving) wake();
+  }
+  wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  cv.addEventListener('webglcontextrestored', () => { for (const p of P) p.drawn = false; wake(); });
+  new ResizeObserver(() => layout()).observe(box);
+  layout();
+  document.fonts?.ready.then(() => layout());
+}
+
+/* no WebGL: the same numbers as plain bars, so the screen still answers */
+function plain() {
+  box.querySelector('canvas')?.remove();
+  for (const p of P) {
+    const bar = document.createElement('i'); bar.style.cssText = 'position:absolute;bottom:0;border-radius:6px 6px 0 0;transition:height .3s,background .3s'; box.append(bar); p.bar = bar;
+  }
+  layout = () => wake();
+  wake = () => {
+    shown = day; renderTags(day);
+    const W = box.clientWidth, slim = matchMedia('(max-width: 900px)').matches, w = slim ? W : W - 420, h = box.clientHeight, base = slim ? 20 : 170, max = h - base - (slim ? 70 : 240);
+    P.forEach((p, i) => {
+      const n = stockAt(p, day), x = (slim ? 0 : 20) + w / 5 * (i + .5), bh = n / 112 * max;
+      p.bar.style.left = x - w / 14 + 'px'; p.bar.style.width = w / 7 + 'px'; p.bar.style.bottom = base + 'px'; p.bar.style.height = Math.max(3, bh) + 'px';
+      p.bar.style.background = n === 0 ? 'var(--r)' : solve().hot === p ? 'var(--y)' : '#c9c9c6';
+      p.tag.style.transform = `translate(${x - p.tag.offsetWidth / 2}px, ${h - base - bh - p.tag.offsetHeight - 8}px)`;
+    });
+  };
+  new ResizeObserver(() => wake()).observe(box); wake();
+}
+
+/* ---------- inside a frame: tell the parent how tall the screen is ---------- */
+let sentH = 0;
+function post() {
+  if (parent === self) return;
+  const stage = root.classList.contains('vz-stage'), h = Math.ceil((stage ? $('frame') : document.body).getBoundingClientRect().height);
+  if (h !== sentH) parent.postMessage({ vizneyEmbed: true, height: sentH = h }, '*');
+}
+/* stacked, the verdict keeps the room of its longest version, so the warehouse stays where it is */
+function holdTop() {
+  const el = $('top'); el.style.setProperty('--top-h', '0px');
+  if (!matchMedia('(max-width: 900px)').matches) return;
+  const keep = { ...order }, was = [$('verdict').innerHTML, $('vbody').textContent]; let h = 0;
+  for (const o of [{}, { water: 0 }, { noodle: 0 }, { water: 3 }, { water: 0, noodle: 0 }]) {
+    for (const k in order) delete order[k]; Object.assign(order, o);
+    const [a, b] = verdictText(); $('verdict').innerHTML = a; $('vbody').textContent = b; h = Math.max(h, el.offsetHeight);
+  }
+  for (const k in order) delete order[k]; Object.assign(order, keep);
+  [$('verdict').innerHTML, $('vbody').textContent] = was; el.style.setProperty('--top-h', h + 'px');
+}
+setDay(0, false);
+holdTop(); post();
+{ const ro = new ResizeObserver(post); ro.observe($('frame')); ro.observe(document.body); }
+let rw = innerWidth; addEventListener('resize', () => { if (innerWidth !== rw) { rw = innerWidth; holdTop(); renderText(); layout(); } });
+document.fonts?.ready.then(() => { holdTop(); renderText(); post(); });
+warehouse().catch((e) => { console.warn('Drawn without WebGL:', e.message); plain(); });
+window.__vz = { P, by, order, stockAt, solve, gapOf, arr, setDay, update, get shown() { return shown; }, set shown(x) { shown = x; } };
+</script>
+</body>
+</html>
