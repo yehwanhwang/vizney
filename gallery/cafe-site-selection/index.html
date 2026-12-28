@@ -7,10 +7,10 @@
 <meta name="description" content="A Vizney example screen: three candidate sites for a new café on a 3D street map, with the cafés within 150 m of each one, and only the site that clears its break-even in colour.">
 <meta name="robots" content="noindex">
 <style>
-@font-face { font-family: 'VZ Page Sans'; font-weight: 300; font-display: swap; src: local('Spoqa Han Sans Neo Light'), url(https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Light.woff2) format('woff2'); }
-@font-face { font-family: 'VZ Page Sans'; font-weight: 400; font-display: swap; src: local('Spoqa Han Sans Neo Regular'), url(https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Regular.woff2) format('woff2'); }
-@font-face { font-family: 'VZ Page Sans'; font-weight: 500; font-display: swap; src: local('Spoqa Han Sans Neo Medium'), url(https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Medium.woff2) format('woff2'); }
-@font-face { font-family: 'VZ Page Sans'; font-weight: 700; font-display: swap; src: local('Spoqa Han Sans Neo Bold'), url(https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Bold.woff2) format('woff2'); }
+@font-face { font-family: 'VZ Page Sans'; font-weight: 300; font-display: swap; src: local('Spoqa Han Sans Neo Light'), url(https://cdn.jsdelivr.net/npm/spoqa-han-sans@3.3.0/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Light.woff2) format('woff2'); }
+@font-face { font-family: 'VZ Page Sans'; font-weight: 400; font-display: swap; src: local('Spoqa Han Sans Neo Regular'), url(https://cdn.jsdelivr.net/npm/spoqa-han-sans@3.3.0/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Regular.woff2) format('woff2'); }
+@font-face { font-family: 'VZ Page Sans'; font-weight: 500; font-display: swap; src: local('Spoqa Han Sans Neo Medium'), url(https://cdn.jsdelivr.net/npm/spoqa-han-sans@3.3.0/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Medium.woff2) format('woff2'); }
+@font-face { font-family: 'VZ Page Sans'; font-weight: 700; font-display: swap; src: local('Spoqa Han Sans Neo Bold'), url(https://cdn.jsdelivr.net/npm/spoqa-han-sans@3.3.0/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Bold.woff2) format('woff2'); }
 :root {
   --y: #ffcc00; --y-hi: #ffe066; --y-lo: #d9ad00; --r: #ff3b30; --r-soft: #ff6a60; --ink: #1b1b1b; --ink2: #3d3d3a; --muted: #6f6f6a; --page: #eceae5;
   --line: rgba(27,27,27,.1);
@@ -137,10 +137,15 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
 .map svg { display: block; overflow: visible; }
 .map-lg { position: absolute; z-index: 2; right: 0; bottom: 0; max-width: calc(100% - 430px); display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 18px; font-size: 12.5px; color: var(--w6); pointer-events: none; }
 .map-lg span { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.map-lg { align-items: center; }
+.map-lg .lg-n { white-space: normal; text-align: right; }
+.reset { pointer-events: auto; height: 34px; padding: 0 14px 0 11px; border-radius: 17px; border: 1px solid rgba(255,255,255,.3); background: rgba(22,22,22,.9); color: var(--w); font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.reset:hover { background: #333; }
+.reset svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.reset[hidden] { display: inline-flex; visibility: hidden; }
 .sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
-.sw.b { background: var(--y); } .sw.r { background: var(--r); } .sw.g { background: #a8a8a8; }
+.sw.r { background: var(--r); }
 .sw.ring { border-radius: 50%; border: 1.2px solid rgba(255,255,255,.6); width: 12px; height: 12px; }
-.sw.way { width: 20px; height: 0; border-radius: 0; border-top: 2.5px dotted rgba(255,255,255,.8); }
 
 /* svg parts: a quiet town at night, lit from the top left; only the data is bright */
 .m-gr { fill: #181818; }
@@ -162,19 +167,40 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
 .way { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: .1 7; opacity: .55; }
 .way-h { fill: #fff; opacity: .55; }
 .col, .tag { cursor: pointer; }
+.vz-stage .col, .vz-stage .tag { cursor: default; }
+/* what if: any building inside a site's 150 m can become a café, and any café can close */
+.lot, .inv { cursor: pointer; outline: none; }
+.lot:hover .m-bt, .lot:focus-visible .m-bt { stroke: #fff; stroke-width: 1.8; }
+.lot .m-bt { transition: stroke .12s; }
+.lot.aim .m-bt { stroke: var(--r); stroke-width: 2; stroke-dasharray: 4 3; }
+.lot.new { animation: rise .42s cubic-bezier(.2,.8,.3,1) both; }
+.lot.gone .m-bt, .lot.gone .m-bl, .lot.gone .m-br { animation: cool .5s both; }
+@keyframes rise { from { transform: translateY(16px); opacity: 0; } }
+@keyframes cool { from { fill: var(--r); } }
+.inv .i-bg { fill: #fff; } .inv .i-t { font-size: 13px; font-weight: 700; fill: var(--ink); }
+.inv .i-c { fill: var(--r); } .inv .i-p { stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+.inv .i-l { stroke: #fff; stroke-width: 1.4; } .inv { filter: drop-shadow(0 8px 14px rgba(0,0,0,.5)); }
+.inv:hover .i-bg { fill: #ffe9e7; } .inv:focus-visible .i-bg { stroke: var(--y); stroke-width: 3; }
+.ping { fill: none; stroke: var(--r); stroke-width: 2; pointer-events: none; transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out 3 both; }
+@keyframes ping { from { transform: scale(.35); opacity: .9; } 70%, to { transform: scale(1); opacity: 0; } }
+.tip { position: absolute; z-index: 4; padding: 5px 11px 6px; border-radius: 14px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.4; white-space: nowrap; pointer-events: none; transform: translate(-50%, -100%); opacity: 0; transition: opacity .12s; }
+.tip.on { opacity: 1; }
+.swap { animation: swap .4s both; } @keyframes swap { from { opacity: 0; transform: translateY(5px); } }
+.v.measure { position: absolute; left: 0; right: 0; visibility: hidden; pointer-events: none; }
 /* one label per site: its letter and the gap to break-even */
 .tag { filter: drop-shadow(0 12px 18px rgba(0,0,0,.5)); }
 .tag .t-stem { stroke: rgba(255,255,255,.5); stroke-width: 1.4; } .tag .t-foot { fill: #fff; }
 .tag .t-bg { fill: rgba(22,22,22,.92); stroke: rgba(255,255,255,.16); stroke-width: 1; }
 .tag.on .t-bg { stroke: rgba(255,255,255,.85); stroke-width: 1.4; }
 .tag .t-c { fill: rgba(255,255,255,.16); } .tag .t-l { font-size: 13px; font-weight: 700; fill: #fff; }
-.tag .t-gap { font-size: 19px; font-weight: 400; fill: #fff; letter-spacing: -.02em; } .tag .t-gap tspan { font-size: 13px; font-weight: 400; letter-spacing: 0; fill: rgba(255,255,255,.62); }
+.tag .t-gap { font-size: 19px; font-weight: 400; fill: #fff; letter-spacing: -.02em; } .tag .t-gap .u { font-size: 13px; font-weight: 400; letter-spacing: 0; fill: rgba(255,255,255,.62); }
 .tag.win .t-stem { stroke: var(--y); stroke-width: 1.8; } .tag.win .t-foot { fill: var(--y); }
 .tag.win .t-bg { fill: var(--y); stroke: none; }
 .tag.win.on .t-bg { stroke: #fff; stroke-width: 2; }
 .tag.win .t-c { fill: var(--ink); } .tag.win .t-l { fill: var(--y); }
-.tag.win .t-rec { font-size: 13px; font-weight: 700; fill: var(--ink); }
-.tag.win .t-gap { font-size: 23px; font-weight: 700; fill: var(--ink); } .tag.win .t-gap tspan { font-size: 13px; font-weight: 500; fill: var(--ink); }
+.tag .t-rec { font-size: 13px; font-weight: 500; fill: rgba(255,255,255,.8); }
+.tag.win .t-rec { font-weight: 700; fill: var(--ink); }
+.tag.win .t-gap { font-size: 23px; font-weight: 700; fill: var(--ink); } .tag.win .t-gap .u { font-size: 13px; font-weight: 500; fill: var(--ink); }
 .cup { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 .place { font-size: 12px; font-weight: 700; fill: rgba(255,255,255,.52); letter-spacing: .14em; paint-order: stroke; stroke: rgba(22,22,22,.92); stroke-width: 4px; stroke-linejoin: round; }
 .stn rect { fill: #fff; } .stn text { font-size: 13px; font-weight: 700; fill: var(--ink); } .stn circle, .stn path { fill: var(--ink); } .stn.sm text { font-size: 12px; }
@@ -192,15 +218,23 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
    From 901 px the list and the map sit side by side with the next steps under them; narrower, they stack */
 .vz-stage, .vz-stage body { background: transparent; overflow: hidden; }
 .vz-stage .frame { border-radius: 28px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
-.vz-stage .scene { padding: 40px 40px 36px; }
+.vz-stage .side, .vz-stage .td-sub { display: none; }
+/* 901 px and up: the map fills the screen, with the verdict over its top and the next steps over its lower left */
+.vz-stage .scene { padding: 40px 40px 36px; min-height: 740px; display: flex; flex-direction: column; }
+.vz-stage .top { pointer-events: none; }
 .vz-stage .verdict { font-size: 38px; }
-.vz-stage .top .v { max-width: 980px; }
-.vz-stage .v-body { max-width: 980px; margin-top: 12px; }
-.vz-stage .body { grid-template-columns: 376px minmax(0, 1fr); margin-top: 32px; min-height: 0; }
-.vz-stage .map { top: -40px; left: -40px; right: -40px; }
-.vz-stage .map-lg { display: none; }
-.vz-stage .todos { margin-top: 24px; padding: 22px 28px 24px; }
-.vz-stage .cand[aria-pressed="true"] .cd-calc, .vz-stage .c-ft p { display: none; }
+.vz-stage .v-body { margin-top: 12px; }
+.vz-stage .body { position: static; display: block; margin: 0; min-height: 220px; flex: 1; }
+.vz-stage .map { top: 0; bottom: 0; left: 0; right: 0; }
+.vz-stage .map-lg { right: 40px; bottom: 34px; max-width: 420px; }
+.vz-stage .todos { width: 372px; margin: 0; grid-template-columns: 1fr; gap: 0; padding: 18px 24px 4px; }
+.vz-stage .td-top { flex-direction: row; justify-content: space-between; align-items: center; padding: 0 0 2px; }
+.vz-stage .td { border-left: 0; padding: 11px 0 15px; }
+.vz-stage .td-btns { margin-top: 11px; }
+.vz-stage .td + .td { border-top: 1px solid rgba(255,255,255,.1); }
+.vz-stage .td-btns, .vz-stage .memo, .vz-stage .log { grid-column: 1 / -1; }
+.vz-stage .td-btns { gap: 6px; }
+.vz-stage .pb { padding: 0 13px; }
 
 /* the next steps: title on the left and the two steps beside it while the three buttons fit on one line,
    then the title on top and the two steps side by side, then one step under the other */
@@ -214,17 +248,7 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
 @media (max-width: 1180px) {
   :root:not(.vz-stage) .body { grid-template-columns: 372px minmax(0, 1fr); gap: 28px; }
 }
-@media (max-width: 1150px) {
-  .vz-stage .todos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 26px; padding: 20px 24px 22px; }
-  .vz-stage .td-top { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 12px; padding: 0 0 14px; }
-  .vz-stage .td-sub { margin: 0; }
-  .vz-stage .td { padding-left: 26px; }
-  .vz-stage .td:first-child { padding-left: 0; border-left: 0; }
-}
 @media (max-width: 1040px) {
-  .vz-stage .scene { padding: 34px 30px 30px; }
-  .vz-stage .map { top: -34px; left: -30px; right: -30px; }
-  .vz-stage .body { grid-template-columns: 372px minmax(0, 1fr); gap: 24px; }
   :root:not(.vz-stage) .todos { grid-template-columns: 1fr; gap: 0; }
   :root:not(.vz-stage) .td-top { padding: 0 0 4px; }
   :root:not(.vz-stage) .td { border-left: 0; padding: 16px 0 18px; }
@@ -244,8 +268,13 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
   .v-body, .vz-stage .v-body { margin-top: 10px; }
   .body, .vz-stage .body { margin-top: 18px; }
   :root:not(.vz-stage) .map { margin: -10px -18px 0; }
-  .vz-stage .body { grid-template-columns: 1fr; }
-  .vz-stage .side { display: none; }   /* narrow: the verdict, the map and the next steps; the list is one tap away */
+  .vz-stage .scene { display: block; min-height: 0; }   /* narrow: the verdict, the map and the next steps, stacked */
+  .vz-stage .body { position: relative; display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
+  .vz-stage .reset { position: absolute; right: 0; bottom: 0; }
+  .vz-stage .todos { width: auto; }
+  .vz-stage .map-lg { position: relative; right: auto; bottom: auto; max-width: none; justify-content: flex-start; margin: 2px 0 14px; gap: 4px 16px; }
+  .vz-stage .map-lg .lg-n { flex: 0 0 calc(100% - 116px); min-height: 34px; text-align: left; text-wrap: balance; }
+  :root:not(.vz-stage) .reset { order: 1; }
   .vz-stage .map { position: relative; order: -1; margin: -10px -18px 0; top: auto; bottom: auto; left: auto; right: auto; }
   .todos, .vz-stage .todos { grid-template-columns: 1fr; gap: 0; padding: 18px 18px 4px; margin-top: 16px; }
   .td-top, .vz-stage .td-top, :root:not(.vz-stage) .td-top { flex-direction: row; justify-content: space-between; align-items: center; width: 100%; padding: 0 0 4px; }
@@ -261,7 +290,7 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
   .td-btns { gap: 6px; }
   .pb { padding: 0 12px; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .ping { display: none; } }
 </style>
 </head>
 <body>
@@ -276,7 +305,7 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
   <div class="frame">
     <div class="scene">
       <div class="top">
-        <div class="v"><h2 class="verdict" id="verdict"></h2><p class="v-body" id="vbody"></p></div>
+        <div class="v" id="vBox"><h2 class="verdict" id="verdict"></h2><p class="v-body" id="vbody"></p></div>
       </div>
       <div class="body">
         <div class="side">
@@ -286,9 +315,10 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
             <div class="c-ft" id="cFoot"></div>
           </section>
         </div>
-        <div class="map-lg" id="mapLg" aria-hidden="true"></div>
+        <div class="map-lg" id="mapLg"></div>
         <figure class="map" id="map">
-          <svg id="mapSvg" role="img" aria-labelledby="mapDesc"><desc id="mapDesc"></desc></svg>
+          <svg id="mapSvg" role="group" aria-labelledby="mapDesc"><desc id="mapDesc"></desc></svg>
+          <div class="tip" id="tip" aria-hidden="true"></div>
         </figure>
       </div>
       <section class="card todos" aria-labelledby="tdT">
@@ -310,7 +340,8 @@ html[lang=en] .verdict { letter-spacing: -0.028em; }
 'use strict';
 /* ---------- data (fictional) ----------
    Expected cups a day = people walking past × 8% who stop for coffee ÷ cafés within 150 m (ours included).
-   Break-even depends on each site's rent. */
+   Break-even depends on each site's rent.
+   The viewer can open or close cafés on the map: the count changes, and the verdict and the next steps follow. */
 const RATE = 0.08, R = 150;
 const SITES = {
   B: { pass: 5000, comp: 0, rent: 9000000, dist: 230 },
@@ -320,17 +351,33 @@ const SITES = {
 // break-even cups a day = (rent + other monthly costs) ÷ (profit a cup × 30 days). Money is in won; English shows it ÷ 1,000 as dollars
 const OTHER = 18000000, PROFIT = 3000, DAYS = 30;
 const ORDER = ['B', 'A', 'C'];
-for (const k of ORDER) { const s = SITES[k]; s.be = Math.round((s.rent + OTHER) / (PROFIT * DAYS)); s.demand = Math.round(s.pass * RATE); s.cups = Math.round(s.demand / (s.comp + 1)); s.gap = s.cups - s.be; }
-const WIN = ORDER.filter((k) => SITES[k].gap >= 0).sort((a, b) => SITES[b].gap - SITES[a].gap)[0];   // the site to recommend
+for (const k of ORDER) { const s = SITES[k]; s.be = Math.round((s.rent + OTHER) / (PROFIT * DAYS)); s.demand = Math.round(s.pass * RATE); }
+let WIN = null;   // the site to recommend: the largest gap over break-even, or none
+function solve() {
+  for (const k of ORDER) { const s = SITES[k]; s.cups = Math.round(s.demand / (s.comp + 1)); s.gap = s.cups - s.be; }
+  WIN = ORDER.filter((k) => SITES[k].gap > 0).sort((a, b) => SITES[b].gap - SITES[a].gap)[0] || null;
+}
+solve();
 const sg = (v) => (v > 0 ? '+' : '') + v;
 
 const STR = {
   ko: {
     doc_title: '역 앞이 답일까: 카페 출점 후보 셋 · Vizney', pg_eyebrow: '예시 화면',
     title: '사람이 가장 많은 곳이 답일까',
-    sub: '가상의 카페 Vizney Coffee의 출점 검토입니다. 거리 지도에 반경 150m의 카페를 얹고, 손익분기를 넘기는 후보 하나만 색으로 짚었습니다.',
-    v: '역 앞보다 <span style="white-space:nowrap"><em>오피스 길목(B)</em>이</span> 낫습니다.',
-    b: 'B는 하루 <b>{bc}잔</b>으로 손익분기를 {bd}잔 넘깁니다. 역 앞 A는 지나가는 사람이 {x}배지만 반경 150m의 다른 카페 {an}곳과 나눠 {ac}잔에 그칩니다.',
+    sub: '가상의 카페 Vizney Coffee의 출점 검토입니다. 지도에서 카페를 열고 닫으면 추천할 곳과 다음 할 일이 함께 바뀝니다.',
+    v_B: '역 앞보다 <span style="white-space:nowrap"><em>오피스 길목(B)</em>이</span> 낫습니다.',
+    v_A: '<span style="white-space:nowrap"><em>역 앞(A)</em>이</span> 가장 낫습니다.',
+    v_C: '<span style="white-space:nowrap"><em>주택가 골목(C)</em>이</span> 낫습니다.',
+    v_0: '손익분기를 넘는 곳이 없습니다.',
+    r_B: '지나가는 사람은 역 앞이 {x}배 많지만, 다른 카페 {an}곳과 손님을 나눕니다.',
+    r_A: '역 앞에 다른 카페가 {an}곳만 남으면 하루 {ac}잔을 팔아 손익분기 {ab}잔을 넘깁니다.',
+    r_A0: '역 앞에 다른 카페가 없으면 하루 {ac}잔을 팔아 손익분기 {ab}잔을 넘깁니다.',
+    r_C: 'B는 새 카페와 손님을 나누게 되고, 주변에 다른 카페가 없는 C만 손익분기를 넘깁니다.',
+    r_01: 'B 옆에 카페가 한 곳만 생겨도 하루 {b0}잔이 {bc}잔으로 줄어 손익분기 {bb}잔에 못 미칩니다.',
+    r_0: 'B 옆에 카페가 {bn}곳 생기면 하루 {b0}잔이 {bc}잔으로 줄어 손익분기 {bb}잔에 못 미칩니다.',
+    r_0A: '역 앞 카페가 한 곳 닫혀도 하루 {ac}잔으로 손익분기와 같아 이익이 남지 않습니다.',
+    ifOpen: '카페가 생긴다면?', ifClose: '문을 닫는다면?', askOpen: '여기에 카페가 생긴다면?', askClose: '이 카페가 문을 닫는다면?', reset: '처음으로',
+    lg_n: '숫자는 하루 예상 판매량과 손익분기의 차이',
     cands: '출점 후보 3곳', rec: '추천', unit: '잔',
     nm_A: '역 3번 출구 앞', nm_B: '오피스 길목', nm_C: '주택가 골목',
     ds: '월세\u00a0{r}',
@@ -338,24 +385,39 @@ const STR = {
     calc: '지나가는 <b>{p}명</b> × 8% = 수요 {d}잔<br>÷ 150m 안 카페 <b>{n}곳</b>(우리 포함) = 하루 <b>{c}잔</b><br>손익분기: (월세 {r} + 인건비 등 {o})<br>÷ 한 잔 이익 {m} ÷ 30일 = <b>{b}잔</b>',
     ft_me: '우리 몫', ft_o: '다른 카페 몫', ft_t: '손익분기',
     foot: '막대 길이는 하루 수요(지나가는 사람의 8%)이고, 150m 안 카페 수만큼 나뉩니다. 손익분기는 월세에 인건비 등 1,800만 원을 더해 한 잔 이익 3,000원 × 30일로 나눈 값입니다.',
-    todo: '다음 할 일', todo_sub: 'B로 정하기 전에 이번 주 안에 끝낼 두 가지', prog: '알림 보냄 {n}/{t}',
-    t1: 'B 건물 1층 임대 조건 협의', t1d: '12월 24일까지',
-    t2: 'B 앞 아침 7~9시 유동인구 실측', t2d: '12월 23일까지',
+    todo: '다음 할 일', todo_sub: '이번 주 안에 끝낼 두 가지', prog: '알림 보냄 {n}/{t}',
+    due1: '수요일까지', due2: '금요일까지',
+    b1: 'B 앞 아침 7~9시 유동인구 실측', b2: 'B 건물 1층 임대 조건 협의',
+    a1: '역 앞 카페의 폐점 일정 확인', a2: 'A 건물 1층 임대 조건 협의',
+    c1: 'C 앞 저녁 6~8시 유동인구 실측', c2: 'C 건물 1층 임대 조건 협의',
+    n1: 'B 주변 빈 상가의 입점 계획 확인', n2: '새 출점 후보 찾기',
     sug: '추천 담당', p1: '김도현(점포개발)', p2: '이서윤(상권 분석)', owner: '담당',
     bAssign: '담당 지정', bNotify: '알림 보내기', bMemo: '메모', bSave: '남기기', memoPh: '예: 건물주가 3년 계약을 원합니다.',
     lAssign: '담당 지정 · {p}', lSent: '알림 보냄', lMemo: '메모 · {m}', sAssigned: '맡김', sSent: '보냄',
-    lg_b: '추천 후보', lg_g: '다른 후보', lg_r: '경쟁 카페', lg_ring: '반경 150m', lg_way: '역에서 오피스로 가는 출근길',
+    lg_r: '경쟁 카페', lg_ring: '반경 150m',
     stn: '지하철역 3번 출구', stnS: '3번 출구', off: '오피스 단지', res: '주택가',
-    map_desc: '거리 지도. 지하철역 3번 출구 앞 A에는 하루 {ap}명이 지나가지만 반경 150m 안의 다른 카페 {an}곳과 나눠 하루 {ac}잔으로, 손익분기 {ab}잔에 {ag}잔 모자랍니다. 역에서 오피스 단지로 가는 길목의 B는 하루 {bp}명이 지나가고 반경 안에 다른 카페가 없어 {bc}잔으로, 손익분기 {bb}잔을 {bg}잔 넘깁니다. 주택가 골목 C는 {cp}명이 지나가고 다른 카페 {cn}곳과 나눠 {cc}잔으로, 손익분기 {cb}잔에 {cg}잔 모자랍니다.',
+    map_desc: '거리 지도. 후보마다 반경 150m 안의 건물에 카페를 열거나 닫을 수 있습니다. ', map_site: '{k} {n}: 하루 {p}명이 지나가고 반경 안에 다른 카페 {c}곳. 하루 {u}잔, 손익분기 대비 {g}잔. ',
+    cafeA11y: '{n}: 카페 닫기',
     sel: '{n} 선택: 하루 {c}잔, 손익분기 대비 {g}잔',
     fict: '화면의 회사와 숫자는 모두 가상입니다. 알림은 실제로 보내지지 않습니다.', back: '← Vizney 블로그로', me: '나',
   },
   en: {
     doc_title: 'Is the busiest corner the best one? · Vizney', pg_eyebrow: 'Example screen',
     title: 'Is the busiest corner the best one?',
-    sub: 'A site review for the fictional Vizney Coffee. The street map carries the cafés within 150\u00a0m of each site, and only the site that clears its break-even is in colour.',
-    v: 'The <em>office-bound street (B)</em> beats the station corner.',
-    b: 'B sells an expected <b>{bc} cups</b> a day, {bd} over break-even. Corner A sees {x}× the people but shares them with {an} other cafés within 150\u00a0m, leaving it {ac} cups.',
+    sub: 'A site review for the fictional Vizney Coffee. Open or close a café on the map, and the pick and the next steps change with it.',
+    v_B: 'The <em>office street (B)</em> beats the station corner.',
+    v_A: 'The <em>station corner (A)</em> is the best site.',
+    v_C: 'The <em>residential lane (C)</em> is the best site.',
+    v_0: 'No site clears its break-even.',
+    r_B: 'The station corner sees {x}× the people but shares them with {an} other cafés.',
+    r_A: 'With other cafés nearby down to {an}, it sells {ac} cups a day, over its break-even of {ab}.',
+    r_A0: 'With no other café nearby, it sells {ac} cups a day, over its break-even of {ab}.',
+    r_C: 'B now shares its customers. Only C, with no other café nearby, clears its break-even.',
+    r_01: 'A single new café near B cuts its {b0} cups a day to {bc}, under its break-even of {bb}.',
+    r_0: '{bn} new cafés near B cut its {b0} cups a day to {bc}, under its break-even of {bb}.',
+    r_0A: 'Even with one station café gone, A sells {ac} cups a day: just its break-even, no profit.',
+    ifOpen: 'New café here?', ifClose: 'If it closes?', askOpen: 'What if a café opens here?', askClose: 'What if this café closes?', reset: 'Start over',
+    lg_n: 'Numbers: expected cups a day minus break-even',
     cands: 'Three sites', rec: 'Top pick', unit: ' cups',
     nm_A: 'Station exit 3', nm_B: 'Office street', nm_C: 'Residential lane',
     ds: 'rent\u00a0{r}/mo',
@@ -363,15 +425,19 @@ const STR = {
     calc: '<b>{p}</b> walking past × 8% = {d} cups of demand<br>÷ cafés within 150\u00a0m, ours included: <b>{n}</b> = <b>{c} cups</b> a day<br>Break-even: (rent {r} + other costs {o})<br>÷ {m} profit a cup ÷ 30 days = <b>{b} cups</b>',
     ft_me: 'Our share', ft_o: 'Other cafés', ft_t: 'Break-even',
     foot: 'Bar length is the day\u2019s demand (8% of passers-by), cut by the number of cafés within 150\u00a0m. Break-even is rent plus $18,000 of other monthly costs, divided by $3 profit a cup × 30 days.',
-    todo: 'Next steps', todo_sub: 'Two things to settle this week before signing for B', prog: '{n} of {t} notified',
-    t1: 'Negotiate the lease for B', t1d: 'Due Dec 24',
-    t2: 'Count B\u2019s 7\u20139 am foot traffic', t2d: 'Due Dec 23',
+    todo: 'Next steps', todo_sub: 'Two things to settle this week', prog: '{n} of {t} notified',
+    due1: 'By Wednesday', due2: 'By Friday',
+    b1: 'Count B\u2019s 7\u20139 am foot traffic', b2: 'Negotiate the lease for B',
+    a1: 'Confirm when the station cafés close', a2: 'Negotiate the lease for A',
+    c1: 'Count C\u2019s 6\u20138 pm foot traffic', c2: 'Negotiate the lease for C',
+    n1: 'Check empty shops near B', n2: 'Look for a new candidate site',
     sug: 'Suggested', p1: 'Daniel Kim', p2: 'Sophie Lee', owner: 'Owner',
     bAssign: 'Assign', bNotify: 'Notify', bMemo: 'Note', bSave: 'Add note', memoPh: 'e.g. The landlord wants a 3-year term.',
     lAssign: 'Assigned · {p}', lSent: 'Notified', lMemo: 'Note · {m}', sAssigned: 'Assigned', sSent: 'Notified',
-    lg_b: 'Recommended site', lg_g: 'Other site', lg_r: 'Competing café', lg_ring: '150\u00a0m radius', lg_way: 'Commute from the station to the offices',
+    lg_r: 'Competing café', lg_ring: '150\u00a0m radius',
     stn: 'Subway exit 3', stnS: 'Exit 3', off: 'Offices', res: 'Homes',
-    map_desc: 'Street map. Site A, at subway exit 3, sees {ap} people a day but shares them with {an} other cafés within 150 m: {ac} cups a day, {ag} short of its break-even of {ab}. Site B, on the street from the station to the offices, sees {bp} a day with no other café within 150 m: {bc} cups, {bg} over its break-even of {bb}. Site C, a residential lane, sees {cp} and shares them with {cn} other café: {cc} cups, {cg} short of its break-even of {cb}.',
+    map_desc: 'Street map. You can open or close cafés in the buildings within 150 m of each site. ', map_site: '{k} {n}: {p} people a day, {c} other cafés within 150 m, {u} cups a day, {g} against break-even. ',
+    cafeA11y: '{n}: close this café',
     sel: '{n} selected: {c} cups a day, {g} against break-even',
     fict: 'The company and every number on this screen are fictional. Nothing is actually sent.', back: '\u2190 Back to the Vizney blog', me: 'You',
   },
@@ -390,7 +456,7 @@ const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const n0 = (v) => v.toLocaleString('en-US');
 const won = (v) => (lang === 'ko' ? n0(Math.round(v / 10000)) + '만\u00a0원' : '$' + n0(Math.round(v / 1000)));
-let sel = WIN;
+let sel = STAGE ? null : WIN;
 
 /* ---------- the town (metres) ---------- */
 const XS = [[-140, 120], [130, 250], [272, 420], [430, 590], [600, 760], [770, 960]];   // block bands along x
@@ -450,9 +516,21 @@ for (const [x0, x1] of XS) for (const [y0, y1] of YS) {
 const ctr = (b) => [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2];
 const byId = (id) => blds.find((b) => b.id === id);
 // the competing cafés within 150 m of each site are counted from the map itself
-const cafes = blds.filter((b) => b.kind === 'r');
-const within = (id) => { const [cx, cy] = ctr(byId(id)); return cafes.filter((r) => { const [x, y] = ctr(r); return Math.hypot(x - cx, y - cy) <= R; }); };
-for (const k of ORDER) { const got = within(k).length; if (got !== SITES[k].comp) console.warn('cafes within 150 m of ' + k + ': map ' + got + ', data ' + SITES[k].comp); }
+blds.forEach((b, i) => { b.n = i; b.cafe = b.kind === 'r'; });
+const sites = blds.filter((b) => b.kind === 'c');
+const nearTo = (b) => ORDER.filter((k) => { const [x, y] = ctr(b), [cx, cy] = ctr(byId(k)); return Math.hypot(x - cx, y - cy) <= R; });
+for (const b of blds) b.near = b.kind === 'c' ? [] : nearTo(b);
+const count = (k) => blds.filter((b) => b.cafe && b.near.includes(k)).length;
+for (const k of ORDER) { const got = count(k); if (got !== SITES[k].comp) console.warn('cafes within 150 m of ' + k + ': map ' + got + ', data ' + SITES[k].comp); }
+// a café has one size wherever it opens
+const shape = (b) => { if (!b.cafe || b.kind === 'r') return b; const [cx, cy] = ctr(b); return { x0: cx - 15, y0: cy - 15, x1: cx + 15, y1: cy + 15, h: 14 }; };
+// the one building the map asks about: a rival next to the pick first, then the cafés by the station
+const nearest = (list, x, y) => list.slice().sort((a, b) => Math.hypot(ctr(a)[0] - x, ctr(a)[1] - y) - Math.hypot(ctr(b)[0] - x, ctr(b)[1] - y))[0];
+function invited() {
+  if (WIN === 'B') return nearest(blds.filter((b) => !b.cafe && b.near.length === 1 && b.near[0] === 'B'), 440, 352);
+  if (!WIN) return nearest(blds.filter((b) => b.cafe && b.near.includes('A')), 330, 130);
+  return null;
+}
 
 /* ---------- drawing ---------- */
 const cv = document.createElement('canvas').getContext('2d');
@@ -475,41 +553,40 @@ const FACE_DEFS = Object.entries(FACES).map(([k, c]) =>
 // a soft shadow on the ground, cast to the lower right
 const shade = (b) => { const { x0, y0, x1, y1, h } = b; const L = Math.min(h, 46) * 0.62, sx = L, sy = L * 0.28;
   return `<polygon points="${pts([P(x0, y0), P(x1, y0), P(x1 + sx, y0 + sy), P(x1 + sx, y1 + sy), P(x0 + sx, y1 + sy), P(x0, y1)])}"/>`; };
-function drawMap(extra = 0, extraR = 0) {
+let changed = null;   // the building just opened or closed, for one short animation
+function drawMap() {
   const L = S();
   const svg = $('#mapSvg');
   // fit the part of town that matters (the three sites and their 150 m) to the space right of the panel
   const map = $('#map'); const wide = matchMedia(STAGE ? '(min-width: 901px)' : '(min-width: 1101px)').matches;
   const vw = map.clientWidth; const compact = vw < 520;   // on a phone the map is drawn tighter
-  const left = wide ? $('.side').getBoundingClientRect().right - map.getBoundingClientRect().left + 24 : compact ? 14 : 46;
+  const hero = STAGE && wide;   // the home's wide screen: the map is the whole frame
+  const left = hero ? 40 : wide ? $('.side').getBoundingClientRect().right - map.getBoundingClientRect().left + 24 : compact ? 14 : 46;
   const sc = ORDER.map((k) => { const [x, y] = ctr(byId(k)); return [(x - y) * 0.866, (x + y) * 0.5]; });
   const RY = R * Math.SQRT2 * 0.5;
   const xl = Math.min(...sc.map((c) => c[0])) - (compact ? 50 : 60), xr = Math.max(...sc.map((c) => c[0])) + (compact ? 140 : 215);
   const yt = Math.min(...sc.map((c) => c[1])) - RY * 0.55, yb = Math.max(...sc.map((c) => c[1])) + RY + 10;
-  const TOP = (compact ? 70 : 96) + extra, PADR = (compact ? 14 : 36) + extraR;   // room above and on the right for the labels
-  // the next steps float over the map's top right on wide screens: no site label may go under them
-  const td = $('.todos'), mr = map.getBoundingClientRect();
-  const block = wide && getComputedStyle(td).position === 'absolute' ? (() => { const r = td.getBoundingClientRect(); return { x0: r.left - mr.left - 12, y0: r.top - mr.top - 12, x1: r.right - mr.left + 12, y1: r.bottom - mr.top + 12 }; })() : null;
-  let push = 0, pushR = 0;
+  const TOP = compact ? 70 : 96, PADR = compact ? 14 : 36;   // room above and on the right for the labels
   let vh = wide ? map.clientHeight : 0, BOT = 20;
   K = (vw - left - PADR) / (xr - xl);
   if (wide) K = Math.min(K, (vh - TOP - BOT) / (yb - yt));
   K = Math.max(0.45, Math.min(K, 1.5));
   // when the town is drawn small, the recommended site's label hangs below it so it does not cover the cafés by the station
-  const below = K < 1, tight = K < 1.1;
+  const below = K < 1 && !hero, tight = K < 1.1 && !hero;
   if (below) { BOT = Math.max(20, Math.round((compact ? 76 : 100) - (RY - 20) * K)); if (wide) K = Math.max(0.45, Math.min(K, (vh - TOP - BOT) / (yb - yt))); }
   if (!wide) vh = Math.round((yb - yt) * K + TOP + BOT);
+  if (hero) K = Math.max(0.95, Math.min(1.34, vw / 1128 * 1.3));
   A = 0.866 * K; Bv = 0.5 * K;
   OX = left + ((vw - left - PADR) - (xr - xl) * K) / 2 - xl * K;
   OY = TOP + ((vh - TOP - BOT) - (yb - yt) * K) / 2 - yt * K;
+  if (hero) { OX = vw - 40 - (sc[0][0] + R * Math.SQRT2 * 0.866) * K; OY = 236 - sc[1][1] * K; }   // B's circle ends at the right edge; A stands under the verdict
   svg.setAttribute('viewBox', `0 0 ${vw} ${vh}`); svg.setAttribute('width', vw); svg.setAttribute('height', vh);
   const corners = [P(X0, Y0), P(X0 + W, Y0), P(X0 + W, Y0 + H), P(X0, Y0 + H)];
-  const D = {}; for (const k of ORDER) { const t = SITES[k], q = k.toLowerCase(); D[q + 'p'] = n0(t.pass); D[q + 'n'] = t.comp; D[q + 'c'] = t.cups; D[q + 'b'] = t.be; D[q + 'g'] = Math.abs(t.gap); }
-  let s = `<desc id="mapDesc">${esc(fill(L.map_desc, D))}</desc>`;
+  let s = `<desc id="mapDesc">${esc(L.map_desc + ORDER.map((k) => { const t = SITES[k]; return fill(L.map_site, { k, n: L['nm_' + k], p: n0(t.pass), c: t.comp, u: t.cups, g: sg(t.gap) }); }).join(''))}</desc>`;
   const fl = Math.max(0, left - 40) / vw;
   const vc = (() => { const c = ORDER.map((k) => P(...ctr(byId(k)))); return [c.reduce((a, p) => a + p[0], 0) / c.length, c.reduce((a, p) => a + p[1], 0) / c.length]; })();
   s += `<defs><linearGradient id="fadeX" x1="0" x2="1"><stop offset="${fl.toFixed(3)}" stop-color="#000"/><stop offset="${Math.min(1, fl + 70 / vw).toFixed(3)}" stop-color="#fff"/><stop offset=".93" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
-    <linearGradient id="fadeY" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".14" stop-color="#fff"/><stop offset=".9" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <linearGradient id="fadeY" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="${hero ? .05 : 0}" stop-color="#000"/><stop offset="${hero ? .3 : .14}" stop-color="#fff"/><stop offset=".9" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
     <mask id="fy" maskUnits="userSpaceOnUse" x="0" y="0" width="${vw}" height="${vh}"><rect width="${vw}" height="${vh}" fill="url(#fadeY)"/></mask>
     <radialGradient id="vig" gradientUnits="userSpaceOnUse" cx="${vc[0].toFixed(1)}" cy="${vc[1].toFixed(1)}" r="${(Math.max(vw - left, vh) * 0.62).toFixed(1)}"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#4d4d4d"/></radialGradient>
     <mask id="fv" maskUnits="userSpaceOnUse" x="0" y="0" width="${vw}" height="${vh}"><rect width="${vw}" height="${vh}" fill="url(#vig)"/></mask>
@@ -530,30 +607,31 @@ function drawMap(extra = 0, extraR = 0) {
     return `<ellipse class="${cls}" data-r="${k}" cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${(R * Math.SQRT2 * A).toFixed(1)}" ry="${(R * Math.SQRT2 * Bv).toFixed(1)}"/>`; };
   for (const k of ORDER) s += ring(k, 'rad' + (k === WIN ? ' win' : '') + (k === sel ? ' on' : ''));
   // soft shadows on the ground, and the recommended site lit from below
-  s += `<g class="m-sh" filter="url(#fsh)" opacity=".6">${blds.map(shade).join('')}</g>`;
-  { const [wx, wy] = ctr(byId(WIN)); const c = P(wx, wy); s += `<ellipse class="glow" filter="url(#fgl)" cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${(62 * K).toFixed(1)}" ry="${(36 * K).toFixed(1)}"/>`; }
+  s += `<g class="m-sh" filter="url(#fsh)" opacity=".6">${blds.map((b) => shade(shape(b))).join('')}</g>`;
+  if (WIN) { const [wx, wy] = ctr(byId(WIN)); const c = P(wx, wy); s += `<ellipse class="glow" filter="url(#fgl)" cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${(62 * K).toFixed(1)}" ry="${(36 * K).toFixed(1)}"/>`; }
   // buildings, back to front. Only the recommended site is in colour; the cafés are red; the rest of town steps back
   const order = blds.slice().sort((a, b) => (a.x0 + a.y0 + a.x1 + a.y1) - (b.x0 + b.y0 + b.x1 + b.y1));
   const cs = ORDER.map((k) => ctr(byId(k)));
+  const aim = invited();
   for (const b of order) {
     if (b.kind === 'c') { s += `<g class="col" data-site="${b.id}">${box(b, b.id === WIN ? 'cb' : 'cg')}</g>`; continue; }
-    const [cx, cy] = ctr(b);
-    if (b.kind === 'r' && block) {   // a café is data: it may not sit under the next steps either
-      const t = P(cx, cy, b.h), hw = (b.x1 - b.x0 + b.y1 - b.y0) / 2 * A + 4, yb1 = P(b.x1, b.y1, 0)[1];
-      if (t[0] - hw < block.x1 && t[0] + hw > block.x0 && t[1] - 14 < block.y1 && yb1 > block.y0) { push = Math.max(push, block.y1 - (t[1] - 14)); pushR = Math.max(pushR, t[0] + hw - block.x0); }
-    }
-    const far = b.kind !== 'r' && !cs.some((c) => Math.hypot(c[0] - cx, c[1] - cy) <= R + 40);
-    s += box(b, b.kind === 'r' ? 'rb' : far ? 'far' : '');
-    if (b.kind === 'r') {   // a café: a cup painted on its roof
-      const [x, y] = P(cx, cy, b.h);
+    const [cx, cy] = ctr(b), f = shape(b);
+    const far = !b.cafe && !cs.some((c) => Math.hypot(c[0] - cx, c[1] - cy) <= R + 40);
+    const g = box(f, b.cafe ? 'rb' : far ? 'far' : '');
+    if (!b.near.length) { s += g; continue; }
+    const cls = 'lot' + (b === aim ? ' aim' : '') + (b === changed ? (b.cafe ? ' new' : ' gone') : '');
+    s += `<g class="${cls}" data-lot="${b.n}"${b.cafe ? ` tabindex="0" role="button" aria-label="${esc(fill(L.cafeA11y, { n: b.near.join(', ') }))}"` : ''}>${g}`;
+    if (b.cafe) {   // a café: a cup painted on its roof
+      const [x, y] = P(cx, cy, f.h);
       s += `<path class="cup" d="M${(x - 5).toFixed(1)} ${(y - 4).toFixed(1)}h8v4.5a4 4 0 0 1-8 0z M${(x + 3).toFixed(1)} ${(y - 2.8).toFixed(1)}h1.4a1.8 1.8 0 0 1 0 3.6h-1.4"/>`;
     }
+    s += `</g>`;
   }
   s += `</g>`;
-  s += ring(sel, 'rad-top' + (sel === WIN ? ' win' : ''));
+  if (sel) s += ring(sel, 'rad-top' + (sel === WIN ? ' win' : ''));
   // place names, and the station where the people come from
   const pl = (x, y, z, t) => { const p = P(x, y, z); const hw = (tw(t, 12, 700) + t.length * 1.7) / 2 + 8; p[0] = Math.max(hw, Math.min(p[0], vw - hw)); return `<text class="place" x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" text-anchor="middle">${esc(t)}</text>`; };
-  s += (compact ? pl(610, 60, 0, L.off) : pl(640, 200, 0, L.off)) + pl(215, 525, 10, L.res);
+  s += (compact ? pl(610, 60, 0, L.off) : pl(640, 200, 0, L.off)) + (hero ? '' : pl(215, 525, 10, L.res));
   { const p = P(261, 249, 0); const t = tight ? L.stnS : L.stn;
     if (compact) {   // on a phone the exit sits between four cafés: a smaller pill, no icon, so they stay clear
       const w = tw(t, 12, 700) + 18; p[1] -= 3;
@@ -565,45 +643,59 @@ function drawMap(extra = 0, extraR = 0) {
   // one label per site: letter and gap to break-even. The recommended one is the only one in colour
   const tags = ORDER.slice().sort((a, b) => (a === WIN) - (b === WIN)).map((k) => {
     const st = SITES[k]; const b = byId(k); const [mx, my] = ctr(b); const roof = P(mx, my, b.h); const win = k === WIN;
+    // the list beside the map carries the numbers; without the list, the labels do
+    const name = wide ? L['nm_' + k] : win ? L.rec : '', num = STAGE || !wide;
     const gs = win ? 23 : 19, us = 13, r = win ? 12 : 11;
-    const gw = tw(sg(st.gap), gs, win ? 700 : 500) + tw(L.unit, us, win ? 500 : 400) + 2;
-    const rw = win ? tw(L.rec, 13, 700) + 12 : 0;
+    const gw = num ? tw(sg(st.gap), gs, win ? 700 : 500) + tw(L.unit, us, win ? 500 : 400) + 2 : 0;
+    const rw = name ? tw(name, 13, win ? 700 : 500) + (num ? 12 : 0) : 0;
     const l1 = r * 2 + 10 + rw + gw;
     const px = win ? 18 : 16, w = l1 + px * 2, h = win ? 44 : 38, cx = roof[0];
-    const dn = win && below, foot = dn ? P(b.x1, b.y1, 0) : roof;        // hanging below: from the front corner of the building, on the ground
+    const dn = k === 'B' && below, foot = dn ? P(b.x1, b.y1, 0) : roof;        // hanging below: from the front corner of the building, on the ground
     const y0 = dn ? foot[1] + 22 : foot[1] - (win ? 30 : 26) - h, x0 = Math.max(wide ? left - 14 : 8, Math.min(cx - w / 2, vw - 8 - w));   // never under the list
-    return { k, st, win, r, rw, px, w, h, cx, dn, foot, x0, y0 };
+    return { k, st, win, name, num, r, rw, px, w, h, cx, dn, foot, x0, y0 };
   });
+  if (compact && aim && aim.cafe) tags.find((t) => t.k === 'A').x0 -= 16;   // room for the question beside it
   // a label may not sit on a café's roof (the cafés are the data). The roof is a diamond: find its highest point under the label's flat bottom
-  const onRoof = (t) => cafes.reduce((m, c) => {
+  const roofs = blds.filter((b) => b.cafe).map(shape);
+  const onRoof = (t) => roofs.reduce((m, c) => {
     const T = P(c.x0, c.y0, c.h), Rv = P(c.x1, c.y0, c.h), Lv = P(c.x0, c.y1, c.h);
     const a = Math.max(t.x0 + 8, Lv[0]), z = Math.min(t.x0 + t.w - 8, Rv[0]); if (a >= z) return m;
     const top = T[0] >= a && T[0] <= z ? T[1] : z < T[0] ? Lv[1] + (T[1] - Lv[1]) * (z - Lv[0]) / (T[0] - Lv[0]) : T[1] + (Rv[1] - T[1]) * (a - T[0]) / (Rv[0] - T[0]);
     return t.y0 < top && t.y0 + t.h + 2 > top ? Math.max(m, t.y0 + t.h + 2 - top) : m; }, 0);
   const GAP = 6;   // between two labels, one over the other
   tags.forEach((t, i) => {   // lift a label clear of the roofs; a label above it moves up with it while the map has room
-    const lift = t.win ? 0 : onRoof(t); if (lift <= 0) return;
-    const over = tags.slice(0, i).filter((q) => !q.win && t.x0 < q.x0 + q.w && t.x0 + t.w > q.x0 && q.y0 + q.h <= t.y0);
+    const lift = t.dn ? 0 : onRoof(t); if (lift <= 0) return;
+    const over = tags.slice(0, i).filter((q) => !q.dn && t.x0 < q.x0 + q.w && t.x0 + t.w > q.x0 && q.y0 + q.h <= t.y0);
     const room = () => over.reduce((m, q) => Math.min(m, t.y0 - (q.y0 + q.h) - GAP), t.y0 - 4);
     for (const q of over) { const d = Math.min(lift - room(), q.y0 - 4); if (d > 0) { q.y0 -= d; if (onRoof(q) > 0) q.y0 += d; } }
     t.y0 -= Math.max(0, Math.min(lift, room()));
   });
-  for (const { k, st, win, r, rw, px, w, h, cx, dn, foot, x0, y0 } of tags) {
+  for (const { k, st, win, name, num, r, rw, px, w, h, cx, dn, foot, x0, y0 } of tags) {
     const y1 = y0 + h;
-    if (block && x0 < block.x1 && x0 + w > block.x0 && y0 < block.y1 && y1 > block.y0) { push = Math.max(push, block.y1 - Math.min(y0, foot[1] - 4)); pushR = Math.max(pushR, x0 + w - block.x0); }
     let g = `<g class="tag${win ? ' win' : ''}${k === sel ? ' on' : ''}" data-site="${k}">`;
     g += `<line class="t-stem" x1="${cx.toFixed(1)}" y1="${foot[1].toFixed(1)}" x2="${cx.toFixed(1)}" y2="${(dn ? y0 : y1).toFixed(1)}"/><circle class="t-foot" cx="${cx.toFixed(1)}" cy="${foot[1].toFixed(1)}" r="${win ? 4 : 3}"/>`;
     g += `<rect class="t-bg" x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="${win ? 18 : 16}"/>`;
     const ly = y0 + h / 2;
     g += `<circle class="t-c" cx="${(x0 + px + r).toFixed(1)}" cy="${ly.toFixed(1)}" r="${r}"/><text class="t-l" x="${(x0 + px + r).toFixed(1)}" y="${(ly + 4.5).toFixed(1)}" text-anchor="middle">${k}</text>`;
-    if (win) g += `<text class="t-rec" x="${(x0 + px + r * 2 + 10).toFixed(1)}" y="${(ly + 4.6).toFixed(1)}">${esc(L.rec)}</text>`;
-    g += `<text class="t-gap" x="${(x0 + px + r * 2 + 10 + rw).toFixed(1)}" y="${(ly + (win ? 8 : 6.5)).toFixed(1)}">${esc(sg(st.gap))}<tspan dx="2">${esc(L.unit.trim())}</tspan></text>`;
+    if (name) g += `<text class="t-rec" x="${(x0 + px + r * 2 + 10).toFixed(1)}" y="${(ly + 4.6).toFixed(1)}">${esc(name)}</text>`;
+    if (num) g += `<text class="t-gap" x="${(x0 + px + r * 2 + 10 + rw).toFixed(1)}" y="${(ly + (win ? 8 : 6.5)).toFixed(1)}"><tspan class="num" data-k="${k}">${esc(sg(st.gap))}</tspan><tspan class="u" dx="2">${esc(L.unit.trim())}</tspan></text>`;
     g += `</g>`;
     s += g;
   }
-  // on the home's one-screen stage the map is short, so it narrows away from the next steps instead of moving down
-  if (push > 0 && STAGE && extraR < 600) return drawMap(extra, extraR + Math.max(8, pushR / 2));
-  if (push > 0 && extra < 400) return drawMap(extra + push, extraR);
+  if (aim) {   // the question on the map, tied to the building it asks about
+    const f = shape(aim), [ax, ay] = ctr(aim), c = P(ax, ay, f.h), open = !aim.cafe;
+    const t = compact ? (open ? L.ifOpen : L.ifClose) : (open ? L.askOpen : L.askClose);
+    const w = tw(t, 13, 700) + 44, h = 32, half = (f.x1 - f.x0 + f.y1 - f.y0) / 2 * A;
+    const pad = compact ? 9 : 16, min = hero ? 424 : wide ? left : 6;   // on the home's wide screen the next steps stand on the left
+    let x0 = open ? c[0] - half - pad - w : c[0] + half + pad, y0 = c[1] - h / 2;
+    if (hero && x0 < min) { x0 = Math.max(min, c[0] - w / 2); y0 = c[1] + half * 0.58 + 26; }
+    else if (x0 < min || x0 + w > vw - 8) { x0 = open ? Math.max(min, c[0] - w / 2) : vw - 8 - w; y0 = open ? c[1] + 26 : c[1] - 26 - h; }
+    const side = y0 === c[1] - h / 2, lx = side ? (open ? x0 + w : x0) : Math.max(x0 + 18, Math.min(c[0], x0 + w - 18)), ly = side ? c[1] : open ? y0 : y0 + h;
+    s += `<ellipse class="ping" cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${(64 * A).toFixed(1)}" ry="${(64 * Bv).toFixed(1)}"/>`;
+    s += `<g class="inv" data-lot="${aim.n}" tabindex="0" role="button" aria-label="${esc(open ? L.askOpen : L.askClose)}"><line class="i-l" x1="${lx.toFixed(1)}" y1="${ly.toFixed(1)}" x2="${c[0].toFixed(1)}" y2="${c[1].toFixed(1)}"/><rect class="i-bg" x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="16"/>`;
+    const ix = x0 + 17, iy = y0 + h / 2;
+    s += `<circle class="i-c" cx="${ix.toFixed(1)}" cy="${iy.toFixed(1)}" r="9"/><path class="i-p" d="M${(ix - 4).toFixed(1)} ${iy.toFixed(1)}h8${open ? `M${ix.toFixed(1)} ${(iy - 4).toFixed(1)}v8` : ''}"/><text class="i-t" x="${(x0 + 32).toFixed(1)}" y="${(iy + 4.6).toFixed(1)}">${esc(t)}</text></g>`;
+  }
   svg.innerHTML = s;
 }
 /* ---------- the panel ---------- */
@@ -614,7 +706,7 @@ function renderCands() {
     const pw = st.cups / SMAX * 100;   // one café's piece of the day's demand
     let bar = ''; for (let i = 0; i < n; i++) bar += `<i${i ? '' : ' class="me"'} style="left:${(pw * i).toFixed(2)}%;width:${pw.toFixed(2)}%"></i>`;
     return `<button type="button" class="cand${win ? ' win' : ''}" data-site="${k}" aria-pressed="${k === sel}">
-      <div class="cd-top"><span class="ltr">${k}</span><span class="cd-name">${esc(L['nm_' + k])}<small>${win ? `<i class="rec">${esc(L.rec)}</i>` : ''}<span>${esc(fill(L.ds, { r: won(st.rent) }))}</span></small></span><span class="cd-gap">${sg(st.gap)}<small>${esc(L.unit.trim())}</small><em>${esc(fill(L.vs, { b: st.be }))}</em></span></div>
+      <div class="cd-top"><span class="ltr">${k}</span><span class="cd-name">${esc(L['nm_' + k])}<small>${win ? `<i class="rec">${esc(L.rec)}</i>` : ''}<span>${esc(fill(L.ds, { r: won(st.rent) }))}</span></small></span><span class="cd-gap"><span class="num" data-k="${k}">${sg(st.gap)}</span><small>${esc(L.unit.trim())}</small><em>${esc(fill(L.vs, { b: st.be }))}</em></span></div>
       <div class="split" aria-hidden="true">${bar}<u style="left:${(st.be / SMAX * 100).toFixed(2)}%"></u></div>
       <div class="cd-calc">${fill(L.calc, { p: n0(st.pass), d: n0(st.demand), n, c: st.cups, r: won(st.rent), o: won(OTHER), m: lang === 'ko' ? n0(PROFIT) + '원' : '$' + PROFIT / 1000, b: st.be })}</div>
     </button>`;
@@ -623,20 +715,19 @@ function renderCands() {
 }
 
 // next steps: assign, notify, note. Everything stays on this page
-const TODO = [
-  { id: 1, t: 't1', d: 't1d', p: 'p1' },
-  { id: 2, t: 't2', d: 't2d', p: 'p2' },
-];
-const tdState = { 1: { owner: false, sent: false, memo: [] }, 2: { owner: false, sent: false, memo: [] } };
+// which two steps depends on the verdict; what was assigned or noted stays with its own step
+const PLAN = { B: ['b1', 'b2'], A: ['a1', 'a2'], C: ['c1', 'c2'], 0: ['n1', 'n2'] };
+const TODO = () => PLAN[WIN || 0].map((id, i) => ({ id, i: i + 1, d: 'due' + (i + 1), p: i ? 'p1' : 'p2' }));
+const tdState = {}; Object.values(PLAN).flat().forEach((id) => { tdState[id] = { owner: false, sent: false, memo: [] }; });
 const IC = {
   assign: '<svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 19a6.5 6.5 0 0 1 13 0M18 8v6M15 11h6"/></svg>',
   bell: '<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',
   pen: '<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
   check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
 };
-function renderTodos() {
+function renderTodos(anim) {
   const L = S();
-  $('#tdList').innerHTML = TODO.map((d) => {
+  $('#tdList').innerHTML = TODO().map((d) => {
     const st = tdState[d.id];
     const nextAssign = !st.owner, nextNotify = st.owner && !st.sent;
     const log = [];
@@ -644,8 +735,8 @@ function renderTodos() {
     if (st.sent) log.push(L.lSent);
     st.memo.forEach((m) => log.push(fill(L.lMemo, { m: esc(m) })));
     return `<div class="td${st.sent ? ' sent' : ''}" data-td="${d.id}">
-      <span class="td-n">${st.sent ? IC.check.replace('<svg', '<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"') : d.id}</span>
-      <div><h4>${esc(L[d.t])}</h4><div class="td-k"><b>${esc(L[d.d])}</b> · ${st.owner ? L.owner : L.sug} ${esc(L[d.p])}</div></div>
+      <span class="td-n">${st.sent ? IC.check.replace('<svg', '<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"') : d.i}</span>
+      <div><h4>${esc(L[d.id])}</h4><div class="td-k"><b>${esc(L[d.d])}</b> · ${st.owner ? L.owner : L.sug} ${esc(L[d.p])}</div></div>
       <div class="td-btns">
         <button type="button" class="pb${st.owner ? ' done' : nextAssign ? ' next' : ''}" data-act="assign" ${st.owner ? 'aria-disabled="true"' : ''}>${st.owner ? IC.check + L.sAssigned : IC.assign + L.bAssign}</button>
         <button type="button" class="pb${st.sent ? ' done' : nextNotify ? ' next' : ''}" data-act="notify" ${st.sent ? 'aria-disabled="true"' : ''}>${st.sent ? IC.check + L.sSent : IC.bell + L.bNotify}</button>
@@ -655,19 +746,20 @@ function renderTodos() {
       ${log.length ? `<ul class="log">${log.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}
     </div>`;
   }).join('');
-  const sent = TODO.filter((d) => tdState[d.id].sent).length;
-  $('#tdProg').textContent = sent ? fill(L.prog, { n: sent, t: TODO.length }) : '';
-  $('#tdCount').textContent = TODO.length - sent;
+  if (anim) $$('#tdList .td').forEach((e) => e.classList.add('swap'));
+  const sent = TODO().filter((d) => tdState[d.id].sent).length;
+  $('#tdProg').textContent = sent ? fill(L.prog, { n: sent, t: 2 }) : '';
+  $('#tdCount').textContent = 2 - sent;
 }
 $('#tdList').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-act]'); if (!b) return;
-  const id = +b.closest('.td').dataset.td; const st = tdState[id]; const a = b.dataset.act;
-  if (a === 'assign' && !st.owner) { st.owner = true; renderTodos(); say(S().lAssign.replace('{p}', S()[TODO[id - 1].p])); }
+  const id = b.closest('.td').dataset.td; const st = tdState[id]; const a = b.dataset.act;
+  if (a === 'assign' && !st.owner) { st.owner = true; renderTodos(); say(S().lAssign.replace('{p}', S()[TODO().find((d) => d.id === id).p])); }
   else if (a === 'notify' && !st.sent) { if (!st.owner) st.owner = true; st.sent = true; renderTodos(); say(S().lSent); }
   else if (a === 'memo') { const f = b.closest('.td').querySelector('.memo'); f.classList.toggle('on'); if (f.classList.contains('on')) f.querySelector('input').focus(); }
 });
 $('#tdList').addEventListener('submit', (e) => {
-  e.preventDefault(); const f = e.target; const id = +f.closest('.td').dataset.td; const v = f.querySelector('input').value.trim();
+  e.preventDefault(); const f = e.target; const id = f.closest('.td').dataset.td; const v = f.querySelector('input').value.trim();
   if (v) { tdState[id].memo.push(v); renderTodos(); say(fill(S().lMemo, { m: v })); }
 });
 const say = (t) => { $('#live').textContent = t; };
@@ -678,7 +770,72 @@ function select(k, announce) {
   if (announce) { const st = SITES[k]; say(fill(S().sel, { n: k + ' ' + S()['nm_' + k], c: st.cups, g: sg(st.gap) })); }
 }
 $('#candList').addEventListener('click', (e) => { const b = e.target.closest('.cand'); if (b) select(b.dataset.site, true); });
-$('#mapSvg').addEventListener('click', (e) => { const g = e.target.closest('[data-site]'); if (g && g.dataset.site) select(g.dataset.site, true); });
+/* ---------- what if ---------- */
+const start = blds.map((b) => b.cafe);
+const isChanged = () => blds.some((b, i) => b.cafe !== start[i]);
+let raf = 0;
+function update(b) {   // after cafés changed: count again, then redraw everything that follows from the count
+  const from = {}; for (const k of ORDER) { from[k] = SITES[k].gap; }
+  const was = WIN;
+  for (const k of ORDER) SITES[k].comp = count(k);
+  solve();
+  if (!STAGE) sel = WIN || (b && b.near[0]) || sel;
+  changed = b; renderVerdict(true); renderCands(); if (was !== WIN) renderTodos(true); drawMap(); changed = null;
+  $('#reset').hidden = !isChanged();
+  cancelAnimationFrame(raf);
+  if (!REDUCED) {   // the numbers count from the old value to the new one
+    const t0 = performance.now(), els = $$('.num').filter((e) => from[e.dataset.k] !== SITES[e.dataset.k].gap);
+    const step = (t) => { const p = Math.min(1, (t - t0) / 450), q = 1 - (1 - p) ** 3; for (const e of els) { const k = e.dataset.k; e.textContent = sg(Math.round(from[k] + (SITES[k].gap - from[k]) * q)); } if (p < 1) raf = requestAnimationFrame(step); };
+    if (els.length) step(t0);
+  }
+  say($('#verdict').textContent + ' ' + $('#vbody').textContent);
+}
+function toggle(n) {
+  const b = blds[n]; if (!b || !b.near.length) return;
+  const kb = $('#mapSvg').contains(document.activeElement);
+  b.cafe = !b.cafe; tip(null); update(b);
+  if (kb) ($(`.lot[data-lot="${n}"][tabindex]`) || $('.inv') || $('#reset')).focus();
+}
+const mapSvg = $('#mapSvg');
+const lotAt = (e) => {
+  const hit = e.target.closest('[data-lot]');
+  if (e.pointerType === 'mouse' || !e.pointerType || (hit && hit.classList.contains('inv'))) return hit ? +hit.dataset.lot : null;
+  // a finger is wider than a building on a phone: take the closest one, cafés first
+  const o = mapSvg.getBoundingClientRect(), x = e.clientX - o.left, y = e.clientY - o.top;
+  let best = null, bd = 26;
+  for (const b of blds) { if (!b.near.length) continue; const p = P(...ctr(b), shape(b).h / 2); const d = Math.hypot(p[0] - x, p[1] - y) * (b.cafe ? 0.6 : 1); if (d < bd) { bd = d; best = b.n; } }
+  return best;
+};
+mapSvg.addEventListener('click', (e) => {
+  const g = e.target.closest('.tag, .stn, .col');
+  if (g) { if (!STAGE && g.dataset.site) select(g.dataset.site, true); return; }
+  const n = lotAt(e); if (n !== null) toggle(n);
+});
+mapSvg.addEventListener('keydown', (e) => { const g = e.target.closest('[data-lot]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(+g.dataset.lot); } });
+function tip(n) {
+  const el = $('#tip'); if (n === null) { el.classList.remove('on'); return; }
+  const b = blds[n], p = P(...ctr(b), shape(b).h); el.textContent = b.cafe ? S().ifClose : S().ifOpen;
+  const w = el.offsetWidth / 2 + 6, vw = $('#map').clientWidth;
+  el.style.left = Math.max(w, Math.min(p[0], vw - w)) + 'px'; el.style.top = (p[1] - 18) + 'px'; el.classList.add('on');
+}
+mapSvg.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const g = e.target.closest('.lot'); tip(g && !g.classList.contains('aim') ? +g.dataset.lot : null); });
+mapSvg.addEventListener('pointerleave', () => tip(null));
+
+function renderVerdict(anim) {
+  const [v, b] = words(); const V = $('#verdict'), Q = $('#vbody');
+  for (const [el, t] of [[V, v], [Q, b]]) { if (el.dataset.s === t) continue; el.dataset.s = t; el.innerHTML = t; el.classList.remove('swap'); if (anim) { void el.offsetWidth; el.classList.add('swap'); } }
+}
+function words(win = WIN, a = SITES.A, b = SITES.B) {
+  const L = S(), an = a.comp, bn = b.comp;
+  const r = win === 'A' ? (an ? L.r_A : L.r_A0) : win ? L['r_' + win] : a.gap === 0 ? L.r_0A : bn === 1 ? L.r_01 : L.r_0;
+  return [L['v_' + (win || 0)], fill(r, { x: (a.pass / b.pass).toFixed(1), an, ac: n0(a.cups), ab: a.be, b0: b.demand, bn, bc: b.cups, bb: b.be })];
+}
+// keep the height of the longest verdict, so the map does not move under the pointer when the verdict changes
+function reserve() {
+  const box = $('#vBox'), m = document.createElement('div'); m.className = 'v measure'; box.parentNode.appendChild(m); let h = 0;
+  for (const w of ['B', 'A', 'C', null]) { const [v, b] = words(w, { ...SITES.A, comp: w === 'A' ? 2 : 4, cups: 480, gap: 1 }, { ...SITES.B, comp: 1, cups: 200 }); m.innerHTML = `<h2 class="verdict">${v}</h2><p class="v-body">${b}</p>`; h = Math.max(h, m.offsetHeight); }
+  m.remove(); box.style.minHeight = h + 'px';
+}
 
 function applyLang() {
   const L = S();
@@ -686,10 +843,9 @@ function applyLang() {
   $$('[data-t]').forEach((el) => { el.textContent = L[el.dataset.t]; });
   $$('[data-href="home"]').forEach((a) => { a.href = lang === 'ko' ? 'https://kr.vizney.com/' : 'https://www.vizney.com/'; });
   $$('.pg-lang a').forEach((a) => { const on = a.dataset.lang === lang; if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-  const A1 = SITES.A, B1 = SITES.B;
-  $('#verdict').innerHTML = L.v;
-  $('#vbody').innerHTML = fill(L.b, { bc: B1.cups, bd: B1.gap, x: (A1.pass / B1.pass).toFixed(1), an: A1.comp, ac: A1.cups });
-  $('#mapLg').innerHTML = `<span><i class="sw b"></i>${L.lg_b}</span><span><i class="sw g"></i>${L.lg_g}</span><span><i class="sw r"></i>${L.lg_r}</span><span><i class="sw ring"></i>${L.lg_ring}</span><span><i class="sw way"></i>${L.lg_way}</span>`;
+  $('#mapLg').innerHTML = `<button type="button" class="reset" id="reset"${isChanged() ? '' : ' hidden'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.6 10a8 8 0 1 1-.6 4"/></svg>${L.reset}</button><span><i class="sw r"></i>${L.lg_r}</span><span><i class="sw ring"></i>${L.lg_ring}</span>${STAGE ? `<span class="lg-n">${L.lg_n}</span>` : ''}`;
+  $('#reset').addEventListener('click', () => { blds.forEach((b, i) => { b.cafe = start[i]; }); update(null); });
+  reserve(); renderVerdict();
   renderCands(); renderTodos(); drawMap();
 }
 $$('.pg-lang a').forEach((a) => a.addEventListener('click', (e) => {
@@ -698,8 +854,8 @@ $$('.pg-lang a').forEach((a) => a.addEventListener('click', (e) => {
 
 applyLang();
 let lastW = 0;
-new ResizeObserver(() => { const w = $('#map').clientWidth + 'x' + $('#map').clientHeight; if (w !== lastW) { lastW = w; drawMap(); } }).observe($('#map'));
-if (document.fonts) document.fonts.ready.then(() => drawMap());
+new ResizeObserver(() => { const w = $('#map').clientWidth + 'x' + $('#map').clientHeight; if (w !== lastW) { lastW = w; reserve(); drawMap(); } }).observe($('#map'));
+if (document.fonts) document.fonts.ready.then(() => { reserve(); drawMap(); });
 
 if (window.parent !== window) {
   const post = () => parent.postMessage({ vizneyEmbed: true, height: STAGE ? Math.round(document.body.getBoundingClientRect().height) : document.documentElement.scrollHeight }, '*');

@@ -13,7 +13,7 @@
 <section class="vz-sec" id="example">
 <div class="vz-in">
 <h2>이런 화면을 만듭니다</h2>
-<p class="vz-sub">가상의 카페가 출점 후보 세 곳을 견주는 화면입니다. 어디가 나은지 먼저 답하고, 그 자리에서 다음 할 일을 맡깁니다.</p>
+<p class="vz-sub">가상의 카페가 출점 후보 세 곳을 견주는 화면입니다. 지도에서 카페를 열고 닫으면 추천할 곳과 다음 할 일이 함께 바뀝니다.</p>
 <style>
 html:has(#vizney-home) { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html:has(#vizney-home) { scroll-behavior: auto; } }
@@ -22,19 +22,16 @@ html:has(#vizney-home) { scroll-behavior: smooth; }
    browser's cache for hours while this file is always read fresh. */
 #vizney-home .vz-stage { margin-top: 40px; position: relative; }
 #vizney-home .vz-stage iframe { display: block; max-width: none; margin: 0; border: 0; width: 100%; height: calc(var(--vz-h) * 1px); }
-#vizney-home .vz-stage-open { display: none; position: absolute; inset: 0; }
 #vizney-home .vz-example-more { display: inline-block; margin-top: 20px; }
 #vizney-home #example .vz-sub { text-wrap: pretty; }
 @media (max-width: 767px) {
   #vizney-home .vz-stage { margin-top: 28px; }
-  #vizney-home .vz-stage:not([data-h]) iframe { height: 850px; }
-  #vizney-home .vz-stage-open { display: block; }
+  #vizney-home .vz-stage:not([data-h]) iframe { height: 882px; }
   #vizney-home .vz-example-more { margin-top: 16px; }
 }
 </style>
-<div class="vz-stage" style="--vz-h: 798">
+<div class="vz-stage" style="--vz-h: 740">
 <iframe src="https://git.vizney.com/gallery/cafe-site-selection/?lang=ko&amp;stage=1" title="사람이 가장 많은 곳이 답일까: 카페 출점 후보 세 곳을 거리 지도에서 견주는 예시 화면" loading="lazy" scrolling="no"></iframe>
-<a class="vz-stage-open" href="https://git.vizney.com/gallery/cafe-site-selection/?lang=ko" aria-label="예시 화면 열어 보기"></a>
 <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" style="display:none" onload="(function(i){var b=i.parentNode,f=b.querySelector('iframe');window.addEventListener('message',function(e){var d=e.data;if(e.source===f.contentWindow&&d&&d.vizneyEmbed&&d.height>0){b.style.setProperty('--vz-h',Math.round(d.height));b.setAttribute('data-h','')}})})(this)">
 </div>
 <a class="vz-more vz-example-more" href="https://git.vizney.com/gallery/cafe-site-selection/?lang=ko">예시 화면 열어 보기 →</a>
