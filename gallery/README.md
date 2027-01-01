@@ -40,6 +40,7 @@ public websites and places, not official designs, and every company and number i
 | `mcdonalds/` | McDonald's style: a fictional burger chain's lunch rush report. |
 | `toyota/` | Toyota style: a fictional car maker's paint quality improvement report. |
 | `new-york/` | New York style: a fictional hotel group's weekly performance report. |
+| `highway-sign/` | Highway sign style: a fictional expressway operator's holiday-eve traffic board. |
 
 These screens load `lib/embed.js` and the posts load `lib/embed-host.js`, which sets the iframe to the height of the screen
 (`{ type: 'vizney:embed-height', height }`). Published posts depend on both files: keep their paths and behaviour.
