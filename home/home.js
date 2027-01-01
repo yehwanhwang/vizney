@@ -72,7 +72,7 @@
     var img = document.createElement('img');
     img.alt = '';
     img.loading = 'lazy';
-    // Ghost keeps smaller copies of every uploaded picture under /size/; covers on styles.vizney.com stay as they are
+    // Ghost keeps smaller copies of every uploaded picture under /size/; covers on git.vizney.com stay as they are
     img.src = post.cover.replace('/content/images/', '/content/images/size/' + size + '/');
     var body = document.createElement('span');
     body.appendChild(line('vz-post-title', post.title));

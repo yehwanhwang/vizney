@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>McDonald’s style · Vizney Burgers lunch rush report</title>
+<script>document.documentElement.lang = new URLSearchParams(location.search).get('lang') === 'ko' ? 'ko' : 'en';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="/gallery/lib/embed.js" defer></script>
+<style>
+  /* McDonald's 스타일. mcdonalds.com · corporate.mcdonalds.com · mcdonalds.co.kr(2026-12-30 실측)과 매장의 숫자판을 읽었다:
+     금색 띠와 알약 단추, 잉크 눈썹 줄, 보고서의 금색 큰 숫자(잉크 테두리와 떨어진 그림자), 가격 동그라미, 영양 정보의 가는 큰 숫자(절 번호),
+     드라이브 스루 차선(주문대 → 결제 창구 → 받는 창구), 주문 번호판, 번호가 붙은 메뉴판.
+     로고 · 아치 모양 · 자체 서체(Speedee) · 사진 · 제품 이름 · 슬로건 · 실제 숫자는 쓰지 않는다. 글자는 Figtree(OFL), 한국어는 Pretendard(OFL). */
+  :root{
+    --gold:#ffbc0d; --gold-edge:#c08b00; --ink:#292929; --muted:#6f6f6f; --soft:#7c7c7c;
+    --line:#d6d6d6; --hair:#e6e6e6; --band:#f9f9f9; --white:#ffffff;
+    --dgold:#eca800; --dred:#e51413; --red-l:#ff5a4d; --ctx:#c4c4c4;
+    --b-line:#4a4a4a; --b-soft:#bdbdbd;
+    --font:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    --pad:32px; --gap:24px; --sec:52px; --mp:20px; --ease:cubic-bezier(.25,.46,.45,.94);
+  }
+  html[lang="ko"]{--font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{margin:0;background:var(--white);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;letter-spacing:-.15px;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+  h1,h2,h3,h4,p,ul,ol,figure{margin:0;padding:0}
+  ul,ol{list-style:none}
+  button{font:inherit;color:inherit;letter-spacing:inherit}
+  a{color:inherit}
+  html[lang="ko"] body{word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.3px}
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 5px rgba(255,188,13,.55)}
+  .wrap{max-width:1400px;margin:0 auto;padding:0 var(--pad)}
+  /* ---------- 머리: 잉크 눈썹 줄(회사 | 기간) + 흰 줄(보고서 이름 · 권역 알약 · EN/KO) ---------- */
+  .eyebrow{background:var(--ink);color:#fff;font-size:14px;line-height:20px}
+  .eyebrow .wrap{display:flex;align-items:center;justify-content:space-between;gap:4px 24px;min-height:40px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}
+  .eyebrow .co{font-weight:700}
+  .eyebrow .when{font-weight:400;color:#e6e6e6}
+  .bar{border-bottom:1px solid var(--line)}
+  .bar .wrap{display:flex;align-items:center;gap:10px 28px;min-height:64px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+  .rep{font-size:20px;line-height:24px;font-weight:700;white-space:nowrap}
+  .pills{display:flex;gap:8px;flex-wrap:wrap}
+  .pills button{height:40px;padding:0 16px;border-radius:48px;border:1px solid var(--soft);background:#fff;font-size:16px;font-weight:700;line-height:1;color:var(--ink);cursor:pointer;white-space:nowrap;transition:background-color .15s ease}
+  .pills button small{font-weight:400;font-size:14px;margin-left:5px}
+  .pills button:hover{background:var(--band)}
+  .pills button[aria-selected="true"]{background:var(--gold);border-color:var(--gold-edge)}
+  .lang{margin-left:auto;display:flex;border:1px solid var(--soft);border-radius:48px;overflow:hidden;height:40px;flex:none}
+  .lang button{width:48px;border:0;background:#fff;font-size:14px;font-weight:700;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--gold)}
+  .lang button:focus-visible{outline-offset:-4px;box-shadow:none}
+  /* ---------- 금색 띠: 결과 문장. 핵심 숫자는 가격 동그라미(좋은 결과는 흰색, 놓친 목표는 빨강) ---------- */
+  .hero{background:var(--gold)}
+  .hero .wrap{padding-top:17px;padding-bottom:19px}
+  h1{font-size:69px;line-height:76px;font-weight:700;letter-spacing:-.023em;color:var(--ink);text-wrap:balance}
+  html[lang="ko"] h1{font-size:66px;letter-spacing:-.036em}
+  h1 .nb{white-space:nowrap}
+  .roundel{display:inline-flex;align-items:flex-start;justify-content:center;min-width:1.34em;height:1.34em;padding:.16em .2em 0;border-radius:.67em;background:#fff;border:.068em solid var(--ink);box-shadow:.055em .055em 0 var(--ink);margin:-.5em .29em -.5em .06em;color:var(--ink);font-weight:900;transform:rotate(-6deg);vertical-align:middle;letter-spacing:0;position:relative;top:-.095em;z-index:1}
+  .roundel b{font-weight:900;font-size:.82em;line-height:1.06;letter-spacing:-.04em}
+  .roundel small{font-size:.33em;line-height:1.2;font-weight:900;margin:.17em 0 0 .22em}
+  .roundel.x{background:var(--dred);color:#fff}
+  html[lang="ko"] .roundel small{font-size:.31em;margin-top:.26em}
+  /* ---------- KPI 넷: 흰 면의 금색 큰 숫자(잉크 테두리, 떨어진 그림자). 목표를 놓친 숫자만 빨강. 지표명 → 수치 → 숫자 옆의 작은 글(목표와의 차이 · 목표 · 지난주) ---------- */
+  .kph{position:relative}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto;column-gap:var(--gap);padding-top:20px}
+  .kpi{display:grid;grid-row:span 2;grid-template-rows:subgrid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;min-width:0}
+  .kpi .k{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;height:20px;overflow:hidden;font-weight:700;font-size:16px;line-height:20px;white-space:nowrap}
+  .kpi .k b{font-weight:inherit}
+  .kpi .k small{font-size:14px;color:var(--dred)}   /* 놓친 까닭. 한 줄에 들어갈 때만 보인다(넘치면 둘째 줄로 밀려 가려진다) */
+  .kpi .v{font-weight:900;font-size:72px;line-height:76px;letter-spacing:-.5px;color:var(--gold);paint-order:stroke fill;padding-left:1px;white-space:nowrap;font-variant-numeric:proportional-nums}
+  .kpi .v small{font-size:44px;line-height:0;font-weight:800;letter-spacing:1px;margin-left:7px}
+  .kpi .v,.kpi .v small{-webkit-text-stroke:.111em var(--ink);text-shadow:0.0139em 0.0139em 0 var(--ink),0.0278em 0.0278em 0 var(--ink),0.0417em 0.0417em 0 var(--ink),0.0556em 0.0556em 0 var(--ink),0.0695em 0.0695em 0 var(--ink),0.0834em 0.0834em 0 var(--ink)}
+  .kpi.x .v{color:var(--dred)}
+  .kpi .d{align-self:center;font-size:14px;line-height:19px;color:var(--muted);white-space:nowrap}
+  .kpi .d b,.kpi .d span,.kpi .d small{display:block}
+  .kpi .d b{font-size:18px;line-height:23px;font-weight:700;color:var(--ink)}
+  .kpi .d small{font-size:1em}
+  .kpi.x .d b{color:var(--dred)}
+  html[lang="ko"] .kpi .d{font-size:13px}
+  /* ---------- 그림과 표: 그림 번호 → 결과 제목 → 부제 → 범례 → 그림 → 주석 ---------- */
+  .fig{position:relative;display:flex;flex-direction:column;min-width:0}
+  .ft{font-size:24px;line-height:32px;letter-spacing:-.3px;text-wrap:balance}
+  html[lang="ko"] .ft{letter-spacing:-.7px}
+  .ft .no{display:inline;margin-right:5px;font-size:14px;line-height:0;font-weight:700;letter-spacing:0;color:var(--muted);white-space:nowrap}
+  .ft h3{display:inline;font-size:1em;font-weight:700}
+  .sub{margin-top:2px;font-size:15px;line-height:22px;color:var(--muted)}
+  .sub,.note{text-wrap:pretty}
+  .sub b.x{color:var(--dred)}
+  .key{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:14px;line-height:20px;color:var(--ink)}
+  .key[hidden]{display:none}
+  .key li{display:flex;align-items:center;gap:7px;white-space:nowrap}
+  .key i{display:block;flex:none;width:26px;height:10px;border-radius:5px;background:var(--c)}
+  .key i.car{height:14px;background:#fff;border:2px solid var(--ink)}
+  .key i.sq{width:16px;height:14px;border-radius:0 4px 4px 0}
+  .key i.left{width:22px;height:13px;border-radius:0;background:none;border:dashed var(--soft);border-width:1.5px 0}
+  .key i.bar{width:26px;height:12px;background:var(--dgold);border:2px solid var(--ink)}
+  .key i.core{background:var(--ink)}
+  .plot{position:relative;min-height:0;outline-offset:4px}
+  .plot text,.fig svg text{font-family:var(--font)}
+  .note{margin-top:12px;font-size:13px;line-height:18px;color:var(--muted)}
+  .open{padding-top:32px}
+  .fs{display:flex;flex-wrap:wrap;align-items:center;gap:2px 22px;margin-top:2px}
+  .fs .sub,.fs .key{margin-top:0}
+  #f1Plot{margin-top:18px}
+  #f1Plot svg{display:block;overflow:visible}
+  .card{border-radius:12px;padding:22px 24px 24px}
+  .frame{background:#fff;border:3px solid var(--ink);padding:19px 21px 21px}
+  .sun{background:var(--gold)}
+  .sun .no,.sun .sub{color:var(--ink)}
+  /* ---------- 절 ---------- */
+  .sec{margin-top:var(--sec);border-top:1px solid var(--line);padding-top:28px}
+  .sh{display:flex;align-items:baseline;gap:14px;margin-bottom:20px}
+  .sh .sn{font-size:36px;line-height:40px;font-weight:300}
+  .sh h2{font-size:36px;line-height:40px;font-weight:700;letter-spacing:-.5px}
+  html[lang="ko"] .sh h2{letter-spacing:-1px}
+  .row{display:grid;gap:var(--gap);align-items:stretch}
+  .r57{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  /* ---------- 그림 2 주문 번호판: 잉크 화면. 놓친 매장은 큰 흰 번호와 그 아래 놓친 만큼, 둘 다 지킨 매장은 작은 금색 번호 ---------- */
+  .board{background:var(--ink);color:#fff}
+  .board .no,.board .sub,.board .key{color:var(--b-soft)}
+  .tg{display:inline-block;border-radius:9px;padding:0 7px;font-size:13px;line-height:18px;font-weight:700;font-style:normal;letter-spacing:0;color:var(--ink);background:#fff}
+  .dv .tg{margin-left:7px;vertical-align:2px}
+  .ob{display:grid;grid-template-columns:var(--g);grid-template-rows:auto auto auto;margin-top:20px;outline-offset:6px}
+  .ob-g{display:grid;grid-row:span 3;grid-template-rows:subgrid;min-width:0;padding:0 22px;border-left:2px solid var(--b-line)}
+  .ob-g:first-child{padding-left:0;border-left:0}
+  .ob-g:last-child{padding-right:0}
+  .ob h4{display:flex;align-items:flex-start;justify-content:space-between;gap:9px;font-size:18px;line-height:26px;font-weight:700}
+  .ob h4 .nb{white-space:nowrap}
+  .ob h4 em{display:inline-block;margin-left:9px;font-style:normal;border-radius:48px;padding:0 11px;font-size:16px;color:var(--ink);background:var(--red-l)}
+  .ob .ok h4 em{background:var(--gold)}
+  .ob h4 em.z{color:#fff;background:var(--b-line)}   /* 0곳은 놓친 목표가 아니므로 빨강을 쓰지 않는다 */
+  .ob h4 small{font-size:14px;font-weight:400;color:var(--b-soft);white-space:nowrap}
+  .ob-f{margin:2px 0 14px;font-size:15px;line-height:20px;text-wrap:pretty}
+  .ob-l{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));align-content:start;row-gap:14px;margin:0 -8px}
+  .ob-n{justify-self:start;align-self:start;padding:0 8px 6px;border-radius:10px;cursor:default;white-space:nowrap}
+  .ob-n b{display:block;font-size:65px;line-height:66px;font-weight:700;letter-spacing:-2.2px;font-variant-numeric:proportional-nums}
+  html[lang=ko] .ob-n b{letter-spacing:-3.4px}
+  .ob-n .dv{display:block;font-size:21px;line-height:23px;font-weight:700;color:var(--red-l)}
+  .ob-n .dv small{font-size:16px;font-weight:600}
+  .ob-n.on{background:rgba(255,255,255,.14)}
+  .ob .ok .ob-l{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}
+  .ob .ok .ob-n b{font-size:36px;line-height:38px;letter-spacing:-1px;color:var(--gold)}
+  /* 권역 하나(여섯 곳): 번호를 더 크게 한 줄로 */
+  .ob.few .ob-n b{font-size:88px;line-height:86px;letter-spacing:-4px}
+  .ob.few .ob-n .dv{font-size:26px;line-height:28px}
+  .ob.few .ob-n .dv small{font-size:18px}
+  .ob.few .ok .ob-l{grid-template-columns:repeat(var(--c),minmax(0,1fr))}
+  .ob.few .ok .ob-n b{font-size:56px;line-height:64px;letter-spacing:-2px}
+  /* ---------- 표 1 메뉴판: 잉크 테 3px. 판 머리의 금색 띠에 순위와 평균, 줄마다 번호와 권역 · 이름 · 정확도 막대와 값 · 총 시간(값처럼 크게) ---------- */
+  .menu{background:#fff;border:3px solid var(--ink);padding:0;overflow:hidden}
+  .menu .hd{padding:19px 21px 14px;border-bottom:3px solid var(--ink)}
+  .mb{--nc:54px;--tc:84px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));outline-offset:-6px;margin:0 -3px -3px 0}
+  .mb.one{--nc:48px;grid-template-columns:minmax(0,1fr)}
+  .mb-p{display:flex;flex-direction:column;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);container-type:inline-size;min-width:0;padding-bottom:6px}
+  .mb-h,.mb-r{display:grid;grid-template-columns:var(--nc) minmax(0,1fr) var(--tc);align-items:center;padding:0 var(--mp)}
+  .mb-h{grid-template-columns:minmax(0,1fr) auto var(--tc);align-items:end;padding-top:9px;padding-bottom:9px;margin-bottom:4px;background:var(--gold)}
+  .mb-h .rg{font-size:24px;line-height:28px;font-weight:700;white-space:nowrap}
+  .mb-h > span{text-align:right;white-space:nowrap}
+  .mb-h small{display:block;font-size:13px;line-height:16px;font-weight:500}
+  .mb-h span b{display:block;width:max-content;margin-left:auto;font-size:18px;line-height:28px;font-weight:700}
+  .mb-h .t b{font-size:28px;font-weight:800;letter-spacing:-.5px}
+  .mb-h span b.x{padding:0 7px;margin-right:-7px;border-radius:7px;background:var(--dred);color:#fff}   /* 알약이 칸 밖으로 나가 숫자가 아래 줄과 맞는다 */
+  .mb-r{position:relative;min-height:56px;cursor:default}
+  .mb-r + .mb-r::before{content:"";position:absolute;left:var(--mp);right:var(--mp);top:0;height:1px;background:var(--hair)}
+  .mb-r .n{grid-row:1 / 3;font-size:20px;line-height:24px;font-weight:700}
+  .mb-r .nm{grid-column:2;grid-row:1;align-self:end;min-width:0;font-size:16px;line-height:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mb-r .ac{grid-column:2;grid-row:2;align-self:start;display:grid;grid-template-columns:minmax(0,1fr) 47px;align-items:center;font-size:15px;line-height:20px;color:var(--ink)}
+  .mb-r .ac em{grid-column:2;grid-row:1;font-style:normal;text-align:right}
+  .mb-r .ac .dbar{grid-column:1;grid-row:1}
+  .mb-r .ac.x em{font-weight:700;color:var(--dred)}
+  .mb-r .t{grid-column:3;grid-row:1 / 3;font-size:30px;line-height:34px;font-weight:800;text-align:right;letter-spacing:-.6px}
+  .mb-r .t.x,.mb-r .st.x{color:var(--dred)}
+  .mb-r .st,.mb-h .st{display:none;text-align:right}
+  .mb-r .st.x{font-weight:700}
+  .dbar{position:relative;display:block;height:14px}
+  .dbar i{position:absolute;top:3px;height:9px;background:var(--dgold);border-radius:0 3px 3px 0}
+  .ac.x .dbar i{background:var(--dred);border-radius:3px 0 0 3px}
+  .dbar u{position:absolute;top:0;width:2px;height:15px;margin-left:-1px;background:var(--ink)}
+  .mb-r.on{box-shadow:inset 0 0 0 2px var(--ink);border-radius:8px}
+  .menu .note{margin:0;padding:10px 21px 11px;border-top:3px solid var(--ink);font-size:14px;line-height:20px;color:var(--ink)}
+  /* ---------- 그림 3 틀린 주문의 두 기둥(금색 판) · 그림 4 크루 배치표와 받기(잉크 테) ---------- */
+  #f4Plot{flex:1;min-height:512px;margin-top:18px}
+  #f3 .note,#f4 .note{margin-top:14px;font-size:14px;line-height:20px;color:var(--ink)}
+  #f3Plot{flex:1;min-height:420px;margin-top:16px}
+  #f4Plot > svg,#f3Plot > svg{position:absolute;left:0;top:0;display:block;overflow:visible}
+  /* ---------- 툴팁 ---------- */
+  .tip{position:absolute;z-index:8;left:0;top:0;pointer-events:none;min-width:190px;max-width:320px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:9px 13px 10px;opacity:0;transition:opacity .12s ease}
+  .tip.on{opacity:1}
+  .tip-h{font-size:15px;font-weight:700;margin-bottom:3px}
+  .tip-s{font-size:13px;color:var(--muted);margin:-1px 0 5px;white-space:normal}
+  .tip-r{display:flex;align-items:baseline;gap:8px;font-size:14px;line-height:1.55;white-space:nowrap}
+  .tip-r i{width:10px;height:10px;flex:none;border-radius:3px;background:var(--c);align-self:center}
+  .tip-r i.goal{background:none;border:1.5px dashed var(--soft);border-radius:2px}
+  .tip-r b{font-size:15px;font-weight:700}
+  .tip-r span{color:var(--muted)}
+  .tip-r .bad{color:var(--dred);font-weight:700}
+  /* ---------- 바닥 ---------- */
+  .foot{margin-top:72px;border-top:1px solid var(--line);font-size:13px;line-height:20px}
+  .foot .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 40px;padding-top:22px;padding-bottom:36px}
+  .foot .back{flex:none;font-weight:700;white-space:nowrap;text-decoration:underline;text-decoration-color:var(--soft);text-decoration-thickness:1px;text-underline-offset:4px}
+  .foot .back:hover{text-decoration-color:var(--ink)}
+  .foot p{max-width:108ch;color:var(--muted)}
+  .foot p + p{margin-top:6px}
+  /* ---------- 움직임 ---------- */
+  .fade{animation:fade .4s ease both}
+  @keyframes fade{from{opacity:0}}
+  .growx{transform-box:fill-box;transform-origin:left;animation:growx .6s var(--ease) both}
+  @keyframes growx{from{transform:scale(0,1)}}
+  .pop{transform-box:fill-box;transform-origin:center;animation:pop .35s var(--ease) both}
+  @keyframes pop{from{transform:scale(0);opacity:0}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  /* ---------- 임베드(?embed=1 · lib/embed.js) ---------- */
+  html.vz-embed .foot{display:none}
+  html.vz-embed main{padding-bottom:24px}
+  @media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.lang,.foot .back{display:none}.fig{break-inside:avoid}}
+  /* ---------- 반응형 ---------- */
+  @media (max-width:1359px){
+    :root{--pad:24px;--mp:16px}
+    h1{font-size:62px;line-height:70px} html[lang="ko"] h1{font-size:58px}
+    .kpi .v{font-size:62px;line-height:70px}
+    .kpi .v small{font-size:36px}
+    .card{padding:20px 20px 22px}
+    .frame{padding:17px 17px 19px}
+    .menu{padding:0}
+    .menu .hd{padding:17px 17px 13px}
+    .menu .note{padding-left:17px;padding-right:17px}
+    .mb{--nc:50px;--tc:72px}
+    .mb.one{--nc:44px}
+    .mb-r .t{font-size:27px}
+    .mb-h .t b{font-size:25px}
+    .ob-g{padding:0 16px}
+    .dv .tg{margin-left:5px;padding:0 5px;font-size:12px;line-height:16px;border-radius:8px}
+    .ob-n b{font-size:56px;line-height:58px}
+    .ob .ok .ob-n b{font-size:32px;line-height:35px}
+    .ob.few .ob-n b{font-size:78px;line-height:76px}
+    .ob.few .ok .ob-n b{font-size:50px;line-height:56px}
+  }
+  @media (max-width:1279px){
+    .kpi{column-gap:12px}
+    .kpi .d{font-size:13px}
+    .kpi .v{font-size:60px}
+    .kpi .v small{font-size:34px}
+    html[lang="ko"] .kpi .v{font-size:58px}
+    html[lang="ko"] .kpi .v small{font-size:32px}
+    .ob h4{gap:0;flex-wrap:wrap}   /* 지난주 수는 이름 아래 줄로 */
+    .ob h4 small{flex:1 0 100%;line-height:20px}
+  }
+  @media (max-width:1199px){
+    h1{font-size:52px;line-height:60px} html[lang="ko"] h1{font-size:48px}
+    .kpis{grid-template-rows:auto auto auto}
+    .kpi{grid-row:span 3;grid-template-columns:minmax(0,1fr)}
+    .kpi .k{font-size:14px;letter-spacing:-.3px}
+    .kpi .v,html[lang="ko"] .kpi .v{margin-bottom:4px;font-size:52px;line-height:60px}
+    .kpi .v small,html[lang="ko"] .kpi .v small{font-size:31px}
+    .kpi .d,html[lang="ko"] .kpi .d{font-size:14px}
+    .kpi .d b,.kpi .d span{display:inline}
+    .kpi .d b{margin-right:6px;font-size:16px;line-height:20px}
+    .r57{grid-template-columns:minmax(0,1fr)}
+    .mb{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .ob h4{font-size:16px}
+    .ob-f{font-size:14px;line-height:18px}
+    .ob-n b{font-size:46px;line-height:49px;letter-spacing:-1.6px}
+    .ob-l{grid-template-columns:repeat(var(--c),auto);justify-content:space-between}   /* 표시가 붙은 칸이 넓다 */
+    .ob-n .dv{font-size:18px;line-height:20px}
+    .ob-n .dv small{font-size:14px}
+    .ob .ok .ob-n b{font-size:27px;line-height:31px}
+    .ob.few .ob-n b{font-size:62px;line-height:62px;letter-spacing:-3px}
+    .ob.few .ok .ob-n b{font-size:42px;line-height:48px}
+    .ob.few .ob-n .dv{font-size:22px;line-height:25px}
+    #f3Plot{min-height:470px}
+  }
+  @media (max-width:899px){
+    .bar .wrap{gap:10px 20px}
+    .pills{gap:6px}
+    .pills button{height:36px;padding:0 12px;font-size:15px}
+    .lang{height:36px}
+    .lang button{width:42px}
+    h1{font-size:calc((100vw - 2 * var(--pad)) * .055);line-height:1.26} html[lang="ko"] h1{font-size:calc((100vw - 2 * var(--pad)) * .055)}
+    /* 줄이 나뉘면 동그라미가 위아래 줄의 글자나 다른 동그라미에 닿지 않게 위아래 여백을 남긴다(기울인 만큼 키가 커진다) */
+    .roundel{min-width:1.44em;height:1.44em;border-radius:.72em;padding:.18em .22em 0;margin:.1em .28em .13em .07em;top:-.05em;transform:rotate(-5deg)}
+    .roundel b{font-size:.85em;line-height:1.07}
+    .roundel small{font-size:.36em;line-height:1.24;margin:.14em 0 0 .18em}
+    html[lang="ko"] .roundel small{font-size:.34em}
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto)}
+    .kpi:nth-child(n+3){margin-top:20px}
+    .kpi .k{font-size:15px}
+    /* 번호판: 묶음을 위아래로 쌓고, 번호는 다섯 칸에 맞춘다 */
+    .ob{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:18px}
+    .ob-g,.ob-g:first-child,.ob-g:last-child{display:block;grid-row:auto;padding:16px 0 0;border-left:0;border-top:2px solid var(--b-line)}
+    .ob-g:first-child{padding-top:0;border-top:0}
+    .ob h4{font-size:18px;gap:9px;flex-wrap:nowrap}
+    .ob h4 small{flex:none;line-height:26px}
+    .ob .ob-f{margin-bottom:8px}
+    .ob-l{grid-template-columns:repeat(5,minmax(0,1fr));justify-content:normal}
+    .ob .ok .ob-l{grid-template-columns:repeat(6,minmax(0,1fr))}
+    .ob .ok .ob-n b{font-size:34px;line-height:38px}
+    .ob.few .ob-l,.ob.few .ok .ob-l{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+  @media (max-width:779px){
+    .pills{order:3;flex:1 1 100%}
+  }
+  @media (max-width:639px){
+    :root{--pad:16px;--sec:40px;--gap:16px}
+    .eyebrow{font-size:13px}
+    .eyebrow .when{font-size:clamp(11.5px,3.3vw,13px);white-space:nowrap}
+    .bar .wrap{gap:10px 12px}
+    .rep{font-size:18px}
+    .pills button{font-size:14px}
+    .hero .wrap{padding-top:20px;padding-bottom:20px}
+    h1{font-size:33px;line-height:42px;letter-spacing:-.8px} html[lang="ko"] h1{font-size:31px;letter-spacing:-1.2px}
+    .kpis{padding-top:18px;column-gap:12px}
+    .kpi:nth-child(n+3){margin-top:16px}
+    .kpi .k{font-size:clamp(12px,3.35vw,14px);line-height:18px}
+    .kpi .v,html[lang="ko"] .kpi .v{font-size:46px;line-height:54px}
+    .kpi .v small,html[lang="ko"] .kpi .v small{font-size:28px;margin-left:4px}
+    .kpi .d,html[lang="ko"] .kpi .d{font-size:13px;line-height:18px}
+    .kpi .d b{display:block;font-size:15px;line-height:19px}
+    .ft{font-size:20px;line-height:26px}
+    .open{padding-top:24px}
+    .sub{font-size:14px;line-height:20px}
+    .sh{margin-bottom:16px}
+    .sh .sn,.sh h2{font-size:28px;line-height:34px}
+    .card{padding:18px 16px 18px}
+    .frame{padding:15px 13px 15px}
+    .menu{padding:0}
+    .menu .hd{padding:16px 16px 12px}
+    .menu .note{padding:10px 16px 12px}
+    .ob-l{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px;margin:0 -4px}
+    .ob .ok .ob-l{grid-template-columns:repeat(6,minmax(0,1fr))}
+    .ob.few .ob-l,.ob.few .ok .ob-l{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .ob-n{padding:0 4px 4px}
+    .ob-n b{font-size:clamp(36px,12vw,54px);line-height:1.06;letter-spacing:-1.5px}
+    html[lang=ko] .ob-n b{letter-spacing:-2.2px}
+    .ob .ok .ob-n b{font-size:clamp(21px,6.5vw,28px);line-height:32px;letter-spacing:-.8px}
+    .ob-n .dv{font-size:16px;line-height:19px}
+    .dv .tg{margin-left:4px;font-size:11px;line-height:15px;vertical-align:1px}
+    .ob-n .dv small{font-size:13px}
+    .ob.few .ob-n b{font-size:clamp(44px,14.4vw,60px);line-height:1.04}
+    html[lang=ko] .ob.few .ob-n:not(.ok .ob-n) b{font-size:clamp(40px,13.3vw,56px)}
+    .ob.few .ok .ob-n b{font-size:40px;line-height:46px}
+    .ob.few .ob-n .dv{font-size:18px;line-height:21px}
+    .ob.few .ob-n .dv small{font-size:13px}
+    .mb{grid-template-columns:minmax(0,1fr)}
+    #f4Plot{min-height:488px}
+    #f3Plot{min-height:392px}
+    .key li{white-space:normal;align-items:flex-start}
+    .key i{margin-top:3px}
+    .foot .wrap{flex-direction:column;align-items:flex-start}
+  }
+  /* 네 판이 좁아지면 이름을 줄인다 */
+  @container (max-width:326px){.mb-r .nm{font-size:15px}}
+  @container (max-width:296px){.mb-r .nm{font-size:14px;letter-spacing:-.3px}}
+  /* 권역 하나: 한 줄에 구간별 초까지 */
+  @container (min-width:640px){
+    .mb-r{grid-template-columns:52px minmax(0,1.1fr) repeat(4,64px) minmax(0,1fr) 92px;min-height:50px;column-gap:10px}
+    .mb-h{grid-template-columns:minmax(0,1.1fr) repeat(4,64px) minmax(0,1fr) 92px;column-gap:10px;padding-left:calc(var(--mp) + 62px)}
+    .mb-h .rg{margin-left:-62px}
+    .mb-r .n,.mb-r .nm,.mb-r .ac,.mb-r .t{grid-row:1;align-self:center}
+    .mb-r .ac{grid-column:7;grid-template-columns:minmax(0,1fr) 58px;padding-left:24px}
+    .mb-h .ac{padding-left:24px}
+    .mb-r .t{grid-column:8}
+    .mb-h .st,.mb-r .st{display:block}
+    .mb-r .st{font-size:17px}
+  }
+  @container (min-width:1000px){
+    .mb-r{grid-template-columns:52px 190px repeat(4,minmax(64px,1fr)) minmax(0,3.4fr) 92px}
+    .mb-h{grid-template-columns:190px repeat(4,minmax(64px,1fr)) minmax(0,3.4fr) 92px}
+    .mb-r .ac,.mb-h .ac{padding-left:56px}
+  }
+  @container (min-width:640px) and (max-width:820px){
+    .mb-r{grid-template-columns:44px minmax(150px,1.3fr) repeat(4,50px) minmax(0,1fr) 78px;column-gap:8px}
+    .mb-h{grid-template-columns:minmax(150px,1.3fr) repeat(4,50px) minmax(0,1fr) 78px;column-gap:8px;padding-left:calc(var(--mp) + 52px)}
+    .mb-h .rg{margin-left:-52px}
+    .mb-r .ac{padding-left:12px}
+    .mb-h .ac{padding-left:12px}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow"><div class="wrap"><span class="co" data-i18n="company"></span><span class="when"></span></div></div>
+  <div class="bar"><div class="wrap">
+    <p class="rep" data-i18n="report"></p>
+    <div class="pills" id="regSeg" role="tablist"></div>
+    <div class="lang" id="langSeg" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ko" aria-pressed="false">KO</button></div>
+  </div></div>
+</header>
+<main id="panel" role="tabpanel">
+  <section class="hero" aria-labelledby="h1"><div class="wrap"><h1 id="h1"></h1></div></section>
+  <div class="wrap">
+    <div class="kph" id="kp"><div class="kpis" id="kpis" tabindex="0" role="group"></div><div class="tip" aria-hidden="true"></div></div>
+
+    <figure class="fig open" id="f1" aria-labelledby="f1T">
+      <div class="ft"><p class="no" data-i18n="f1.n"></p> <h3 id="f1T"></h3></div><div class="fs"><p class="sub" id="f1S"></p><ul class="key" id="f1K"></ul></div>
+      <div class="plot" id="f1Plot" tabindex="0"></div>
+      <div class="sr-only" id="f1Sr"></div>
+      <div class="tip" aria-hidden="true"></div>
+    </figure>
+
+    <section class="sec" id="s1" aria-labelledby="s1T">
+      <div class="sh"><span class="sn" aria-hidden="true">01</span><h2 id="s1T" data-i18n="s1"></h2></div>
+      <div class="row">
+        <figure class="fig card board" id="f2" aria-labelledby="f2T">
+          <div class="ft"><p class="no" data-i18n="f2.n"></p> <h3 id="f2T"></h3></div><div class="fs"><p class="sub" data-i18n="f2.sub"></p><ul class="key" id="f2K"></ul></div>
+          <div class="ob" id="f2Box" tabindex="0"></div>
+          <div class="sr-only" id="f2Sr"></div>
+          <div class="tip" aria-hidden="true"></div>
+        </figure>
+        <figure class="fig card menu" id="t1" aria-labelledby="t1T">
+          <div class="hd"><div class="ft"><p class="no" data-i18n="t1.n"></p> <h3 id="t1T"></h3></div><p class="sub" id="t1S"></p></div>
+          <div class="mb" id="t1Box" tabindex="0"></div>
+          <p class="note" id="t1N"></p>
+          <div class="tip" aria-hidden="true"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec" id="s2" aria-labelledby="s2T">
+      <div class="sh"><span class="sn" aria-hidden="true">02</span><h2 id="s2T" data-i18n="s2"></h2></div>
+      <div class="row r57">
+        <figure class="fig card sun" id="f3" aria-labelledby="f3T">
+          <div class="ft"><p class="no" data-i18n="f3.n"></p> <h3 id="f3T"></h3></div><p class="sub" data-i18n="f3.sub"></p>
+          <div class="plot" id="f3Plot" tabindex="0"></div>
+          <p class="note" id="f3N"></p>
+          <div class="sr-only" id="f3Sr"></div>
+          <div class="tip" aria-hidden="true"></div>
+        </figure>
+        <figure class="fig card frame" id="f4" aria-labelledby="f4T">
+          <div class="ft"><p class="no" data-i18n="f4.n"></p> <h3 id="f4T"></h3></div><p class="sub" id="f4S"></p>
+          <div class="plot" id="f4Plot" tabindex="0"></div>
+          <p class="note" id="f4N"></p>
+          <div class="sr-only" id="f4Sr"></div>
+          <div class="tip" aria-hidden="true"></div>
+        </figure>
+      </div>
+    </section>
+    <p class="sr-only" id="live" aria-live="polite"></p>
+  </div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div>
+  <p data-i18n="note"></p>
+  <p data-i18n="notice"></p>
+  </div>
+  <a class="back" id="backLink" href="https://www.vizney.com/gallery/">← Back to the gallery</a>
+</div></footer>
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 색: mcdonalds.com의 계산값(2026-12-30 실측)에서 읽었다. 금색 #ffbc0d(단추 · 띠), 단추 테 #c08b00, 빨강 #d90007, 잉크 #292929, 회색 #7c7c7c · #d6d6d6, 면 #f9f9f9.
+     금색과 빨강 값 그대로는 틀(띠, 단추, 첫 화면의 큰 숫자, 차선의 연석선, 그림 3의 판)에만 쓰고, 데이터에는 한 단계 떨어진 값을 쓴다:
+       목표 안 금색 #eca800(흰 면 2.1:1이라 잉크 테나 값 라벨이 받친다), 목표를 놓친 값 빨강 #e51413, 맥락 회색 #c4c4c4, 목표는 회색 점선 #7c7c7c.
+       금색 · 빨강 색각 이상 ΔE 18.7 · 일반 26.4, 금색 · 회색 16.4 · 16.7 (validate_palette.js, 면 #ffffff · #f9f9f9).
+     화면 전체에서 뜻이 하나다: 금색은 목표 안, 빨강은 놓친 목표(놓친 값, 넘긴 만큼, 놓치게 한 까닭). 빨강은 어디서나 #e51413이고 글자에도 쓴다(흰 면 4.7:1, 잉크 차선과 3.1:1).
+     잉크 번호판 위의 글자만 밝은 빨강 #ff5a4d(4.7:1)이다. 회색 글자는 #6f6f6f(5.0:1). */
+  const C = {
+    gold: '#ffbc0d', goldEdge: '#c08b00', red: '#d90007', ink: '#292929', muted: '#6f6f6f', soft: '#7c7c7c', line: '#d6d6d6', hair: '#e6e6e6', band: '#f9f9f9',
+    dgold: '#eca800', dred: '#e51413', redL: '#ff5a4d', ctx: '#c4c4c4'
+  };
+
+  /* ================= 가상 데이터: 비즈니 버거스(Vizney Burgers) 점심 피크 보고, 2026년 12월 7~13일 =================
+     매장 24곳(권역 넷 × 여섯 곳) × 7일 × 15분 12칸(11:00~13:45)을 Python(gen.py, 시드 고정)으로 만들었다.
+     매장 번호의 백 자리가 권역이다(1 서부 · 2 남부 · 3 중서부 · 4 북동부). restaurants: 매장별 한 주 합계와 지난주(last). time · seg는 차마다 걸린 초를 모두 더한 값이라 차 수(cars)로 나누면 한 대당 초가 된다. seg = 줄 서기 · 주문 · 결제 · 받기.
+     wrong = 틀린 주문을 틀린 까닭으로 나눈 수(소스 빠짐 · 메뉴 빠짐 · 잘못 만듦 · 음료 틀림). 더하면 orders − correct다. fri = 금요일 받기에 걸린 초의 합과 차 수.
+     grid: 권역 × 요일 × 15분 칸의 손님 · 차 · 초. target: 목표(구간 58 · 40 · 57 · 55초 = 3:30, 정확도 93.7%, 피크 시간당 90대, 대기 구역 한도 10%)와 크루 배치표.
+     배치표는 매장마다, 날마다 같다. 인력 기준은 점심 손님이 매장당 400명을 넘는 날 11:15~13:45에 전달 담당을 한 명 더 두는 것이고, 이번 주는 금요일만 넘었다. 그날 전달 담당이 없어 24곳 모두 받기가 느려졌고, 줄이 하나인 매장 다섯 곳은 그 탓에 한 주 평균이 3:30을 넘었다.
+     권역 필터의 모든 선택지에서 모든 카드의 값을 verify.py로 검산했다. 실제 회사의 매장 · 숫자 · 제품은 쓰지 않았다. */
+  const DATA = {"week":"2026-12-07/2026-12-13","days":["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],"slots":["11:00","11:15","11:30","11:45","12:00","12:15","12:30","12:45","13:00","13:15","13:30","13:45"],"channels":["Drive-thru","Kiosk","Front counter","Delivery"],"target":{"seg":[58,40,57,55],"total":210,"accuracy":0.937,"cars_per_hour":90,"pull":0.1,"check":9.6,"crew":{"core":5,"flex":[[2,10],[3,9],[4,8],[5,7]],"runner":[1,11],"guests":400}},"restaurants":[{"id":101,"name":"Phoenix North","city":"Phoenix","region":"West","lanes":2,"guests":[1333,442,469,244],"cars":1333,"time":253925,"seg":[51265,49627,63607,89426],"peak_cars":593,"orders":2488,"correct":2346,"wrong":[39,40,34,29],"pull":103,"fri":[22673,229],"sales":[12714,4558,3613,3556],"target_guests":2361,"last":{"orders":2408,"cars":1290,"peak":584,"correct":2270,"t":196}},{"id":102,"name":"Phoenix Central","city":"Phoenix","region":"West","lanes":2,"guests":[1450,407,283,229],"cars":1450,"time":258598,"seg":[49152,49788,67420,92238],"peak_cars":649,"orders":2369,"correct":2159,"wrong":[101,46,36,27],"pull":104,"fri":[24406,247],"sales":[13767,4268,2161,3206],"target_guests":2201,"last":{"orders":2280,"cars":1396,"peak":632,"correct":2093,"t":181}},{"id":103,"name":"Phoenix South","city":"Phoenix","region":"West","lanes":1,"guests":[1573,514,150,299],"cars":1573,"time":337897,"seg":[112614,64804,71513,88966],"peak_cars":697,"orders":2536,"correct":2393,"wrong":[41,41,31,30],"pull":164,"fri":[23646,271],"sales":[14914,5246,1174,4132],"target_guests":2386,"last":{"orders":2431,"cars":1508,"peak":686,"correct":2292,"t":219}},{"id":104,"name":"Denver North","city":"Denver","region":"West","lanes":2,"guests":[1306,591,212,221],"cars":1306,"time":255389,"seg":[52698,43310,66376,93005],"peak_cars":578,"orders":2330,"correct":2191,"wrong":[39,42,31,27],"pull":97,"fri":[24200,229],"sales":[12253,6301,1645,3080],"target_guests":2157,"last":{"orders":2231,"cars":1251,"peak":563,"correct":2096,"t":199}},{"id":105,"name":"Denver Central","city":"Denver","region":"West","lanes":2,"guests":[1404,522,374,228],"cars":1404,"time":243263,"seg":[51437,46550,61801,83475],"peak_cars":622,"orders":2528,"correct":2315,"wrong":[104,47,34,28],"pull":84,"fri":[22853,243],"sales":[13707,5421,2919,3325],"target_guests":2471,"last":{"orders":2441,"cars":1356,"peak":606,"correct":2252,"t":180}},{"id":106,"name":"Denver South","city":"Denver","region":"West","lanes":2,"guests":[1331,525,313,238],"cars":1331,"time":271063,"seg":[49443,54448,75926,91246],"peak_cars":571,"orders":2407,"correct":2266,"wrong":[37,40,33,31],"pull":130,"fri":[24500,226],"sales":[12677,5601,2392,3393],"target_guests":2331,"last":{"orders":2319,"cars":1282,"peak":562,"correct":2185,"t":205}},{"id":201,"name":"Nashville North","city":"Nashville","region":"South","lanes":2,"guests":[1575,483,419,166],"cars":1575,"time":317564,"seg":[61049,60831,87047,108637],"peak_cars":696,"orders":2643,"correct":2485,"wrong":[43,48,35,32],"pull":152,"fri":[28049,276],"sales":[14769,5057,3205,2351],"target_guests":2566,"last":{"orders":2544,"cars":1516,"peak":674,"correct":2391,"t":203}},{"id":202,"name":"Nashville Central","city":"Nashville","region":"South","lanes":1,"guests":[1507,475,139,195],"cars":1507,"time":325222,"seg":[108901,58942,70137,87242],"peak_cars":678,"orders":2316,"correct":2186,"wrong":[37,37,29,27],"pull":146,"fri":[23613,261],"sales":[14538,4890,1109,2735],"target_guests":2246,"last":{"orders":2214,"cars":1441,"peak":665,"correct":2090,"t":224}},{"id":203,"name":"Nashville South","city":"Nashville","region":"South","lanes":2,"guests":[1716,671,167,313],"cars":1716,"time":354686,"seg":[76813,70574,88998,118301],"peak_cars":774,"orders":2867,"correct":2694,"wrong":[46,53,38,36],"pull":185,"fri":[31223,294],"sales":[16399,6793,1315,4453],"target_guests":2888,"last":{"orders":2771,"cars":1658,"peak":764,"correct":2604,"t":209}},{"id":204,"name":"Tampa North","city":"Tampa","region":"South","lanes":1,"guests":[1454,630,347,161],"cars":1454,"time":288746,"seg":[91248,54073,61474,81951],"peak_cars":643,"orders":2592,"correct":2447,"wrong":[41,43,31,30],"pull":117,"fri":[21854,243],"sales":[14177,6554,2801,2285],"target_guests":2619,"last":{"orders":2483,"cars":1393,"peak":628,"correct":2346,"t":207}},{"id":205,"name":"Tampa Central","city":"Tampa","region":"South","lanes":2,"guests":[1444,529,335,197],"cars":1444,"time":299937,"seg":[56261,57453,89844,96379],"peak_cars":640,"orders":2505,"correct":2360,"wrong":[40,44,32,29],"pull":137,"fri":[26312,252],"sales":[13680,5482,2673,2777],"target_guests":2432,"last":{"orders":2420,"cars":1395,"peak":631,"correct":2284,"t":209}},{"id":206,"name":"Tampa South","city":"Tampa","region":"South","lanes":1,"guests":[1493,431,402,257],"cars":1493,"time":316161,"seg":[100842,57219,73931,84169],"peak_cars":660,"orders":2583,"correct":2428,"wrong":[41,47,34,33],"pull":150,"fri":[22951,260],"sales":[13890,4447,3123,3694],"target_guests":2500,"last":{"orders":2492,"cars":1440,"peak":642,"correct":2345,"t":217}},{"id":301,"name":"Kansas City North","city":"Kansas City","region":"Midwest","lanes":2,"guests":[1299,400,443,187],"cars":1299,"time":240844,"seg":[46261,49945,61648,82990],"peak_cars":582,"orders":2329,"correct":2139,"wrong":[88,41,35,26],"pull":93,"fri":[21884,216],"sales":[12758,4150,3394,2678],"target_guests":2211,"last":{"orders":2231,"cars":1244,"peak":569,"correct":2094,"t":190}},{"id":302,"name":"Kansas City Central","city":"Kansas City","region":"Midwest","lanes":2,"guests":[1522,437,272,191],"cars":1522,"time":293003,"seg":[61990,53245,81717,96051],"peak_cars":676,"orders":2422,"correct":2282,"wrong":[38,41,31,30],"pull":109,"fri":[25898,267],"sales":[14146,4633,2118,2791],"target_guests":2348,"last":{"orders":2323,"cars":1460,"peak":662,"correct":2193,"t":214}},{"id":303,"name":"Kansas City South","city":"Kansas City","region":"Midwest","lanes":1,"guests":[1506,571,273,323],"cars":1506,"time":271612,"seg":[89744,50885,65080,65903],"peak_cars":663,"orders":2673,"correct":2425,"wrong":[127,48,42,31],"pull":99,"fri":[19440,255],"sales":[14593,5793,2146,4615],"target_guests":2600,"last":{"orders":2551,"cars":1437,"peak":647,"correct":2327,"t":186}},{"id":304,"name":"Columbus North","city":"Columbus","region":"Midwest","lanes":2,"guests":[1449,388,358,178],"cars":1449,"time":289240,"seg":[58968,55514,72823,101935],"peak_cars":644,"orders":2373,"correct":2237,"wrong":[38,41,29,28],"pull":115,"fri":[27150,249],"sales":[14119,3963,2804,2587],"target_guests":2233,"last":{"orders":2293,"cars":1400,"peak":634,"correct":2166,"t":201}},{"id":305,"name":"Columbus South","city":"Columbus","region":"Midwest","lanes":1,"guests":[1667,428,187,267],"cars":1667,"time":361473,"seg":[121946,64521,82484,92522],"peak_cars":734,"orders":2549,"correct":2400,"wrong":[40,46,34,29],"pull":174,"fri":[28332,297],"sales":[15477,4342,1469,3746],"target_guests":2495,"last":{"orders":2458,"cars":1608,"peak":718,"correct":2319,"t":226}},{"id":306,"name":"Columbus East","city":"Columbus","region":"Midwest","lanes":2,"guests":[1285,556,366,228],"cars":1285,"time":242185,"seg":[46475,47638,60161,87911],"peak_cars":559,"orders":2435,"correct":2241,"wrong":[87,46,32,29],"pull":94,"fri":[25071,233],"sales":[12383,5671,2818,3288],"target_guests":2374,"last":{"orders":2355,"cars":1243,"peak":543,"correct":2211,"t":196}},{"id":401,"name":"Hartford North","city":"Hartford","region":"Northeast","lanes":2,"guests":[1565,637,149,287],"cars":1565,"time":287016,"seg":[61139,51548,76032,98297],"peak_cars":693,"orders":2638,"correct":2413,"wrong":[105,49,39,32],"pull":111,"fri":[26409,270],"sales":[15172,6823,1175,4055],"target_guests":2608,"last":{"orders":2540,"cars":1507,"peak":684,"correct":2338,"t":187}},{"id":402,"name":"Hartford Central","city":"Hartford","region":"Northeast","lanes":2,"guests":[1499,534,380,190],"cars":1499,"time":294642,"seg":[58986,54599,84751,96306],"peak_cars":661,"orders":2603,"correct":2375,"wrong":[111,48,36,33],"pull":122,"fri":[25674,263],"sales":[14296,5695,2971,2685],"target_guests":2535,"last":{"orders":2529,"cars":1457,"peak":646,"correct":2374,"t":199}},{"id":403,"name":"Hartford South","city":"Hartford","region":"Northeast","lanes":1,"guests":[1573,614,371,227],"cars":1573,"time":336302,"seg":[118205,57315,79301,81481],"peak_cars":689,"orders":2785,"correct":2628,"wrong":[44,44,36,33],"pull":172,"fri":[24440,273],"sales":[14988,6287,2937,3264],"target_guests":2726,"last":{"orders":2671,"cars":1508,"peak":668,"correct":2522,"t":221}},{"id":404,"name":"Pittsburgh North","city":"Pittsburgh","region":"Northeast","lanes":2,"guests":[1305,442,353,241],"cars":1305,"time":272383,"seg":[51354,47000,75159,98870],"peak_cars":584,"orders":2341,"correct":2209,"wrong":[39,39,29,25],"pull":145,"fri":[24225,219],"sales":[12217,4505,2777,3482],"target_guests":2265,"last":{"orders":2239,"cars":1248,"peak":572,"correct":2115,"t":212}},{"id":405,"name":"Pittsburgh Central","city":"Pittsburgh","region":"Northeast","lanes":2,"guests":[1301,444,404,249],"cars":1301,"time":229376,"seg":[42849,39668,62813,84046],"peak_cars":583,"orders":2398,"correct":2192,"wrong":[99,46,33,28],"pull":83,"fri":[21934,221],"sales":[12527,4548,3077,3540],"target_guests":2263,"last":{"orders":2304,"cars":1250,"peak":571,"correct":2117,"t":183}},{"id":406,"name":"Pittsburgh South","city":"Pittsburgh","region":"Northeast","lanes":1,"guests":[1452,424,386,160],"cars":1452,"time":291297,"seg":[95780,55860,70476,69181],"peak_cars":644,"orders":2422,"correct":2285,"wrong":[37,39,31,30],"pull":142,"fri":[19574,244],"sales":[14171,4461,2977,2339],"target_guests":2340,"last":{"orders":2337,"cars":1401,"peak":632,"correct":2204,"t":202}}],"grid":[{"region":"West","d":0,"s":0,"guests":103,"cars":58,"time":10162,"seg":[2386,2002,2643,3131]},{"region":"West","d":0,"s":1,"guests":117,"cars":69,"time":12242,"seg":[2877,2415,3185,3765]},{"region":"West","d":0,"s":2,"guests":153,"cars":89,"time":16248,"seg":[3853,3206,4210,4979]},{"region":"West","d":0,"s":3,"guests":182,"cars":104,"time":19252,"seg":[4538,3800,5000,5914]},{"region":"West","d":0,"s":4,"guests":212,"cars":124,"time":23501,"seg":[5534,4637,6100,7230]},{"region":"West","d":0,"s":5,"guests":246,"cars":138,"time":26621,"seg":[6246,5248,6936,8191]},{"region":"West","d":0,"s":6,"guests":249,"cars":143,"time":27650,"seg":[6541,5465,7160,8484]},{"region":"West","d":0,"s":7,"guests":208,"cars":118,"time":22255,"seg":[5240,4402,5780,6833]},{"region":"West","d":0,"s":8,"guests":166,"cars":92,"time":16847,"seg":[3978,3315,4373,5181]},{"region":"West","d":0,"s":9,"guests":138,"cars":79,"time":14228,"seg":[3371,2811,3691,4355]},{"region":"West","d":0,"s":10,"guests":119,"cars":68,"time":12028,"seg":[2834,2370,3125,3699]},{"region":"West","d":0,"s":11,"guests":100,"cars":58,"time":10162,"seg":[2386,2002,2643,3131]},{"region":"West","d":1,"s":0,"guests":106,"cars":58,"time":10122,"seg":[2376,2002,2633,3111]},{"region":"West","d":1,"s":1,"guests":123,"cars":71,"time":12624,"seg":[2921,2491,3301,3911]},{"region":"West","d":1,"s":2,"guests":148,"cars":87,"time":15683,"seg":[3613,3095,4108,4867]},{"region":"West","d":1,"s":3,"guests":182,"cars":102,"time":18889,"seg":[4457,3735,4906,5791]},{"region":"West","d":1,"s":4,"guests":216,"cars":125,"time":23755,"seg":[5590,4685,6169,7311]},{"region":"West","d":1,"s":5,"guests":258,"cars":150,"time":29173,"seg":[6751,5757,7619,9046]},{"region":"West","d":1,"s":6,"guests":246,"cars":141,"time":27163,"seg":[6315,5368,7087,8393]},{"region":"West","d":1,"s":7,"guests":216,"cars":124,"time":23411,"seg":[5450,4630,6109,7222]},{"region":"West","d":1,"s":8,"guests":174,"cars":100,"time":18452,"seg":[4331,3641,4801,5679]},{"region":"West","d":1,"s":9,"guests":148,"cars":85,"time":15382,"seg":[3576,3042,4019,4745]},{"region":"West","d":1,"s":10,"guests":123,"cars":70,"time":12419,"seg":[2912,2451,3233,3823]},{"region":"West","d":1,"s":11,"guests":107,"cars":60,"time":10515,"seg":[2462,2073,2736,3244]},{"region":"West","d":2,"s":0,"guests":107,"cars":61,"time":10699,"seg":[2495,2110,2786,3308]},{"region":"West","d":2,"s":1,"guests":128,"cars":73,"time":12995,"seg":[3028,2563,3392,4012]},{"region":"West","d":2,"s":2,"guests":159,"cars":92,"time":16796,"seg":[3925,3321,4381,5169]},{"region":"West","d":2,"s":3,"guests":191,"cars":109,"time":20368,"seg":[4784,4030,5302,6252]},{"region":"West","d":2,"s":4,"guests":228,"cars":132,"time":25228,"seg":[5901,4978,6563,7786]},{"region":"West","d":2,"s":5,"guests":249,"cars":141,"time":27295,"seg":[6418,5382,7104,8391]},{"region":"West","d":2,"s":6,"guests":253,"cars":144,"time":27903,"seg":[6555,5503,7255,8590]},{"region":"West","d":2,"s":7,"guests":221,"cars":124,"time":23473,"seg":[5507,4635,6102,7229]},{"region":"West","d":2,"s":8,"guests":184,"cars":105,"time":19411,"seg":[4530,3833,5056,5992]},{"region":"West","d":2,"s":9,"guests":151,"cars":87,"time":15721,"seg":[3649,3103,4107,4862]},{"region":"West","d":2,"s":10,"guests":127,"cars":75,"time":13381,"seg":[3137,2644,3478,4122]},{"region":"West","d":2,"s":11,"guests":110,"cars":62,"time":10962,"seg":[2574,2166,2855,3367]},{"region":"West","d":3,"s":0,"guests":112,"cars":63,"time":11083,"seg":[2574,2195,2895,3419]},{"region":"West","d":3,"s":1,"guests":133,"cars":77,"time":13796,"seg":[3190,2728,3612,4266]},{"region":"West","d":3,"s":2,"guests":159,"cars":92,"time":16840,"seg":[3973,3316,4379,5172]},{"region":"West","d":3,"s":3,"guests":194,"cars":112,"time":20965,"seg":[4868,4157,5476,6464]},{"region":"West","d":3,"s":4,"guests":237,"cars":136,"time":26176,"seg":[6148,5175,6805,8048]},{"region":"West","d":3,"s":5,"guests":271,"cars":158,"time":31081,"seg":[7278,6131,8088,9584]},{"region":"West","d":3,"s":6,"guests":259,"cars":146,"time":28381,"seg":[6718,5603,7359,8701]},{"region":"West","d":3,"s":7,"guests":229,"cars":132,"time":25278,"seg":[5942,4988,6565,7783]},{"region":"West","d":3,"s":8,"guests":187,"cars":107,"time":19819,"seg":[4587,3914,5184,6134]},{"region":"West","d":3,"s":9,"guests":166,"cars":94,"time":17127,"seg":[3968,3386,4473,5300]},{"region":"West","d":3,"s":10,"guests":133,"cars":78,"time":14003,"seg":[3293,2771,3641,4298]},{"region":"West","d":3,"s":11,"guests":108,"cars":62,"time":10904,"seg":[2534,2153,2852,3365]},{"region":"West","d":4,"s":0,"guests":131,"cars":74,"time":13225,"seg":[3137,2612,3425,4051]},{"region":"West","d":4,"s":1,"guests":153,"cars":90,"time":19504,"seg":[3768,3225,4272,8239]},{"region":"West","d":4,"s":2,"guests":183,"cars":104,"time":23350,"seg":[4549,3805,5024,9972]},{"region":"West","d":4,"s":3,"guests":228,"cars":131,"time":30681,"seg":[5932,4950,6506,13293]},{"region":"West","d":4,"s":4,"guests":264,"cars":151,"time":36581,"seg":[6869,5797,7664,16251]},{"region":"West","d":4,"s":5,"guests":311,"cars":180,"time":45585,"seg":[8499,7171,9455,20460]},{"region":"West","d":4,"s":6,"guests":304,"cars":173,"time":43515,"seg":[8192,6848,9011,19464]},{"region":"West","d":4,"s":7,"guests":263,"cars":148,"time":35666,"seg":[6774,5679,7485,15728]},{"region":"West","d":4,"s":8,"guests":216,"cars":123,"time":28463,"seg":[5467,4600,6069,12327]},{"region":"West","d":4,"s":9,"guests":188,"cars":107,"time":24033,"seg":[4698,3941,5182,10212]},{"region":"West","d":4,"s":10,"guests":156,"cars":90,"time":19482,"seg":[3779,3214,4261,8228]},{"region":"West","d":4,"s":11,"guests":130,"cars":74,"time":13179,"seg":[3099,2603,3424,4053]},{"region":"West","d":5,"s":0,"guests":110,"cars":63,"time":11084,"seg":[2606,2186,2884,3408]},{"region":"West","d":5,"s":1,"guests":124,"cars":71,"time":12619,"seg":[2949,2498,3288,3884]},{"region":"West","d":5,"s":2,"guests":144,"cars":83,"time":15041,"seg":[3603,2972,3885,4581]},{"region":"West","d":5,"s":3,"guests":168,"cars":96,"time":17562,"seg":[4122,3471,4568,5401]},{"region":"West","d":5,"s":4,"guests":187,"cars":106,"time":19573,"seg":[4574,3857,5095,6047]},{"region":"West","d":5,"s":5,"guests":201,"cars":117,"time":21951,"seg":[5158,4333,5708,6752]},{"region":"West","d":5,"s":6,"guests":207,"cars":120,"time":22648,"seg":[5324,4469,5891,6964]},{"region":"West","d":5,"s":7,"guests":201,"cars":117,"time":22077,"seg":[5252,4353,5724,6748]},{"region":"West","d":5,"s":8,"guests":192,"cars":112,"time":21053,"seg":[4998,4160,5460,6435]},{"region":"West","d":5,"s":9,"guests":165,"cars":94,"time":17219,"seg":[4015,3401,4499,5304]},{"region":"West","d":5,"s":10,"guests":146,"cars":85,"time":15402,"seg":[3609,3038,4012,4743]},{"region":"West","d":5,"s":11,"guests":131,"cars":74,"time":13205,"seg":[3103,2610,3435,4057]},{"region":"West","d":6,"s":0,"guests":104,"cars":59,"time":10285,"seg":[2382,2032,2691,3180]},{"region":"West","d":6,"s":1,"guests":114,"cars":64,"time":11229,"seg":[2610,2216,2931,3472]},{"region":"West","d":6,"s":2,"guests":135,"cars":77,"time":13800,"seg":[3291,2726,3567,4216]},{"region":"West","d":6,"s":3,"guests":144,"cars":83,"time":14972,"seg":[3526,2954,3892,4600]},{"region":"West","d":6,"s":4,"guests":170,"cars":97,"time":17832,"seg":[4249,3516,4612,5455]},{"region":"West","d":6,"s":5,"guests":194,"cars":111,"time":20675,"seg":[4784,4080,5407,6404]},{"region":"West","d":6,"s":6,"guests":191,"cars":108,"time":20088,"seg":[4702,3965,5229,6192]},{"region":"West","d":6,"s":7,"guests":186,"cars":106,"time":19657,"seg":[4653,3886,5095,6023]},{"region":"West","d":6,"s":8,"guests":177,"cars":101,"time":18654,"seg":[4448,3682,4826,5698]},{"region":"West","d":6,"s":9,"guests":152,"cars":88,"time":15983,"seg":[3765,3153,4155,4910]},{"region":"West","d":6,"s":10,"guests":133,"cars":76,"time":13588,"seg":[3171,2687,3547,4183]},{"region":"West","d":6,"s":11,"guests":119,"cars":69,"time":12205,"seg":[2838,2409,3187,3771]},{"region":"South","d":0,"s":0,"guests":105,"cars":63,"time":11855,"seg":[3213,2311,3026,3305]},{"region":"South","d":0,"s":1,"guests":127,"cars":74,"time":14056,"seg":[3751,2745,3614,3946]},{"region":"South","d":0,"s":2,"guests":156,"cars":91,"time":17661,"seg":[4750,3446,4535,4930]},{"region":"South","d":0,"s":3,"guests":190,"cars":115,"time":22876,"seg":[6102,4471,5892,6411]},{"region":"South","d":0,"s":4,"guests":233,"cars":139,"time":28375,"seg":[7627,5544,7270,7934]},{"region":"South","d":0,"s":5,"guests":267,"cars":159,"time":33140,"seg":[8889,6473,8491,9287]},{"region":"South","d":0,"s":6,"guests":264,"cars":156,"time":32433,"seg":[8635,6329,8371,9098]},{"region":"South","d":0,"s":7,"guests":212,"cars":123,"time":24706,"seg":[6591,4821,6369,6925]},{"region":"South","d":0,"s":8,"guests":181,"cars":107,"time":21141,"seg":[5721,4121,5416,5883]},{"region":"South","d":0,"s":9,"guests":153,"cars":91,"time":17676,"seg":[4790,3446,4521,4919]},{"region":"South","d":0,"s":10,"guests":123,"cars":74,"time":14075,"seg":[3785,2746,3618,3926]},{"region":"South","d":0,"s":11,"guests":104,"cars":63,"time":11826,"seg":[3163,2309,3046,3308]},{"region":"South","d":1,"s":0,"guests":104,"cars":63,"time":11826,"seg":[3173,2310,3032,3311]},{"region":"South","d":1,"s":1,"guests":130,"cars":76,"time":14481,"seg":[3926,2824,3701,4030]},{"region":"South","d":1,"s":2,"guests":165,"cars":99,"time":19348,"seg":[5170,3779,4983,5416]},{"region":"South","d":1,"s":3,"guests":192,"cars":114,"time":22652,"seg":[6015,4426,5854,6357]},{"region":"South","d":1,"s":4,"guests":235,"cars":140,"time":28658,"seg":[7793,5592,7299,7974]},{"region":"South","d":1,"s":5,"guests":266,"cars":158,"time":32947,"seg":[8805,6440,8467,9235]},{"region":"South","d":1,"s":6,"guests":269,"cars":162,"time":33899,"seg":[9157,6626,8643,9473]},{"region":"South","d":1,"s":7,"guests":228,"cars":137,"time":27899,"seg":[7434,5456,7177,7832]},{"region":"South","d":1,"s":8,"guests":195,"cars":116,"time":23117,"seg":[6181,4512,5947,6477]},{"region":"South","d":1,"s":9,"guests":168,"cars":98,"time":19136,"seg":[5135,3739,4912,5350]},{"region":"South","d":1,"s":10,"guests":127,"cars":75,"time":14287,"seg":[3839,2789,3662,3997]},{"region":"South","d":1,"s":11,"guests":107,"cars":65,"time":12248,"seg":[3316,2391,3130,3411]},{"region":"South","d":2,"s":0,"guests":112,"cars":67,"time":12639,"seg":[3443,2464,3216,3516]},{"region":"South","d":2,"s":1,"guests":133,"cars":77,"time":14704,"seg":[3969,2866,3774,4095]},{"region":"South","d":2,"s":2,"guests":165,"cars":98,"time":19143,"seg":[5139,3737,4905,5362]},{"region":"South","d":2,"s":3,"guests":208,"cars":125,"time":25126,"seg":[6740,4908,6446,7032]},{"region":"South","d":2,"s":4,"guests":243,"cars":146,"time":30055,"seg":[8111,5869,7675,8400]},{"region":"South","d":2,"s":5,"guests":292,"cars":175,"time":37174,"seg":[10025,7252,9526,10371]},{"region":"South","d":2,"s":6,"guests":271,"cars":161,"time":33693,"seg":[8988,6586,8676,9443]},{"region":"South","d":2,"s":7,"guests":234,"cars":139,"time":28415,"seg":[7677,5547,7267,7924]},{"region":"South","d":2,"s":8,"guests":195,"cars":117,"time":23345,"seg":[6204,4562,6026,6553]},{"region":"South","d":2,"s":9,"guests":158,"cars":93,"time":18075,"seg":[4914,3524,4615,5022]},{"region":"South","d":2,"s":10,"guests":134,"cars":78,"time":14899,"seg":[4040,2905,3806,4148]},{"region":"South","d":2,"s":11,"guests":110,"cars":65,"time":12238,"seg":[3254,2394,3160,3430]},{"region":"South","d":3,"s":0,"guests":115,"cars":68,"time":12844,"seg":[3490,2509,3269,3576]},{"region":"South","d":3,"s":1,"guests":136,"cars":80,"time":15335,"seg":[4131,2992,3937,4275]},{"region":"South","d":3,"s":2,"guests":167,"cars":96,"time":18700,"seg":[5064,3648,4779,5209]},{"region":"South","d":3,"s":3,"guests":212,"cars":127,"time":25596,"seg":[6879,5006,6550,7161]},{"region":"South","d":3,"s":4,"guests":244,"cars":143,"time":29375,"seg":[7952,5737,7488,8198]},{"region":"South","d":3,"s":5,"guests":296,"cars":179,"time":38117,"seg":[10324,7439,9742,10612]},{"region":"South","d":3,"s":6,"guests":284,"cars":167,"time":35169,"seg":[9533,6856,8997,9783]},{"region":"South","d":3,"s":7,"guests":240,"cars":141,"time":28895,"seg":[7786,5645,7391,8073]},{"region":"South","d":3,"s":8,"guests":197,"cars":119,"time":23790,"seg":[6381,4643,6113,6653]},{"region":"South","d":3,"s":9,"guests":159,"cars":93,"time":18066,"seg":[4846,3526,4651,5043]},{"region":"South","d":3,"s":10,"guests":137,"cars":81,"time":15546,"seg":[4209,3032,3969,4336]},{"region":"South","d":3,"s":11,"guests":113,"cars":67,"time":12623,"seg":[3384,2467,3237,3535]},{"region":"South","d":4,"s":0,"guests":128,"cars":75,"time":14271,"seg":[3825,2785,3662,3999]},{"region":"South","d":4,"s":1,"guests":167,"cars":99,"time":22815,"seg":[5177,3780,4984,8874]},{"region":"South","d":4,"s":2,"guests":198,"cars":119,"time":28345,"seg":[6434,4638,6077,11196]},{"region":"South","d":4,"s":3,"guests":238,"cars":142,"time":35127,"seg":[7896,5679,7421,14131]},{"region":"South","d":4,"s":4,"guests":295,"cars":174,"time":45081,"seg":[9878,7211,9473,18519]},{"region":"South","d":4,"s":5,"guests":336,"cars":198,"time":53121,"seg":[11568,8400,11024,22129]},{"region":"South","d":4,"s":6,"guests":327,"cars":191,"time":50860,"seg":[11007,8046,10616,21191]},{"region":"South","d":4,"s":7,"guests":283,"cars":167,"time":42833,"seg":[9514,6854,9007,17458]},{"region":"South","d":4,"s":8,"guests":230,"cars":139,"time":34178,"seg":[7611,5548,7299,13720]},{"region":"South","d":4,"s":9,"guests":188,"cars":111,"time":26231,"seg":[5932,4295,5658,10346]},{"region":"South","d":4,"s":10,"guests":159,"cars":92,"time":21043,"seg":[4779,3484,4576,8204]},{"region":"South","d":4,"s":11,"guests":133,"cars":79,"time":15131,"seg":[4037,2954,3905,4235]},{"region":"South","d":5,"s":0,"guests":120,"cars":71,"time":13458,"seg":[3665,2623,3426,3744]},{"region":"South","d":5,"s":1,"guests":135,"cars":79,"time":15107,"seg":[4055,2947,3878,4227]},{"region":"South","d":5,"s":2,"guests":151,"cars":89,"time":17227,"seg":[4665,3361,4404,4797]},{"region":"South","d":5,"s":3,"guests":174,"cars":104,"time":20472,"seg":[5583,3991,5214,5684]},{"region":"South","d":5,"s":4,"guests":199,"cars":118,"time":23538,"seg":[6316,4595,6044,6583]},{"region":"South","d":5,"s":5,"guests":206,"cars":122,"time":24477,"seg":[6618,4776,6256,6827]},{"region":"South","d":5,"s":6,"guests":217,"cars":127,"time":25623,"seg":[6883,5001,6574,7165]},{"region":"South","d":5,"s":7,"guests":203,"cars":120,"time":24025,"seg":[6469,4690,6152,6714]},{"region":"South","d":5,"s":8,"guests":199,"cars":120,"time":23994,"seg":[6454,4687,6141,6712]},{"region":"South","d":5,"s":9,"guests":175,"cars":103,"time":20231,"seg":[5469,3946,5177,5639]},{"region":"South","d":5,"s":10,"guests":152,"cars":90,"time":17420,"seg":[4661,3401,4481,4877]},{"region":"South","d":5,"s":11,"guests":138,"cars":82,"time":15746,"seg":[4214,3074,4056,4402]},{"region":"South","d":6,"s":0,"guests":105,"cars":64,"time":12032,"seg":[3241,2348,3082,3361]},{"region":"South","d":6,"s":1,"guests":120,"cars":71,"time":13452,"seg":[3611,2628,3451,3762]},{"region":"South","d":6,"s":2,"guests":142,"cars":83,"time":15956,"seg":[4298,3116,4084,4458]},{"region":"South","d":6,"s":3,"guests":164,"cars":97,"time":18914,"seg":[5112,3691,4834,5277]},{"region":"South","d":6,"s":4,"guests":178,"cars":105,"time":20673,"seg":[5594,4036,5285,5758]},{"region":"South","d":6,"s":5,"guests":197,"cars":114,"time":22687,"seg":[6156,4423,5798,6310]},{"region":"South","d":6,"s":6,"guests":206,"cars":120,"time":24024,"seg":[6496,4686,6134,6708]},{"region":"South","d":6,"s":7,"guests":188,"cars":110,"time":21775,"seg":[5932,4247,5545,6051]},{"region":"South","d":6,"s":8,"guests":178,"cars":104,"time":20462,"seg":[5531,3997,5228,5706]},{"region":"South","d":6,"s":9,"guests":158,"cars":93,"time":18064,"seg":[4897,3529,4599,5039]},{"region":"South","d":6,"s":10,"guests":139,"cars":84,"time":16194,"seg":[4398,3155,4141,4500]},{"region":"South","d":6,"s":11,"guests":124,"cars":73,"time":13849,"seg":[3694,2710,3554,3891]},{"region":"Midwest","d":0,"s":0,"guests":103,"cars":61,"time":10744,"seg":[2821,2115,2783,3025]},{"region":"Midwest","d":0,"s":1,"guests":127,"cars":75,"time":13426,"seg":[3545,2639,3478,3764]},{"region":"Midwest","d":0,"s":2,"guests":146,"cars":87,"time":15769,"seg":[4059,3116,4099,4495]},{"region":"Midwest","d":0,"s":3,"guests":185,"cars":109,"time":20265,"seg":[5231,3991,5280,5763]},{"region":"Midwest","d":0,"s":4,"guests":217,"cars":127,"time":24083,"seg":[6259,4752,6256,6816]},{"region":"Midwest","d":0,"s":5,"guests":257,"cars":151,"time":29419,"seg":[7692,5796,7640,8291]},{"region":"Midwest","d":0,"s":6,"guests":242,"cars":143,"time":27624,"seg":[7193,5437,7178,7816]},{"region":"Midwest","d":0,"s":7,"guests":216,"cars":128,"time":24325,"seg":[6314,4793,6315,6903]},{"region":"Midwest","d":0,"s":8,"guests":175,"cars":104,"time":19205,"seg":[4972,3792,4990,5451]},{"region":"Midwest","d":0,"s":9,"guests":148,"cars":88,"time":15929,"seg":[4167,3140,4135,4487]},{"region":"Midwest","d":0,"s":10,"guests":125,"cars":74,"time":13225,"seg":[3449,2603,3433,3740]},{"region":"Midwest","d":0,"s":11,"guests":103,"cars":60,"time":10513,"seg":[2685,2080,2736,3012]},{"region":"Midwest","d":1,"s":0,"guests":100,"cars":59,"time":10358,"seg":[2663,2042,2695,2958]},{"region":"Midwest","d":1,"s":1,"guests":119,"cars":70,"time":12455,"seg":[3261,2452,3229,3513]},{"region":"Midwest","d":1,"s":2,"guests":157,"cars":93,"time":16954,"seg":[4411,3346,4394,4803]},{"region":"Midwest","d":1,"s":3,"guests":183,"cars":109,"time":20278,"seg":[5229,4005,5264,5780]},{"region":"Midwest","d":1,"s":4,"guests":227,"cars":135,"time":25940,"seg":[6727,5111,6732,7370]},{"region":"Midwest","d":1,"s":5,"guests":258,"cars":150,"time":29253,"seg":[7664,5762,7589,8238]},{"region":"Midwest","d":1,"s":6,"guests":248,"cars":145,"time":28105,"seg":[7293,5548,7289,7975]},{"region":"Midwest","d":1,"s":7,"guests":219,"cars":127,"time":24025,"seg":[6181,4747,6264,6833]},{"region":"Midwest","d":1,"s":8,"guests":168,"cars":100,"time":18431,"seg":[4792,3628,4786,5225]},{"region":"Midwest","d":1,"s":9,"guests":152,"cars":91,"time":16554,"seg":[4273,3271,4300,4710]},{"region":"Midwest","d":1,"s":10,"guests":128,"cars":75,"time":13445,"seg":[3500,2644,3494,3807]},{"region":"Midwest","d":1,"s":11,"guests":100,"cars":59,"time":10342,"seg":[2678,2043,2679,2942]},{"region":"Midwest","d":2,"s":0,"guests":105,"cars":62,"time":10916,"seg":[2857,2149,2831,3079]},{"region":"Midwest","d":2,"s":1,"guests":126,"cars":73,"time":13080,"seg":[3397,2577,3389,3717]},{"region":"Midwest","d":2,"s":2,"guests":159,"cars":93,"time":16992,"seg":[4430,3347,4409,4806]},{"region":"Midwest","d":2,"s":3,"guests":186,"cars":109,"time":20275,"seg":[5260,3999,5266,5750]},{"region":"Midwest","d":2,"s":4,"guests":230,"cars":137,"time":26387,"seg":[6916,5188,6838,7445]},{"region":"Midwest","d":2,"s":5,"guests":261,"cars":154,"time":30096,"seg":[7833,5930,7817,8516]},{"region":"Midwest","d":2,"s":6,"guests":256,"cars":152,"time":29687,"seg":[7661,5859,7728,8439]},{"region":"Midwest","d":2,"s":7,"guests":215,"cars":126,"time":23946,"seg":[6243,4718,6206,6779]},{"region":"Midwest","d":2,"s":8,"guests":193,"cars":117,"time":22012,"seg":[5716,4344,5705,6247]},{"region":"Midwest","d":2,"s":9,"guests":148,"cars":84,"time":15193,"seg":[3940,2995,3941,4317]},{"region":"Midwest","d":2,"s":10,"guests":129,"cars":75,"time":13439,"seg":[3520,2646,3479,3794]},{"region":"Midwest","d":2,"s":11,"guests":105,"cars":62,"time":10912,"seg":[2852,2153,2826,3081]},{"region":"Midwest","d":3,"s":0,"guests":109,"cars":66,"time":11745,"seg":[3066,2310,3041,3328]},{"region":"Midwest","d":3,"s":1,"guests":136,"cars":79,"time":14195,"seg":[3704,2794,3684,4013]},{"region":"Midwest","d":3,"s":2,"guests":164,"cars":96,"time":17588,"seg":[4583,3461,4570,4974]},{"region":"Midwest","d":3,"s":3,"guests":197,"cars":117,"time":22062,"seg":[5770,4336,5721,6235]},{"region":"Midwest","d":3,"s":4,"guests":232,"cars":138,"time":26628,"seg":[7034,5230,6900,7464]},{"region":"Midwest","d":3,"s":5,"guests":263,"cars":155,"time":30443,"seg":[7834,5994,7923,8692]},{"region":"Midwest","d":3,"s":6,"guests":262,"cars":155,"time":30453,"seg":[8044,5992,7869,8548]},{"region":"Midwest","d":3,"s":7,"guests":225,"cars":134,"time":25672,"seg":[6728,5049,6661,7234]},{"region":"Midwest","d":3,"s":8,"guests":183,"cars":109,"time":20324,"seg":[5254,4002,5290,5778]},{"region":"Midwest","d":3,"s":9,"guests":165,"cars":98,"time":18025,"seg":[4736,3541,4678,5070]},{"region":"Midwest","d":3,"s":10,"guests":134,"cars":79,"time":14205,"seg":[3703,2800,3675,4027]},{"region":"Midwest","d":3,"s":11,"guests":109,"cars":65,"time":11452,"seg":[2964,2255,2981,3252]},{"region":"Midwest","d":4,"s":0,"guests":132,"cars":77,"time":13838,"seg":[3660,2719,3579,3880]},{"region":"Midwest","d":4,"s":1,"guests":153,"cars":90,"time":19837,"seg":[4347,3226,4255,8009]},{"region":"Midwest","d":4,"s":2,"guests":191,"cars":116,"time":26536,"seg":[5645,4279,5643,10969]},{"region":"Midwest","d":4,"s":3,"guests":223,"cars":135,"time":32092,"seg":[6650,5097,6744,13601]},{"region":"Midwest","d":4,"s":4,"guests":265,"cars":154,"time":38144,"seg":[7931,5955,7841,16417]},{"region":"Midwest","d":4,"s":5,"guests":334,"cars":198,"time":51713,"seg":[10619,8018,10556,22520]},{"region":"Midwest","d":4,"s":6,"guests":308,"cars":183,"time":47171,"seg":[9676,7305,9633,20557]},{"region":"Midwest","d":4,"s":7,"guests":269,"cars":159,"time":39269,"seg":[8007,6176,8158,16928]},{"region":"Midwest","d":4,"s":8,"guests":227,"cars":131,"time":30944,"seg":[6631,4924,6481,12908]},{"region":"Midwest","d":4,"s":9,"guests":183,"cars":110,"time":25101,"seg":[5390,4053,5324,10334]},{"region":"Midwest","d":4,"s":10,"guests":150,"cars":87,"time":19041,"seg":[4109,3105,4089,7738]},{"region":"Midwest","d":4,"s":11,"guests":133,"cars":77,"time":13756,"seg":[3549,2713,3580,3914]},{"region":"Midwest","d":5,"s":0,"guests":110,"cars":66,"time":11753,"seg":[3119,2311,3031,3292]},{"region":"Midwest","d":5,"s":1,"guests":134,"cars":80,"time":14380,"seg":[3767,2830,3730,4053]},{"region":"Midwest","d":5,"s":2,"guests":150,"cars":89,"time":16246,"seg":[4307,3195,4197,4547]},{"region":"Midwest","d":5,"s":3,"guests":169,"cars":102,"time":18852,"seg":[4908,3715,4886,5343]},{"region":"Midwest","d":5,"s":4,"guests":179,"cars":106,"time":19616,"seg":[5088,3870,5100,5558]},{"region":"Midwest","d":5,"s":5,"guests":208,"cars":121,"time":22906,"seg":[6004,4508,5937,6457]},{"region":"Midwest","d":5,"s":6,"guests":218,"cars":128,"time":24310,"seg":[6338,4792,6306,6874]},{"region":"Midwest","d":5,"s":7,"guests":201,"cars":117,"time":21947,"seg":[5605,4337,5709,6296]},{"region":"Midwest","d":5,"s":8,"guests":189,"cars":112,"time":20945,"seg":[5438,4128,5440,5939]},{"region":"Midwest","d":5,"s":9,"guests":170,"cars":101,"time":18613,"seg":[4854,3664,4832,5263]},{"region":"Midwest","d":5,"s":10,"guests":146,"cars":85,"time":15407,"seg":[4016,3039,3993,4359]},{"region":"Midwest","d":5,"s":11,"guests":134,"cars":79,"time":14230,"seg":[3741,2798,3681,4010]},{"region":"Midwest","d":6,"s":0,"guests":101,"cars":60,"time":10554,"seg":[2755,2080,2735,2984]},{"region":"Midwest","d":6,"s":1,"guests":113,"cars":66,"time":11697,"seg":[3051,2300,3037,3309]},{"region":"Midwest","d":6,"s":2,"guests":136,"cars":79,"time":14215,"seg":[3685,2800,3694,4036]},{"region":"Midwest","d":6,"s":3,"guests":152,"cars":89,"time":16147,"seg":[4214,3182,4187,4564]},{"region":"Midwest","d":6,"s":4,"guests":172,"cars":101,"time":18576,"seg":[4834,3668,4816,5258]},{"region":"Midwest","d":6,"s":5,"guests":182,"cars":109,"time":20285,"seg":[5240,3993,5283,5769]},{"region":"Midwest","d":6,"s":6,"guests":197,"cars":117,"time":21909,"seg":[5679,4326,5694,6210]},{"region":"Midwest","d":6,"s":7,"guests":182,"cars":108,"time":20102,"seg":[5288,3955,5209,5650]},{"region":"Midwest","d":6,"s":8,"guests":173,"cars":102,"time":18813,"seg":[4925,3703,4890,5295]},{"region":"Midwest","d":6,"s":9,"guests":150,"cars":89,"time":16192,"seg":[4236,3183,4203,4570]},{"region":"Midwest","d":6,"s":10,"guests":133,"cars":79,"time":14208,"seg":[3710,2792,3691,4015]},{"region":"Midwest","d":6,"s":11,"guests":119,"cars":71,"time":12618,"seg":[3264,2487,3283,3584]},{"region":"Northeast","d":0,"s":0,"guests":104,"cars":59,"time":10516,"seg":[2711,1951,2864,2990]},{"region":"Northeast","d":0,"s":1,"guests":126,"cars":74,"time":13420,"seg":[3458,2494,3655,3813]},{"region":"Northeast","d":0,"s":2,"guests":155,"cars":89,"time":16471,"seg":[4244,3053,4487,4687]},{"region":"Northeast","d":0,"s":3,"guests":191,"cars":110,"time":20806,"seg":[5373,3856,5660,5917]},{"region":"Northeast","d":0,"s":4,"guests":219,"cars":126,"time":24363,"seg":[6252,4512,6634,6965]},{"region":"Northeast","d":0,"s":5,"guests":257,"cars":146,"time":28862,"seg":[7361,5354,7873,8274]},{"region":"Northeast","d":0,"s":6,"guests":248,"cars":143,"time":28095,"seg":[7248,5204,7639,8004]},{"region":"Northeast","d":0,"s":7,"guests":217,"cars":125,"time":24051,"seg":[6116,4459,6563,6913]},{"region":"Northeast","d":0,"s":8,"guests":180,"cars":104,"time":19550,"seg":[5025,3621,5322,5582]},{"region":"Northeast","d":0,"s":9,"guests":156,"cars":89,"time":16520,"seg":[4284,3057,4490,4689]},{"region":"Northeast","d":0,"s":10,"guests":123,"cars":71,"time":12840,"seg":[3310,2377,3496,3657]},{"region":"Northeast","d":0,"s":11,"guests":106,"cars":60,"time":10682,"seg":[2719,1978,2912,3073]},{"region":"Northeast","d":1,"s":0,"guests":107,"cars":62,"time":11054,"seg":[2845,2052,3010,3147]},{"region":"Northeast","d":1,"s":1,"guests":127,"cars":74,"time":13463,"seg":[3531,2497,3649,3786]},{"region":"Northeast","d":1,"s":2,"guests":165,"cars":93,"time":17276,"seg":[4502,3203,4688,4883]},{"region":"Northeast","d":1,"s":3,"guests":196,"cars":112,"time":21311,"seg":[5636,3955,5765,5955]},{"region":"Northeast","d":1,"s":4,"guests":242,"cars":140,"time":27363,"seg":[7114,5074,7423,7752]},{"region":"Northeast","d":1,"s":5,"guests":262,"cars":149,"time":29459,"seg":[7692,5470,7995,8302]},{"region":"Northeast","d":1,"s":6,"guests":266,"cars":152,"time":30200,"seg":[7931,5607,8185,8477]},{"region":"Northeast","d":1,"s":7,"guests":228,"cars":130,"time":25172,"seg":[6548,4668,6827,7129]},{"region":"Northeast","d":1,"s":8,"guests":186,"cars":106,"time":20006,"seg":[5250,3717,5424,5615]},{"region":"Northeast","d":1,"s":9,"guests":149,"cars":84,"time":15421,"seg":[4015,2868,4187,4351]},{"region":"Northeast","d":1,"s":10,"guests":128,"cars":75,"time":13583,"seg":[3493,2516,3698,3876]},{"region":"Northeast","d":1,"s":11,"guests":106,"cars":61,"time":10882,"seg":[2776,2022,2969,3115]},{"region":"Northeast","d":2,"s":0,"guests":109,"cars":63,"time":11282,"seg":[2927,2095,3068,3192]},{"region":"Northeast","d":2,"s":1,"guests":128,"cars":73,"time":13190,"seg":[3385,2443,3596,3766]},{"region":"Northeast","d":2,"s":2,"guests":150,"cars":86,"time":15835,"seg":[4133,2933,4293,4476]},{"region":"Northeast","d":2,"s":3,"guests":198,"cars":113,"time":21491,"seg":[5674,3982,5804,6031]},{"region":"Northeast","d":2,"s":4,"guests":230,"cars":130,"time":25076,"seg":[6473,4647,6816,7140]},{"region":"Northeast","d":2,"s":5,"guests":261,"cars":148,"time":29164,"seg":[7504,5395,7928,8337]},{"region":"Northeast","d":2,"s":6,"guests":257,"cars":147,"time":29151,"seg":[7618,5402,7914,8217]},{"region":"Northeast","d":2,"s":7,"guests":219,"cars":125,"time":24036,"seg":[6240,4460,6533,6803]},{"region":"Northeast","d":2,"s":8,"guests":186,"cars":104,"time":19506,"seg":[5023,3623,5310,5550]},{"region":"Northeast","d":2,"s":9,"guests":155,"cars":89,"time":16447,"seg":[4297,3047,4459,4644]},{"region":"Northeast","d":2,"s":10,"guests":121,"cars":68,"time":12244,"seg":[3157,2267,3329,3491]},{"region":"Northeast","d":2,"s":11,"guests":107,"cars":62,"time":11093,"seg":[2865,2049,3014,3165]},{"region":"Northeast","d":3,"s":0,"guests":110,"cars":63,"time":11281,"seg":[2936,2090,3063,3192]},{"region":"Northeast","d":3,"s":1,"guests":139,"cars":81,"time":14801,"seg":[3843,2741,4016,4201]},{"region":"Northeast","d":3,"s":2,"guests":166,"cars":94,"time":17477,"seg":[4575,3243,4733,4926]},{"region":"Northeast","d":3,"s":3,"guests":208,"cars":121,"time":23181,"seg":[6037,4296,6287,6561]},{"region":"Northeast","d":3,"s":4,"guests":240,"cars":138,"time":26998,"seg":[7053,4998,7323,7624]},{"region":"Northeast","d":3,"s":5,"guests":278,"cars":159,"time":31757,"seg":[8296,5885,8605,8971]},{"region":"Northeast","d":3,"s":6,"guests":274,"cars":159,"time":31802,"seg":[8258,5894,8634,9016]},{"region":"Northeast","d":3,"s":7,"guests":237,"cars":133,"time":25821,"seg":[6740,4791,6993,7297]},{"region":"Northeast","d":3,"s":8,"guests":192,"cars":109,"time":20533,"seg":[5339,3807,5564,5823]},{"region":"Northeast","d":3,"s":9,"guests":160,"cars":91,"time":16864,"seg":[4429,3113,4564,4758]},{"region":"Northeast","d":3,"s":10,"guests":137,"cars":80,"time":14608,"seg":[3813,2702,3960,4133]},{"region":"Northeast","d":3,"s":11,"guests":110,"cars":62,"time":11125,"seg":[2904,2059,3015,3147]},{"region":"Northeast","d":4,"s":0,"guests":128,"cars":73,"time":13261,"seg":[3462,2457,3599,3743]},{"region":"Northeast","d":4,"s":1,"guests":152,"cars":89,"time":19605,"seg":[4333,3051,4452,7769]},{"region":"Northeast","d":4,"s":2,"guests":191,"cars":110,"time":25076,"seg":[5397,3853,5643,10183]},{"region":"Northeast","d":4,"s":3,"guests":235,"cars":134,"time":31854,"seg":[6668,4845,7126,13215]},{"region":"Northeast","d":4,"s":4,"guests":276,"cars":156,"time":38449,"seg":[8038,5746,8420,16245]},{"region":"Northeast","d":4,"s":5,"guests":324,"cars":185,"time":47633,"seg":[9742,7064,10390,20437]},{"region":"Northeast","d":4,"s":6,"guests":321,"cars":186,"time":47786,"seg":[9927,7080,10377,20402]},{"region":"Northeast","d":4,"s":7,"guests":273,"cars":158,"time":39062,"seg":[8294,5855,8585,16328]},{"region":"Northeast","d":4,"s":8,"guests":219,"cars":124,"time":29105,"seg":[6203,4416,6483,12003]},{"region":"Northeast","d":4,"s":9,"guests":193,"cars":112,"time":25523,"seg":[5462,3925,5774,10362]},{"region":"Northeast","d":4,"s":10,"guests":159,"cars":89,"time":19640,"seg":[4340,3057,4461,7782]},{"region":"Northeast","d":4,"s":11,"guests":130,"cars":74,"time":13399,"seg":[3488,2487,3637,3787]},{"region":"Northeast","d":5,"s":0,"guests":117,"cars":67,"time":12055,"seg":[3087,2236,3285,3447]},{"region":"Northeast","d":5,"s":1,"guests":128,"cars":74,"time":13448,"seg":[3494,2497,3656,3801]},{"region":"Northeast","d":5,"s":2,"guests":153,"cars":87,"time":16023,"seg":[4180,2964,4349,4530]},{"region":"Northeast","d":5,"s":3,"guests":175,"cars":99,"time":18497,"seg":[4786,3430,5035,5246]},{"region":"Northeast","d":5,"s":4,"guests":201,"cars":117,"time":22260,"seg":[5693,4123,6064,6380]},{"region":"Northeast","d":5,"s":5,"guests":220,"cars":128,"time":24711,"seg":[6349,4579,6731,7052]},{"region":"Northeast","d":5,"s":6,"guests":216,"cars":122,"time":23402,"seg":[6030,4336,6373,6663]},{"region":"Northeast","d":5,"s":7,"guests":206,"cars":118,"time":22617,"seg":[5935,4190,6125,6367]},{"region":"Northeast","d":5,"s":8,"guests":196,"cars":112,"time":21281,"seg":[5590,3942,5764,5985]},{"region":"Northeast","d":5,"s":9,"guests":171,"cars":97,"time":18101,"seg":[4678,3356,4929,5138]},{"region":"Northeast","d":5,"s":10,"guests":153,"cars":89,"time":16470,"seg":[4315,3046,4464,4645]},{"region":"Northeast","d":5,"s":11,"guests":135,"cars":78,"time":14280,"seg":[3690,2643,3881,4066]},{"region":"Northeast","d":6,"s":0,"guests":111,"cars":63,"time":11311,"seg":[2964,2095,3063,3189]},{"region":"Northeast","d":6,"s":1,"guests":123,"cars":72,"time":13074,"seg":[3415,2418,3542,3699]},{"region":"Northeast","d":6,"s":2,"guests":144,"cars":81,"time":14838,"seg":[3863,2752,4024,4199]},{"region":"Northeast","d":6,"s":3,"guests":164,"cars":94,"time":17433,"seg":[4503,3228,4739,4963]},{"region":"Northeast","d":6,"s":4,"guests":175,"cars":100,"time":18726,"seg":[4823,3466,5099,5338]},{"region":"Northeast","d":6,"s":5,"guests":190,"cars":108,"time":20320,"seg":[5222,3768,5528,5802]},{"region":"Northeast","d":6,"s":6,"guests":197,"cars":113,"time":21449,"seg":[5585,3970,5817,6077]},{"region":"Northeast","d":6,"s":7,"guests":198,"cars":113,"time":21406,"seg":[5508,3962,5824,6112]},{"region":"Northeast","d":6,"s":8,"guests":178,"cars":100,"time":18703,"seg":[4861,3463,5083,5296]},{"region":"Northeast","d":6,"s":9,"guests":155,"cars":90,"time":16657,"seg":[4347,3087,4520,4703]},{"region":"Northeast","d":6,"s":10,"guests":139,"cars":80,"time":14605,"seg":[3758,2702,3973,4172]},{"region":"Northeast","d":6,"s":11,"guests":125,"cars":71,"time":12827,"seg":[3330,2374,3481,3642]}]};
+  const P = DATA.target;
+  const RNAME = { W: 'West', S: 'South', MW: 'Midwest', NE: 'Northeast' };
+  const RIDS = ['W', 'S', 'MW', 'NE'];
+  const VIEWS = ['ALL'].concat(RIDS);
+  const PARAM = { ALL: null, W: 'west', S: 'south', MW: 'midwest', NE: 'northeast' };
+  const qs = new URLSearchParams(location.search);
+  const qReg = (qs.get('region') || '').toLowerCase();
+  const state = { lang: qs.get('lang') === 'ko' ? 'ko' : 'en', view: VIEWS.find(v => PARAM[v] === qReg) || 'ALL' };
+  const L = () => T[state.lang];
+  const KO = () => state.lang === 'ko';
+  const pick = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
+  const BLOG = { ko: 'https://kr.vizney.com/', en: 'https://www.vizney.com/' };
+  const FROM_BLOG = (() => {
+    const hosts = ['kr.vizney.com', 'www.vizney.com', 'vizney.com'];
+    const host = v => { try { return new URL(/^https?:\/\//i.test(v) ? v : 'https://' + v).hostname.toLowerCase(); } catch (e) { return ''; } };
+    return hosts.includes(host(qs.get('ref') || '')) || (!!document.referrer && hosts.includes(host(document.referrer)));
+  })();
+  const SLUG = 'mcdonalds';
+
+  /* ================= 도우미 ================= */
+  const sum = a => a.reduce((s, x) => s + x, 0);
+  const range = n => Array.from({ length: n }, (_, i) => i);
+  function setAttrs(e, a) {
+    if (!a) return;
+    for (const [k, v] of Object.entries(a)) {
+      if (v == null || v === false) continue;
+      if (k === 'text') e.textContent = v;
+      else if (k === 'html') e.innerHTML = v;
+      else if (k === 'style' && typeof v === 'object') for (const [p, x] of Object.entries(v)) e.style.setProperty(p, x);
+      else e.setAttribute(k, v === true ? '' : v);
+    }
+  }
+  function add(e, kids) { for (const k of kids.flat(Infinity)) { if (k == null || k === false) continue; e.append(k instanceof Node ? k : document.createTextNode(String(k))); } }
+  function h(tag, attrs, ...kids) { const e = document.createElement(tag); setAttrs(e, attrs); add(e, kids); return e; }
+  function sv(tag, attrs, ...kids) { const e = document.createElementNS(SVGNS, tag); setAttrs(e, attrs); add(e, kids); return e; }
+  const anim = a => a && !REDUCE;
+  // 한국어의 숫자와 뒤따르는 말, 영어의 붙임표로 이은 말(pick-up)이 줄에서 갈라지지 않게 묶는다
+  const glue = str => KO() ? String(str).replace(/([0-9%])(?=[가-힣])/g, '$1\u2060') : String(str).replace(/([a-z])-(?=[a-z])/gi, '$1-\u2060');
+  const plain = str => String(str).replace(/\u2060/g, '');
+  const comma = n => Math.round(n).toLocaleString('en-US');
+  const ctx = document.createElement('canvas').getContext('2d');
+  const fam = () => getComputedStyle(document.documentElement).getPropertyValue('--font');
+  function tw(text, size, weight) { ctx.font = `${weight || 400} ${size}px ${fam()}`; return ctx.measureText(text).width; }
+  // 화면의 숫자는 고정폭(tabular-nums)이라 어느 숫자든 0만큼 넓다. 숫자가 든 글의 폭은 이것으로 잰다
+  const twn = (text, size, weight) => tw(String(text).replace(/\d/g, '0'), size, weight);
+  // 받침에 따라 조사 고르기(이/가, 은/는)
+  function jo(word, pair) { const c = word.charCodeAt(word.length - 1); const has = c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 > 0 : false; return word + (has ? pair[0] : pair[1]); }
+  // 반올림한 값들을 더하면 합계와 맞게, 나머지가 큰 것부터 하나씩 올린다
+  function apportion(vals, total) {
+    const fl = vals.map(Math.floor), order = vals.map((v, i) => [v - fl[i], i]).sort((a, b) => b[0] - a[0]);
+    for (let k = 0, rest = total - sum(fl); rest > 0; k++, rest--) fl[order[k % order.length][1]]++;
+    return fl;
+  }
+  const r1 = x => Math.round(x * 10) / 10;
+
+  /* 숫자 표기
+     시간: 총 시간은 분:초(3:18), 구간과 차이는 초(48 s · 48초, −12 s · −12초). 손님: 내림하고 +를 붙인다(60K+ · 6만+), 정확한 값은 지표명 옆에.
+     비율: 소수 한 자리(93.2%), 차이는 pts · %p. 부호는 −(U+2212). */
+  const mmss = s => { s = Math.round(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  const secT = n => KO() ? `${n}초` : `${n} s`;
+  const sgn = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n);
+  const pct1 = x => x.toFixed(1) + '%';
+  const pts = x => Math.abs(x).toFixed(1) + (KO() ? '%p' : ' pts');
+  const guestsBig = n => KO() ? [String(Math.floor(n / 1000) / 10), '만+'] : [String(Math.floor(n / 1000)), 'K+'];
+  const slotL = s => { const [hh, mm] = DATA.slots[s].split(':').map(Number); return (KO() || hh <= 12 ? hh : hh - 12) + ':' + String(mm).padStart(2, '0'); };
+  const slotEnd = s => { const [hh, mm] = DATA.slots[s].split(':').map(Number), m2 = hh * 60 + mm + 15, h2 = Math.floor(m2 / 60); return (KO() || h2 <= 12 ? h2 : h2 - 12) + ':' + String(m2 % 60).padStart(2, '0'); };
+  const CITY = { Phoenix: '피닉스', Denver: '덴버', Nashville: '내슈빌', Tampa: '탬파', 'Kansas City': '캔자스시티', Columbus: '콜럼버스', Hartford: '하트퍼드', Pittsburgh: '피츠버그' };
+  const PART = { North: '북부', Central: '중앙', South: '남부', East: '동부' };
+  const rName = r => KO() ? `${CITY[r.city]} ${PART[r.name.slice(r.city.length + 1)]}` : r.name;
+  const regName = k => L().views[k];
+
+  function tipNodes(head, rows, sub) {
+    return [h('div', { class: 'tip-h', text: glue(head) }), sub ? h('div', { class: 'tip-s', text: glue(sub) }) : null].concat(rows.filter(Boolean).map(r => h('div', { class: 'tip-r' },
+      r.key ? h('i', { class: r.kind || null, style: { '--c': r.key } }) : null,
+      h('b', { class: r.tone || null, text: r.value }), r.label ? h('span', { class: r.tone || null, text: glue(r.label) }) : null)));
+  }
+  // 툴팁 자리: 기본은 가리킨 것의 위. side(왼쪽 끝 · 오른쪽 끝)를 주면 옆자리를 먼저 써서 가리킨 줄의 글자를 덮지 않는다
+  function placeTip(host, nodes, ax, ayTop, ayBottom, side) {
+    const tip = $(':scope > .tip', host);
+    tip.replaceChildren(...nodes.filter(Boolean));
+    const cw = host.clientWidth, ch = host.clientHeight, w = tip.offsetWidth, th = tip.offsetHeight, gap = 12, mid = (ayTop + ayBottom) / 2;
+    const cx = l => Math.max(4, Math.min(cw - w - 4, l)), cy = y => Math.max(4, Math.min(ch - th - 4, y));
+    const xr = side ? side.r : ax, xl = side ? side.l : ax;
+    const above = [cx(ax - w / 2), ayTop - gap - th, ayTop - gap - th >= 4], below = [cx(ax - w / 2), ayBottom + gap, ayBottom + gap + th <= ch - 4];
+    const right = [xr + gap, cy(mid - th / 2), xr + gap + w <= cw - 4], leftO = [xl - gap - w, cy(mid - th / 2), xl - gap - w >= 4];
+    const options = side ? [right, leftO, above, below] : [above, right, leftO, below];
+    const [left, top] = options.find(o => o[2]) || above;
+    tip.style.left = Math.round(left) + 'px';
+    tip.style.top = Math.round(top) + 'px';
+    tip.classList.add('on');
+  }
+  const hideTip = host => { const tip = $(':scope > .tip', host); if (tip) tip.classList.remove('on'); };
+  const offsetIn = (host, el) => { const a = host.getBoundingClientRect(), b = el.getBoundingClientRect(); return { x: b.left - a.left, y: b.top - a.top, w: b.width, h: b.height }; };
+  function keyStep(e, cur, n, rowLen) {
+    const k = e.key;
+    let i = null;
+    if (k === 'ArrowRight') i = cur + 1;
+    else if (k === 'ArrowLeft') i = cur - 1;
+    else if (k === 'ArrowDown') i = cur + (rowLen || 1);
+    else if (k === 'ArrowUp') i = cur - (rowLen || 1);
+    else if (k === 'Home') i = 0;
+    else if (k === 'End') i = n - 1;
+    else if (k === 'Escape') i = -1;
+    if (i === null) return null;
+    e.preventDefault();
+    if (k === 'Escape') return -1;
+    if (rowLen && (i < 0 || i > n - 1)) return cur;
+    return Math.max(0, Math.min(n - 1, i));
+  }
+  function srTable(caption, head, rows) {
+    return h('table', null, h('caption', { text: plain(caption) }),
+      h('thead', null, h('tr', null, head.map(x => h('th', { scope: 'col', text: plain(x) })))),
+      h('tbody', null, rows.map(r => h('tr', null, r.map((c, j) => h(j ? 'td' : 'th', j ? { text: plain(c) } : { scope: 'row', text: plain(c) }))))));
+  }
+  const say = msg => { $('#live').textContent = plain(msg); };
+  const sayRows = (hd, rows) => hd + ': ' + rows.filter(Boolean).map(r => r.value + ' ' + (r.label || '')).join(', ');
+  // 여러 표식이 있는 그림: 포인터는 가장 가까운 것, 키보드는 방향키로 하나씩
+  function wireItems(host, plot, n, cur, nearest, show, clear, rowLen) {
+    const go = i => { if (i == null || i < 0) { clear(); hideTip(host); return; } cur.i = i; show(i); };
+    plot.onpointermove = e => { const b = plot.getBoundingClientRect(); go(nearest(e.clientX - b.left, e.clientY - b.top)); };
+    plot.onpointerdown = plot.onpointermove;
+    plot.onpointerleave = e => { if (e.pointerType === 'mouse' && document.activeElement !== plot) go(-1); };
+    plot.onfocus = () => go(Math.min(cur.i, n - 1));
+    plot.onblur = () => go(-1);
+    plot.onkeydown = e => { const i = keyStep(e, cur.i, n, rowLen); if (i === null) return; go(i); if (i >= 0 && cur.say) say(cur.say(i)); };
+  }
+  function wireRows(host, list, rowSel, cur, show) {
+    const rows = () => $$(rowSel, list);
+    const pickRow = i => { rows().forEach((r, k) => r.classList.toggle('on', k === i)); if (i == null || i < 0) { hideTip(host); return; } cur.i = i; show(i, rows()[i]); };
+    list.onpointermove = e => { const r = e.target.closest(rowSel); if (r && list.contains(r)) pickRow(rows().indexOf(r)); };
+    list.onpointerdown = list.onpointermove;
+    list.onpointerleave = e => { if (e.pointerType === 'mouse' && document.activeElement !== list) pickRow(-1); };
+    list.onfocus = () => pickRow(Math.min(cur.i, rows().length - 1));
+    list.onblur = () => pickRow(-1);
+    list.onkeydown = e => { const i = keyStep(e, cur.i, rows().length); if (i === null) return; pickRow(i); if (i >= 0) say(rows()[i].dataset.say || rows()[i].textContent); };
+  }
+
+  /* ================= 사실: 권역 필터마다 =================
+     모든 카드는 고른 권역의 매장 값을 더해 쓴다. Python 검산(verify.py)과 같은 식.
+     한 대당 초는 반올림한 총 시간에 맞춰 구간 값을 나눈다(나머지가 큰 구간부터 1초). */
+  const RS = DATA.restaurants.map(r => {
+    const t = Math.round(r.time / r.cars), segE = r.seg.map(v => v / r.cars);
+    const acc = r1(r.correct / r.orders * 100), lastAcc = r1(r.last.correct / r.last.orders * 100), goal = r1(P.accuracy * 100);
+    return { ...r, no: String(r.id), t, d: t - P.total, over: t > P.total, segE, segR: apportion(segE, t), acc, accD: r1(acc - goal), miss: acc < goal, lastAcc, lastMiss: lastAcc < goal, lastOver: r.last.t > P.total, fresh: (t > P.total || acc < goal) && r.last.t <= P.total && lastAcc >= goal,
+      // 금요일 받기가 목표(55초)였다면 이 매장의 한 주 평균 총 시간
+      runT: Math.round((r.time - Math.max(0, r.fri[0] - P.seg[3] * r.fri[1])) / r.cars), gd: r.orders / r.target_guests - 1, pullP: r1(r.pull / r.cars * 100), friP: Math.round(r.fri[0] / r.fri[1]) };
+  });
+  const ACC_T = r1(P.accuracy * 100), PULL_T = r1(P.pull * 100);
+  const FC = {};
+  function facts(v = state.view) {
+    if (FC[v]) return FC[v];
+    const R = RS.filter(r => v === 'ALL' || r.region === RNAME[v]), G = DATA.grid.filter(g => v === 'ALL' || g.region === RNAME[v]);
+    const n = R.length, cars = sum(R.map(r => r.cars)), guests = sum(R.map(r => r.orders)), planG = sum(R.map(r => r.target_guests));
+    const time = sum(R.map(r => r.time)), total = Math.round(time / cars);
+    const segE = range(4).map(j => sum(R.map(r => r.seg[j])) / cars), seg = apportion(segE, total);
+    const cph = Math.round(sum(R.map(r => r.peak_cars)) / (n * 7));
+    const acc = r1(sum(R.map(r => r.correct)) / guests * 100), pull = r1(sum(R.map(r => r.pull)) / cars * 100);
+    // 피크 시간(12:00~1:00)에 차선에 있던 차의 평균 = 차마다 걸린 초의 합 ÷ (3,600초 × 매장 수 × 7일). 구간별로 나눠 차 표식으로 그린다
+    const occ = range(4).map(j => sum(G.filter(g => g.s >= 4 && g.s <= 7).map(g => g.seg[j])) / (3600 * n * 7)), tokens = apportion(occ, Math.round(sum(occ)));
+    // 매장을 세 묶음으로: 3:30 초과, 빠르지만 정확도 미달, 둘 다 지킴
+    const late = R.filter(r => r.over).sort((a, b) => b.t - a.t || a.id - b.id), inacc = R.filter(r => !r.over && r.miss).sort((a, b) => a.acc - b.acc || a.id - b.id), good = R.filter(r => !r.over && !r.miss);
+    const lastN = [R.filter(r => r.lastOver).length, R.filter(r => !r.lastOver && r.lastMiss).length, R.filter(r => !r.lastOver && !r.lastMiss).length];
+    // 지난주: 손님, 총 시간(차 수로 무게), 피크 시간 차, 정확도
+    const lc = sum(R.map(r => r.last.cars)), last = { guests: sum(R.map(r => r.last.orders)), total: Math.round(sum(R.map(r => r.last.t * r.last.cars)) / lc), cph: Math.round(sum(R.map(r => r.last.peak)) / (n * 7)), acc: r1(sum(R.map(r => r.last.correct)) / sum(R.map(r => r.last.orders)) * 100) };
+    // 표 1의 판: 권역 하나가 한 판이고, 판 안에서는 빠른 순서다. 판의 평균은 시간은 차 수, 정확도는 주문 수로 무게를 둔다
+    const missR = R.filter(r => r.miss), byTime = R.slice().sort((a, b) => a.time / a.cars - b.time / b.cars), front = byTime.findIndex(r => !r.miss);   // 가장 빠른 매장부터 몇 곳이 잇달아 정확도를 놓쳤는지
+    const panels = (v === 'ALL' ? RIDS : [v]).map(id => { const rr = byTime.filter(r => r.region === RNAME[id]), t = Math.round(sum(rr.map(r => r.time)) / sum(rr.map(r => r.cars))); return { v: id, R: rr, t, d: t - P.total, acc: r1(sum(rr.map(r => r.correct)) / sum(rr.map(r => r.orders)) * 100) }; });
+    const lead = panels.every(p => { const k = p.R.filter(r => r.miss).length; return p.R.slice(0, k).every(r => r.miss); });   // 정확도를 놓친 매장이 판마다 가장 빠른 매장들인지
+    const stageOver = range(4).map(j => R.filter(r => r.segR[j] > P.seg[j]).length);
+    // 요일마다: 총 시간, 받기 초, 매장당 손님. 손님이 인력 기준(400명)을 넘는 날에는 전달 담당이 한 명 더 있어야 한다
+    const pickOf = g => Math.round(sum(g.map(x => x.seg[3])) / sum(g.map(x => x.cars)));
+    const days = range(7).map(d => {
+      const g = G.filter(x => x.d === d), gu = Math.round(sum(g.map(x => x.guests)) / n);
+      return { d, t: Math.round(sum(g.map(x => x.time)) / sum(g.map(x => x.cars))), pick: pickOf(g), guests: gu, runner: gu > P.crew.guests };
+    });
+    // 전달 담당이 모자란 날(이번 주는 하루)과 그 시간. pick = [그날, 다른 날]의 받기 초, slots = 15분 칸마다 [그날, 다른 날]의 받기 초와 그날 매장당 손님,
+    // only = 받기 목표를 넘긴 날이 그날뿐인지, all = 그날 받기 목표를 넘긴 매장 수
+    const need = days.filter(x => x.runner), busy = days.reduce((a, b) => (b.guests > a.guests ? b : a)), day = need[0] || busy, [ra, rb] = P.crew.runner, others = G.filter(x => x.d !== day.d);
+    const gap = { days: need.length, day, from: ra, to: rb - 1, slots: range(12).map(s => { const a = G.filter(x => x.d === day.d && x.s === s); return { pick: pickOf(a), other: pickOf(others.filter(x => x.s === s)), guests: Math.round(sum(a.map(x => x.guests)) / n) }; }),
+      pick: [day.pick, pickOf(others)], rest: Math.round(sum(others.map(x => x.time)) / sum(others.map(x => x.cars))), only: days.every(x => x.d === day.d || x.pick <= P.seg[3]), all: R.filter(r => r.friP > P.seg[3]).length };
+    // 틀린 주문: 정확도 미달인 매장과 정확도를 지킨 나머지 매장의 1,000건당 수를 까닭별로. 권역에 미달 매장이 없으면 전체 권역의 미달 매장을 회색으로 견준다
+    const wrongOf = (rr, ref) => { const o = sum(rr.map(r => r.orders)), k = range(4).map(j => sum(rr.map(r => r.wrong[j]))); return { R: rr, ref, orders: o, k, per: apportion(k.map(x => x / o * 1000), Math.round(sum(k) / o * 1000)), all: Math.round(sum(k) / o * 1000) }; };
+    const wrong = [inacc.length ? wrongOf(inacc, false) : wrongOf(RS.filter(r => !r.over && r.miss), true), wrongOf(R.filter(r => !r.miss), false)];
+    // 소스를 정확한 매장만큼만 빠뜨리면 매장마다 1,000건에 몇 건이 틀리는지, 그래서 목표 안에 들어올 매장 수
+    const fixed = inacc.map(r => (sum(r.wrong) - r.wrong[0]) / r.orders * 1000 + wrong[1].per[0]), back = fixed.filter(x => x <= Math.round((1 - P.accuracy) * 1000)).length;
+    return (FC[v] = { v, R, n, cars, guests, planG, correct: sum(R.map(r => r.correct)), gd: guests - planG, total, d: total - P.total, seg, segE, diffs: seg.map((s, j) => s - P.seg[j]), cph, cphD: cph - P.cars_per_hour,
+      acc, accD: r1(acc - ACC_T), pull, pullD: r1(pull - PULL_T), occ, tokens, late, inacc, good, lastN, both: R.filter(r => r.over && r.miss).length, onTime: late.filter(r => r.runT <= P.total).length, last, missR, front, lead, panels, stageOver, days, gap, wrong, back, fixed: fixed.map(Math.round), lanes: range(2).map(i => R.filter(r => r.lanes === i + 1).length) });
+  }
+  /* ================= 글 ================= */
+  const NUMW = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+  const nw = n => NUMW[n] || String(n), Nw = n => nw(n).replace(/^./, c => c.toUpperCase());
+  const T = {
+    en: {
+      docTitle: 'McDonald’s style · Vizney Burgers lunch rush report',
+      company: 'Vizney Burgers', report: 'Lunch rush report', when: n => `Week of Dec 7–13, 2026 · Lunch, 11 AM–2 PM · ${n} restaurants`, viewLabel: 'Region',
+      views: { ALL: 'All regions', W: 'West', S: 'South', MW: 'Midwest', NE: 'Northeast' },
+      // 결과 문장: 빠르기와 정확도의 목표와의 차이를 가격 동그라미 둘에 적는다. 토막의 순서는 앞말 · 초 · 가운데 말 · 정확도 · 끝말. 읽어 주는 글에는 목표 값까지 적는다
+      h1: {
+        parts: (v, fast, ok) => [`${v === 'ALL' ? 'Lunch' : T.en.views[v]} ran`, `${fast ? 'faster' : 'slower'} ${fast === ok ? 'and' : 'but'}`, `${ok ? 'more' : 'less'} accurate than target.`], unit: ['s', 'pts'],
+        say: (v, d, ok) => `${v === 'ALL' ? 'Lunch' : T.en.views[v]} ran ${d ? `${Math.abs(d)} seconds ${d < 0 ? 'faster' : 'slower'} than` : 'right on'} the ${mmss(P.total)} target, and order accuracy was ${ok ? 'on' : 'below'} its ${pct1(ACC_T)} target.`
+      },
+      target: 'target', vs: 'vs target', lastWeek: 'last week',
+      kpi: {
+        guests: 'Guests served', time: 'Drive-thru total time', cph: 'Peak-hour cars per restaurant', acc: 'Order accuracy',
+        line: (p, l) => [`vs ${p} target`, `last week ${l}`], carsU: '', why: (n, all) => `Missing sauce at ${n} of ${all}`, slow: (t, d) => `${t} on ${d}`,
+        aria: 'Key numbers this week, against target and last week', now: 'this week', day: d => `on ${d}`, rest: 'on the other six days', wrong: (a, b) => [a, `wrong orders out of ${b}`],
+        sub: ['Drive-thru, kiosk, counter and delivery orders.', 'From joining the line to driving away, per car.', 'Cars through the lane from 12 to 1, average day.', 'Orders with nothing missing or made wrong.']
+      },
+      stages: ['In line', 'Order', 'Pay', 'Pick-up'], pull: 'Cars pulled forward',
+      f1: {
+        n: 'Figure 1', sub: 'Seconds per car at each stage. The lane’s length is time.', subS: 'Seconds per car at each stage, and the gap to its target. The lane’s length is time.',
+        title: F => { const o = range(4).filter(j => F.diffs[j] > 0).map(j => T.en.stages[j]); return o.length === 1 ? `Only ${o[0].toLowerCase()} ran over target${F.diffs[3] > 0 && F.gap.days ? `, ${F.gap.only ? 'and only' : 'most of all'} on ${T.en.f4.days[F.gap.day.d]}` : ''}` : o.length ? `${o.slice(0, -1).join(', ')} and ${o[o.length - 1]} ran over target` : 'Every stage is on target'; },
+        keys: [n => `cars at peak hour, ${n} on average`, 'seconds over the stage’s target', 'seconds to spare before 3:30'], left: 'to spare', vs: (d, s) => [`${sgn(d)} s vs ${s} s target`, `${sgn(d)} s vs ${s} s`],
+        dayI: ['M', 'T', 'W', 'T', 'F', 'S', 'S'], day: (d, s, o) => [[`${s} s on ${d}`, `${o} s on other days`], [`${s} s on ${d}`, `${o} s other days`], [`${s} s`, '']], dayRow: o => [`Pick-up seconds by day, ${o} s on other days`, `${o} s on other days`],
+        under: d => `${d} s under target`, over: d => `▲ ${d} s over target`, even: 'on target', points: ['Order points', 'Window 1', 'Window 2'],
+        spot: n => `${n} of every 100 cars`, lotUnder: (d, p) => `Each space is 1%, limit ${p}`, lotOver: (d, p) => `▲ ${d} over the ${p} limit`, lotEven: p => `at the ${p} limit`,
+        tip: { per: 'per car', target: 'target', share: tt => `of the ${tt} total`, cars: k => [k, 'cars here in the peak hour, on average'], rest: (k, n) => [String(k), `of ${n} restaurants over target here`], day: (d, a, b) => [`${a} s`, `on ${d}, ${b} s on other days`], sub: ['From joining the line to reaching an order point.', 'At the order point.', 'From the order point to leaving Window 1, waiting included.', 'From Window 1 to leaving Window 2, waiting included.', 'Asked to pull ahead and wait so the line keeps moving. The wait counts in the total time.'], ofCars: 'of drive-thru cars', limit: 'limit' },
+        sr: ['Stage', 'Seconds per car', 'Target', 'Against target', 'Cars in the lane, peak-hour average']
+      },
+      s1: 'Restaurants', groups: [`Over ${mmss(P.total)}`, `Under ${pct1(ACC_T)} accuracy`, 'Both on target'],
+      f2: {
+        n: 'Figure 2', sub: 'Each number is a restaurant, the biggest miss first.',
+        title: F => {
+          const rg = F.v === 'ALL' ? '' : T.en.views[F.v] + ' ', a = F.missR.length, b = F.late.length, z = mmss(P.total), rs = n => `${rg}restaurant${n > 1 ? 's' : ''}`;
+          if (!a && !b) return `Every ${rg}restaurant hits both targets`;
+          if (!a) return `Every ${rg}restaurant is accurate, but ${nw(b)} miss${b > 1 ? '' : 'es'} ${z}`;
+          if (!b) return `Every ${rg}restaurant beats ${z}, but ${nw(a)} miss${a > 1 ? '' : 'es'} accuracy`;
+          return `${Nw(a)} ${rs(a)} miss${a > 1 ? '' : 'es'} accuracy, ${nw(b)} miss${b > 1 ? '' : 'es'} ${z}, ${F.both ? `${nw(F.both)} miss${F.both > 1 ? '' : 'es'}` : 'none misses'} both`;
+        },
+        last: n => `last week ${n}`, u: [' s', ' pts'], neu: ['new', 'met both targets last week'],
+        why: k => `${k} is the top cause (Figure 3).`, day: (d, n) => `${d}’s pick-up pushed ${n > 1 ? 'them' : 'it'} over (Figure 4).`, span: (a, b) => a === b ? `Total time was ${a}.` : `${a} to ${b} total time.`, none: 'No restaurant this week.',
+        sr: ['Restaurant', 'Group', 'Total time', 'Against target', 'Order accuracy', 'Last week’s total time']
+      },
+      t1: {
+        n: 'Table 1',
+        title: F => {
+          const k = F.missR.length, q = F.front, rg = F.v === 'ALL' ? '' : T.en.views[F.v] + ' ', ok = F.panels.filter(p => p.acc >= ACC_T && p.t <= P.total);
+          // 전체 보기: 정확도를 놓친 매장이 권역마다 가장 빠른 매장들이면 그것이 결과다. 아니면 두 목표를 지킨 권역을 말한다
+          if (!rg && k > 1 && F.lead) return `The ${nw(k)} that miss accuracy are the fastest in their regions`;
+          if (!rg) return ok.length === 1 ? `Only the ${T.en.views[ok[0].v]}${F.panels.every(p => p.t <= ok[0].t) ? ', the slowest region,' : ''} hits both targets` : `${ok.length ? Nw(ok.length) + ' of ' + nw(F.panels.length) + ' regions hit' : 'No region hits'} both targets`;
+          if (!k) return `Every ${rg}restaurant hits the accuracy target`;
+          // 가장 빠른 매장들이 잇달아 놓쳤고 나머지가 하나 이하면 그 사실이 결과다
+          if (q >= 2 && q >= k - 1) return `The ${nw(q)} fastest ${rg}restaurants ${q === 2 ? 'both' : 'all'} miss the accuracy target`;
+          return `${Nw(k)} of ${nw(F.n)} ${rg}restaurants miss the accuracy target`;
+        },
+        sub: 'Order accuracy and drive-thru total time by restaurant, fastest first',
+        subOne: ['Seconds at each stage, order accuracy and total time, fastest first', 'Order accuracy and drive-thru total time, fastest first'],
+        head: ['Accuracy', 'Total time'],
+        note: `Red means a missed target: ${pct1(ACC_T)} accuracy or ${mmss(P.total)}. Accuracy bars start at the ${pct1(ACC_T)} target. Region averages are weighted by volume.`,
+        noteOne: `Red means a missed target: ${P.seg.join(', ')} s by stage, ${pct1(ACC_T)} accuracy, ${mmss(P.total)}. Accuracy bars start at the target. The region average is weighted by volume.`
+      },
+      rt: { lanes: ['one order lane', 'two order lanes'], total: 'total', stages: 'in line · order · pay · pick-up', acc: 'order accuracy', guests: 'guests', pull: 'pulled forward' },
+      s2: 'What to fix',
+      f4: {
+        n: 'Figure 4', sub: F => [`${T.en.f4.days[F.gap.day.d]}’s crew positions at all ${F.n > 12 ? F.n : nw(F.n)} ${F.v === 'ALL' ? '' : T.en.views[F.v] + ' '}restaurants, and seconds per car at pick-up. Total time was `, mmss(F.gap.day.t), '.'],
+        days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        // 전달 담당이 없던 날의 총 시간이 목표를 얼마나 넘었는지가 결과다. 그 탓에 한 주 평균이 3:30을 넘긴 매장은 주석에 적는다
+        title: F => { const d = T.en.f4.days[F.gap.day.d], x = F.gap.day.t - P.total; return !F.gap.days ? 'The schedule covered every lunch' : x > 0 ? `With no runner on ${d}, ${F.v === 'ALL' ? 'lunch' : 'the ' + T.en.views[F.v]} ran ${x}\u00a0s over target` : `${d} had no runner, and pick-up took ${F.gap.pick[0]}\u00a0s`; },
+        // 점심 내내 있는 다섯 자리, 모자란 자리, 바쁠 때 더하는 자리(먼저 오는 순서)
+        core: ['Window 2', 'Window 1', 'Order taker', 'Assembly', 'Grill'], runner: 'Runner', flex: ['Fries', 'Drinks', 'Order taker 2', 'Grill 2'],
+        rush: 'added for the rush', all: ['Five positions, all lunch'],
+        ask: ['Runner, not filled', 'No runner'], pickT: s => [`Seconds per car at pick-up, ${s} s on average`, 'Seconds per car at pick-up'],
+        over: 'over target', base: (g, b) => [b <= g ? `${g} s target, met on other days` : `${g} s target, ${b} s on other days`, `${g} s target`],
+        note: F => { const k = F.late.length, d = T.en.f4.days[F.gap.day.d]; return `The staffing guide adds a runner above ${P.crew.guests} guests per restaurant, and ${d} had ${F.gap.day.guests}. ` + (k && F.onTime === k ? `With pick-up at its ${P.seg[3]} s target that day, ${k === 1 ? 'the one restaurant' : k === 2 ? 'both restaurants' : `all ${nw(k)} restaurants`} over ${mmss(P.total)} would have finished the week within it.` : `Pick-up ran over target at ${F.gap.all === F.n ? 'all ' + (F.n > 12 ? F.n : nw(F.n)) : `${F.gap.all} of ${F.n}`} restaurants.`); },
+        tip: { on: 'filled', each: 'each', off: 'not filled', hours: h => `${h} hours`, pick: (d, a, b) => [`${a} s`, `${d} pick-up, ${b} s on other days`], guide: (g, x) => [comma(g), `guests per restaurant, over the guide’s ${x}`], cost: (h, n) => [`${h} hours`, `a week for ${n} restaurants`], at: 'at pick-up', other: 'on other days', target: 'target', guests: 'guests per restaurant' },
+        sr: ['Crew position', 'From', 'To', 'Status'], srS: d => ['Quarter-hour', `Seconds at pick-up on ${d}`, 'Other days', `Guests per restaurant on ${d}`], srW: ['Day', 'Total time', 'Seconds at pick-up', 'Guests per restaurant'], week: 'By day'
+      },
+      f3: {
+        n: 'Figure 3', sub: 'Wrong orders in every 1,000, by cause', groups: [`Under ${pct1(ACC_T)} accuracy`, `${pct1(ACC_T)} or better`],
+        title: F => { const [a, b] = F.wrong.map(w => w.per[0]), n = F.inacc.length, rg = F.v === 'ALL' ? '' : T.en.views[F.v] + ' '; return F.wrong[0].ref ? `The ${T.en.views[F.v]} misses sauce ${b * 2 < a ? 'less than half as often' : 'less often'}` : `Missing sauce puts ${F.back === n ? nw(n) : `${nw(F.back)} of ${nw(n)}`} ${rg}restaurant${n > 1 ? 's' : ''} off\u00a0target`; },
+        kinds: ['Missing sauce', 'Missing item', 'Made wrong', 'Wrong drink'], more: 'over target', unit: ['wrong', 'orders'], of: (n, ref) => ['wrong orders'].concat(ref ? [`${n} restaurants elsewhere`, `${n} elsewhere`] : [n === 1 ? '1 restaurant' : `${n} restaurants`]), target: n => [`${n} target, or ${pct1(ACC_T)} accurate`, `${n} target`],
+        note: F => { const [a, b] = F.wrong.map(w => w.per[0]), n = F.fixed.length, lo = Math.min(...F.fixed), hi = Math.max(...F.fixed); return F.wrong[0].ref ? `Sauce is missing from ${b} of every 1,000 orders here, and from ${a} at the inaccurate restaurants elsewhere.` : `With missing sauce at ${b}, ${n === 1 ? 'the restaurant' : n === 2 ? 'both restaurants' : `each of the ${nw(n)}`} would have ${lo === hi ? lo : `${lo} to ${hi}`} wrong orders in 1,000, inside the target.`; },
+        tip: { per: 'in 1,000 orders', orders: 'orders this week', share: 'of the wrong orders here', times: 'as often as at the accurate restaurants' },
+        sr: ['Cause', 'All wrong orders', 'Target']
+      },
+      note: 'A sample screen. Vizney Burgers, its restaurants and every number are fictional.',
+      notice: 'Not an official McDonald’s design, and not affiliated with or endorsed by McDonald’s. A reference style read from the design visible on its public websites (mcdonalds.com, corporate.mcdonalds.com, mcdonalds.co.kr) and other public touchpoints such as restaurants and printed material. It includes no logos, typefaces, photos or data. Trademarks belong to their owners.',
+      back: { post: '← Back to the post', gallery: '← Back to the gallery' }
+    },
+    ko: {
+      docTitle: 'McDonald’s 스타일 · 비즈니 버거스 점심 피크 보고',
+      company: '비즈니 버거스', report: '점심 피크 보고', when: n => `2026년 12월 7~13일 · 점심 11~14시 · 매장 ${n}곳`, viewLabel: '권역',
+      views: { ALL: '전체 권역', W: '서부', S: '남부', MW: '중서부', NE: '북동부' },
+      h1: {
+        parts: (v, fast, ok) => [`${v === 'ALL' ? '점심은' : T.ko.views[v] + '는'} 목표보다`, `${fast ? '빨랐' : '느렸'}${fast === ok ? '고' : '지만'}`, `${ok ? '더' : '덜'}\u00a0정확했습니다.`], unit: ['초', '%p'],
+        say: (v, d, ok) => `${v === 'ALL' ? '' : T.ko.views[v] + ' '}점심은 목표 ${mmss(P.total)}${d ? `보다 ${Math.abs(d)}초 ${d < 0 ? '빨랐고' : '느렸고'}` : '대로였고'}, 정확도는 목표 ${pct1(ACC_T)}${ok ? '를 지켰습니다.' : '보다 낮았습니다.'}`
+      },
+      target: '목표', vs: '목표 대비', lastWeek: '지난주',
+      kpi: {
+        guests: '방문 손님', time: '드라이브 스루 총 시간', cph: '매장당 피크 시간 차량', acc: '주문 정확도',
+        line: (p, l) => [`목표 ${p} 대비`, `지난주 ${l}`], carsU: '대', why: n => `소스 빠짐으로 매장 ${n}곳 미달`, slow: (t, d) => `${d} ${t}`,
+        aria: '이번 주 핵심 숫자, 목표와 지난주 대비', now: '이번 주', day: d => d, rest: '다른 엿새 평균', wrong: (a, b) => [`${a}건`, `틀린 주문, 전체 ${b}건 가운데`],
+        sub: ['드라이브 스루, 키오스크, 카운터, 배달 주문을 모두 셉니다.', '줄에 들어와 주문을 받아 나갈 때까지입니다.', '12~13시에 드라이브 스루를 지나간 차, 하루 평균입니다.', '빠지거나 틀린 것이 없는 주문의 비율입니다.']
+      },
+      stages: ['줄 서기', '주문', '결제', '받기'], pull: '대기 구역으로 보낸 차',
+      f1: {
+        n: '그림 1', sub: '구간마다 차 한 대에 걸린 초. 차선의 길이가 시간입니다.', subS: '구간마다 차 한 대에 걸린 초와 목표와의 차이. 차선의 길이가 시간입니다.',
+        title: F => { const o = range(4).filter(j => F.diffs[j] > 0).map(j => T.ko.stages[j]), d = T.ko.f4.days[F.gap.day.d]; return o.length === 1 && F.diffs[3] > 0 && F.gap.days ? (F.gap.only ? `${o[0]} 구간만, 그것도 ${d}에만 목표를 넘었습니다` : `${o[0]} 구간만 목표를 넘었고, ${d}에 가장 느렸습니다`) : o.length === 1 ? `${o[0]} 구간만 목표를 넘었습니다` : o.length ? `${o.join(', ')} 구간이 목표를 넘었습니다` : '모든 구간이 목표 안입니다'; },
+        keys: [n => `피크 시간의 차, 평균 ${n}대`, '구간 목표를 넘긴 초', '3:30까지 여유'], left: '여유', vs: (d, s) => [`${sgn(d)}초 · 목표 ${s}초`, `${sgn(d)}초`],
+        dayI: ['월', '화', '수', '목', '금', '토', '일'], day: (d, s, o) => [[`${d} ${s}초`, `다른 날 ${o}초`], [`${s}초`, '']], dayRow: o => [`요일별 받기, 다른 날은 ${o}초`, `다른 날 ${o}초`],
+        under: d => `목표보다 ${d}초 빠름`, over: d => `▲ 목표보다 ${d}초 느림`, even: '목표와 같음', points: ['주문대', '결제 창구', '받는 창구'],
+        spot: n => `차 100대 가운데 ${n}대`, lotUnder: (d, p) => `한 칸이 1%, 한도 ${p}`, lotOver: (d, p) => `▲ 한도 ${p}보다 ${d} 높음`, lotEven: p => `한도 ${p}와 같음`,
+        tip: { per: '차 한 대당', target: '목표', share: tt => `총 ${tt} 가운데`, cars: k => [`${k}대`, '피크 시간에 이 구간에 있는 차(평균)'], rest: (k, n) => [`${k}곳`, `매장 ${n}곳 가운데 이 구간이 목표를 넘음`], day: (d, a, b) => [`${a}초`, `${d}, 다른 날은 ${b}초`], sub: ['줄에 들어와 주문대에 닿을 때까지입니다.', '주문대에 서 있는 동안입니다.', '주문대를 떠나 결제 창구를 나설 때까지입니다. 기다린 시간도 들어갑니다.', '결제 창구를 나서 받는 창구를 떠날 때까지입니다. 기다린 시간도 들어갑니다.', '줄이 막히지 않게 앞으로 빼서 기다리게 한 차입니다. 기다린 시간도 총 시간에 들어갑니다.'], ofCars: '드라이브 스루 차량 가운데', limit: '한도' },
+        sr: ['구간', '차 한 대당 초', '목표', '목표 대비', '차선에 있는 차(피크 시간 평균)']
+      },
+      s1: '매장', groups: [`${mmss(P.total)} 초과`, `정확도 ${pct1(ACC_T)} 미달`, '둘 다 지킴'],
+      f2: {
+        n: '그림 2', sub: '번호 하나가 매장 한 곳입니다. 많이 놓친 매장이 앞에 옵니다.',
+        title: F => {
+          const rg = F.v === 'ALL' ? '' : T.ko.views[F.v] + ' ', a = F.missR.length, b = F.late.length, z = mmss(P.total);
+          if (!a && !b) return `${rg}매장은 모두 두 목표를 지켰습니다`;
+          if (!a) return `${rg}매장은 모두 정확하지만, ${b}곳이 ${z}을 넘겼습니다`;
+          if (!b) return `${rg}매장은 모두 ${z} 안이지만, ${a}곳이 정확도를 놓쳤습니다`;
+          return `${rg}매장 ${a}곳은 정확도를, ${b}곳은 ${z}을 놓쳤고, 둘 다 놓친 곳은 ${F.both ? F.both + '곳입니다' : '없습니다'}`;
+        },
+        last: n => `지난주 ${n}`, u: ['초', '%p'], neu: ['새로', '지난주에는 두 목표를 모두 지킴'],
+        why: k => `가장 큰 원인은 ${k}입니다(그림 3).`, day: d => `${d}의 느린 받기 때문입니다(그림 4).`, span: (a, b) => a === b ? `총 시간은 ${a}입니다.` : `총 시간은 ${a}~${b}입니다.`, none: '이번 주에는 없습니다.',
+        sr: ['매장', '묶음', '총 시간', '목표 대비', '주문 정확도', '지난주 총 시간']
+      },
+      t1: {
+        n: '표 1',
+        title: F => {
+          const k = F.missR.length, q = F.front, rg = F.v === 'ALL' ? '' : T.ko.views[F.v], ok = F.panels.filter(p => p.acc >= ACC_T && p.t <= P.total);
+          if (!rg && k > 1 && F.lead) return `정확도를 놓친 ${k}곳은 권역마다 가장 빠른 매장들입니다`;
+          if (!rg) return ok.length === 1 ? `두 목표를 모두 지킨 권역은 ${F.panels.every(p => p.t <= ok[0].t) ? '가장 느린 ' : ''}${T.ko.views[ok[0].v]}뿐입니다` : ok.length ? `권역 ${F.panels.length}곳 가운데 ${ok.length}곳이 두 목표를 모두 지켰습니다` : '두 목표를 모두 지킨 권역이 없습니다';
+          if (!k) return `${rg ? rg + ' ' : ''}매장은 모두 정확도 목표를 지켰습니다`;
+          if (q >= 2 && q >= k - 1) return `${rg ? rg + '에서 ' : ''}가장 빠른 매장 ${q}곳이 ${q > 2 ? '모두' : '둘 다'} 정확도 목표를 놓쳤습니다`;
+          return `${rg ? rg + ' ' : ''}매장 ${F.n}곳 가운데 ${k}곳이 정확도 목표를 놓쳤습니다`;
+        },
+        sub: '매장마다 주문 정확도와 드라이브 스루 총 시간, 빠른 순서',
+        subOne: ['구간별 초, 주문 정확도, 총 시간, 빠른 순서', '주문 정확도와 드라이브 스루 총 시간, 빠른 순서'],
+        head: ['정확도', '총 시간'],
+        note: `빨강은 놓친 목표(정확도 ${pct1(ACC_T)}, 총 시간 ${mmss(P.total)})입니다. 정확도 막대는 목표 ${pct1(ACC_T)}에서 시작합니다. 권역 평균은 물량으로 가중했습니다.`,
+        noteOne: `빨강은 놓친 목표(구간 ${P.seg.join(' · ')}초, 정확도 ${pct1(ACC_T)}, 총 시간 ${mmss(P.total)})입니다. 정확도 막대는 목표에서 시작합니다. 권역 평균은 물량으로 가중했습니다.`
+      },
+      rt: { lanes: ['주문 차선 하나', '주문 차선 둘'], total: '총 시간', stages: '줄 서기 · 주문 · 결제 · 받기', acc: '주문 정확도', guests: '손님', pull: '대기 구역으로 보낸 차' },
+      s2: '먼저 고칠 것',
+      f4: {
+        n: '그림 4', sub: F => [`${T.ko.f4.days[F.gap.day.d]} ${F.v === 'ALL' ? '' : T.ko.views[F.v] + ' '}매장 ${F.n}곳의 크루 배치표와, 받기에 걸린 초(차 한 대당). 총 시간은 `, mmss(F.gap.day.t), '이었습니다.'],
+        days: ['월요일', '화요일', '수요일', '목요일', '금요일', '토요일', '일요일'],
+        title: F => { const d = T.ko.f4.days[F.gap.day.d], rg = F.v === 'ALL' ? '' : T.ko.views[F.v] + ' ', x = F.gap.day.t - P.total; return !F.gap.days ? '배치표가 모든 점심을 채웠습니다' : x > 0 ? `${d}에는 전달 담당이 없어 ${rg}점심이 목표보다 ${x}초 느렸습니다` : `${d}에는 전달 담당이 없었고, 받기에 ${F.gap.pick[0]}초가 걸렸습니다`; },
+        // 점심 내내 있는 다섯 자리, 모자란 자리, 바쁠 때 더하는 자리(먼저 오는 순서)
+        core: ['받는 창구', '결제 창구', '주문', '조립', '그릴'], runner: '전달', flex: ['튀김', '음료', '주문 2', '그릴 2'],
+        rush: '바쁠 때 더함', all: ['점심 내내 다섯 자리'],
+        ask: ['전달 담당, 배치표에 없음', '전달 담당 없음'], pickT: s => [`받기에 걸린 초, 차 한 대당 평균 ${s}초`, '받기에 걸린 초, 차 한 대당'],
+        over: '목표 초과', base: (g, b) => [b <= g ? `목표 ${g}초, 다른 날은 지킴` : `목표 ${g}초, 다른 날은 ${b}초`, `목표 ${g}초`],
+        note: F => { const k = F.late.length, d = jo(T.ko.f4.days[F.gap.day.d], ['은', '는']); return `인력 기준으로는 매장당 손님이 ${P.crew.guests}명을 넘으면 전달 담당을 더 둡니다. ${d} ${F.gap.day.guests}명이었` + (k && F.onTime === k ? `습니다. 그날 받기가 목표인 ${P.seg[3]}초였다면, 한 주 평균이 ${mmss(P.total)}을 넘긴 매장 ${k}곳도 ${k > 1 ? '모두 ' : ''}그 안에 들었을 것입니다.` : `고, 매장 ${F.gap.all === F.n ? `${F.n}곳 모두` : `${F.n}곳 가운데 ${F.gap.all}곳에서`} 받기가 목표를 넘었습니다.`); },
+        tip: { on: '배치표에 있음', each: '자리마다', off: '배치표에 없음', hours: h => `${h}시간`, pick: (d, a, b) => [`${a}초`, `${d} 받기, 다른 날은 ${b}초`], guide: (g, x) => [`${comma(g)}명`, `매장당 손님, 인력 기준 ${x}명을 넘음`], cost: (h, n) => [`${comma(h)}시간`, `매장 ${n}곳의 한 주 근무 시간`], at: '받기', other: '다른 날', target: '목표', guests: '매장당 손님' },
+        sr: ['크루 자리', '시작', '끝', '배치표'], srS: d => ['15분', `${d} 받기(초)`, '다른 날', `${d} 매장당 손님`], srW: ['요일', '총 시간', '받기(초)', '매장당 손님'], week: '요일별'
+      },
+      f3: {
+        n: '그림 3', sub: '주문 1,000건 가운데 틀린 주문, 원인별', groups: [`정확도 ${pct1(ACC_T)} 미달`, `${pct1(ACC_T)} 이상`],
+        title: F => { const [a, b] = F.wrong.map(w => w.per[0]), n = F.inacc.length, rg = F.v === 'ALL' ? '' : T.ko.views[F.v] + '\u00a0'; return F.wrong[0].ref ? `${T.ko.views[F.v]}는 소스를 빠뜨리는 일이 ${b * 2 < a ? '절반도 안 됩니다' : '더 적습니다'}` : `소스를 빠뜨려 ${rg}매장 ${F.back === n ? '' : `${n}곳 가운데 `}${F.back}곳이 정확도 목표를 놓쳤습니다`; },
+        kinds: ['소스 빠짐', '메뉴 빠짐', '잘못 만듦', '음료 틀림'], more: '목표 초과', unit: ['틀린', '주문'], of: (n, ref) => ['틀린 주문'].concat(ref ? [`다른 권역 매장 ${n}곳`, `다른 권역 ${n}곳`] : [`매장 ${n}곳`]), target: n => [`목표 ${n}, 정확도 ${pct1(ACC_T)}`, `목표 ${n}`],
+        note: F => { const [a, b] = F.wrong.map(w => w.per[0]), n = F.fixed.length, lo = Math.min(...F.fixed), hi = Math.max(...F.fixed); return F.wrong[0].ref ? `소스가 빠진 주문은 1,000건에 ${b}건으로, 다른 권역의 정확도 미달 매장은 ${a}건입니다.` : `소스 빠짐이 ${b}건이면 ${n === 1 ? '이 매장은' : `${n}곳 모두`} 1,000건에 틀린 주문이 ${lo === hi ? lo : `${lo}~${hi}`}건으로 목표 안에 듭니다.`; },
+        tip: { per: '주문 1,000건 가운데', orders: '이번 주 주문', share: '이 묶음의 틀린 주문 가운데', times: '정확한 매장과 견준 잦기' },
+        sr: ['원인', '틀린 주문 전체', '목표']
+      },
+      note: '샘플 화면입니다. 비즈니 버거스와 매장, 모든 숫자는 가상입니다.',
+      notice: 'McDonald’s의 공식 디자인이 아니며 제휴·승인 관계가 없습니다. 공개된 웹사이트(mcdonalds.com, corporate.mcdonalds.com, mcdonalds.co.kr)와 매장·인쇄물 등 공개된 접점에서 보이는 디자인을 읽어 낸 참고용 스타일이며 로고·서체·사진·데이터는 포함하지 않습니다. 상표는 각 소유자의 것입니다.',
+      back: { post: '← 포스트로', gallery: '← 갤러리로' }
+    }
+  };
+
+  /* ================= 머리 문장과 KPI ================= */
+  // 넓은 화면에서 머리 문장은 한 줄이다. 넘치면 글자를 줄인다(가격 동그라미는 em이라 같이 준다). 좁으면 줄을 나눈다
+  function fitH1() {
+    const el = $('#h1');
+    el.style.fontSize = ''; el._w = Math.round(el.clientWidth);
+    if (innerWidth < 900) return;
+    el.style.whiteSpace = 'nowrap';
+    const w = el.scrollWidth, size = parseFloat(getComputedStyle(el).fontSize);
+    if (w > el.clientWidth) el.style.fontSize = Math.floor(size * el.clientWidth / w * 2) / 2 + 'px';
+    el.style.whiteSpace = '';
+  }
+  const kpCur = { i: 0 };
+  function renderHead() {
+    const F = facts(), t = L(), a = Math.abs(F.d), ok = F.accD >= 0, fast = F.d <= 0;
+    // 결과 문장: 목표와의 초와 정확도 차이를 가격 동그라미 둘에. 목표를 놓친 쪽만 빨강이다. 동그라미는 뒤따르는 낱말과 한 줄에 붙는다
+    const h1 = $('#h1'), [p0, p1, p2] = t.h1.parts(F.v, fast, ok), roundel = (v, u, x, s) => { const [w0, ...rest] = s.split(' '); return [h('span', { class: 'nb' }, h('span', { class: 'roundel' + (x ? ' x' : '') }, h('b', { text: v }), h('small', { text: u })), w0), rest.length ? ' ' + rest.join(' ') : '']; };
+    $('.eyebrow .when').textContent = t.when(F.n);
+    h1.replaceChildren(p0 + ' ', ...roundel(a, t.h1.unit[0], !fast, p1), ' ', ...roundel(Math.abs(F.accD).toFixed(1), t.h1.unit[1], !ok, p2));
+    h1.setAttribute('aria-label', t.h1.say(F.v, F.d, ok));
+    fitH1();
+    // 숫자 옆의 작은 글은 넷이 같다: 목표와의 차이, 목표, 지난주. 목표를 놓치면 숫자와 차이를 빨강으로. 손님은 백 명까지(58.2K · 5만 8,200)
+    const kg = n => !KO() ? (n / 1000).toFixed(1) + 'K' : (x => Math.floor(x / 10000) + '만' + (x % 10000 ? ' ' + comma(x % 10000) : ''))(Math.round(n / 100) * 100);
+    const [gn, gu] = guestsBig(F.guests), cu = t.kpi.carsU, sign = (d, s) => (d > 0 ? '+' : d < 0 ? '−' : '±') + s, gg = Math.round(F.gd / 100) * 100;
+    const n0 = x => comma(Math.round(x)) + (KO() ? '명' : ''), nc = x => x + cu;
+    const cards = [
+      { k: t.kpi.guests, v: [gn, h('small', { text: gu })], miss: F.gd < 0, gap: sign(gg, KO() ? comma(Math.abs(gg)) + '명' : (Math.abs(gg) / 1000).toFixed(1) + 'K'), goal: kg(F.planG), last: kg(F.last.guests), say: comma(F.guests), full: [n0(F.guests), n0(F.planG), n0(F.last.guests)] },
+      { k: t.kpi.time, v: [mmss(F.total)], miss: F.d > 0, gap: sign(F.d, secT(a)), goal: mmss(P.total), last: mmss(F.last.total), say: mmss(F.total), more: F.gap.days ? [{ value: mmss(F.gap.day.t), label: t.kpi.day(t.f4.days[F.gap.day.d]), tone: F.gap.day.t > P.total ? 'bad' : null }, { value: mmss(F.gap.rest), label: t.kpi.rest }] : [],
+        why: F.gap.days && F.gap.day.t > P.total ? t.kpi.slow(mmss(F.gap.day.t), t.f4.days[F.gap.day.d]) : '' },   // 평균에 가려진 느린 날
+      { k: t.kpi.cph, v: [String(F.cph), cu ? h('small', { text: cu }) : null], miss: F.cphD < 0, gap: sign(F.cphD, Math.abs(F.cphD) + cu), goal: P.cars_per_hour + cu, last: F.last.cph + cu, say: String(F.cph), full: [nc(F.cph), nc(P.cars_per_hour), nc(F.last.cph)] },
+      { k: t.kpi.acc, v: [F.acc.toFixed(1), h('small', { text: '%' })], miss: F.accD < 0, gap: sign(F.accD, pts(F.accD)), goal: pct1(ACC_T), last: pct1(F.last.acc), say: pct1(F.acc), more: [(([a, b]) => ({ value: a, label: b }))(t.kpi.wrong(comma(F.guests - F.correct), comma(F.guests)))],
+        why: F.accD < 0 && F.inacc.length && F.back === F.inacc.length ? t.kpi.why(F.back, F.n) : '' }
+    ];
+    $('#kpis').replaceChildren(...cards.map(c => { const [g, l] = t.kpi.line(c.goal, c.last); return h('div', { class: 'kpi' + (c.miss ? ' x' : '') }, h('div', { class: 'k' }, h('b', { text: c.k }), c.why ? h('small', { text: glue(c.why) }) : null), h('div', { class: 'v', 'aria-label': c.say }, c.v), h('div', { class: 'd' }, h('b', { text: c.gap }), h('span', { text: g }), h('small', { text: l }))); }));
+    // 숫자마다 툴팁: 무엇을 센 수인지, 반올림하지 않은 값, 목표, 지난주. 숫자를 덮지 않게 아래에 띄운다
+    const kp = $('#kp'), list = $('#kpis'), rows = c => { const [a, b, z] = c.full || [c.say, c.goal, c.last]; return [{ key: c.miss ? C.dred : C.dgold, value: a, label: t.kpi.now, tone: c.miss ? 'bad' : null }, { key: C.soft, kind: 'goal', value: b, label: t.target }, { value: z, label: t.lastWeek }].concat(c.more || []); };
+    $$('.kpi', list).forEach((e, i) => { e.dataset.say = sayRows(cards[i].k, rows(cards[i])); });
+    wireRows(kp, list, '.kpi', kpCur, (i, el) => { const o = offsetIn(kp, el), tip = $(':scope > .tip', kp); tip.replaceChildren(...tipNodes(cards[i].k, rows(cards[i]), t.kpi.sub[i]).filter(Boolean)); tip.style.left = Math.round(Math.max(0, Math.min(kp.clientWidth - tip.offsetWidth, o.x))) + 'px'; tip.style.top = Math.round(o.y + o.h + 10) + 'px'; tip.classList.add('on'); });
+    list.setAttribute('aria-label', t.kpi.aria);
+  }
+
+  /* ================= 그림 1: 차선. 길이가 시간이다 =================
+     잉크 차선의 길이가 차 한 대당 초이고, 구간(줄 서기 → 주문 → 결제 → 받기)마다 흰 정지선으로 나눈다. 주문까지는 차선이 둘이고, 주문을 마치면 하나로 합쳐진다.
+     금색은 연석선과 창구, 흰 차는 피크 시간에 그 구간에 있는 차의 평균(반올림해 더하면 차선 전체와 맞는다).
+     구간의 목표를 넘긴 초만 그 구간의 끝을 빨강으로 칠한다. 몇 초인지는 구간 이름 옆에 목표와 함께 적는다. 차선 끝에서 3:30까지는 점선으로 잇고 남은 초를 적는다. 목표는 점선 위, 총 시간은 축에 적는다.
+     받기 숫자 옆의 작은 막대 일곱은 요일이다: 목표까지는 회색, 넘긴 만큼만 빨강. 좁은 폭에서는 차선 아래 한 줄로 내린다.
+     오른쪽은 앞으로 빼서 기다리게 한 차의 주차장: 한 칸이 1%(차 100대 가운데 한 대)이고, 열 칸이 한도 10%다.
+     폭에 따라 글 배치가 세 가지다: a 이름과 목표 대비를 한 줄에, b 두 줄로, c 작은 글자와 짧은 표기. */
+  const LANE = {
+    a: { num: 50, unit: 25, numY: 42, name: 17, nameY: 69, stat: 14, statY: 69, inline: true, LY: 88, two: 64, isl: 24, one: 98, car: [82, 46, 13], pitch: 95, curb: 4, inset: 5, r: 18, tab: [44, 11], pt: 13, left: [26, 14] },
+    b: { num: 42, unit: 22, numY: 38, name: 15, nameY: 62, stat: 13, statY: 82, inline: false, LY: 102, two: 44, isl: 18, one: 64, car: [52, 29, 9], pitch: 62, curb: 3.5, inset: 4.5, r: 14, tab: [32, 10], pt: 12, left: [21, 13] },
+    c: { num: 27, unit: 15, numY: 26, name: 13, nameY: 45, stat: 12, statY: 62, inline: false, short: true, LY: 74, two: 26, isl: 10, one: 38, car: [23, 15, 5], pitch: 27, curb: 2.5, inset: 3, r: 9, tab: [18, 7], pt: 0, left: [15, 11] }
+  };
+  // 위에서 본 차: 흰 몸에 앞 유리와 뒤 유리. dir은 앞쪽 방향(r 오른쪽, u 위, d 아래). 단위는 화면 화소
+  function carShape(x, y, w, h, r, dir, attrs) {
+    const f = v => v.toFixed(1), ink = C.ink, g = sv('g', attrs, sv('rect', { x: f(x), y: f(y), width: f(w), height: f(h), rx: r, fill: '#fff' }));
+    const glass = (a, b) => dir === 'r' ? g.append(sv('rect', { x: f(x + w * a), y: f(y + h * .17), width: f(w * b), height: f(h * .66), rx: f(w * b * .35), fill: ink }))
+      : g.append(sv('rect', { x: f(x + w * .17), y: f(dir === 'u' ? y + h * (1 - a - b) : y + h * a), width: f(w * .66), height: f(h * b), rx: f(h * b * .35), fill: ink }));
+    glass(.61, .13); glass(.13, .07);
+    return g;
+  }
+  // 앞으로 빼서 기다리게 한 차: 두 줄 × 다섯 칸 주차장. 채운 칸이 100대 가운데 몇 대인지다
+  function lotShape(x, y, w, h, n, spaces, rx, big, sign) {
+    const cols = spaces / 2, px = big ? 10 : 5, py = big ? 9 : 4, aisle = big ? 26 : 6, sw = (w - px * 2) / cols, sh = (h - py * 2 - aisle) / 2, f = v => v.toFixed(1);
+    const lines = range(cols + 1).map(i => `M${f(x + px + i * sw)} ${f(y + py)} v${f(sh)} M${f(x + px + i * sw)} ${f(y + h - py - sh)} v${f(sh)}`).join(' ');
+    const g = [sv('rect', { x, y, width: w, height: h, rx, fill: C.ink }), sv('path', { d: lines, stroke: C.gold, 'stroke-width': big ? 2 : 1.3, 'stroke-linecap': 'round' })];
+    if (sign) g.push(sv('text', { x: x + w / 2, y: f(y + h / 2 + 4.6), 'font-size': 13, 'font-weight': 700, fill: '#fff', 'text-anchor': 'middle', text: sign }));
+    const cw = sw * (big ? .62 : .6), ch = sh * .84;
+    for (let k = 0; k < Math.min(n, spaces); k++) { const row = k >= cols ? 1 : 0, c = k % cols; g.push(carShape(x + px + c * sw + (sw - cw) / 2, (row ? y + h - py - sh : y + py) + (sh - ch) / 2, cw, ch, big ? 6 : 2.5, row ? 'd' : 'u')); }
+    return g;
+  }
+  // 큰 숫자의 잉크가 이름의 왼쪽 끝과 맞게 옆 여백만큼 당긴다
+  function inkLeft(text, size, weight) { ctx.font = `${weight} ${size}px ${fam()}`; return ctx.measureText(text).actualBoundingBoxLeft; }
+  const PROP = { 'font-variant-numeric': 'proportional-nums' };
+  // 받기에 걸린 초를 요일마다. 세로 눈금은 어느 권역을 골라도 같다
+  const DAY_MAX = Math.max(...VIEWS.flatMap(v => facts(v).days.map(d => d.pick)));
+  function dayBars(F, x0, base, pitch, hMax, fs) {
+    const goal = P.seg[3], bw = Math.round(pitch * .68), y = v => v / DAY_MAX * hMax, f = v => v.toFixed(1), g = sv('g', { class: 'days' });
+    F.days.forEach((d, i) => {
+      const x = x0 + i * pitch + (pitch - bw) / 2, lo = y(Math.min(d.pick, goal)), over = d.pick > goal, day = d.d === F.gap.day.d && over;
+      g.append(sv('rect', { x: f(x), y: f(base - lo), width: bw, height: f(lo), fill: C.ctx, 'data-d': d.d, 'data-pick': d.pick }));
+      if (over) g.append(sv('rect', { x: f(x), y: f(base - y(d.pick)), width: bw, height: f(y(d.pick) - lo), fill: C.dred, 'data-over': d.pick - goal }));
+      g.append(sv('text', { x: f(x + bw / 2), y: f(base + fs + 1), 'font-size': fs, 'font-weight': day ? 800 : 400, 'text-anchor': 'middle', fill: day ? C.dred : C.muted, text: L().f1.dayI[d.d] }));
+    });
+    return g;
+  }
+  function laneFig(F, W, animate) {
+    const t = L(), ko = KO(), ink = C.ink, big = W >= 880, u = ko ? '초' : 's';
+    const goal = P.total, maxT = Math.max(F.total, goal), bayW = big ? 176 : 0, laneW = W - (big ? bayW + 44 : 0), S = laneW / maxT, x = s => s * S, f1 = v => v.toFixed(1);
+    const st = (j, short, q) => { const d = F.diffs[j]; return !short ? t.f1.vs(d, P.seg[j])[q] : d > 0 ? `▲ ${secT(d)}` : d < 0 ? `−${secT(-d)}` : '±0'; };
+    const NW = over => over ? 800 : 700, UW = 700;   // 초의 굵기: 목표를 놓친 초가 더 굵다
+    const starts = range(5).map(j => sum(F.seg.slice(0, j)));
+    const fits = (m, q) => F.seg.every((s, j) => {
+      const w = x(s) - (j ? 14 : 6), d = F.diffs[j], numW = tw(String(s), m.num, NW(d > 0)) + tw(u, m.unit, UW) + 6, nameW = tw(t.stages[j], m.name, 700), stW = tw(st(j, m.short, q), m.stat, d > 0 ? 700 : 400);
+      return w >= (m.inline ? Math.max(numW, nameW + 10 + stW) : Math.max(numW, nameW, stW));
+    });
+    const tries = (big ? [[LANE.a, 0], [LANE.a, 1]] : []).concat([[LANE.b, 0], [LANE.b, 1], [LANE.c, 0]]), [m, vq] = tries.find(([z, q]) => fits(z, q)) || [{ ...LANE.c, num: 23, unit: 12, name: 12 }, 0];
+    const LY = m.LY, LH = m.two * 2 + m.isl, LB = LY + LH, k = m.car[0] / 66, I0 = LY + m.two, I1 = I0 + m.isl, TY = LY + (LH - m.one) / 2, BY = TY + m.one, mid = LY + LH / 2;
+    const end = x(F.total), merge = x(starts[2]), m0 = merge + 8 * k, m1 = Math.min(m0 + 92 * k, x(starts[3]) - m.car[0]), cv = (m1 - m0) * .5;
+    // 요일마다 받기: 받기 숫자 옆에 자리가 있으면 거기에(막대 간격, 글, 폭), 없으면 차선 아래 한 줄
+    const dd = F.gap.day, dl = t.f1.day(t.f4.days[dd.d], ...F.gap.pick), fd = m.inline ? 14 : 13, dx0 = x(starts[3]) + 10 + twn(String(F.seg[3]), m.num, 800) + tw(u, m.unit, UW) + (big ? 24 : 16);
+    const dOpt = m.short || !F.gap.days || F.diffs[3] <= 0 ? null : dl.flatMap(s => [18, 16, 14].map(p => [p, s, p * 7 + 10 + Math.max(twn(s[0], fd, 700), twn(s[1], fd, 400))])).concat([[16, null, 112], [14, null, 98]]).find(o => dx0 + o[2] <= (big ? laneW + 26 : laneW)) || (big ? [13, null, 91] : null);
+    const dRow = F.gap.days && F.diffs[3] > 0 && !dOpt, ay = LB + (m.short ? 10 : 14), dayY = ay + 40, lotY = dayY + (dRow ? 62 : 0), H = big ? ay + 26 : lotY + 50;
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': plain(t.f1.title(F)) });
+    const lay = () => sv('g'), g4a = lay(), g1 = lay(), g2a = lay(), g3a = lay(), g2 = lay(), g3 = lay(), g4 = lay(), gDim = sv('g', { 'aria-hidden': 'true' });
+    const said = { left: false };   // 그림 안에 적은 것은 범례에서 뺀다
+    // 차선 모양: 주문 차선 둘과 그 사이의 섬, 합쳐진 차선 하나
+    const r = m.r, rl = Math.min(r, m.two / 2 - 1), ni = m.isl / 2, nose = m0 + 10 * k;
+    const road = `M${rl} ${LY} H${f1(m0)} C${f1(m0 + cv)} ${LY} ${f1(m1 - cv)} ${TY} ${f1(m1)} ${TY} H${f1(end - r)} a${r} ${r} 0 0 1 ${r} ${r} V${BY - r} a${r} ${r} 0 0 1 ${-r} ${r} H${f1(m1)} C${f1(m1 - cv)} ${BY} ${f1(m0 + cv)} ${LB} ${f1(m0)} ${LB} H${rl} a${rl} ${rl} 0 0 1 ${-rl} ${-rl} V${I1 + rl} a${rl} ${rl} 0 0 1 ${rl} ${-rl} H${f1(nose - ni)} a${ni} ${ni} 0 0 0 0 ${-m.isl} H${rl} a${rl} ${rl} 0 0 1 ${-rl} ${-rl} V${LY + rl} a${rl} ${rl} 0 0 1 ${rl} ${-rl} Z`;
+    // 목표까지 남은 초: 차선의 위아래 선을 3:30까지 점선으로 잇고, 안에 남은 초
+    if (F.total < goal) {
+      const gx = x(goal), room = gx - end - 10, left = String(goal - F.total);
+      // 오른쪽은 3:30 점선이 닫는다
+      g4a.append(sv('path', { d: `M${f1(end - r)} ${TY + 1} H${f1(gx)} M${f1(end - r)} ${BY - 1} H${f1(gx)}`, fill: 'none', stroke: C.soft, 'stroke-width': 2, 'stroke-dasharray': '7 6' }));
+      const wn = fs => twn(left, fs, 700) + tw(u, fs * .62, 700) + (ko ? 1 : 3), fs = [m.left[0], 21, 18, 15].find(z => z <= m.left[0] && room >= wn(z)), ls = [m.left[1], m.left[1] - 1].find(z => room >= tw(t.f1.left, z, 500));
+      if (fs) {
+        const two = !!ls, hh = fs * .72 + (two ? 7 + ls * .74 : 0), y0 = mid - hh / 2 + fs * .72, cx = f1((end + gx) / 2);
+        g4a.append(sv('text', { x: cx, y: f1(y0), 'font-size': fs, 'font-weight': 700, fill: ink, 'text-anchor': 'middle' }, left, sv('tspan', { 'font-size': f1(fs * .62), dx: ko ? 1 : 3, text: u })));
+        if (two) g4a.append(sv('text', { x: cx, y: f1(y0 + 7 + ls * .74), 'font-size': ls, 'font-weight': 500, fill: C.muted, 'text-anchor': 'middle', text: t.f1.left }));
+        said.left = two;
+      }
+    }
+    g1.append(sv('path', { d: road, fill: ink, class: anim(animate) ? 'growx' : null }));
+    // 바깥쪽 연석선
+    const lastOver = F.diffs[3] > 0 ? x(F.diffs[3]) : 0, cEnd = end - (lastOver ? lastOver + 7 * k : r), ci = m.inset + m.curb / 2;
+    g1.append(sv('path', { d: `M${f1(rl + 2)} ${LY + ci} H${f1(m0)} C${f1(m0 + cv)} ${LY + ci} ${f1(m1 - cv)} ${TY + ci} ${f1(m1)} ${TY + ci} H${f1(cEnd)} M${f1(rl + 2)} ${LB - ci} H${f1(m0)} C${f1(m0 + cv)} ${LB - ci} ${f1(m1 - cv)} ${BY - ci} ${f1(m1)} ${BY - ci} H${f1(cEnd)}`, fill: 'none', stroke: C.gold, 'stroke-width': m.curb, 'stroke-linecap': 'round', class: anim(animate) ? 'fade' : null }));
+    // 목표를 넘긴 초: 구간의 끝을 차선 모양대로 빨강으로
+    const cid = 'road' + (laneFig.n = (laneFig.n || 0) + 1);
+    g3a.append(sv('clipPath', { id: cid }, sv('path', { d: road })));
+    F.diffs.forEach((d, j) => {
+      if (d <= 0) return;
+      const w = x(d), x0 = x(starts[j + 1] - d), late = anim(animate) ? { 'animation-delay': '.55s' } : null;
+      g3a.append(sv('g', { 'clip-path': `url(#${cid})` }, sv('rect', { x: f1(x0), y: LY, width: f1(w + (j === 3 ? 1 : 0)), height: LH, fill: C.dred, class: anim(animate) ? 'fade' : null, style: late })));
+    });
+    const items = [], bar = Math.max(2.5, 4 * k), pad = 7 * k;
+    // 창구 이름은 금색 표시의 왼쪽에 적는다. 두 차선이 합쳐지는 곡선에 닿으면 둘 다 오른쪽에, 그래도 자리가 없으면 적지 않는다
+    const headX = j => x(starts[j + 1]) - (F.diffs[j] > 0 ? x(F.diffs[j]) + 6 * k : 12 * k) - m.car[0] / 2, ptW = j => m.pt ? tw(t.f1.points[j - 1], m.pt, 700) : 1e9, tabR = m.tab[0] / 2 + 8;
+    const ptL = headX(2) - tabR - ptW(2) > m1 - 6 * k && headX(3) - tabR - ptW(3) > headX(2) + tabR, ptR = headX(2) + tabR + ptW(2) < headX(3) - tabR && headX(3) + tabR + ptW(3) < x(goal) - 6;
+    // 목표를 놓친 초만 빨강으로 적는다
+    const bigNum = (g, txt, unit, lx, name, over, dx) => g.append(sv('text', { x: f1(lx + inkLeft(txt, m.num, NW(over)) - inkLeft(name, m.name, 700)), y: m.numY, 'font-size': m.num, 'font-weight': NW(over), fill: over ? C.dred : ink, 'letter-spacing': -1.5, style: PROP }, txt, sv('tspan', { 'font-size': m.unit, 'font-weight': UW, dx, 'letter-spacing': 0, text: unit })));
+    F.seg.forEach((s, j) => {
+      const a = x(starts[j]), b = x(starts[j + 1]), d = F.diffs[j], over = d > 0, lx = a + (j ? 10 : 0);
+      // 초와 구간 이름
+      bigNum(g2, String(s), u, lx, t.stages[j], over, ko ? 2 : 5);
+      g2.append(sv('text', { x: f1(lx), y: m.nameY, 'font-size': m.name, 'font-weight': 700, fill: ink, text: t.stages[j] }));
+      g4.append(sv('text', { x: f1(m.inline ? lx + tw(t.stages[j], m.name, 700) + 10 : lx), y: m.statY, 'font-size': m.stat, 'font-weight': over ? 700 : 400, fill: over ? C.dred : C.muted, text: st(j, m.short, vq) }));
+      // 구간이 바뀌는 곳: 글 사이의 가는 선과 차선 위의 정지선이 한 줄에 선다
+      if (j) {
+        g2.append(sv('path', { d: `M${f1(a)} 6 V${LY - 8}`, stroke: C.line, 'stroke-width': 1 }));
+        const seg2 = j < 3 ? [[LY + m.inset + m.curb + pad, I0 - pad], [I1 + pad, LB - m.inset - m.curb - pad]] : [[TY + m.inset + m.curb + pad, BY - m.inset - m.curb - pad]];
+        seg2.forEach(([y0, y1]) => g2.append(sv('rect', { x: f1(a - bar / 2), y: f1(y0), width: bar, height: f1(y1 - y0), rx: 1.5, fill: '#fff' })));
+      }
+      // 차: 구간 끝(빨강 앞)부터 줄을 선다. 주문하는 차는 위 차선부터 선다. 줄 선 차는 아래 차선으로 들어오는 중이거나(구간 가운데), 위 차선에서 주문하는 차 바로 뒤에 있다
+      const head = b - (over ? x(d) + 6 * k : 12 * k), up = c => (c + j) % 2 === 1, front = c => j === 0 && c % 2 === 0 ? a + (b - a) * .62 : head;
+      for (let c = 0; c < F.tokens[j]; c++) {
+        const cx = front(c) - (j < 2 ? Math.floor(c / 2) : c) * m.pitch, cy = j < 2 ? (up(c) ? LY + ci + (m.two - ci) / 2 : I1 + (m.two - ci) / 2) : mid;
+        g3.append(carShape(cx - m.car[0], cy - m.car[1] / 2, m.car[0], m.car[1], m.car[2], 'r', { class: 'car' + (anim(animate) ? ' pop' : ''), style: anim(animate) ? { 'animation-delay': (.25 + .06 * (items.length + c)).toFixed(2) + 's' } : null }));
+      }
+      // 주문대와 창구: 첫 차가 서는 자리에 금색 표시. 주문대는 섬 위에, 창구는 건물 쪽 연석에 이름을 적는다
+      if (j) {
+        const tx = head - m.car[0] / 2, [w0, h0] = m.tab, tab = y => g2.append(sv('rect', { x: f1(tx - w0 / 2), y: f1(y - h0 / 2), width: w0, height: h0, rx: 3, fill: C.gold, stroke: ink, 'stroke-width': 2 }));
+        if (j === 1) { tab(LY); tab(I1); if (m.pt && tx - w0 / 2 - 8 - tw(t.f1.points[0], m.pt, 700) > 4) g2.append(sv('text', { x: f1(tx - w0 / 2 - 8), y: f1(I0 + m.isl / 2 + m.pt * .35), 'font-size': m.pt, 'font-weight': 700, 'text-anchor': 'end', fill: ink, text: t.f1.points[0] })); }
+        else { tab(TY); if (ptL || ptR) g2.append(sv('text', { x: f1(ptL ? tx - tabR : tx + tabR), y: TY - 6, 'font-size': m.pt, 'font-weight': 700, 'text-anchor': ptL ? 'end' : 'start', fill: ink, text: t.f1.points[j - 1] })); }
+      }
+      items.push({ x0: a, x1: b, y0: 0, y1: LB + 6, ax: (a + b) / 2, top: LY, bottom: LB });
+    });
+    // 목표는 점선 맨 위, 구간 이름과 같은 줄에 적는다. 마지막 구간의 글에 닿거나 좁은 폭이면 축에 적는다
+    const gx = x(goal), gt = ko ? `${t.target} ${mmss(goal)}` : `${mmss(goal)} ${t.target}`, gw = twn(gt, 13, 700), edge = big ? W - bayW - (F.pullD > 0 ? 24 : 6) : laneW, box = (cx, w) => { const l = Math.min(edge - w, cx - w / 2); return [l, l + w]; };
+    const lastL = x(starts[3]) + 10, lastW = tw(t.stages[3], m.name, 700) + (m.inline ? 10 + tw(st(3, m.short, vq), m.stat, 700) : 0), high = !m.short && F.total <= goal && lastL + lastW + 14 <= gx - gw;
+    const gB = box(gx, gw), tB = box(end, twn(mmss(F.total), 13, 700)), showT = F.total !== goal && (high || tB[1] + 8 < gB[0] || tB[0] - 8 > gB[1]), taken = (high ? [] : [gB]).concat(showT ? [tB] : []);
+    for (let s = 0; s <= maxT + .01; s += 60) {
+      if (s === goal) continue;
+      g1.append(sv('path', { d: `M${f1(x(s) + (s === 0 ? .5 : -.5))} ${ay} v5`, stroke: C.soft }));
+      const hw = twn(mmss(s), 12, 400) / 2 + 8;
+      if (taken.every(([l, rr]) => x(s) + hw < l || x(s) - hw > rr)) g1.append(sv('text', { x: f1(x(s)), y: ay + 20, 'font-size': 12, fill: C.muted, 'text-anchor': s ? 'middle' : 'start', text: mmss(s) }));
+    }
+    g4.append(sv('path', { d: `M${f1(gx - .5)} ${high ? m.nameY + 7 : LY - 6} V${ay + 5}`, stroke: C.soft, 'stroke-dasharray': '3 3' }), sv('text', { x: f1(high ? gx : gB[0]), y: high ? m.nameY : ay + 20, 'font-size': 13, 'font-weight': 700, 'text-anchor': high ? 'end' : 'start', fill: ink, text: gt }));
+    if (showT) g4.append(sv('path', { d: `M${f1(end - 1)} ${ay} v5`, stroke: ink, 'stroke-width': 2 }), sv('text', { x: f1(tB[0]), y: ay + 20, 'font-size': 13, 'font-weight': 700, fill: ink, text: mmss(F.total) }));
+    // 요일마다 받기에 걸린 초: 제목이 말하는 요일이 여기서 보인다. 넓으면 받기 숫자 옆, 좁으면 차선 아래 한 줄
+    const dc = dd.pick > P.seg[3] ? C.dred : ink;
+    if (dRow) g4.append(dayBars(F, 0, dayY + 32, 14, 32, 12), sv('text', { x: 110, y: dayY + 16, 'font-size': 14, 'font-weight': 700, fill: dc, text: dl[0][0] }), sv('text', { x: 110, y: dayY + 34, 'font-size': 13, fill: C.muted, text: t.f1.dayRow(F.gap.pick[1]).find((s, i) => i || 110 + twn(s, 13, 400) <= W) }));
+    if (dOpt) {
+      g4.append(dayBars(F, dx0, m.numY - 10, dOpt[0], m.inline ? 37 : 30, 12));
+      if (dOpt[1]) dOpt[1].forEach((s, i) => g4.append(sv('text', { x: f1(dx0 + dOpt[0] * 7 + 10), y: m.numY - (i ? 8 : 27), 'font-size': fd, 'font-weight': i ? 400 : 700, fill: i ? C.muted : dc, text: s })));
+    }
+    // 앞으로 빼서 기다리게 한 차
+    const pOver = F.pullD > 0, spaces = Math.round(PULL_T), lotN = Math.round(F.pull), lim = pct1(PULL_T).replace('.0', '');
+    const pc = { 'font-weight': pOver ? 700 : 400, fill: pOver ? C.dred : C.muted, text: F.pullD ? (pOver ? t.f1.lotOver : t.f1.lotUnder)(pts(F.pullD), lim, spaces) : t.f1.lotEven(lim) };
+    if (big) {
+      const bx = W - bayW;
+      bigNum(g3, F.pull.toFixed(1), '%', bx, t.pull, pOver, 3);
+      g3.append(sv('text', { x: bx, y: m.nameY, 'font-size': m.name, 'font-weight': 700, fill: ink, text: t.pull }), sv('g', { class: 'lot', 'data-n': lotN }, lotShape(bx, LY, bayW, LH, lotN, spaces, r, true, t.f1.spot(lotN))));
+      g4.append(sv('text', { x: bx, y: ay + 20, 'font-size': 13, ...pc }));
+      items.push({ x0: bx - 12, x1: W, y0: 0, y1: H, ax: bx + bayW / 2, top: LY, bottom: LB });
+    } else {
+      // 주차장의 폭은 옆의 글이 그림 안에 들어가게 줄인다
+      const numS = 30, nW = NW(pOver), nwid = twn(F.pull.toFixed(1), numS, nW) + tw('%', 17, nW) + 12, capW = Math.max(tw(t.pull, 14, 700), twn(pc.text, 13, pc['font-weight'])), bw = Math.max(72, Math.min(96, W - 16 - nwid - capW)), bh = 50, nx = bw + 14;
+      g3.append(sv('g', { class: 'lot', 'data-n': lotN }, lotShape(0, lotY, bw, bh, lotN, spaces, 8, false)));
+      const num = sv('text', { x: nx, y: lotY + 34, 'font-size': numS, 'font-weight': nW, fill: pOver ? C.dred : ink, 'letter-spacing': -.5 }, F.pull.toFixed(1), sv('tspan', { 'font-size': 17, dx: 2, 'letter-spacing': 0, text: '%' }));
+      g3.append(num, sv('text', { x: nx + nwid, y: lotY + 21, 'font-size': 14, 'font-weight': 700, fill: ink, text: t.pull }));
+      g4.append(sv('text', { x: nx + nwid, y: lotY + 39, 'font-size': 13, ...pc }));
+      items.push({ x0: 0, x1: W, y0: lotY - 8, y1: H, ax: bw / 2, top: lotY, bottom: lotY + bh });
+    }
+    // 가리킨 것만 남기고 나머지를 옅게
+    items.forEach(it => gDim.append(sv('rect', { x: Math.round(it.x0), y: it.y0, width: Math.round(it.x1) - Math.round(it.x0), height: it.y1 - it.y0, fill: '#fff', opacity: 0, 'data-i': 1, style: { transition: 'opacity .12s ease', 'pointer-events': 'none' } })));
+    svg.append(g4a, g1, g3a, g2a, g2, g3, g4, gDim);
+    return { svg, items, H, mode: m, said };
+  }
+  const f1Cur = { i: 0 };
+  function renderF1(animate) {
+    const F = facts(), t = L(), host = $('#f1'), plot = $('#f1Plot');
+    $('#f1T').textContent = glue(t.f1.title(F));
+    const anyOver = F.diffs.some(d => d > 0), left = F.total < P.total;
+    const W = Math.max(280, Math.round(plot.clientWidth));
+    plot._w = Math.round(plot.clientWidth);
+    const fig = laneFig(F, W, animate);
+    // 범례는 차와 빨강(구간마다의 목표를 넘긴 초). 점선은 그림 안에 뜻이 적히지 않은 좁은 폭에서만 더한다
+    const carKey = sv('svg', { class: 'car', width: 28, height: 16, viewBox: '0 0 28 16', 'aria-hidden': 'true' }, sv('rect', { width: 28, height: 16, rx: 4, fill: C.ink }), carShape(3, 2.5, 22, 11, 3.5, 'r'));
+    $('#f1K').replaceChildren(...[h('li', null, carKey, glue(t.f1.keys[0](sum(F.tokens)))), anyOver ? h('li', null, h('i', { class: 'sq', style: { '--c': C.dred } }), t.f1.keys[1]) : null, left && !fig.said.left ? h('li', null, h('i', { class: 'left' }), glue(t.f1.keys[2])) : null].filter(Boolean));
+    // 좁은 폭에서는 구간마다 목표 대신 목표와의 차이를 적으므로 부제도 그렇게 말한다
+    $('#f1S').textContent = glue(fig.mode.short ? t.f1.subS : t.f1.sub);
+    plot.replaceChildren(fig.svg);
+    const tt = mmss(F.total);
+    const rowsOf = i => i < 4 ? [
+      { key: F.diffs[i] > 0 ? C.dred : C.ink, value: secT(F.seg[i]), label: t.f1.tip.per },
+      { key: C.soft, kind: 'goal', value: secT(P.seg[i]), label: t.f1.tip.target },
+      { value: Math.round(F.seg[i] / F.total * 100) + '%', label: t.f1.tip.share(tt) },
+      (([value, label]) => ({ value, label }))(t.f1.tip.cars(F.occ[i].toFixed(1))),
+      (([value, label]) => ({ value, label }))(t.f1.tip.rest(F.stageOver[i], F.n)),
+      i === 3 && F.gap.days ? (([value, label]) => ({ value, label }))(t.f1.tip.day(t.f4.days[F.gap.day.d], ...F.gap.pick)) : null
+    ] : [{ key: C.ink, value: pct1(F.pull), label: t.f1.tip.ofCars }, { key: C.soft, kind: 'goal', value: pct1(PULL_T), label: t.f1.tip.limit }];
+    const head = i => i < 4 ? `${t.stages[i]} · ${F.diffs[i] > 0 ? t.f1.over(F.diffs[i]) : F.diffs[i] < 0 ? t.f1.under(-F.diffs[i]) : t.f1.even}` : t.pull;
+    const dims = $$('rect[data-i]', fig.svg);
+    const show = i => { dims.forEach((d, k) => d.setAttribute('opacity', k === i ? 0 : .62)); const it = fig.items[i], o = offsetIn(host, plot); placeTip(host, tipNodes(head(i), rowsOf(i), t.f1.tip.sub[i]), o.x + it.ax, o.y + it.top, o.y + it.bottom, { l: o.x + it.x0, r: o.x + it.x1 }); };
+    const clear = () => dims.forEach(d => d.setAttribute('opacity', 0));
+    f1Cur.say = i => sayRows(head(i), rowsOf(i));
+    wireItems(host, plot, fig.items.length, f1Cur, (px, py) => { const k = fig.items.findIndex((it, i) => (i === 4 || py <= it.y1) && px >= it.x0 && px < it.x1 && py >= it.y0); return k < 0 ? -1 : k; }, show, clear);
+    plot.setAttribute('aria-label', plain(t.f1.title(F)));
+    $('#f1Sr').replaceChildren(srTable(t.f1.title(F), t.f1.sr, range(4).map(j => [t.stages[j], secT(F.seg[j]), secT(P.seg[j]), sgn(F.diffs[j]), F.occ[j].toFixed(1)]).concat([[t.pull, pct1(F.pull), pct1(PULL_T), sgn(F.pullD), '']])));
+  }
+
+  /* ================= 매장 툴팁: 그림 2와 표 1이 같은 내용을 쓴다 ================= */
+  const vsT = d => KO() ? `목표 대비 ${sgn(d)}초` : `${sgn(d)} s vs target`;
+  const sg1 = x => (x > 0 ? '+' : x < 0 ? '−' : '±') + Math.abs(x).toFixed(1);
+  // 매장의 묶음: 0은 3:30 초과, 1은 시간은 지켰지만 정확도 미달, 2는 둘 다 지킴. 그림 3도 이 묶음으로 견준다
+  const groupOf = r => r.over ? 0 : r.miss ? 1 : 2;
+  function restTip(r) {
+    const t = L();
+    return tipNodes(`${r.no} · ${rName(r)}`, [
+      { key: r.over ? C.dred : C.dgold, value: mmss(r.t), label: `${t.rt.total} · ${vsT(r.d)}`, tone: r.over ? 'bad' : null },
+      { key: r.miss ? C.dred : C.dgold, value: pct1(r.acc), label: `${t.rt.acc} · ${t.target} ${pct1(ACC_T)}`, tone: r.miss ? 'bad' : null },
+      { key: C.soft, kind: 'goal', value: `${mmss(r.last.t)} · ${pct1(r.lastAcc)}`, label: t.lastWeek },
+      { value: r.segR.join(' · '), label: t.rt.stages },
+      { value: comma(r.orders), label: `${t.rt.guests} · ${t.vs} ${r.gd < 0 ? '▼' : '▲'} ${pct1(Math.abs(r.gd) * 100)}` },
+      { value: pct1(r.pullP), label: t.rt.pull }
+    ], `${regOf(r)} · ${t.rt.lanes[r.lanes - 1]}`);
+  }
+  const restSay = r => `${r.no} ${rName(r)}, ${mmss(r.t)}, ${vsT(r.d)}, ${L().rt.acc} ${pct1(r.acc)}, ${L().groups[groupOf(r)]}${r.fresh ? ', ' + L().f2.neu[1] : ''}`;
+
+  /* ================= 그림 2: 주문 번호판 =================
+     잉크 화면에 매장 번호를 세 묶음으로 띄운다: 정확도 미달, 3:30 초과, 둘 다 지킴. 찾아가야 할 두 묶음은 크게 두 줄로 세우고 많이 놓친 매장이 앞이다.
+     흰 번호 아래에 놓친 만큼을 빨강으로 적는다(모자란 %p, 넘긴 초). 할 일이 없는 묶음은 작은 금색 번호로 모은다.
+     묶음 이름 옆에는 매장 수와 지난주 수, 아래에는 까닭과 그것을 보여 주는 그림의 번호를 한 줄로 적는다. 권역 하나를 볼 때는 매장이 여섯이라 한 줄에 놓는다. */
+  const f2Cur = { i: 0 };
+  function renderF2() {
+    const F = facts(), t = L(), host = $('#f2'), box = $('#f2Box'), few = F.n <= 6, rows = few ? 1 : 2;
+    $('#f2T').textContent = glue(t.f2.title(F));
+    // 매장 수 알약은 마지막 낱말에 붙여, 줄이 바뀌어도 홀로 떨어지지 않는다
+    const head = (g, n) => { const w = t.groups[g].split(' '), z = w.pop(); return h('span', null, w.length ? w.join(' ') + ' ' : '', h('span', { class: 'nb' }, z, h('em', { class: n ? null : 'z', text: n }))); };
+    // 묶음마다 한 줄: 정확도는 가장 큰 원인(그림 3), 3:30 초과는 그날의 받기(그림 4), 둘 다 지킨 매장은 총 시간의 범위
+    const per = F.wrong[0].per, ts = F.good.map(r => r.t), why = [F.onTime === F.late.length ? t.f2.day(t.f4.days[F.gap.day.d], F.late.length) : '', t.f2.why(t.f3.kinds[per.indexOf(Math.max(...per))]), t.f2.span(mmss(Math.min(...ts)), mmss(Math.max(...ts)))];
+    const miss = [r => [sgn(r.d), t.f2.u[0]], r => [sg1(r.accD), t.f2.u[1]], null];
+    const groups = [[1, F.inacc], [0, F.late], [2, F.good]].map(([g, R]) => {
+      const c = Math.max(1, Math.ceil(R.length / rows)), last = h('small', { text: t.f2.last(F.lastN[g]) });
+      return { g, c, w: c + (g ? 0 : .2) + (R.some(r => r.fresh) ? .35 : 0), el: h('div', { class: 'ob-g' + (g === 2 ? ' ok' : ''), style: { '--c': c } }, h('h4', null, head(g, R.length), last), h('p', { class: 'ob-f', text: glue(R.length ? why[g] : t.f2.none) }),
+        h('div', { class: 'ob-l' }, R.map(r => { const m = miss[g] && miss[g](r); return h('div', { class: 'ob-n', 'data-id': r.id, 'data-say': restSay(r) }, h('b', { text: r.no }), m ? h('span', { class: 'dv' }, m[0], h('small', { text: m[1] }), r.fresh ? h('i', { class: 'tg', text: t.f2.neu[0] }) : null) : null); }))) };
+    });
+    // 묶음의 폭은 번호 칸 수만큼(가운데 묶음은 양쪽 여백만큼 더). 빈 묶음과 한 칸짜리 묶음도 머리가 들어갈 폭을 남긴다
+    box.style.setProperty('--g', groups.map(({ g, c, w }) => few ? `minmax(0,${Math.max(1.9, c * (g === 2 ? .85 : 1.15)).toFixed(2)}fr)` : `minmax(0,${g === 2 ? 2.1 : w}fr)`).join(' '));
+    box.classList.toggle('few', few);
+    box.replaceChildren(...groups.map(x => x.el));
+    // 새로 놓친 매장이 있을 때만 범례를 보인다
+    const key = $('#f2K'); key.hidden = !F.missR.concat(F.late).some(r => r.fresh); key.replaceChildren(h('li', null, h('b', { class: 'tg', text: t.f2.neu[0] }), t.f2.neu[1]));
+    const list = F.inacc.concat(F.late, F.good);
+    wireRows(host, box, '[data-id]', f2Cur, (i, el) => { const o = offsetIn(host, el); placeTip(host, restTip(list[i]), o.x + o.w / 2, o.y, o.y + o.h, { l: o.x, r: o.x + o.w }); });
+    box.setAttribute('aria-label', plain(t.f2.title(F)));
+    $('#f2Sr').replaceChildren(srTable(t.f2.title(F), t.f2.sr, list.map(r => [`${r.no} ${rName(r)}`, t.groups[groupOf(r)] + (r.fresh ? ` (${t.f2.neu[0]})` : ''), mmss(r.t), sgn(r.d), pct1(r.acc), mmss(r.last.t)])));
+  }
+
+  /* ================= 표 1: 메뉴판 =================
+     판 하나가 권역 하나다. 판 머리의 금색 띠에 권역 이름과 평균(놓친 목표는 빨강 알약), 줄마다 번호 · 이름 · 정확도 막대와 값 · 총 시간(값처럼 크게)을 적는다.
+     판 안에서는 빠른 매장이 위다. 위쪽 줄은 정확도가, 아래쪽 줄은 총 시간이 빨강이 되어 빠르기와 정확도의 맞바꿈이 판마다 보인다.
+     막대는 정확도와 목표 93.7%의 차이로, 눈금 왼쪽 빨강은 모자란 %p, 오른쪽 금색은 넘긴 %p다.
+     권역을 고르면 그 권역 한 판에 구간별 초가 더 보인다(판 폭에 따른 컨테이너 쿼리). */
+  const t1Cur = { i: 0 };
+  const T1_LO = -3.2, T1_HI = .8;
+  const regOf = r => L().views[RIDS.find(k => RNAME[k] === r.region)];
+  function renderT1() {
+    const F = facts(), t = L(), host = $('#t1'), box = $('#t1Box'), all = F.v === 'ALL', span = T1_HI - T1_LO, pc = v => ((v - T1_LO) / span * 100).toFixed(1) + '%', wd = v => (Math.abs(v) / span * 100).toFixed(1) + '%', bad = b => (b ? 'x' : null);
+    $('#t1T').textContent = glue(t.t1.title(F));
+    const row = r => h('div', { class: 'mb-r', 'data-id': r.id, 'data-say': restSay(r) },
+      h('span', { class: 'n', text: r.no }), h('span', { class: 'nm', text: rName(r) }),
+      r.segR.map((s, j) => h('span', { class: 'st' + (s > P.seg[j] ? ' x' : ''), text: s })),
+      h('span', { class: 'ac' + (r.miss ? ' x' : '') }, h('em', { text: pct1(r.acc) }), h('span', { class: 'dbar', 'aria-hidden': 'true' }, h('i', { style: { left: pc(Math.min(r.accD, 0)), width: wd(r.accD) } }), h('u', { style: { left: pc(0) } }))),
+      h('span', { class: 't' + (r.over ? ' x' : ''), text: mmss(r.t) }));
+    const panel = g => h('div', { class: 'mb-p' },
+      h('div', { class: 'mb-h' }, h('b', { class: 'rg', text: t.views[g.v] }), t.stages.map((s, j) => h('span', { class: 'st' }, h('small', { text: s }), h('b', { class: bad(F.seg[j] > P.seg[j]), text: F.seg[j] }))),
+        h('span', { class: 'ac' }, h('small', { text: t.t1.head[0] }), h('b', { class: bad(g.acc < ACC_T), text: pct1(g.acc) })), h('span', { class: 't' }, h('small', { text: t.t1.head[1] }), h('b', { class: bad(g.d > 0), text: mmss(g.t) }))),
+      g.R.map(row));
+    box.classList.toggle('one', !all);
+    box.replaceChildren(...F.panels.map(panel));
+    const list = F.panels.flatMap(g => g.R);
+    wireRows(host, box, '.mb-r[data-id]', t1Cur, (i, el) => { const o = offsetIn(host, el); placeTip(host, restTip(list[i]), o.x + o.w * .45, o.y, o.y + o.h, { l: o.x - 12, r: o.x + o.w + 12 }); });
+    box.setAttribute('aria-label', plain(t.t1.title(F)));
+    syncT1();
+  }
+  // 권역 하나를 볼 때, 판 폭에 따라 보이는 열에 맞춰 부제를 고른다
+  function syncT1() {
+    const t = L().t1, el = $('#t1Box .mb-r .st'), one = state.view !== 'ALL', st = !!el && getComputedStyle(el).display !== 'none';
+    $('#t1S').textContent = glue(one ? t.subOne[st ? 0 : 1] : t.sub);
+    $('#t1N').textContent = glue(st ? t.noteOne : t.note);
+  }
+  /* ================= 그림 3: 틀린 주문을 까닭별로 쌓은 두 기둥 =================
+     금색 판 위에 왼쪽은 정확도 미달 매장, 오른쪽은 정확도를 지킨 나머지 매장이다(더하면 모든 매장). 기둥의 높이가 주문 1,000건 가운데 틀린 주문이고, 층 하나가 까닭 하나다.
+     층은 흰색이고, 가장 크게 다른 까닭인 소스를 맨 위에 놓는다. 목표(점선)를 넘긴 기둥의 소스 층만 통째로 빨강이고, 넘긴 건수는 기둥 옆의 괄호로 잰다. 소스를 정확한 매장만큼만 빠뜨리면 매장마다 목표 안에 드는지는 주석에 적는다.
+     고른 권역에 정확도 미달 매장이 없으면 왼쪽에 전체 권역의 미달 매장을 흐리게 세워 견준다. */
+  const f3Cur = { i: 0 };
+  const WRONG_T = Math.round((1 - P.accuracy) * 1000), WRONG_MAX = Math.max(...VIEWS.flatMap(v => facts(v).wrong.map(w => w.all)));   // 세로 눈금은 어느 권역을 골라도 같다
+  const GHOST = '#ffd569';   // 금색 판 위에서 물린 값: 견주려고 세운 다른 권역의 기둥
+  // 위아래 모서리의 둥글기가 다른 네모: 기둥의 바깥 모서리만 크게 둥글다
+  const slab = (x, y, w, h, a, b) => { const f = v => v.toFixed(1); return `M${f(x + a)} ${f(y)} H${f(x + w - a)} a${a} ${a} 0 0 1 ${a} ${a} V${f(y + h - b)} a${b} ${b} 0 0 1 ${-b} ${b} H${f(x + b)} a${b} ${b} 0 0 1 ${-b} ${-b} V${f(y + a)} a${a} ${a} 0 0 1 ${a} ${-a} Z`; };
+  function renderF3(animate) {
+    const F = facts(), t = L(), T3 = t.f3, host = $('#f3'), plot = $('#f3Plot'), f1 = v => v.toFixed(1), ink = C.ink;
+    $('#f3T').textContent = glue(T3.title(F)); $('#f3N').textContent = glue(T3.note(F));
+    const W = Math.max(260, Math.round(plot.clientWidth)), H = Math.max(260, Math.round(plot.clientHeight)), wide = W >= 420;
+    plot._w = Math.round(plot.clientWidth); plot._h = Math.round(plot.clientHeight);
+    // 넘긴 건수는 왼쪽 기둥의 것이므로 두 기둥 사이에 자리를 두고 적는다(괄호 · 글 · 여백). 층의 글이 들어갈 폭이 모자라면 수만 적고, 그래도 모자라면 오른쪽 기둥 위의 빈자리를 쓴다
+    const plus = !F.wrong[0].ref && F.wrong[0].all > WRONG_T ? '+' + (F.wrong[0].all - WRONG_T) : '', fN = wide ? 20 : 17, fK = wide ? 15 : 13, pad = wide ? [16, 9] : [12, 7], fP = wide ? 34 : 26;
+    const needW = Math.max(...F.wrong.flatMap((w, c) => w.per.map((n, j) => c === 0 && j === 0 && plus ? 0 : pad[0] + twn(String(n), fN, 700) + pad[1] + tw(T3.kinds[j], fK, j ? 500 : 600) + 4)));
+    const [gapC, more] = (plus ? [[(wide ? 39 : 26) + Math.max(twn(plus, fP, 800), tw(T3.more, fK, 600)), T3.more], [(wide ? 39 : 24) + twn(plus, wide ? fP : 20, 800), '']] : []).find(([g]) => (W - g) / 2 >= needW) || [wide ? 36 : 18, T3.more], cw = (W - gapC) / 2;
+    // 머리의 큰 숫자와 옆의 글: 두 기둥에 다 들어가는 가장 큰 크기. 왼쪽 것은 기둥 사이까지 쓸 수 있다
+    const heads = F.wrong.map(w => T3.of(w.R.length, w.ref)), [numS, gN, lS, unitOnly] = [[58, 16, 14], [50, 14, 13], [44, 11, 12.5], [44, 11, 12.5, true]].find(([z, g, l, u]) => (wide || z < 50) && heads.every(([a, ...b], c) => 4 + tw(String(F.wrong[c].all), z, 900) + g + (u ? 0 : Math.max(tw(a, l, 700), Math.min(...b.map(s => tw(s, l, 400))))) <= cw + (c ? 0 : gapC - 8))) || [44, 11, 12.5, true];
+    const names = T3.groups, nS = wide ? 17 : 14, headH = nS + numS * .72 + (wide ? 40 : 32), floor = H - 2, top = headH, y = v => floor - v / WRONG_MAX * (floor - top), gap = 3;
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': plain(T3.title(F)) });
+    const gM = sv('g'), gT = sv('g'), ring = sv('rect', { fill: 'none', stroke: ink, 'stroke-width': 3, rx: 11, opacity: 0 }), cols = [];
+    const txt = (x, yy, size, weight, str, anchor, fill, extraA) => gT.append(sv('text', { x: f1(x), y: f1(yy), 'font-size': size, 'font-weight': weight, 'text-anchor': anchor || 'start', fill: fill || ink, text: str, ...extraA }));
+    // 첫 화면의 큰 숫자와 같은 글자: 잉크 테두리와 떨어진 그림자
+    const chunky = (x, yy, size, str, fill) => { const sw = size * .111, at = (d, a) => sv('text', { x: f1(x + d), y: f1(yy + d), 'font-size': size, 'font-weight': 900, 'stroke-linejoin': 'round', stroke: ink, 'stroke-width': f1(sw), 'letter-spacing': f1(-size * .02), style: PROP, text: str, ...a }); gT.append(sv('g', { class: 'big-n' }, range(Math.round(size * .083)).reverse().map(d => at(d + 1, { fill: ink, 'aria-hidden': 'true' })), at(0, { fill, 'paint-order': 'stroke' }))); };
+    const yG = y(WRONG_T);
+    F.wrong.forEach((w, c) => {
+      const x0 = c * (cw + gapC), ref = w.ref, bad = w.all > WRONG_T, [l1, ...l2] = heads[c], v = String(w.all);
+      // 머리: 묶음 이름, 1,000건 가운데 틀린 주문
+      const vY = nS + (wide ? 18 : 14) + numS * .72, tx = x0 + 4 + tw(v, numS, 900) + gN, ls = lS, room2 = x0 + cw + (c ? 0 : gapC - 8);
+      txt(x0, nS - 2, nS, 700, names[c]);
+      chunky(x0 + 3, vY, numS, v, ref ? GHOST : bad ? C.dred : C.gold);
+      if (unitOnly) T3.unit.forEach((s, i) => txt(tx, vY - 2 - (1 - i) * (ls + 3), ls, 700, s));
+      else { txt(tx, vY - ls - 6, ls, 700, l1); txt(tx, vY - 2, ls, 400, l2.find(s => tx + tw(s, ls, 400) <= room2) || l2[l2.length - 1]); }
+      // 층: 아래부터 음료 · 잘못 만듦 · 메뉴 · 소스
+      const bands = []; let at = 0;
+      [3, 2, 1, 0].forEach((j, q) => {
+        const n = w.per[j], last = q === 3, y1 = y(at) - (q ? gap / 2 : 0), y0 = y(at + n) + (last ? 0 : gap / 2), ra = last ? 13 : 4, rb = q ? 4 : 13, late = anim(animate) ? { 'animation-delay': (.08 * q + .1 * c).toFixed(2) + 's' } : null;
+        const hot = bad && !ref && last, fade = anim(animate) ? ' fade' : '';   // 목표를 넘긴 기둥의 소스 층
+        gM.append(sv('path', { d: slab(x0 + 1, y0 + 1, cw - 2, y1 - y0 - 2, ra, rb), fill: ref ? GHOST : hot ? C.dred : '#fff', stroke: ref ? null : ink, 'stroke-width': ref ? null : 2, 'data-h': f1(y1 - y0), class: 'band' + (hot ? ' hot' : '') + fade, 'data-c': c, 'data-k': j, 'data-n': n, style: late }));
+        const fn = hot ? fP : fN, fk = fK + (hot ? 2 : 0), fl = hot ? '#fff' : ink, nw_ = twn(String(n), fn, hot ? 800 : 700), kw_ = hot ? 700 : j ? 500 : 600, two = hot && 25 + nw_ + tw(T3.kinds[j], fk, kw_) > cw - 10;   // 빨강 층은 폭이 모자라면 수 아래에 이름을 적는다
+        // 까닭의 수와 이름은 층의 가운데에. 목표 점선이 지나는 층은 점선 아래에 적는다(위에 적으면 넘긴 건수로 읽힌다). 아래가 좁을 때만 위에
+        const cross = y0 < yG && yG < y1, [ya, yb] = !cross ? [y0, y1] : y1 - yG >= (two ? fn * .72 + fk + 17 : fn * .8 + 10) ? [yG, y1] : [y0, yG], cy = (ya + yb) / 2;
+        if (two) { txt(x0 + 14, cy - (fk + 5) / 2 + fn * .36, fn, 800, String(n), 'start', fl); txt(x0 + 14, cy - (fk + 5) / 2 + fn * .36 + fk + 5, fk, kw_, T3.kinds[j], 'start', fl); }
+        else { txt(x0 + pad[0], cy + fn * .36, fn, hot ? 800 : 700, String(n), 'start', fl); txt(x0 + pad[0] + pad[1] + nw_, cy + (hot ? fn * .36 - 1 : fk * .36), fk, kw_, T3.kinds[j], 'start', fl); }
+        // 넘긴 건수: 기둥의 꼭대기에서 목표까지 괄호로 재고 그 옆에 적는다
+        if (last && bad && !ref) {
+          const bx = x0 + cw + (wide ? 11 : 6), tick = wide ? 6 : 4, room = yG - y0, p = plus, tall = more && room > 58, fp = tall || (!more && wide) ? fP : Math.min(20, Math.max(14, room * .5)), lx = bx + (wide ? 12 : 8), ym = (y0 + yG) / 2 - (tall ? 7 : 0);
+          gT.append(sv('path', { d: `M${f1(bx - tick)} ${f1(y0 + 1)} H${f1(bx)} V${f1(yG - 2)} H${f1(bx - tick)}`, fill: 'none', stroke: ink, 'stroke-width': 2, 'stroke-linejoin': 'round', class: 'span', 'data-over': w.all - WRONG_T, 'data-h': f1(room) }));
+          if (tall) { txt(lx, ym - (fk + 5) / 2 + fp * .36, fp, 800, p, 'start', ink, { style: PROP }); txt(lx, ym - (fk + 5) / 2 + fp * .36 + fk + 5, fk, 600, T3.more); }
+          else { txt(lx, ym + fp * .36, fp, 800, p, 'start', ink, { style: PROP }); if (more) txt(lx + twn(p, fp, 800) + 6, ym + fp * .36, Math.min(fk, 14), 600, more); }
+        }
+        bands.unshift({ c, j, n, w, x0, x1: x0 + cw, y0, y1 });
+        at += n;
+      });
+      cols.push(bands);
+    });
+    // 목표: 두 기둥을 가로지르는 점선. 이름은 목표를 지킨 기둥 위에
+    gT.append(sv('path', { d: `M0 ${f1(yG)} H${W}`, stroke: ink, 'stroke-width': 2, 'stroke-dasharray': '2 5', 'stroke-linecap': 'round' }));
+    txt(W, yG - 8, 13, 700, T3.target(WRONG_T).find(s => tw(s, 13, 700) <= cw) || T3.target(WRONG_T)[1], 'end');
+    svg.append(gM, gT, ring);
+    plot.replaceChildren(svg);
+    const items = range(4).flatMap(j => [cols[0][j], cols[1][j]]), kc = it => !it.w.ref && it.j === 0 && it.w.all > WRONG_T ? C.dred : C.ctx;
+    const head = it => `${T3.kinds[it.j]} · ${names[it.c]}`, tp = T3.tip;
+    const rowsOf = it => [{ key: kc(it), value: String(it.n), label: tp.per }, { value: comma(it.w.k[it.j]), label: tp.orders }, { value: Math.round(it.w.k[it.j] / sum(it.w.k) * 100) + '%', label: tp.share }, it.c === 0 ? { value: r1(it.n / cols[1][it.j].n).toFixed(1) + (KO() ? '배' : '×'), label: tp.times } : null];
+    const show = i => { const it = items[i], o = offsetIn(host, plot); setAttrs(ring, { x: f1(it.x0 - 3), y: f1(it.y0 - 3), width: f1(cw + 6), height: f1(it.y1 - it.y0 + 6), opacity: 1 }); placeTip(host, tipNodes(head(it), rowsOf(it)), o.x + (it.x0 + it.x1) / 2, o.y + it.y0 - 4, o.y + it.y1 + 4); };
+    f3Cur.say = i => sayRows(head(items[i]), rowsOf(items[i]));
+    wireItems(host, plot, items.length, f3Cur, (px, py) => items.findIndex(it => px >= it.x0 && px <= it.x1 && py >= it.y0 && py <= it.y1), show, () => ring.setAttribute('opacity', 0), 2);
+    plot.setAttribute('aria-label', plain(T3.title(F)));
+    $('#f3Sr').replaceChildren(srTable(T3.title(F), [T3.sr[0]].concat(F.wrong.map((w, c) => `${names[c]}, ${T3.of(w.R.length, w.ref)[1]}`)), range(4).map(j => [T3.kinds[j], String(F.wrong[0].per[j]), String(F.wrong[1].per[j])]).concat([[T3.sr[1], String(F.wrong[0].all), String(F.wrong[1].all)], [T3.sr[2], String(WRONG_T), String(WRONG_T)]])));
+  }
+
+
+  /* ================= 그림 4: 크루 배치표와 받기 =================
+     하루 배치표. 막대의 길이가 일하는 시간이고, 짧은 자리부터 긴 자리로 쌓으면 붐비는 때에 두꺼워지는 층이 된다:
+     금색 막대는 바쁠 때 더하는 자리(한 막대가 한 자리), 맨 아래 잉크 판은 점심 내내 있는 다섯 자리, 빨간 점선은 인력 기준에는 있는데 배치표에 없는 층(전달)이다. 양 끝에 시각을 적는다.
+     같은 시간 축에서 그 아래에 그날 받기에 걸린 초를 15분마다 세운다. 목표까지는 회색, 넘긴 만큼만 빨강이다(그림 1의 요일 막대와 같다). 빠진 층의 양 끝에서 내린 점선이 느려진 때와 맞는다. */
+  const f4Cur = { i: -1 };
+  const hoursOf = n => String(n * 15 / 60);   // 15분 칸 수를 시간으로: 10칸은 2.5
+  const PICK_MAX = Math.max(...VIEWS.flatMap(v => facts(v).gap.slots.map(s => s.pick)));   // 세로 눈금은 어느 권역을 골라도 같다
+  function renderF4(animate) {
+    const F = facts(), t = L(), T4 = t.f4, host = $('#f4'), plot = $('#f4Plot'), g = F.gap, dn = T4.days[g.day.d], short = g.days > 0;
+    $('#f4T').textContent = glue(T4.title(F));
+    $('#f4S').replaceChildren(...T4.sub(F).map((s, i) => i === 1 ? h('b', { class: g.day.t > P.total ? 'x' : null, text: s }) : glue(s)));
+    $('#f4N').textContent = short ? glue(T4.note(F)) : '';
+    const W = Math.max(260, Math.round(plot.clientWidth)), H = Math.max(300, Math.round(plot.clientHeight)), wide = W >= 480, ink = C.ink, f1 = v => v.toFixed(1), pitch = W / 12, X = s => s * pitch;
+    plot._w = Math.round(plot.clientWidth); plot._h = Math.round(plot.clientHeight);
+    // 위에서 아래로 긴 자리일수록 아래에 놓인다. 빠진 자리도 제 길이의 층에 빈 채로 둔다. 점심 내내 있는 자리는 한 판으로 묶는다
+    const flex = P.crew.flex.map(([a, b], q) => ({ kind: 'on', name: T4.flex[q], a, b })), core = T4.core.slice().reverse();
+    const rows = flex.concat(short ? [{ kind: 'short', name: T4.runner, a: g.from, b: g.to + 1 }] : []).sort((p, q) => (p.b - p.a) - (q.b - q.a)).concat([{ kind: 'core', name: T4.all[0], a: 0, b: 12 }]);
+    const axisH = 24, gapP = wide ? 56 : 52, coreH = wide ? 60 : 54, rowH = Math.max(26, Math.min(wide ? 34 : 29, (H - axisH - gapP - coreH - 170) / (rows.length - 1))), hOf = lv => lv.kind === 'core' ? coreH : rowH;
+    const crewH = (rows.length - 1) * rowH + coreH, top = crewH + gapP, floor = H - axisH, PH = floor - top, yP = v => floor - v / PICK_MAX * PH, goal = P.seg[3], yT = yP(goal);
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': plain(T4.title(F)) });
+    const gM = sv('g'), gT = sv('g'), ring = sv('rect', { fill: 'none', stroke: ink, 'stroke-width': 3, rx: 11, opacity: 0 }), items = [];
+    const txt = (x, y, size, weight, str, anchor, fill, extraA) => gT.append(sv('text', { x: f1(x), y: f1(y), 'font-size': size, 'font-weight': weight, 'text-anchor': anchor || 'start', fill: fill || ink, text: str, ...extraA }));
+    rows.forEach((lv, q) => {
+      const y = q * rowH, barH = hOf(lv) - 4, miss = lv.kind === 'short', all = lv.kind === 'core', w = X(lv.b) - X(lv.a), fs = wide ? (miss ? 15 : 14) : miss ? 13.5 : 12.5, in_ = miss ? 1.5 : 1;
+      const name = miss ? T4.ask.concat(T4.runner).find(s => tw(s, fs, 700) <= w - 20) : all ? '' : tw(lv.name, fs, 600) <= w - 10 ? lv.name : '';
+      gM.append(sv('rect', { x: f1(X(lv.a) + in_), y: f1(y + in_), width: f1(w - 2 * in_), height: f1(barH + 2 - 2 * in_), rx: Math.min(all ? 12 : 9, barH / 2), fill: miss ? 'none' : all ? ink : C.dgold, stroke: miss ? C.dred : ink, 'stroke-width': miss ? 3 : 2, 'stroke-dasharray': miss ? '7 5' : null, class: 'bar-' + lv.kind + (anim(animate) ? (miss ? ' fade' : ' growx') : ''), 'data-a': lv.a, 'data-b': lv.b, style: anim(animate) ? { 'transform-origin': 'center', 'animation-delay': (miss ? .5 : .04 * (rows.length - q)).toFixed(2) + 's' } : null }));
+      const cy = y + 1 + barH / 2;
+      if (name) txt((X(lv.a) + X(lv.b)) / 2, cy + fs * .35, fs, miss ? 700 : 600, name, 'middle', miss ? C.dred : ink, { class: anim(animate) ? 'fade' : null });
+      // 점심 내내: 이름 아래에 다섯 자리. 좁으면 글자를 줄이고, 그래도 넘치면 두 줄로 나눈다
+      if (all) {
+        const list = core.join(' · '), z = [14, 13, 12, 11.5].find(k => k <= (wide ? 14 : 13) && tw(list, k, 500) <= w - 24), an = { class: anim(animate) ? 'fade' : null };
+        txt(W / 2, cy - (z ? 5 : 12), wide ? 16 : 14, 700, lv.name, 'middle', '#fff', an);
+        (z ? [list] : [core.slice(0, 3).join(' · '), core.slice(3).join(' · ')]).forEach((s, i) => txt(W / 2, cy + (z ? 14 : 3 + i * 14), z || 12, 500, s, 'middle', '#fff', an));
+      }
+      // 빠진 자리: 양 끝에 시각. 자리가 모자라면 이름만
+      if (miss && w >= tw(name, fs, 700) + 2 * (tw('11:15', 13, 700) + 24)) [[lv.a, slotL(lv.a), 'start', 12], [lv.b, slotEnd(lv.b - 1), 'end', -12]].forEach(([s, str, an, dx]) => txt(X(s) + dx, cy + 4.6, 13, 700, str, an, C.dred, { class: 'slot-t' }));
+      items.push({ ...lv, x0: X(lv.a), x1: X(lv.b), y0: y + 1, y1: y + 1 + barH });
+    });
+    // 금색 막대의 뜻은 막대 옆 빈자리에
+    gT.append(sv('rect', { x: 1, y: 6, width: wide ? 22 : 15, height: 12, rx: 6, fill: C.dgold, stroke: ink, 'stroke-width': 2 }));
+    txt(wide ? 31 : 21, 16.5, wide ? 14 : 12, 500, T4.rush);
+    // 그날 받기에 걸린 초: 목표까지 회색 면, 넘긴 만큼 빨강. 이름은 왼쪽 위, 가장 느린 칸의 초는 그 칸 위에
+    const S = g.slots, step = (a, b, v) => range(b - a).map(k => `V${f1(yP(v(a + k)))} H${f1(X(a + k + 1))}`).join(' '), late = anim(animate) ? { 'animation-delay': '.6s' } : null, fsL = wide ? 16 : 14;
+    txt(short ? X(g.from) + 12 : 0, crewH + (wide ? 25 : 22), wide ? 16 : 14, 700, T4.pickT(g.pick[0]).find((s, i) => i || twn(s, wide ? 16 : 14, 700) <= (short ? X(g.to + 1) - X(g.from) - 24 : W)));
+    gM.append(sv('path', { d: `M1 ${floor} ${step(0, 12, s => Math.min(S[s].pick, goal)).replace(/H[\d.]+$/, `H${W - 1}`)} V${floor} Z`, fill: C.ctx, stroke: ink, 'stroke-width': 2, 'stroke-linejoin': 'round', class: 'pick-in' }));
+    const runs = []; let a0 = -1;
+    range(13).forEach(s => { const over = s < 12 && S[s].pick > goal; if (over && a0 < 0) a0 = s; if (!over && a0 >= 0) { runs.push([a0, s]); a0 = -1; } });
+    runs.forEach(([a, b]) => gM.append(sv('path', { d: `M${f1(X(a))} ${f1(yT)} ${step(a, b, s => S[s].pick)} V${f1(yT)} Z`, fill: C.dred, stroke: ink, 'stroke-width': 2, 'stroke-linejoin': 'round', class: 'pick-over' + (anim(animate) ? ' fade' : ''), 'data-a': a, 'data-b': b, style: late })));
+    gM.append(sv('path', { d: `M0 ${floor} H${W}`, stroke: ink, 'stroke-width': 2 }));
+    // 빠진 자리의 양 끝에서 느려진 때의 양 끝까지
+    rows.forEach((lv, q) => { if (lv.kind === 'short') [[lv.a, 1.5, S[lv.a].pick], [lv.b, -1.5, S[lv.b - 1].pick]].forEach(([s, dx, v]) => gM.append(sv('path', { d: `M${f1(X(s) + dx)} ${f1(crewH + 3)} V${f1(yP(Math.max(v, goal)) - 4)}`, stroke: C.dred, 'stroke-width': 2, 'stroke-dasharray': '1 6', 'stroke-linecap': 'round', class: 'drop' + (anim(animate) ? ' fade' : ''), style: late }))); });
+    // 면 안의 글: 빨강에는 뜻만(가장 느린 칸의 초는 그 칸 위에), 회색 면에는 목표와 다른 날
+    const fsB = fsL + (wide ? 4 : 1), big = runs.slice().sort((p, q) => (q[1] - q[0]) - (p[1] - p[0]))[0], peak = S.reduce((m, x, s) => (x.pick > S[m].pick ? s : m), 0);
+    if (big && g.pick[0] > goal) {
+      const mid = (yT + yP(Math.min(...range(4).map(k => S[4 + k].pick)))) / 2;
+      txt((X(big[0]) + X(big[1])) / 2, mid + fsB * .36, fsB, 800, T4.over, 'middle', '#fff', { class: anim(animate) ? 'fade' : null, style: late });
+      txt(X(peak) + pitch / 2, yP(S[peak].pick) - 7, wide ? 15 : 13, 700, secT(S[peak].pick), 'middle', C.dred, { class: 'peak' + (anim(animate) ? ' fade' : ''), style: late });
+    }
+    txt(W / 2, (yT + floor) / 2 + fsL * .36, fsL, 600, T4.base(goal, g.pick[1]).find(s => tw(s, fsL, 600) <= W - 20), 'middle');
+    // 시각: 30분마다, 자리가 없으면 한 시간마다
+    range(13).filter(s => s % (pitch >= 40 ? 2 : 4) === 0).forEach(s => txt(s === 0 ? 0 : s === 12 ? W : X(s), floor + 18, 13, 500, s === 12 ? slotEnd(11) : slotL(s), s === 0 ? 'start' : s === 12 ? 'end' : 'middle'));
+    S.forEach((x, s) => items.push({ kind: 'slot', s, x, a: s, b: s + 1, x0: X(s), x1: X(s + 1), y0: yP(Math.max(x.pick, goal)), y1: floor }));
+    svg.append(gM, gT, ring);
+    plot.replaceChildren(svg);
+    const start = Math.max(0, items.findIndex(it => it.kind === 'short'));
+    if (f4Cur.i < 0 || f4Cur.i >= items.length) f4Cur.i = start;
+    const tp = T4.tip, vl = ([value, label]) => ({ value, label });
+    const head = i => { const it = items[i]; return it.kind === 'slot' ? `${dn} ${slotL(it.a)}–${slotEnd(it.a)}` : `${it.name} · ${slotL(it.a)}–${slotEnd(it.b - 1)}`; };
+    const rowsOf = i => {
+      const it = items[i];
+      if (it.kind === 'slot') return [{ key: it.x.pick > goal ? C.dred : C.ctx, value: secT(it.x.pick), label: tp.at, tone: it.x.pick > goal ? 'bad' : null }, { key: C.soft, kind: 'goal', value: secT(goal), label: tp.target }, { value: secT(it.x.other), label: tp.other }, { value: String(it.x.guests), label: tp.guests }];
+      const hrs = (it.b - it.a) * .25;
+      return it.kind === 'short' ? [{ key: C.dred, value: tp.hours(hrs), label: tp.off, tone: 'bad' }, vl(tp.guide(g.day.guests, P.crew.guests)), vl(tp.pick(dn, ...g.pick)), vl(tp.cost(hrs * F.n * g.days, F.n))]
+        : [{ key: it.kind === 'core' ? ink : C.dgold, value: tp.hours(hrs), label: it.kind === 'core' ? tp.each : tp.on }].concat(it.kind === 'core' ? core.map(n => ({ value: n })) : []);
+    };
+    const show = i => {
+      const it = items[i], o = offsetIn(host, plot);
+      setAttrs(ring, { x: f1(it.x0 - 3), y: f1(it.y0 - 4), width: f1(it.x1 - it.x0 + 6), height: f1(it.y1 - it.y0 + 8), opacity: 1 });
+      placeTip(host, tipNodes(head(i), rowsOf(i)), o.x + (it.x0 + it.x1) / 2, o.y + it.y0 - 4, o.y + it.y1 + 4, it.kind === 'slot' ? { l: o.x + it.x0 - 4, r: o.x + it.x1 + 4 } : null);
+    };
+    f4Cur.say = i => sayRows(head(i), rowsOf(i));
+    wireItems(host, plot, items.length, f4Cur, (px, py) => items.findIndex(it => it.kind === 'slot' ? px >= it.x0 && px < it.x1 && py >= top - 6 : px >= it.x0 - 4 && px <= it.x1 + 4 && py >= it.y0 - 2 && py <= it.y1 + 2), show, () => ring.setAttribute('opacity', 0));
+    plot.setAttribute('aria-label', plain(T4.title(F)));
+    $('#f4Sr').replaceChildren(srTable(T4.title(F), T4.sr, items.filter(it => it.kind !== 'slot').flatMap(it => (it.kind === 'core' ? core : [it.name]).map(n => [n, slotL(it.a), slotEnd(it.b - 1), it.kind === 'short' ? tp.off : tp.on]))),
+      srTable(T4.sub(F).join(''), T4.srS(dn), S.map((x, s) => [`${slotL(s)}–${slotEnd(s)}`, String(x.pick), String(x.other), String(x.guests)])),
+      srTable(T4.week, T4.srW, F.days.map(x => [T4.days[x.d], mmss(x.t), String(x.pick), String(x.guests)])));
+  }
+
+  /* ================= 필터: 권역(전체 · 서부 · 남부 · 중서부 · 북동부). 알약, 고른 칸은 금색 ================= */
+  const segEl = $('#regSeg');
+  for (const v of VIEWS) {
+    const b = h('button', { type: 'button', id: 'tab-' + v, role: 'tab', 'aria-controls': 'panel', 'data-k': v });
+    b.addEventListener('click', () => select(v));
+    segEl.append(b);
+  }
+  const arrowNav = (el, keysList, cur, go) => el.addEventListener('keydown', e => {
+    const idx = keysList.indexOf(cur()), next = { ArrowRight: idx + 1, ArrowLeft: idx - 1, Home: 0, End: keysList.length - 1 }[e.key];
+    if (next == null) return;
+    e.preventDefault(); go(keysList[(next + keysList.length) % keysList.length]);
+  });
+  arrowNav(segEl, VIEWS, () => state.view, k => { select(k); $('#tab-' + k).focus(); });
+  function syncTabs() {
+    for (const b of $$('button', segEl)) {
+      const v = b.dataset.k, on = v === state.view;
+      b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      b.textContent = L().views[v];
+    }
+    $('#panel').setAttribute('aria-labelledby', 'tab-' + state.view);
+  }
+
+  /* ================= 언어와 그리기 ================= */
+  function applyLang() {
+    const t = L();
+    document.documentElement.lang = state.lang;
+    $$('.tip').forEach(tip => { tip.classList.remove('on'); tip.replaceChildren(); });
+    document.title = t.docTitle;
+    for (const el of $$('[data-i18n]')) { const val = pick(t, el.dataset.i18n); if (typeof val === 'string') el.textContent = glue(val); }
+    segEl.setAttribute('aria-label', t.viewLabel);
+    for (const b of $$('#langSeg button')) b.setAttribute('aria-pressed', b.dataset.lang === state.lang ? 'true' : 'false');
+    $('#langSeg').setAttribute('aria-label', KO() ? '언어' : 'Language');
+    const back = $('#backLink');
+    back.textContent = FROM_BLOG ? t.back.post : t.back.gallery;
+    back.href = BLOG[state.lang] + (FROM_BLOG ? 'style-' + SLUG : 'gallery') + '/';
+    syncTabs();
+  }
+  function renderAll(animate) {
+    renderHead(); renderF1(animate); renderF2(); renderT1(); renderF4(animate); renderF3(animate);
+  }
+  function keepInUrl() {
+    try {
+      const u = new URL(location.href);
+      u.searchParams.set('lang', state.lang);
+      if (state.view === 'ALL') u.searchParams.delete('region'); else u.searchParams.set('region', PARAM[state.view]);
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) { /* 주소를 못 바꾸는 환경에서는 화면만 바뀐다 */ }
+  }
+  function select(v) {
+    if (v === state.view) return;
+    state.view = v;
+    syncTabs(); renderAll(true); keepInUrl();
+  }
+  for (const b of $$('#langSeg button')) b.addEventListener('click', () => { if (b.dataset.lang === state.lang) return; state.lang = b.dataset.lang; applyLang(); renderAll(false); keepInUrl(); });
+
+  applyLang();
+  renderAll(true);
+  // 처음 1.2초 안에 다시 그리면(서체가 늦게 오거나 칸 크기가 자리 잡을 때) 움직임을 다시 보인다. 그 뒤로는 바로 그린다
+  const T0 = performance.now(), early = () => performance.now() - T0 < 1200;
+  const redraws = [['#h1', fitH1], ['#f1Plot', () => renderF1(early())], ['#f4Plot', () => renderF4(early())], ['#f3Plot', () => renderF3(early())], ['#t1Box', syncT1]];
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(entries => {
+      for (const en of entries) {
+        const r = redraws.find(x => $(x[0]) === en.target);
+        if (!r) continue;
+        const el = en.target;
+        if (Math.round(el.clientWidth) !== el._w || (el._h != null && Math.round(el.clientHeight) !== el._h)) r[1]();
+      }
+    });
+    redraws.forEach(([sel]) => ro.observe($(sel)));
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { renderHead(); renderF2(); renderT1(); redraws.forEach(r => r[1]()); });
+})();
+</script>
+</body>
+</html>

@@ -14,3 +14,33 @@ These paths are public once linked from the blog: do not move or rename them.
 `?embed=1` hides the back link, and inside an iframe the page posts its height to the parent (`{ vizneyEmbed: true, height }`).
 `same-data-two-screens/` is built by a script kept outside this repository (Vizney project files, `gallery/same-data-two-screens-build/`), which copies the Blocks card code from the vizney-blocks repository; rebuild rather than editing the card code by hand.
 `store-month-check/` is built by the script in Vizney project files `gallery/same-data-two-screens-build/v12/` (`python3 build.py <output folder>`); its picture is SVG drawn in code, with no image files besides the viewer's portrait.
+
+## Brand style screens
+
+Moved here from Vizney Styles (styles.vizney.com) in January 2027. Each folder holds `index.html` and the two covers
+(`cover-en.png`, `cover-ko.png`), which the blog posts `style-<name>` use as feature images. They are reference screens read from
+public websites and places, not official designs, and every company and number in them is fictional.
+
+| Folder | Contents |
+|---|---|
+| `anthropic/` | Anthropic style: a fictional logistics company's delivery operations report. |
+| `notion/` | Notion style: a fictional coffee chain's store operations report. |
+| `netflix/` | Netflix style: a fictional promoter's weekly ticket sales report. |
+| `costco/` | Costco style: a fictional warehouse club's weekly report. |
+| `singapore-airlines/` | Singapore Airlines style: a fictional airline's monthly operating statistics. |
+| `shell/` | Shell style: a fictional fuel retailer's mobility weekly. |
+| `f1/` | F1 style: a fictional racing team's race debrief. |
+| `lego/` | LEGO® style: a fictional toy maker's Black Friday plan. |
+| `nasa/` | NASA style: a fictional space company's launch readiness review. |
+| `dyson/` | Dyson style: a fictional appliance maker's prototype review. |
+| `seoul/` | Seoul style: a fictional city's monthly policy report. |
+| `starbucks/` | Starbucks style: a fictional roaster's rewards monthly report. |
+| `nintendo/` | Nintendo style: a fictional game company's holiday season report. |
+| `ikea/` | IKEA style: a fictional home store's delivery and assembly weekly. |
+| `mcdonalds/` | McDonald's style: a fictional burger chain's lunch rush report. |
+| `toyota/` | Toyota style: a fictional car maker's paint quality improvement report. |
+| `new-york/` | New York style: a fictional hotel group's weekly performance report. |
+| `highway-sign/` | Highway sign style: a fictional expressway operator's holiday-eve traffic board. |
+
+These screens load `lib/embed.js` and the posts load `lib/embed-host.js`, which sets the iframe to the height of the screen
+(`{ type: 'vizney:embed-height', height }`). Published posts depend on both files: keep their paths and behaviour.
