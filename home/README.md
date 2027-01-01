@@ -73,8 +73,19 @@ The subscribe buttons are plain links to `#/portal/signup`, which opens Ghost's 
 
 ## The example screen
 
-The example section shows `gallery/cafe-site-selection/?stage=1` in a frame (`.vz-stage`), not a picture: a fictional café weighing three sites on a street map, where opening or closing a café changes the verdict and the next steps (since 2026-12-20; before that it showed `gallery/same-data-two-screens/`). The frame is as wide as the column and the page inside lays itself out at that width (it is never scaled, which blurred its text): from 901px the map fills the frame, with the verdict over its top and the next steps over its lower left; narrower, the page shows the verdict, the map and the next steps stacked. Nothing lies over the frame, so the map can be tapped on a phone too; the link under it opens the full screen.
+The example section shows live screens in one frame (`.vz-stage`), not pictures, with a row of tabs above it that name where the screen sits at work (since 2027-01-01; before that it showed `gallery/cafe-site-selection/` alone, and before 2026-12-20 `gallery/same-data-two-screens/`):
 
-The frame's CSS and its sizing script are written in `home.html` and `home.kr.html`, beside the frame (a `<style>` block and the `onload` of a 1px image, which runs when `home.js` inserts the page). Inside such an attribute a bare `addEventListener` means the image's own, so the script says `window.addEventListener`. They are not in `home.css` or `home.js` on purpose: git.vizney.com sends those with a four-hour browser cache, while the page files are read fresh on every visit, so anything a new section needs must travel with the page. `--vz-h` on `.vz-stage` is the frame's height on a wide screen (740) and below 768px the CSS starts from 882px (Korean) or 909px (English); the page inside reports its real height and the script corrects it.
+| Tab | Folder | Phone height (ko / en) |
+|---|---|---|
+| Meeting | `gallery/one-decision/` | 1002 / 1005 |
+| Approval | `gallery/discount-approval/` | 941 / 964 |
+| Team chat | `gallery/sales-chat/` | 868 / 911 |
+| To-do | `gallery/finish-today/` | 1033 / 1063 |
+
+Each tab is a `<button role="tab">` that carries the screen's address (`data-src`, with `stage=1`), the link under the frame (`data-open`), the one-line description (`data-sub`), the frame's title (`data-title`) and the frame's first height on a phone (`data-hm`). Choosing a tab replaces the frame with a new one for that screen, so only the chosen screen is loaded and the browser's Back button is not filled with frame history. Left and right arrows move between tabs. Nothing plays or advances by itself. To add a screen, add its folder under `gallery/` and one button; the first button's values are also written on the frame, the description and the link, which is what shows before anyone chooses.
+
+The frame is as wide as the column and the page inside lays itself out at that width (it is never scaled, which blurred its text). Every screen is 740px tall from 768px up and reports its own height below that. Nothing lies over the frame, so the screens can be used on a phone too; the link under it opens the full page.
+
+The frame's CSS and its sizing script are written in `home.html` and `home.kr.html`, beside the frame (a `<style>` block and the `onload` of a 1px image, which runs when `home.js` inserts the page). Inside such an attribute a bare `addEventListener` means the image's own, so the script says `window.addEventListener`. They are not in `home.css` or `home.js` on purpose: git.vizney.com sends those with a four-hour browser cache, while the page files are read fresh on every visit, so anything a new section needs must travel with the page. `--vz-h` on `.vz-stage` is the frame's height on a wide screen (740); below 768px the CSS starts from `--vz-hm` (the chosen tab's `data-hm`), and the page inside reports its real height and the script corrects it.
 
 For the same reason, treat `home.css` and `home.js` changes as reaching returning visitors up to four hours late, and keep each change compatible with the page files of both before and after.
