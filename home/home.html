@@ -1,7 +1,7 @@
 <section class="vz-hero">
 <div class="vz-hero-in">
 <h1>The Next Generation of Data Visualization</h1>
-<p class="vz-lead">Dashboards have been shaped by what the tool could draw. <br class="vz-br-wide">Vizney builds screens beyond that limit.</p>
+<p class="vz-lead">Data visualization used to live only in dashboards. <br class="vz-br-wide">Now it sits in meeting decks, approval requests, and team chats.</p>
 <p class="vz-meta">Tableau Ambassador · 10+ years in data visualization</p>
 <div class="vz-actions">
 <a class="vz-btn vz-btn-accent" href="#/portal/signup">Subscribe</a>
@@ -13,28 +13,43 @@
 <section class="vz-sec" id="example">
 <div class="vz-in">
 <h2>The kind of screen we build</h2>
-<p class="vz-sub">A fictional café weighs three sites for a new store. Open or close a café on the map, and the pick and the next steps change with it.</p>
 <style>
 html:has(#vizney-home) { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html:has(#vizney-home) { scroll-behavior: auto; } }
-/* The example screen is a live page in a frame, drawn at this column's own width (never scaled, so its text stays sharp).
-   These rules and the sizing below travel with the page, because home.css and home.js stay in a
-   browser's cache for hours while this file is always read fresh. */
-#vizney-home .vz-stage { margin-top: 40px; position: relative; }
+/* The example screens are live pages in one frame, drawn at this column's own width (never scaled, so the text stays sharp).
+   A tab swaps the page in the frame; only the chosen one is loaded. These rules and the script below travel with the page,
+   because home.css and home.js stay in a browser's cache for hours while this file is always read fresh. */
+#vizney-home .vz-tabs { margin-top: 28px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+#vizney-home .vz-tabs::-webkit-scrollbar { display: none; }
+#vizney-home .vz-tabs button { all: unset; box-sizing: border-box; flex: none; height: 44px; padding: 0 20px; border: 1px solid #d4d4d4; border-radius: 22px; font-size: 16px; line-height: 1; font-weight: 500; color: #4a4a4a; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#vizney-home .vz-tabs button:hover { border-color: #1b1b1b; color: #1b1b1b; }
+#vizney-home .vz-tabs button[aria-selected=true] { background: #1b1b1b; border-color: #1b1b1b; color: #ffffff; font-weight: 700; }
+#vizney-home .vz-tabs button:focus-visible { outline: 2px solid #1b1b1b; outline-offset: 2px; box-shadow: 0 0 0 6px #ffcc00; }
+#vizney-home .vz-tab-sub { margin-top: 16px; text-wrap: pretty; }
+#vizney-home .vz-stage { margin-top: 28px; position: relative; }
 #vizney-home .vz-stage iframe { display: block; max-width: none; margin: 0; border: 0; width: 100%; height: calc(var(--vz-h) * 1px); }
 #vizney-home .vz-example-more { display: inline-block; margin-top: 20px; }
-#vizney-home #example .vz-sub { text-wrap: pretty; }
 @media (max-width: 767px) {
-  #vizney-home .vz-stage { margin-top: 28px; }
-  #vizney-home .vz-stage:not([data-h]) iframe { height: 909px; }
+  #vizney-home .vz-tabs { margin: 20px -20px 0; padding: 4px 20px; gap: 6px; }
+  #vizney-home .vz-tabs button { padding: 0 14px; font-size: 15px; }
+  #vizney-home .vz-tab-sub { margin-top: 12px; min-height: 3.4em; }
+  #vizney-home .vz-stage { margin-top: 20px; }
+  #vizney-home .vz-stage:not([data-h]) iframe { height: calc(var(--vz-hm) * 1px); }
   #vizney-home .vz-example-more { margin-top: 16px; }
 }
 </style>
-<div class="vz-stage" style="--vz-h: 740">
-<iframe src="https://git.vizney.com/gallery/cafe-site-selection/?lang=en&amp;stage=1" title="Is the busiest corner the best one? An example screen that weighs three café sites on a street map" loading="lazy" scrolling="no"></iframe>
-<img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" style="display:none" onload="(function(i){var b=i.parentNode,f=b.querySelector('iframe');window.addEventListener('message',function(e){var d=e.data;if(e.source===f.contentWindow&&d&&d.vizneyEmbed&&d.height>0){b.style.setProperty('--vz-h',Math.round(d.height));b.setAttribute('data-h','')}})})(this)">
+<div class="vz-tabs" role="tablist" aria-label="Where the example screen sits">
+<button type="button" role="tab" id="vz-tab-meeting" aria-selected="true" aria-controls="vz-stage" tabindex="0" data-src="https://git.vizney.com/gallery/one-decision/?lang=en&amp;stage=1" data-open="https://git.vizney.com/gallery/one-decision/?lang=en" data-hm="1005" data-sub="Settle the agenda one question at a time, and the screen becomes the minutes." data-title="An example screen that settles a weekly meeting one question at a time">Meeting</button>
+<button type="button" role="tab" id="vz-tab-approval" aria-selected="false" aria-controls="vz-stage" tabindex="-1" data-src="https://git.vizney.com/gallery/discount-approval/?lang=en&amp;stage=1" data-open="https://git.vizney.com/gallery/discount-approval/?lang=en" data-hm="964" data-sub="Move the discount inside the request, see what it does to profit, then approve." data-title="An approval request where you move the discount before approving, example screen">Approval</button>
+<button type="button" role="tab" id="vz-tab-chat" aria-selected="false" aria-controls="vz-stage" tabindex="-1" data-src="https://git.vizney.com/gallery/sales-chat/?lang=en&amp;stage=1" data-open="https://git.vizney.com/gallery/sales-chat/?lang=en" data-hm="911" data-sub="Ask about sales in the team chat and get the answer, its chart, and a next step." data-title="Asking about weekly sales in a team chat, example screen">Team chat</button>
+<button type="button" role="tab" id="vz-tab-todo" aria-selected="false" aria-controls="vz-stage" tabindex="-1" data-src="https://git.vizney.com/gallery/finish-today/?lang=en&amp;stage=1" data-open="https://git.vizney.com/gallery/finish-today/?lang=en" data-hm="1063" data-sub="The stock screen you open each morning shows only the three things to finish today. Approve one and the count drops." data-title="A store stock screen that shows only today's three things to finish, example screen">To-do</button>
 </div>
-<a class="vz-more vz-example-more" href="https://git.vizney.com/gallery/cafe-site-selection/?lang=en">Open the example screen →</a>
+<p class="vz-sub vz-tab-sub">Settle the agenda one question at a time, and the screen becomes the minutes.</p>
+<div class="vz-stage" id="vz-stage" role="tabpanel" aria-labelledby="vz-tab-meeting" style="--vz-h: 740; --vz-hm: 1005">
+<iframe src="https://git.vizney.com/gallery/one-decision/?lang=en&amp;stage=1" title="An example screen that settles a weekly meeting one question at a time" loading="lazy" scrolling="no"></iframe>
+<img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" style="display:none" onload="(function(i){var b=i.parentNode,s=b.parentNode,f=b.querySelector('iframe'),t=[].slice.call(s.querySelectorAll('[role=tab]')),p=s.querySelector('.vz-tab-sub'),m=s.querySelector('.vz-example-more');window.addEventListener('message',function(e){var d=e.data;if(e.source===f.contentWindow&&d&&d.vizneyEmbed&&d.height>0){b.style.setProperty('--vz-h',Math.round(d.height));b.setAttribute('data-h','')}});function go(x,k){if(x.getAttribute('aria-selected')!=='true'){t.forEach(function(y){var on=y===x;y.setAttribute('aria-selected',on);y.tabIndex=on?0:-1});b.removeAttribute('data-h');b.style.setProperty('--vz-h',740);b.style.setProperty('--vz-hm',x.getAttribute('data-hm'));b.setAttribute('aria-labelledby',x.id);p.textContent=x.getAttribute('data-sub');m.href=x.getAttribute('data-open');var n=f.cloneNode(false);n.removeAttribute('loading');n.src=x.getAttribute('data-src');n.title=x.getAttribute('data-title');b.replaceChild(n,f);f=n}if(k)x.focus()}s.addEventListener('click',function(e){var x=e.target.closest('[role=tab]');if(x)go(x)});s.addEventListener('keydown',function(e){var x=e.target.closest('[role=tab]'),d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(x&&d){e.preventDefault();go(t[(t.indexOf(x)+d+t.length)%t.length],1)}})})(this)">
+</div>
+<a class="vz-more vz-example-more" href="https://git.vizney.com/gallery/one-decision/?lang=en">Open the example screen →</a>
 </div>
 </section>
 
@@ -97,19 +112,19 @@ html:has(#vizney-home) { scroll-behavior: smooth; }
 <div class="vz-box">
 <span class="vz-num">01</span>
 <h3>Dashboard design and build</h3>
-<p class="vz-desc">We start with the questions the screen must answer, then build it in Tableau or as an AI-built web dashboard. We also improve dashboards you already use.</p>
+<p class="vz-desc">We plan the screen for where it is used, a meeting deck or an approval request, and build it in Tableau or as an AI-built web screen. We also improve dashboards you already use.</p>
 <a class="vz-rel" href="https://git.vizney.com/gallery/store-month-check/?lang=en"><span class="vz-label">Example</span>A store's monthly sales check →</a>
 </div>
 <div class="vz-box">
 <span class="vz-num">02</span>
 <h3>Company dashboard style</h3>
-<p class="vz-desc">We turn your colors, type and number formats into rules, so every dashboard looks like your company's, whoever builds it.</p>
+<p class="vz-desc">We turn your colors, type and number formats into rules, so every chart looks like your company's, wherever it sits and whoever builds it.</p>
 <a class="vz-rel" href="/gallery/"><span class="vz-label">Case</span>Gallery →</a>
 </div>
 <div class="vz-box">
 <span class="vz-num">03</span>
 <h3>AI dashboard adoption</h3>
-<p class="vz-desc">We set up the working rules, data connections and security settings your team needs to build dashboards with AI.</p>
+<p class="vz-desc">We set up the working rules, data connections and security settings your people need to draw charts with AI, each where they work.</p>
 <a class="vz-rel" href="/claude-dashboards-data-security/"><span class="vz-label">Related</span>Claude Data security: what reaches Anthropic →</a>
 </div>
 </div>
