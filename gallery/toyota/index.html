@@ -268,8 +268,8 @@
     .wy{--lab:108px} .wy li{grid-template-columns:192px minmax(0,1fr)} .wy .tx{font-size:13.2px} .wy .co-l{padding-left:7px;font-size:12.2px} .rc{gap:10px;padding:0 10px} .rc .cap{letter-spacing:.05em} .rc p{font-size:13px}
     .bh .rt{font-size:12px}
   }
-  @media (max-width:1199px){
-    /* 1024~1199: 구성은 같고, 띠는 두 줄로, 대책표는 막대 없이, 첨부는 위아래로 */
+  @media (max-width:1189px){
+    /* 1024~1189(블로그 안 폭은 테두리를 뺀 1198px이라 넓은 배치에 든다): 구성은 같고, 띠는 두 줄로, 대책표는 막대 없이, 첨부는 위아래로 */
     .rp span{display:none}
     h1{font-size:25px} html[lang="ko"] h1{font-size:23px} :root{--vd:164px}
     .mkey,.wo{display:none} .by{display:inline}
@@ -681,7 +681,7 @@
         why: i => `Why ${i}`, tx: [null, 'Dirt lands on the wet topcoat', 'Fibers shed inside the booth', 'Tack cloths shed most of them', 'Cloths are used past 15 bodies'],
         off: [null, 'Under topcoat', 'Booth dust', 'Paint suits', 'First 15 bodies'], joint: 'Filter joint', offT: [null, 'nibs under the topcoat', 'booth dust, not fibers', 'fibers from paint suits and gloves', 'fibers from cloths within 15 bodies'], jointT: 'dirt from the ceiling filter joint', unit: 'nibs per 100 bodies', at: 'handled by',
         root: 'Why 5 · Root cause', rootT: 'No standard for changing a cloth: one wiped 40 bodies\u00a0{5}' },
-      b5: { n: 'Countermeasures', s: F => F.v === 'A' ? 'Effect per 100 bodies' : `Effect per 100 bodies|${F.v === 'ALL' ? ', both booths' : ''}|, dashed is expected`, title: F => F.v === 'ALL' ? 'Three of five are done. The Booth B reseal is late' : F.v === 'A' ? 'Three of four are done. Standard work starts Jan 4' : 'Three of five are done. The reseal is late',
+      b5: { n: 'Countermeasures', s: F => F.v === 'A' ? 'Effect per 100 bodies' : `Effect per 100 bodies|${F.v === 'ALL' ? ', both booths' : ''}|, expected for item 4`, title: F => F.v === 'ALL' ? 'Three of five are done. The Booth B reseal is late' : F.v === 'A' ? 'Three of four are done. Standard work starts Jan 4' : 'Three of five are done. The reseal is late',
         cm: ['New tack cloth every 15 bodies', 'Lint-free paint suits', 'Wash the booth walls weekly', 'Reseal Booth B’s filter joint', 'Make 1–3 standard on both shifts'],
         who: ['Paint production', 'Paint engineering', 'Maintenance', 'Maintenance', 'Paint production'], st: ['Nov 2', 'Nov 16', 'Nov 23', 'Dec 5|Dec 28', 'Jan 4'],
         tip: { at: ['Nov 2', 'Nov 16', 'Nov 23', 'Dec 28', 'Jan 4'], was: (a, b) => `${a} to ${b}`, src: ['nibs from tack cloths', 'nibs from paint suits', 'nibs from booth dust'], plan: ['started', 'planned for Dec 5, needs an empty booth', 'starts, with 1 to 3 written into the job sheets'], exp: n => `expected, once the ${n} nibs in the row are gone`, bb: 'in Booth B' } },
@@ -725,7 +725,7 @@
         why: i => `왜 ${i}`, tx: [null, '젖은 상도 도막에 이물이 앉는다', '부스 안에서 섬유가 떨어진다', '섬유는 대부분 택 클로스에서 나온다', '한 장으로 15대를 넘겨 닦는다'],
         off: [null, '상도 아래', '부스 먼지', '도장복', '15대까지'], joint: '필터 이음매', offT: [null, '상도 도막 아래의 이물', '섬유가 아닌 부스 먼지', '도장복과 장갑의 섬유', '15대 안에 바꾼 클로스의 섬유'], jointT: '천장 필터 이음매에서 떨어진 먼지', unit: '건, 100대당', at: '맡은 대책',
         root: '왜 5 · 근본 원인', rootT: '바꿀 때를 정한 표준이 없어 한 장으로 40대를 닦았다\u00a0{5}' },
-      b5: { n: '대책', s: F => F.v === 'A' ? '효과는 100대당 건수' : `효과는 |${F.v === 'ALL' ? '두 부스 ' : ''}|100대당 건수, 점선은 예상`, title: F => F.v === 'ALL' ? '다섯 가운데 셋을 마쳤고 B부스 밀봉이 늦었습니다' : F.v === 'A' ? '넷 가운데 셋을 마쳤고 표준 작업은 1월 4일에 시작합니다' : '다섯 가운데 셋을 마쳤고 밀봉이 늦었습니다',
+      b5: { n: '대책', s: F => F.v === 'A' ? '효과는 100대당 건수' : `효과는 |${F.v === 'ALL' ? '두 부스 ' : ''}|100대당 건수, 4번은 예상`, title: F => F.v === 'ALL' ? '다섯 가운데 셋을 마쳤고 B부스 밀봉이 늦었습니다' : F.v === 'A' ? '넷 가운데 셋을 마쳤고 표준 작업은 1월 4일에 시작합니다' : '다섯 가운데 셋을 마쳤고 밀봉이 늦었습니다',
         cm: ['택 클로스를 15대마다 교체', '보풀 없는 도장복', '부스 벽을 매주 세척', 'B부스 천장 필터 이음매 밀봉', '1~3번을 두 조의 표준 작업으로'],
         who: ['도장 생산', '도장 기술', '설비 보전', '설비 보전', '도장 생산'], st: ['11/2', '11/16', '11/23', '12/5|12/28', '1/4'],
         tip: { at: ['11월 2일', '11월 16일', '11월 23일', '12월 28일', '1월 4일'], was: (a, b) => `${a} → ${b}`, src: ['택 클로스에서 나온 이물', '도장복에서 나온 이물', '부스 먼지에서 온 이물'], plan: ['시작', '원래 12월 5일, 부스를 비워야 함', '시작, 1~3번을 작업 표준서에 넣기'], exp: n => `예상, 한 줄에 앉은 ${n}건이 없어질 때`, bb: 'B부스' } },
