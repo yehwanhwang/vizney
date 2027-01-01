@@ -18,7 +18,8 @@ These paths are public once linked from the blog: do not move or rename them.
 ## Brand style screens
 
 Moved here from Vizney Styles (styles.vizney.com) in January 2027. Each folder holds `index.html` and the two covers
-(`cover-en.png`, `cover-ko.png`), which the blog posts `style-<name>` use as feature images. They are reference screens read from
+(`cover-en.png`, `cover-ko.png`), the originals of the feature images of the blog posts `style-<name>`. Upload a changed cover to Ghost as the post's feature image;
+do not point the post at the file here, because Ghost only makes the smaller list sizes for its own uploads and the 2880px file breaks up in the list. They are reference screens read from
 public websites and places, not official designs, and every company and number in them is fictional.
 
 | Folder | Contents |
