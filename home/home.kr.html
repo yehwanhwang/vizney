@@ -116,32 +116,26 @@ html:has(#vizney-home) { scroll-behavior: smooth; }
 </div>
 </section>
 
-<section class="vz-sec vz-gray" id="standards">
+<section class="vz-sec vz-gray" id="gallery">
 <div class="vz-in">
-<h2>공개한 기준, 부품, 화면</h2>
-<p class="vz-sub">Vizney가 일하면서 쓰는 기준과 부품, 화면은 누구나 가져다 쓸 수 있게 공개합니다.</p>
-<div class="vz-cards">
-<a class="vz-card" href="/chart-guide/">
-<img src="https://git.vizney.com/home/img/chart-guide-kr.png" width="768" height="512" alt="같은 두 값을 축을 90에서 자른 막대와 0에서 시작한 막대로 비교한 그림">
-<span class="vz-label">기준</span>
-<span class="vz-title">Chart Guide</span>
-<span class="vz-desc">차트를 언제, 어떻게 써야 하는지 정리한 판단 기준입니다.</span>
-<span class="vz-more">차트 가이드 보기 →</span>
-</a>
-<a class="vz-card" href="https://blocks.vizney.com/ko/">
-<img src="https://git.vizney.com/home/img/blocks-kr.png?v=20261121" width="768" height="512" alt="Vizney Blocks 카드 두 장: 월 예산을 넘긴 달만 빨갛게 표시한 Bar Overflow, 2025년에서 2026년 사이 바뀐 점유율 칸을 뒤집어 보여 주는 Waffle Flip">
-<span class="vz-label">부품</span>
-<span class="vz-title">Blocks</span>
-<span class="vz-desc">움직임으로 읽는 차트와 대시보드 컨트롤입니다. 복사해 붙이고 값만 바꾸면 됩니다.</span>
-<span class="vz-more">카드 보기 →</span>
-</a>
-<a class="vz-card" href="/gallery/">
-<img src="https://git.vizney.com/home/img/styles-kr.png?v=20261121" width="768" height="512" alt="갤러리 화면 세 가지의 대표 장치: F1 스타일의 계기판으로 본 핵심 지표, Costco 스타일의 영수증으로 본 부서별 매출, Singapore Airlines 스타일의 탑승권으로 본 월간 운항 통계">
-<span class="vz-label">화면</span>
-<span class="vz-title">Gallery</span>
-<span class="vz-desc">계기판, 영수증, 탑승권처럼 기업이 숫자를 보여 주는 방식을 대시보드로 옮긴 화면 모음입니다.</span>
-<span class="vz-more">화면 보기 →</span>
-</a>
+<div class="vz-head">
+<h2>더 많은 화면은 갤러리에 있습니다</h2>
+<a class="vz-more" href="/gallery/">갤러리 모두 보기 →</a>
+</div>
+<style>
+/* Written here, not in home.css, for the same cache reason as the Trends section. */
+#vizney-home #gallery .vz-cards { margin-top: 32px; }
+#vizney-home #gallery .vz-card img { aspect-ratio: 16 / 9; object-position: top; border: 1px solid #e3e3e3; }
+#vizney-home #gallery .vz-card .vz-post-title { display: block; margin-top: 16px; }
+#vizney-home #gallery .vz-card .vz-desc { display: none; }
+@media (max-width: 767px) {
+  #vizney-home #gallery .vz-cards { margin-top: 24px; gap: 32px; }
+}
+</style>
+<div class="vz-cards" data-gallery>
+<a class="vz-card" href="/store-month-check/"><img src="https://storage.ghost.io/c/71/f6/71f6ee37-5711-4588-b703-c29372b31c0a/content/images/size/w1000/2026/12/store-month-check-ko.png" alt="" loading="lazy"><span class="vz-post-title">매장 월중 매출 점검</span><span class="vz-desc">가상의 매장 점장이 월중에 보는 매출 점검 화면입니다. 판정 한 줄, 코너마다 자리와 면적을 그린 매장 그림, 담당 지정과 알림으로 이어지는 할 일을 한 화면에 담았습니다.</span></a>
+<a class="vz-card" href="/style-starbucks/"><img src="https://git.vizney.com/gallery/starbucks/cover-ko.png" alt="" loading="lazy"><span class="vz-post-title">Starbucks 대시보드 스타일 — 커피하우스, 별, 따뜻함</span><span class="vz-desc">크림 바탕의 큰 둥근 판과 초록·골드·검정 등급 카드로 숫자를 세우는 Starbucks 스타일의 대시보드입니다. 샘플은 비즈니 로스터스의 가상 리워드 월간 보고입니다.</span></a>
+<a class="vz-card" href="/style-seoul/"><img src="https://git.vizney.com/gallery/seoul/cover-ko.png" alt="" loading="lazy"><span class="vz-post-title">서울 대시보드 스타일 — 시정, 흐름, 산뜻함</span><span class="vz-desc">흰 바탕에 굵은 글자와 장체 큰 숫자, 분홍 한 점으로 성과를 말하는 서울 스타일의 대시보드입니다. 샘플은 비즈니 시티의 가상 시정 성과 보고입니다.</span></a>
 </div>
 </div>
 </section>

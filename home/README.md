@@ -6,10 +6,10 @@ instead of editing the Ghost page.
 
 | File | Contents |
 |---|---|
-| `home.html` | English home for www.vizney.com (hero, example screen, Trends with the subscribe row, services, open standards, contact band) |
+| `home.html` | English home for www.vizney.com (hero, example screen, Trends with the subscribe row, services, Gallery, contact band) |
 | `home.kr.html` | Korean home for kr.vizney.com, same structure and classes as `home.html` |
 | `home.css` | Styles, scoped to `#vizney-home`, plus the rules that remove the Ghost page title and padding. Shared by both sites |
-| `home.js` | Loads `home.html` or `home.kr.html` into the Ghost page, then fills the Trends section from `/trends/rss/` |
+| `home.js` | Loads `home.html` or `home.kr.html` into the Ghost page, then fills the Trends and Gallery sections from `/trends/rss/` and `/gallery/rss/` |
 | `about.html`, `about.kr.html` | About page (`/about/`) for each site: a short page head, intro with a contact box, services, how we build, what we share, who makes it, contact band |
 | `contact.html`, `contact.kr.html` | Contact page (`/contact-us/`) for each site: what to ask about, how it goes, and the Formspree form |
 | `page.js` | Loads `about` or `contact` into a Ghost page, the way `home.js` loads the home (see below) |
@@ -63,9 +63,11 @@ The About and Contact pages work like the home: each Ghost page holds one HTML c
 
 The Contact form posts to Formspree (`https://formspree.io/f/xqajpzbk`, the same form on both sites) with the fields `name`, `email` and `message`; `_subject` tells the two sites apart in the mail and `_gotcha` is the spam trap.
 
-## Trends and the subscribe buttons
+## Trends, Gallery and the subscribe buttons
 
 The Trends section shows the four newest posts of `/trends/rss/`: the first large with its excerpt, the other three as a list. `home.js` fills it on every visit, so a new Trends post appears without a commit. The four posts written in `home.html` and `home.kr.html` are what a visitor sees if the feed cannot be read. Its CSS is in the page files, for the cache reason in the next section.
+
+The Gallery section works the same way with the three newest posts of `/gallery/rss/` (cover and title; the excerpt is in the markup but hidden). The section took the place of the Chart Guide, Blocks and Gallery cards on 2027-01-01, when Gallery moved up before Contact in the top menu and Blocks left it; the ways to Blocks are the blog footer and the About page.
 
 The subscribe buttons are plain links to `#/portal/signup`, which opens Ghost's own subscribe window. A `data-members-form` form would not work here, because Ghost connects only the forms that are in the page before `home.js` runs.
 

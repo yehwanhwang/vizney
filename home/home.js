@@ -2,8 +2,9 @@
    same pattern: home.html is the English home, home.kr.html the Korean one.
    The Ghost "Home" page holds only <div id="vizney-home" data-lang="en|ko"> and this script.
    It loads the matching file from git.vizney.com into that div, then fills the Trends section with
-   the four newest posts of the blog's /trends/rss/. If the feed cannot be read, or has a post
-   without a cover, the four posts written in the file stay. */
+   the four newest posts of the blog's /trends/rss/ and the Gallery section with the three newest of
+   /gallery/rss/. If a feed cannot be read, or has a post without a cover, the posts written in the
+   file stay. */
 (function () {
   var root = document.getElementById('vizney-home');
   if (!root || !window.fetch) return;
@@ -23,20 +24,25 @@
         var target = document.getElementById(location.hash.slice(1));
         if (target) target.scrollIntoView();
       }
-      fillTrends(root.querySelector('[data-trends]'));
+      fill(root.querySelector('[data-trends]'), 'trends', 4, function (p, i) {
+        return card(p, i === 0 ? 'vz-tr-top' : 'vz-tr-item', i === 0 ? 'w1000' : 'w600');
+      });
+      fill(root.querySelector('[data-gallery]'), 'gallery', 3, function (p) {
+        return card(p, 'vz-card', 'w1000');
+      });
     })
     .catch(function () {
       root.innerHTML = fallback;
       root.setAttribute('data-ready', '');
     });
 
-  function fillTrends(box) {
+  function fill(box, tag, count, make) {
     if (!box || !window.DOMParser) return;
-    fetch('/trends/rss/')
+    fetch('/' + tag + '/rss/')
       .then(function (r) { return r.ok ? r.text() : Promise.reject(r.status); })
       .then(function (text) {
         var xml = new DOMParser().parseFromString(text, 'text/xml');
-        var posts = Array.prototype.slice.call(xml.querySelectorAll('item'), 0, 4).map(function (item) {
+        var posts = Array.prototype.slice.call(xml.querySelectorAll('item'), 0, count).map(function (item) {
           var cover = item.getElementsByTagNameNS('http://search.yahoo.com/mrss/', 'content')[0];
           return {
             link: read(item, 'link'),
@@ -45,9 +51,9 @@
             cover: cover ? cover.getAttribute('url') : ''
           };
         });
-        if (posts.length < 4 || !posts.every(function (p) { return p.link && p.title && p.cover; })) return;
+        if (posts.length < count || !posts.every(function (p) { return p.link && p.title && p.cover; })) return;
         var list = document.createDocumentFragment();
-        posts.forEach(function (p, i) { list.appendChild(card(p, i === 0)); });
+        posts.forEach(function (p, i) { list.appendChild(make(p, i)); });
         box.innerHTML = '';
         box.appendChild(list);
       })
@@ -59,14 +65,15 @@
     return node ? node.textContent.trim() : '';
   }
 
-  function card(post, top) {
+  function card(post, name, size) {
     var a = document.createElement('a');
-    a.className = top ? 'vz-tr-top' : 'vz-tr-item';
+    a.className = name;
     a.href = post.link;
     var img = document.createElement('img');
     img.alt = '';
-    // Ghost keeps smaller copies of every uploaded picture under /size/
-    img.src = post.cover.replace('/content/images/', '/content/images/size/' + (top ? 'w1000' : 'w600') + '/');
+    img.loading = 'lazy';
+    // Ghost keeps smaller copies of every uploaded picture under /size/; covers on git.vizney.com stay as they are
+    img.src = post.cover.replace('/content/images/', '/content/images/size/' + size + '/');
     var body = document.createElement('span');
     body.appendChild(line('vz-post-title', post.title));
     body.appendChild(line('vz-desc', post.desc));
