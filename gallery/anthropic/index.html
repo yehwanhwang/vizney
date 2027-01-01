@@ -1,0 +1,1418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>Anthropic style · Delivery operations report sample</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap">
+<script src="/gallery/lib/embed.js" defer></script>
+<style>
+  /* Anthropic style — Ivory, Editorial, Quiet · 아이보리, 에디토리얼, 고요함
+     anthropic.com · claude.com의 공개 디자인에서 읽어 낸 참고용 스타일. 공식 디자인이 아니며 로고·서체·데이터는 쓰지 않는다.
+     가상 배송 회사(Vizney Logistics · 비즈니 로지스틱스, 미국)의 월간 운영 보고. 앤트로픽이 발행하는 그림들(모델 발표의 비용·성능 그림과 비교표,
+     리서치 글의 계단선·오차 막대·덤벨·점 단위 설문)을 참고하되, 모든 그림을 하나의 카드와 하나의 차트 문법으로 그린다.
+     구성: 개요(핵심 수치 + 그림 4) · 운영(그림 4). 한 화면 묶음은 그림 7개 이하. */
+  :root{
+    --canvas:#faf9f5; --card:#f5f4ed; --plot:#ffffff;
+    --ink:#141413; --ink-2:#30302e; --body:#3d3d3a; --text-2:#5e5d59; --muted:#73726c; --gray-400:#b0aea5; --gray-300:#d1cfc5;
+    --hair:#e8e6dc; --hair-2:#dedcd1; --on-dark:#faf9f5; --on-dark-2:#b0aea5;
+    --subject:#eb6834; --subject-text:#b94a1c; --prior:#1baf7a; --prior-text:#008056;
+    --good:#4a7b00; --bad:#b0453b; --focus:#2c84db;
+    --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --ease:cubic-bezier(.165,.84,.44,1);
+    --page:32px; --gap:16px; --sec:64px;
+  }
+  /* 한국어: 브랜드의 한국어 페이지가 쓰는 Noto Sans KR, 본문 세리프는 Noto Serif KR */
+  html[lang="ko"]{
+    --font:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    --serif:'Noto Serif KR','AppleMyungjo','Batang',serif;
+    --mono:'JetBrains Mono','Noto Sans KR',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--canvas);color:var(--body);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  html[lang="ko"] body{word-break:keep-all}
+  p,h1,h2,h3,h4,ul,ol,figure{margin:0}
+  button{font:inherit;color:inherit}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  .page{max-width:1400px;margin:0 auto;padding:0 var(--page) 8px}
+
+  /* ---------- 머리 84px ---------- */
+  .head{display:flex;align-items:center;gap:12px;min-height:84px;padding:14px 0}
+  .brand{display:flex;align-items:baseline;gap:10px;min-width:0}
+  .brand-n{font-size:16px;font-weight:700;color:var(--ink);white-space:nowrap}
+  .brand-s{font-size:13px;color:var(--text-2);white-space:nowrap}
+  .tools{margin-left:auto;display:flex;align-items:center;gap:8px}
+  .pill{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 14px;border-radius:999px;border:1px solid var(--hair);background:var(--card);font-size:13px;color:var(--body);white-space:nowrap}
+  .pill svg{color:var(--text-2);flex:none}
+  .lang{display:inline-flex;height:28px;padding:3px;border-radius:999px;border:1px solid var(--hair);background:var(--card)}
+  .lang button{border:0;background:none;padding:0 9px;border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.03em;color:var(--text-2);cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:var(--on-dark)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 18px;border-radius:10px;border:1px solid transparent;font-size:14px;font-weight:500;line-height:1;white-space:nowrap;cursor:pointer;text-decoration:none;transition:background-color .22s var(--ease),border-color .22s var(--ease)}
+  .btn svg{width:15px;height:15px;flex:none}
+  .btn-primary{background:var(--ink);border-color:var(--ink);color:var(--on-dark)}
+  .btn-primary:hover{background:var(--body);border-color:var(--body)}
+  .btn-secondary{background:var(--hair);border-color:var(--hair-2);color:var(--ink-2)}
+  .btn-secondary:hover{background:var(--hair-2)}
+  .btn-tertiary{background:var(--card);border-color:var(--hair);color:var(--body)}
+  .btn-tertiary:hover{background:var(--hair)}
+  .btn-sm{height:30px;padding:0 12px;border-radius:8px;font-size:13px;gap:6px}
+  .btn-sm svg{width:13px;height:13px}
+  .btn-icon{width:30px;padding:0}
+
+  /* ---------- 필터 한 줄 ---------- */
+  .filter{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;padding:12px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+  .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:-2px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;height:28px;padding:0 14px;border-radius:999px;border:1px solid var(--hair);background:var(--card);font-size:13px;color:var(--body);cursor:pointer;white-space:nowrap;transition:background-color .22s var(--ease)}
+  .tab:hover{background:var(--hair)}
+  .tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--on-dark);font-weight:500}
+  .aside{font-size:13px;color:var(--text-2)}
+
+  /* ---------- 결과를 말하는 머리와 핵심 수치 ---------- */
+  .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 64px;align-items:end;padding:40px 0 8px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2)}
+  html[lang="ko"] .eyebrow{letter-spacing:.04em}
+  .headline{margin-top:14px;font-size:clamp(28px,3vw,42px);font-weight:700;line-height:1.1;letter-spacing:-.022em;color:var(--ink);text-wrap:balance}
+  html[lang="ko"] .headline{letter-spacing:-.03em;line-height:1.22}
+  .lede{margin-top:16px;max-width:40em;font-family:var(--serif);font-size:18px;line-height:1.5;color:var(--text-2);text-wrap:pretty}
+  html[lang="ko"] .lede{font-size:17px;line-height:1.65}
+  .secnav{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;padding:0;list-style:none}
+  .secnav a{font-size:14px;color:var(--ink);text-decoration:none;white-space:nowrap}
+  .secnav a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--gray-300)}
+  .secnav .n{font-family:var(--mono);font-size:12px;color:var(--text-2);margin-right:6px}
+  .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 32px}
+  .kpi{border-top:1px solid var(--gray-300);padding-top:14px;min-width:0}
+  .kpi .k{font-size:14px;font-weight:500;color:var(--ink)}
+  .kpi .v{margin-top:8px;font-size:42px;font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .u{font-size:.42em;font-weight:500;letter-spacing:0;color:var(--text-2);margin-left:3px}
+  .u.pre{margin:0 2px 0 0}
+  .kpi .d{margin-top:10px;font-size:13px;color:var(--text-2)}
+  .d b{font-weight:600;color:var(--good);margin-right:5px}
+  .d b.bad{color:var(--bad)} .d b.flat{color:var(--text-2)}
+
+  /* ---------- 절 머리: 잉크 괘선 + 번호 + 제목 + 세리프 한 줄 ---------- */
+  .sh{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;column-gap:16px;margin-top:var(--sec);padding-top:16px;border-top:1px solid var(--ink);scroll-margin-top:12px}
+  .sh .sn{font-family:var(--mono);font-size:12px;color:var(--text-2)}
+  .sh h2{font-size:26px;font-weight:700;line-height:1.2;letter-spacing:-.018em;color:var(--ink)}
+  .sh p{grid-column:2;margin-top:4px;font-family:var(--serif);font-size:17px;line-height:1.5;color:var(--text-2)}
+
+  /* ---------- 카드: 모든 그림과 표가 같은 카드, 같은 해부를 쓴다 ----------
+     한 줄에 놓인 카드는 subgrid로 머리·본문·주석의 높이를 맞춘다(같은 줄 그림의 기준선이 맞는다). */
+  .row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr auto;column-gap:var(--gap);margin-top:var(--gap)}
+  .row.first{margin-top:24px}
+  .card{position:relative;grid-row:span 3;display:grid;grid-template-rows:subgrid;row-gap:0;min-width:0;background:var(--card);border-radius:16px;padding:22px 24px 18px;scroll-margin-top:12px}
+  .c4{grid-column:span 4} .c5{grid-column:span 5} .c7{grid-column:span 7} .c8{grid-column:span 8}
+  .ch{display:flex;flex-direction:column;padding-bottom:16px;min-width:0}
+  .ch-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:26px;margin-bottom:6px}
+  .fl{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);white-space:nowrap}
+  html[lang="ko"] .fl{letter-spacing:.02em}
+  .ct{font-size:19px;font-weight:600;line-height:1.32;letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
+  html[lang="ko"] .ct{letter-spacing:-.02em;line-height:1.42}
+  .cs{margin-top:4px;font-size:13px;line-height:1.45;color:var(--text-2);text-wrap:pretty}
+  .cb{position:relative;display:flex;flex-direction:column;min-width:0}
+  .cf{padding-top:14px;font-size:12.5px;line-height:1.5;color:var(--text-2);text-wrap:pretty}
+  .keys{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;padding:0;list-style:none}
+  .keys li,.keys button{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;color:var(--ink);white-space:nowrap}
+  .keys button{border:0;background:none;padding:0;cursor:pointer}
+  .keys button[aria-pressed="false"]{opacity:.4}
+  .keys svg{width:18px;height:12px;flex:none;overflow:visible}
+  .seg{display:inline-flex;flex:none;padding:2px;border-radius:999px;background:var(--canvas);border:1px solid var(--hair-2)}
+  .seg button{height:24px;padding:0 11px;border:0;border-radius:999px;background:none;font-size:12px;font-weight:500;color:var(--text-2);cursor:pointer;white-space:nowrap}
+  .seg button[aria-selected="true"]{background:var(--ink);color:var(--on-dark)}
+  .plot{position:relative}
+  .plot > svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;touch-action:pan-y}
+  /* 그림은 카드 본문 높이를 채운다(같은 줄의 표가 더 길면 그림도 함께 길어진다) */
+  #f1Plot,#f2Plot,#f3Plot,#f4Plot,#f5Plot,#f6Plot{flex:1}
+  #f1Plot{min-height:340px} #f2Plot{min-height:280px} #f3Plot,#f4Plot{min-height:300px} #f5Plot{min-height:280px} #f6Plot{min-height:220px}
+  .ax{font-size:11px;fill:var(--text-2);font-variant-numeric:tabular-nums}
+  .axt{font-size:12px;fill:var(--text-2)}
+  .plab{font-size:10.5px;fill:var(--ink)}
+  /* 점·선 위에 놓이는 글자는 카드색 테두리(halo)로 띄운다 */
+  .plab,.halo{paint-order:stroke;stroke:var(--card);stroke-width:3.5px;stroke-linejoin:round}
+
+  /* ---------- 표: 머리 아래 잉크 괘선, 행 사이 헤어라인, 주인공 열은 주황 띠 ---------- */
+  .tw{overflow-x:auto;scrollbar-width:thin;margin:0 -4px;padding:0 4px}
+  .tbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.35;font-variant-numeric:tabular-nums}
+  .tbl th,.tbl td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--hair-2);white-space:nowrap;vertical-align:middle;color:var(--ink)}
+  .tbl thead th{padding-top:6px;font-size:12.5px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--ink);vertical-align:bottom}
+  .tbl tbody tr:last-child th,.tbl tbody tr:last-child td{border-bottom:0}
+  .tbl .l{text-align:left}
+  .tbl .rh{font-weight:400;white-space:normal;min-width:8.5em}
+  .tbl .rh b{display:block;font-weight:600;color:var(--ink)}
+  .tbl .rh span{display:block;font-size:12px;color:var(--text-2)}
+  .tbl sup{font-size:.72em;line-height:0;margin-left:1px}
+  .tbl sup a{text-decoration:none;color:inherit}
+  .tbl .subj{background:#f4e5d9}
+  .tbl thead .subj{color:#aa4518;box-shadow:inset 0 3px 0 var(--subject)}
+  .tbl .best{font-weight:700}
+  .tbl .rbest{font-weight:700;background:#e9e6dc}
+  .tbl .na{color:var(--text-2)}
+  .tbl .ref{color:var(--text-2);padding-left:22px}
+  .tbl thead .ref small{display:block;font-size:11.5px;font-weight:400;color:var(--text-2)}
+  .hubt .bul{display:inline-flex;align-items:center;gap:10px}
+  .hubt .bul svg{width:150px;height:18px;flex:none;overflow:visible}
+  .hubt .note{white-space:normal;min-width:18em;max-width:28em;text-align:left;font-size:12.5px;color:var(--text-2)}
+  .hubt .hn b{display:block;font-weight:600}
+  .hubt .hn span{display:block;font-size:12px;color:var(--text-2)}
+  .tbl .ch-good{color:var(--good);font-weight:600} .tbl .ch-bad{color:var(--bad);font-weight:600}
+
+  /* ---------- 주석·관련 보고서 ---------- */
+  .notes ol{margin:0;padding-left:20px;font-size:13px;line-height:1.55;color:var(--text-2)}
+  .notes li+li{margin-top:5px}
+  .notes li::marker{color:var(--text-2);font-variant-numeric:tabular-nums}
+  .notes li:target{background:#fdf5f0;border-radius:4px}
+  .rel ul{list-style:none;margin:0;padding:0}
+  .rel li+li{border-top:1px solid var(--hair-2)}
+  .rel a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:12px 0;text-decoration:none}
+  .rel time{grid-column:1;font-size:12.5px;color:var(--text-2)}
+  .rel li span{grid-column:1;font-size:15px;line-height:1.4;color:var(--ink)}
+  .rel a svg{grid-column:2;grid-row:1/3;width:16px;height:16px;color:var(--text-2)}
+  .rel a:hover span{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--gray-300)}
+
+  /* ---------- 툴팁: 잉크 상자 ---------- */
+  .tip{position:absolute;z-index:8;left:0;top:0;pointer-events:none;background:var(--ink);color:var(--on-dark);border-radius:6px;padding:8px 10px 9px;box-shadow:0 4px 16px rgba(20,20,19,.14);white-space:nowrap;opacity:0;transition:opacity .14s ease}
+  .tip.on{opacity:1}
+  .tip::after{content:"";position:absolute;width:8px;height:8px;background:var(--ink)}
+  .tip[data-side="above"]::after{left:var(--ax);bottom:0;transform:translate(-50%,50%) rotate(45deg)}
+  .tip[data-side="below"]::after{left:var(--ax);top:0;transform:translate(-50%,-50%) rotate(45deg)}
+  .tip[data-side="left"]::after{top:var(--ay);right:0;transform:translate(50%,-50%) rotate(45deg)}
+  .tip[data-side="right"]::after{top:var(--ay);left:0;transform:translate(-50%,-50%) rotate(45deg)}
+  .tip-h{font-size:12px;color:var(--on-dark-2);margin-bottom:3px}
+  .tip-r{display:flex;align-items:center;gap:7px;font-size:13px;line-height:1.5}
+  .tip-r i{width:9px;height:9px;flex:none;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px rgba(250,249,245,.35)}
+  .tip-r i.ln{width:14px;height:0;border-radius:0;background:none;border-top:2px solid var(--c);box-shadow:none}
+  .tip-r i.ln.dash{border-top-style:dashed}
+  .tip-r b{font-weight:600;color:var(--on-dark);font-variant-numeric:tabular-nums}
+  .tip-r span{color:var(--on-dark-2)}
+
+  /* ---------- 바닥: 잉크 푸터 ---------- */
+  .foot{margin-top:64px;background:var(--ink);color:var(--on-dark-2);font-size:12.5px;line-height:1.65}
+  .foot-in{max-width:1400px;margin:0 auto;padding:28px var(--page) 32px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px 40px}
+  /* The way back: to the blog post when the visit came from it (?ref=kr.vizney.com · www.vizney.com, or the referrer), otherwise to the gallery */
+  .foot .back{flex:none;font-weight:500;color:var(--on-dark);white-space:nowrap;text-decoration:underline;text-decoration-color:#4d4c48;text-underline-offset:3px}
+  .foot .back:hover{text-decoration-color:var(--on-dark)}
+  .foot p{max-width:100ch}
+  .foot p + p{margin-top:6px}
+  .foot .cat{font-weight:500;color:var(--on-dark)}
+  .foot .cat a{color:inherit;text-decoration-color:#4d4c48;text-underline-offset:3px}
+  .foot .cat a:hover{text-decoration-color:var(--on-dark)}
+  .foot .cat .ser{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;margin-right:10px}
+  .foot .cat .w{font-weight:400;color:var(--on-dark-2)}
+  .toast{position:fixed;left:50%;bottom:24px;z-index:9;transform:translate(-50%,8px);padding:9px 14px;border-radius:8px;background:var(--ink);color:var(--on-dark);font-size:13px;box-shadow:0 4px 16px rgba(20,20,19,.16);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s var(--ease)}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- 움직임 ---------- */
+  .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s var(--ease) forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .fade{animation:fade .3s ease both}
+  @keyframes fade{from{opacity:0}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  /* ---------- 임베드(?embed=1 · lib/embed.js): 포스트가 고지를 싣는다 ---------- */
+  html.vz-embed .foot{display:none}
+  html.vz-embed .page{padding-bottom:24px}
+  @media print{.tools .btn,.lang,.cbtns,.build-cta,.foot .back{display:none}.foot{background:none;color:var(--text-2)}.foot .cat{color:var(--ink)}.building .code .ln{visibility:visible!important}.building .layer{opacity:1!important}.card{break-inside:avoid}}
+
+  /* ---------- 반응형 ---------- */
+  /* 1024~1359: 같은 구성, 여백만 줄임. 좁아진 카드의 표는 열을 줄인다(표 1의 참고 열, 표 2의 메모) */
+  @media (max-width:1359px){
+    :root{--page:24px;--gap:14px;--sec:56px}
+    .hero,.build-intro{gap:24px 44px}
+    .tbl th,.tbl td{padding:9px 8px}
+    .card{padding:20px 20px 16px}
+    .hubt .bul svg{width:112px}
+    .hubt .note{min-width:12em}
+    .win{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .side{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--hair)}
+    .tree{display:flex;flex-wrap:wrap;gap:2px 10px}
+    .tree span,.tree .root{display:none}
+    .tree .in,.tree .in2,.tree .in3{padding-left:4px}
+    .get{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px}
+    .get-h{grid-column:1/-1;margin:0}
+    .cmds{grid-row:2;grid-column:1}
+    .get .btn{grid-row:2;grid-column:2}
+    .get-note{grid-row:3;grid-column:1/-1;margin:0}
+  }
+  @media (max-width:1199px){
+    .tbl .ref,.hubt .note{display:none}
+    .code{font-size:12px}
+    .code .ln{white-space:pre-wrap;overflow-wrap:anywhere}
+  }
+  /* 900~1023: 나란한 카드를 세로로 쌓는다(카드가 넓어지므로 줄였던 열을 되살린다) */
+  @media (max-width:1023px){
+    .row{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:var(--gap)}
+    .card{grid-column:1/-1;grid-row:auto;grid-template-rows:auto 1fr auto}
+    .tbl .ref,.hubt .note{display:table-cell}
+    .hero,.build-intro{grid-template-columns:minmax(0,1fr);align-items:start}
+    .build-cta{justify-content:flex-start}
+    .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .kpi .v{font-size:34px}
+    .win{grid-template-columns:minmax(0,1fr)}
+    .figpane{border-right:0;border-bottom:1px solid var(--hair)}
+    .codepane{contain:none}
+    .code{max-height:520px}
+  }
+  @media (max-width:899px){
+    .head{min-height:64px;padding:10px 0}
+    .brand-s,#btnPdf{display:none}
+    .filter .aside{display:none}
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .steps{grid-template-columns:minmax(0,1fr)}
+    .code{max-height:440px}
+  }
+  @media (max-width:639px){
+    .foot-in{flex-direction:column;align-items:flex-start}
+    :root{--page:16px;--gap:12px;--sec:44px}
+    .tools{gap:6px}
+    .pill-period,#btnMd{display:none}
+    .hero{padding:26px 0 4px}
+    .headline{font-size:27px}
+    .lede,.build-intro p{font-size:16.5px}
+    .kpis{gap:20px 18px}
+    .kpi .v{font-size:30px}
+    .sh h2{font-size:22px}
+    .card{padding:18px 14px 14px;border-radius:12px}
+    .ct{font-size:17px}
+    .ch-top{flex-wrap:wrap}
+    #f1Plot{min-height:320px} #f3Plot{min-height:280px} #f4Plot{min-height:240px}
+    .tbl .ref,.hubt .note{display:none}
+    .hubt .ord{display:none}
+    .get{display:block}
+    .get-h{margin-bottom:6px}
+    .get-note{margin:6px 0 10px}
+    .get .btn{width:100%}
+    .hubt .hn{white-space:normal;min-width:5.5em}
+    .hubt .bul{gap:8px}
+    .hubt .bul svg{width:88px}
+    .cbar{flex-wrap:wrap;height:auto;padding:0 12px 10px 16px}
+    .cbtns{margin-left:auto}
+    .code .ln{white-space:pre-wrap;overflow-wrap:anywhere}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="head">
+    <div class="brand"><span class="brand-n" data-i18n="brand"></span><span class="brand-s" data-i18n="brandSub"></span></div>
+    <div class="tools">
+      <span class="pill pill-period"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span data-i18n="period"></span></span>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ko" aria-pressed="false">KO</button>
+      </div>
+      <button type="button" class="btn btn-tertiary" id="btnPdf"><span data-i18n="pdf"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></button>
+      <button type="button" class="btn btn-primary" id="btnMd"><span data-i18n="copy"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg></button>
+    </div>
+  </header>
+
+  <div class="filter">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <span class="aside" data-i18n="aside"></span>
+  </div>
+
+  <div id="panel" role="tabpanel">
+    <section class="hero" aria-labelledby="headline">
+      <div>
+        <p class="eyebrow" data-i18n="eyebrow"></p>
+        <h1 class="headline" id="headline"></h1>
+        <p class="lede" id="lede"></p>
+        <ol class="secnav" id="secnav" aria-label="Sections"></ol>
+      </div>
+      <div class="kpis" id="kpis"></div>
+    </section>
+
+    <!-- 1 개요: 서비스 등급과 경쟁사, 주문과 허브 -->
+    <header class="sh" id="s1"><span class="sn">01</span><h2 data-i18n="s1.t"></h2><p data-i18n="s1.p"></p></header>
+    <div class="row first">
+      <figure class="card c7" id="f1">
+        <div class="ch">
+          <div class="ch-top"><span class="fl" data-i18n="f1.label"></span><div class="seg" id="f1Tabs" role="tablist"></div></div>
+          <h3 class="ct" id="f1Title"></h3>
+          <p class="cs" id="f1Sub"></p>
+          <ul class="keys" id="f1Keys" aria-label="Series"></ul>
+        </div>
+        <div class="cb"><div class="plot" id="f1Plot"></div></div>
+        <figcaption class="cf" id="f1Note"></figcaption>
+        <div class="tip" aria-hidden="true"></div>
+        <div class="sr-only" id="f1Table"></div>
+      </figure>
+      <section class="card c5" id="t1" aria-labelledby="t1Title">
+        <div class="ch">
+          <div class="ch-top"><span class="fl" data-i18n="t1.label"></span></div>
+          <h3 class="ct" id="t1Title"></h3>
+          <p class="cs" data-i18n="t1.sub"></p>
+          <ul class="keys" id="t1Keys" aria-hidden="true"></ul>
+        </div>
+        <div class="cb"><div class="tw"><table class="tbl" id="cmp"><thead></thead><tbody></tbody></table></div></div>
+        <p class="cf" data-i18n="t1.note"></p>
+      </section>
+    </div>
+    <div class="row">
+      <figure class="card c5" id="f2">
+        <div class="ch">
+          <div class="ch-top"><span class="fl" data-i18n="f2.label"></span></div>
+          <h3 class="ct" id="f2Title"></h3>
+          <p class="cs" data-i18n="f2.sub"></p>
+        </div>
+        <div class="cb"><div class="plot" id="f2Plot"></div></div>
+        <figcaption class="cf" data-i18n="f2.note"></figcaption>
+        <div class="tip" aria-hidden="true"></div>
+        <div class="sr-only" id="f2Table"></div>
+      </figure>
+      <section class="card c7" id="t2" aria-labelledby="t2Title">
+        <div class="ch">
+          <div class="ch-top"><span class="fl" data-i18n="t2.label"></span></div>
+          <h3 class="ct" id="t2Title"></h3>
+          <p class="cs" data-i18n="t2.sub"></p>
+          <ul class="keys" id="t2Keys" aria-hidden="true"></ul>
+        </div>
+        <div class="cb"><div class="tw"><table class="tbl hubt" id="hubs"><thead></thead><tbody></tbody></table></div></div>
+        <p class="cf" data-i18n="t2.note"></p>
+      </section>
+    </div>
+
+    <!-- 2 운영: 경로 변경과 배차, 제안 경로와 기사 설문 -->
+    <header class="sh" id="s2"><span class="sn">02</span><h2 data-i18n="s2.t"></h2><p data-i18n="s2.p"></p></header>
+    <div class="row first">
+      <figure class="card c8" id="f3">
+        <div class="ch">
+          <div class="ch-top"><span class="fl" data-i18n="f3.label"></span></div>
+          <h3 class="ct" id="f3Title"></h3>
+          <p class="cs" data-i18n="f3.sub"></p>
+          <ul class="keys" id="f3Keys" aria-hidden="true"></ul>
+        </div>
+        <div class="cb"><div class="plot" id="f3Plot"></div></div>
+        <figcaption class="cf" id="f3Note"></figcaption>
+        <div class="tip" aria-hidden="true"></div>
+        <div class="sr-only" id="f3Table"></div>
+      </figure>
+      <figure class="card c4" id="f4">
+        <div class="ch">
+          <div class="ch-top"><span class="fl" data-i18n="f4.label"></span></div>
+          <h3 class="ct" data-i18n="f4.title"></h3>
+          <p class="cs" data-i18n="f4.sub"></p>
+          <ul class="keys" id="f4Keys" aria-hidden="true"></ul>
+        </div>
+        <div class="cb"><div class="plot" id="f4Plot"></div></div>
+        <figcaption class="cf" id="f4Note"></figcaption>
+        <div class="tip" aria-hidden="true"></div>
+        <div class="sr-only" id="f4Table"></div>
+      </figure>
+    </div>
+    <div class="row">
+      <figure class="card c7" id="f5">
+        <div class="ch">
+          <div class="ch-top"><span class="fl" data-i18n="f5.label"></span></div>
+          <h3 class="ct" id="f5Title"></h3>
+          <p class="cs" data-i18n="f5.sub"></p>
+          <ul class="keys" id="f5Keys" aria-hidden="true"></ul>
+        </div>
+        <div class="cb"><div class="plot" id="f5Plot"></div></div>
+        <figcaption class="cf" id="f5Note"></figcaption>
+        <div class="tip" aria-hidden="true"></div>
+        <div class="sr-only" id="f5Table"></div>
+      </figure>
+      <figure class="card c5" id="f6">
+        <div class="ch">
+          <div class="ch-top"><span class="fl" data-i18n="f6.label"></span></div>
+          <h3 class="ct" id="f6Title"></h3>
+          <p class="cs" id="f6Sub"></p>
+        </div>
+        <div class="cb"><div class="plot" id="f6Plot"></div></div>
+        <figcaption class="cf" data-i18n="f6.note"></figcaption>
+        <div class="tip" aria-hidden="true"></div>
+        <div class="sr-only" id="f6Table"></div>
+      </figure>
+    </div>
+
+    <div class="row" style="margin-top:var(--sec)">
+      <section class="card c7 notes" id="s-notes" aria-labelledby="notesTitle">
+        <div class="ch"><div class="ch-top"><span class="fl" data-i18n="notes.label"></span></div><h3 class="ct" id="notesTitle" data-i18n="notes.t"></h3></div>
+        <div class="cb"><ol id="notesList"></ol></div>
+        <p class="cf"><span data-i18n="notes.src"></span> <span data-i18n="notes.upd"></span></p>
+      </section>
+      <section class="card c5 rel" aria-labelledby="relTitle">
+        <div class="ch"><div class="ch-top"><span class="fl" data-i18n="rel.label"></span></div><h3 class="ct" id="relTitle" data-i18n="rel.t"></h3></div>
+        <div class="cb"><ul id="relList"></ul></div>
+        <p class="cf" data-i18n="rel.note"></p>
+      </section>
+    </div>
+  </div>
+  <p class="sr-only" id="live" aria-live="polite"></p>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<footer class="foot"><div class="foot-in">
+  <div>
+  <p data-i18n="note"></p>
+  <p data-i18n="notice"></p>
+  </div>
+  <a class="back" id="backLink" href="https://www.vizney.com/gallery/">← Back to the gallery</a>
+</div></footer>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 데이터 색(실측: anthropic.com의 --chart-* 변수와 리서치 그림). validate_palette.js로 카드면 기준 검사.
+     주인공 #eb6834, 지난해 #1baf7a, 경쟁사 #73726c · #c2c0b6, 비교선 #b0aea5, 사람 배차 #87867f, 전후 #6150d3 → #4a7b00,
+     설문 주황 3단계 · 파랑 3단계. 채운 표시(점·막대)는 모두 1px 잉크 테두리를 두른다 */
+  const C = {
+    subject: '#eb6834', subjectText: '#b94a1c', prior: '#1baf7a', priorText: '#008056', rivalA: '#73726c', rivalB: '#c2c0b6',
+    ink: '#141413', text2: '#5e5d59', card: '#f5f4ed', grid: '#dedcd1', cross: '#d1cfc5', comparison: '#b0aea5', manual: '#87867f', rivalCell: '#e9e6dc',
+    tried: '#a2a09c', rejected: '#8e8c88', violet: '#6150d3', green: '#4a7b00', track: '#dad9d1', plot: '#ffffff', wbGrid: '#e8e6dc',
+    app: ['#aa4518', '#dc6c40', '#eb9574'], mine: ['#7db2f0', '#4f90dc', '#1a64b0'],
+    generic: ['#3b82f6', '#ef4444'], genericGrid: '#e5e7eb'
+  };
+  const SERIES = [   // 그리는 순서: 경쟁사 → 지난해 → 주인공(맨 위)
+    { key: 'rb', color: C.rivalB }, { key: 'ra', color: C.rivalA }, { key: 'd25', color: C.prior }, { key: 'd26', color: C.subject, subject: true }
+  ];
+
+  /* ================= 가상 데이터: Vizney Logistics, 2026년 10월. 비용은 미국 달러 =================
+     scopes.all은 캘리포니아·텍사스·워싱턴 값을 10월 주문 수로 가중해 Python에서 계산했다(합계·비율·증감 검산 완료). */
+  const DATA = {"months":["2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"],"tiers":["economy","standard","dawn","sameday","express"],"types":["groceries","parcels","bulky","cold","returns"],"sla":97,"scopes":{"all":{"orders":[1917600,2078400,1722000,1596700,1769000,1783900,1831600,1808400,1825400,1868800,1935800,1860000],"prev":[1785500,1933000,1592000,1650700,1630000,1652800,1688600,1673200,1678800,1728900,1865200,1715900],"tiers":{"d26":{"cost":[4.72,5.8,7.8,10.56,18.54],"csat":[84.1,88.6,93.9,95.1,93.8],"ontime":[98.5,97.4,96.2,94.2,91.1],"repeat":[31.2,37.9,52.0,49.6,44.7]},"d25":{"cost":[5.0,6.26,8.54,11.68,21.52],"csat":[81.2,85.9,90.3,92.0,92.6],"ontime":[98.0,95.8,94.1,91.8,88.3],"repeat":[29.3,35.3,47.0,46.3,43.4]},"ra":{"cost":[null,6.48,9.36,12.46,23.28],"csat":[null,85.2,89.1,91.0,92.0],"ontime":[null,95.9,93.7,91.5,87.9],"repeat":[null,34.1,45.1,43.1,40.5]},"rb":{"cost":[4.3,5.4,null,9.88,null],"csat":[80.1,83.7,null,88.5,null],"ontime":[98.3,95.6,null,90.5,null],"repeat":[27.0,33.4,null,41.7,null]}},"overall":{"d26":{"cost":7.846,"csat":91.28,"ontime":96.2},"d25":{"cost":8.426,"csat":87.91,"ontime":94.56},"ra":{"cost":9.576,"csat":88.0,"ontime":93.88},"rb":{"cost":5.748,"csat":83.3,"ontime":95.68}},"extra":{"hours":{"d26":10.1,"ra":11.5,"rb":13.6,"d25":11.3},"damage":{"d26":99.58,"ra":99.5,"rb":99.28,"d25":99.5},"reach":{"d26":93.0,"ra":81.0,"rb":null,"d25":88.0},"returns":{"d26":90.9,"ra":86.1,"rb":78.8,"d25":87.1}},"hubs":[{"id":"losangeles","orders":320000,"ontime":96.9,"ontime25":95.27},{"id":"sanfrancisco","orders":280000,"ontime":96.2,"ontime25":94.27},{"id":"sanjose","orders":220000,"ontime":95.92,"ontime25":94.31},{"id":"houston","orders":380000,"ontime":96.41,"ontime25":95.22},{"id":"dallas","orders":260000,"ontime":95.91,"ontime25":93.99},{"id":"tacoma","orders":230000,"ontime":96.08,"ontime25":94.49},{"id":"seattle","orders":170000,"ontime":95.37,"ontime25":93.55}],"steps":{"start":53.5,"end":38.03,"points":[[1,61.2,"rejected"],[2,58.4,"tried"],[3,51.6,"rejected"],[4,55.9,"tried"],[5,56.3,"tried"],[6,57.0,"tried"],[7,58.5,"tried"],[8,54.5,"tried"],[9,52.6,"kept"],[10,52.0,"kept"],[11,50.3,"rejected"],[12,52.6,"tried"],[13,51.4,"rejected"],[14,55.8,"tried"],[15,51.2,"kept"],[16,49.8,"rejected"],[17,49.4,"rejected"],[18,66.9,"tried"],[19,57.3,"tried"],[20,55.3,"tried"],[21,55.2,"tried"],[22,54.5,"tried"],[23,53.7,"tried"],[24,53.7,"tried"],[25,54.7,"tried"],[26,56.7,"tried"],[27,52.1,"tried"],[28,55.2,"rejected"],[29,57.9,"tried"],[30,53.8,"tried"],[31,52.1,"tried"],[32,56.6,"tried"],[33,52.8,"tried"],[34,50.3,"rejected"],[35,54.4,"tried"],[36,54.6,"tried"],[37,52.5,"rejected"],[38,50.5,"kept"],[39,48.9,"rejected"],[40,52.3,"tried"],[41,54.8,"tried"],[42,56.9,"tried"],[43,54.4,"tried"],[44,60.1,"rejected"],[45,50.2,"rejected"],[46,56.5,"tried"],[47,51.9,"tried"],[48,56.5,"rejected"],[49,51.5,"tried"],[50,53.6,"tried"],[51,53.3,"tried"],[52,55.0,"tried"],[53,50.0,"kept"],[54,53.0,"tried"],[55,49.5,"rejected"],[56,53.0,"tried"],[57,49.2,"kept"],[58,50.6,"tried"],[59,59.7,"tried"],[60,56.4,"rejected"],[61,48.7,"kept"],[62,59.8,"tried"],[63,49.8,"tried"],[64,56.4,"rejected"],[65,50.2,"tried"],[66,54.3,"rejected"],[67,51.5,"tried"],[68,50.9,"tried"],[69,50.0,"tried"],[70,52.1,"tried"],[71,51.3,"rejected"],[72,51.1,"tried"],[73,53.0,"rejected"],[74,51.1,"tried"],[75,55.5,"tried"],[76,49.6,"rejected"],[77,51.0,"tried"],[78,48.4,"rejected"],[79,56.3,"tried"],[80,52.4,"tried"],[81,52.0,"tried"],[82,55.4,"rejected"],[83,47.9,"kept"],[84,50.3,"tried"],[85,51.9,"tried"],[86,47.3,"rejected"],[87,50.7,"tried"],[88,47.3,"rejected"],[89,51.9,"tried"],[90,51.3,"tried"],[91,47.0,"kept"],[92,53.9,"tried"],[93,55.0,"rejected"],[94,51.6,"tried"],[95,50.5,"tried"],[96,57.9,"tried"],[97,46.2,"kept"],[98,53.5,"tried"],[99,48.5,"tried"],[100,52.8,"tried"],[101,48.7,"tried"],[102,50.4,"rejected"],[103,52.1,"tried"],[104,45.3,"kept"],[105,46.8,"tried"],[106,46.7,"tried"],[107,47.8,"tried"],[108,50.8,"tried"],[109,50.7,"tried"],[110,47.2,"rejected"],[111,43.6,"rejected"],[112,50.7,"rejected"],[113,44.8,"kept"],[114,44.2,"kept"],[115,51.0,"rejected"],[116,45.8,"tried"],[117,43.5,"kept"],[118,45.9,"tried"],[119,44.7,"tried"],[120,45.8,"tried"],[121,42.9,"kept"],[122,45.8,"tried"],[123,46.1,"rejected"],[124,42.3,"kept"],[125,45.8,"tried"],[126,46.0,"tried"],[127,47.4,"rejected"],[128,45.1,"tried"],[129,41.6,"kept"],[130,40.4,"rejected"],[131,43.3,"tried"],[132,41.1,"kept"],[133,44.4,"tried"],[134,40.3,"kept"],[135,40.0,"kept"],[136,45.4,"rejected"],[137,39.5,"kept"],[138,39.2,"rejected"],[139,42.0,"tried"],[140,43.3,"tried"],[141,39.0,"kept"],[142,44.3,"tried"],[143,42.0,"tried"],[144,43.1,"rejected"],[145,38.5,"kept"],[146,42.4,"tried"],[147,36.6,"rejected"],[148,37.7,"rejected"],[149,38.8,"tried"],[150,42.6,"tried"],[151,37.4,"rejected"],[152,41.6,"tried"],[153,38.0,"kept"],[154,42.9,"rejected"],[155,42.3,"tried"],[156,39.7,"tried"],[157,44.9,"tried"],[158,39.8,"rejected"],[159,39.6,"tried"],[160,41.4,"tried"]]},"dispatch":{"share":0.9245,"auto":35.67,"manual":66.86,"auto_ci":1.77,"manual_ci":6.11},"dumbbell":{"followed":[96.6,97.4,94.3,96.7,95.9],"changed":[92.5,94.9,83.2,88.9,91.5]},"survey":[2,11,16,9,7,3]},"california":{"orders":[840700,915700,757300,707400,784200,792200,807300,796600,812500,825400,844700,820000],"prev":[781900,851700,700700,733600,720500,733500,745500,738800,745100,762600,816100,756500],"tiers":{"d26":{"cost":[4.5,5.62,7.62,10.18,18.1],"csat":[84.5,89.0,94.3,95.4,94.0],"ontime":[98.9,97.8,96.4,94.6,91.4],"repeat":[32.0,38.5,52.4,50.5,45.3]},"d25":{"cost":[4.84,6.08,8.38,11.38,21.02],"csat":[81.5,86.2,90.6,92.2,93.0],"ontime":[98.5,96.1,94.4,92.2,88.7],"repeat":[30.1,36.3,47.7,47.2,44.0]},"ra":{"cost":[null,6.34,9.2,12.2,22.72],"csat":[null,85.7,89.3,91.3,92.1],"ontime":[null,96.2,94.1,91.8,88.4],"repeat":[null,34.5,45.4,44.3,41.1]},"rb":{"cost":[4.22,5.16,null,9.74,null],"csat":[80.4,84.1,null,88.7,null],"ontime":[98.6,96.2,null,90.6,null],"repeat":[27.6,34.1,null,41.8,null]}},"overall":{"d26":{"cost":7.86,"csat":92.11,"ontime":96.4},"d25":{"cost":8.512,"csat":88.61,"ontime":94.67},"ra":{"cost":9.38,"csat":88.34,"ontime":94.2},"rb":{"cost":5.794,"csat":83.91,"ontime":95.8}},"extra":{"hours":{"d26":9.4,"ra":10.8,"rb":12.9,"d25":10.6},"damage":{"d26":99.62,"ra":99.66,"rb":99.35,"d25":99.55},"reach":{"d26":98,"ra":93,"rb":null,"d25":95},"returns":{"d26":92.4,"ra":87.9,"rb":80.2,"d25":88.6}},"hubs":[{"id":"losangeles","orders":320000,"ontime":96.9,"ontime25":95.27},{"id":"sanfrancisco","orders":280000,"ontime":96.2,"ontime25":94.27},{"id":"sanjose","orders":220000,"ontime":95.92,"ontime25":94.31}],"steps":{"start":50.0,"end":36.04,"points":[[1,67.4,"rejected"],[2,45.7,"rejected"],[3,57.9,"tried"],[4,47.8,"kept"],[5,46.6,"kept"],[6,42.6,"rejected"],[7,55.2,"tried"],[8,42.5,"rejected"],[9,82.2,"tried"],[10,60.4,"tried"],[11,55.5,"tried"],[12,52.2,"tried"],[13,52.3,"tried"],[14,59.1,"tried"],[15,55.6,"rejected"],[16,50.1,"tried"],[17,49.4,"rejected"],[18,45.0,"kept"],[19,41.3,"rejected"],[20,49.0,"tried"],[21,66.7,"rejected"],[22,58.5,"tried"],[23,48.2,"tried"],[24,55.1,"tried"],[25,43.9,"kept"],[26,50.5,"tried"],[27,60.2,"rejected"],[28,42.8,"kept"],[29,55.6,"rejected"],[30,48.2,"tried"],[31,48.2,"tried"],[32,58.4,"tried"],[33,60.1,"tried"],[34,51.3,"tried"],[35,41.1,"kept"],[36,50.0,"tried"],[37,47.4,"tried"],[38,48.7,"tried"],[39,56.8,"tried"],[40,49.0,"tried"],[41,65.9,"tried"],[42,56.1,"tried"],[43,50.6,"rejected"],[44,54.6,"tried"],[45,44.4,"tried"],[46,46.6,"tried"],[47,53.4,"tried"],[48,37.1,"rejected"],[49,53.2,"rejected"],[50,39.8,"kept"],[51,45.1,"tried"],[52,38.4,"kept"],[53,45.1,"tried"],[54,46.3,"tried"],[55,46.7,"tried"],[56,49.9,"rejected"],[57,35.9,"rejected"],[58,37.3,"kept"],[59,44.8,"tried"],[60,49.3,"rejected"],[61,42.8,"tried"],[62,36.0,"kept"],[63,48.2,"tried"],[64,45.0,"tried"],[65,31.8,"rejected"],[66,45.4,"tried"],[67,47.1,"rejected"],[68,51.6,"tried"],[69,39.6,"tried"],[70,43.6,"tried"]]},"dispatch":{"share":0.94,"auto":34.1,"manual":66.49,"auto_ci":2.6,"manual_ci":9.0},"dumbbell":{"followed":[97.2,97.3,93.0,96.2,96.6],"changed":[93.1,95.0,83.1,89.0,92.3]},"survey":[1,5,7,3,3,1]},"texas":{"orders":[661300,717400,593600,548700,604400,608100,627800,623100,621600,641800,673000,640000],"prev":[617000,667700,548200,565900,560400,564300,578700,573400,572000,596500,646900,590400],"tiers":{"d26":{"cost":[4.74,5.78,7.8,10.72,18.66],"csat":[84.1,88.7,93.6,95.0,93.6],"ontime":[98.5,97.3,96.1,94.1,91.1],"repeat":[31.1,37.9,52.3,49.3,44.4]},"d25":{"cost":[4.96,6.22,8.56,11.72,21.54],"csat":[81.4,86.0,90.3,91.9,92.5],"ontime":[98.2,96.0,94.1,91.8,88.0],"repeat":[29.4,35.0,46.6,45.8,43.2]},"ra":{"cost":[null,6.46,9.3,12.5,23.12],"csat":[null,85.0,89.1,91.2,92.1],"ontime":[null,95.9,93.8,91.6,87.7],"repeat":[null,33.8,45.3,42.6,40.5]},"rb":{"cost":[4.26,5.46,null,10.06,null],"csat":[80.2,83.5,null,88.2,null],"ontime":[98.5,95.4,null,90.4,null],"repeat":[27.4,33.3,null,41.5,null]}},"overall":{"d26":{"cost":7.786,"csat":91.03,"ontime":96.21},"d25":{"cost":8.322,"csat":87.79,"ontime":94.72},"ra":{"cost":9.544,"csat":87.96,"ontime":93.9},"rb":{"cost":6.02,"csat":83.45,"ontime":95.33}},"extra":{"hours":{"d26":10.1,"ra":11.6,"rb":13.4,"d25":11.3},"damage":{"d26":99.58,"ra":99.41,"rb":99.3,"d25":99.5},"reach":{"d26":91,"ra":78,"rb":null,"d25":86},"returns":{"d26":90.8,"ra":85.6,"rb":79.1,"d25":87.0}},"hubs":[{"id":"houston","orders":380000,"ontime":96.41,"ontime25":95.22},{"id":"dallas","orders":260000,"ontime":95.91,"ontime25":93.99}],"steps":{"start":54.0,"end":37.94,"points":[[1,68.2,"tried"],[2,68.4,"tried"],[3,55.8,"tried"],[4,49.8,"rejected"],[5,65.9,"tried"],[6,64.2,"tried"],[7,56.5,"tried"],[8,73.4,"tried"],[9,61.4,"tried"],[10,69.7,"tried"],[11,64.0,"tried"],[12,66.4,"tried"],[13,53.1,"rejected"],[14,71.6,"rejected"],[15,63.1,"tried"],[16,52.3,"rejected"],[17,51.5,"kept"],[18,82.2,"tried"],[19,83.6,"tried"],[20,74.0,"rejected"],[21,59.6,"tried"],[22,55.3,"tried"],[23,61.4,"tried"],[24,64.1,"rejected"],[25,54.2,"rejected"],[26,58.2,"tried"],[27,61.1,"tried"],[28,70.9,"rejected"],[29,58.3,"tried"],[30,63.1,"tried"],[31,48.8,"kept"],[32,71.9,"rejected"],[33,62.0,"tried"],[34,46.4,"kept"],[35,67.7,"tried"],[36,53.8,"tried"],[37,43.9,"kept"],[38,48.0,"tried"],[39,59.5,"tried"],[40,49.3,"rejected"],[41,63.8,"rejected"],[42,42.2,"kept"],[43,50.4,"tried"],[44,40.1,"kept"],[45,45.1,"tried"],[46,39.2,"kept"],[47,50.2,"tried"],[48,51.2,"rejected"],[49,36.0,"rejected"],[50,37.9,"kept"],[51,42.7,"tried"],[52,43.0,"rejected"]]},"dispatch":{"share":0.92,"auto":35.52,"manual":65.72,"auto_ci":3.1,"manual_ci":10.5},"dumbbell":{"followed":[95.8,97.8,94.9,97.6,95.3],"changed":[92.3,95.4,83.7,89.4,91.2]},"survey":[1,4,5,3,2,1]},"washington":{"orders":[415600,445300,371100,340600,380400,383600,396500,388700,391300,401600,418100,400000],"prev":[386600,413600,343100,351200,349100,355000,364400,361000,361700,369800,402200,369000],"tiers":{"d26":{"cost":[4.96,6.1,8.36,11.12,19.6],"csat":[83.6,87.9,93.3,94.4,93.3],"ontime":[97.9,96.8,95.5,93.3,90.4],"repeat":[30.4,36.8,50.5,48.1,43.3]},"d25":{"cost":[5.22,6.6,8.96,12.24,23.02],"csat":[80.6,85.3,89.6,91.6,91.8],"ontime":[97.2,95.1,93.3,90.8,87.5],"repeat":[28.3,34.2,45.8,45.2,41.8]},"ra":{"cost":[null,6.8,9.78,12.96,24.72],"csat":[null,84.6,88.5,90.2,91.5],"ontime":[null,95.4,92.9,90.6,87.4],"repeat":[null,33.6,44.1,41.5,39.1]},"rb":{"cost":[4.5,5.7,null,null,null],"csat":[79.7,83.2,null,null,null],"ontime":[97.5,95.0,null,null,null],"repeat":[25.7,32.5,null,null,null]}},"overall":{"d26":{"cost":7.91,"csat":89.98,"ontime":95.78},"d25":{"cost":8.42,"csat":86.67,"ontime":94.09},"ra":{"cost":10.028,"csat":87.36,"ontime":93.18},"rb":{"cost":5.22,"csat":81.8,"ontime":96.0}},"extra":{"hours":{"d26":11.6,"ra":13.0,"rb":15.2,"d25":12.9},"damage":{"d26":99.49,"ra":99.3,"rb":99.12,"d25":99.4},"reach":{"d26":84,"ra":61,"rb":null,"d25":77},"returns":{"d26":88.1,"ra":83.0,"rb":75.4,"d25":84.2}},"hubs":[{"id":"tacoma","orders":230000,"ontime":96.08,"ontime25":94.49},{"id":"seattle","orders":170000,"ontime":95.37,"ontime25":93.55}],"steps":{"start":60.0,"end":42.24,"points":[[1,71.2,"tried"],[2,72.9,"tried"],[3,64.5,"tried"],[4,57.4,"rejected"],[5,56.3,"kept"],[6,71.8,"tried"],[7,60.3,"tried"],[8,51.8,"rejected"],[9,71.3,"tried"],[10,85.8,"tried"],[11,74.5,"tried"],[12,60.9,"tried"],[13,69.2,"tried"],[14,70.0,"tried"],[15,63.2,"tried"],[16,61.5,"tried"],[17,63.1,"tried"],[18,66.7,"tried"],[19,68.3,"rejected"],[20,54.9,"rejected"],[21,53.4,"rejected"],[22,53.1,"rejected"],[23,67.0,"tried"],[24,53.6,"kept"],[25,60.8,"tried"],[26,50.4,"kept"],[27,56.1,"tried"],[28,60.9,"tried"],[29,65.4,"rejected"],[30,47.1,"kept"],[31,44.7,"kept"],[32,43.3,"rejected"],[33,58.6,"tried"],[34,42.2,"kept"],[35,38.7,"rejected"],[36,43.6,"tried"],[37,56.7,"tried"],[38,61.9,"tried"]]},"dispatch":{"share":0.9,"auto":39.29,"manual":68.76,"auto_ci":3.8,"manual_ci":12.5},"dumbbell":{"followed":[96.5,96.9,95.4,96.5,95.2],"changed":[91.9,94.3,82.8,88.0,90.5]},"survey":[0,2,4,3,2,1]}}};
+  const REGIONS = ['all', 'california', 'texas', 'washington'];
+  const F1KEYS = ['csat', 'ontime', 'repeat'];
+  const MON_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const HUB_REGION = { losangeles: 'california', sanfrancisco: 'california', sanjose: 'california', houston: 'texas', dallas: 'texas', tacoma: 'washington', seattle: 'washington' };
+  const HUBS = {
+    losangeles: ['로스앤젤레스', 'Los Angeles', '9월부터 새벽배송 마감을 밤 11시로 늦췄습니다.', 'Dawn cut-off moved to 11 pm in September.'],
+    sanfrancisco: ['샌프란시스코', 'San Francisco', '좁은 언덕길 경로를 소형 밴 두 대로 나눠 돕니다.', 'Narrow hill-street routes now split across two smaller vans.'],
+    sanjose: ['새너제이', 'San Jose', '반품 회수가 가장 많고, 대부분 당일 저녁에 회수합니다.', 'The busiest returns hub; most pickups happen the same evening.'],
+    houston: ['휴스턴', 'Houston', '9월에 냉장·냉동 전용 도크를 열었습니다.', 'A new cold-chain dock opened in September.'],
+    dallas: ['댈러스', 'Dallas', '8월에 텍사스에서 마지막으로 자동 배차로 바꿨습니다.', 'The last Texas hub to move to automated dispatch, in August.'],
+    tacoma: ['타코마', 'Tacoma', '항만 옆 허브로, 대형 화물은 저녁 회차로 따로 돕니다.', 'Port-side; bulky items run on a separate evening wave.'],
+    seattle: ['시애틀', 'Seattle', '언덕 경로가 많아 가장 느리고, 주말 익스프레스는 쉽니다.', 'Hill routes keep it the slowest; weekend Express is paused.']
+  };
+
+  /* ================= 문구 ================= */
+  const T = {
+    ko: {
+      locale: 'ko-KR', docTitle: 'Anthropic 스타일 · 배송 운영 보고 샘플',
+      brand: '비즈니 로지스틱스', brandSub: '배송 운영 보고', period: '2026년 10월', pdf: 'PDF로 읽기', copy: '마크다운으로 복사', copied: '보고서를 마크다운으로 복사했습니다',
+      tabsLabel: '지역', regions: { all: '전체 지역', california: '캘리포니아', texas: '텍사스', washington: '워싱턴' },
+      aside: '2026년 10월 31일 기준 · 전년 동월 비교', eyebrow: '운영 분석 · 2026년 10월 31일',
+      headline: (x, name, met) => met ? `${name ? name + ' ' : ''}10월 정시 배송률이 ${x}로 계약 SLA 97%를 넘었습니다.` : `${name ? name + ' ' : ''}10월 정시 배송률이 ${x}로, 계약 SLA 97%에 가장 가까워졌습니다.`,
+      lede: v => `${v.name ? v.name + '의 ' : ''}허브 ${v.hubs}곳 모두 이제 자동 배차로 운영합니다. 3월부터 채택한 경로 변경 ${v.kept}개로 지연이 주문 1,000건당 ${v.start}건에서 ${v.end}건으로 줄었고, 주문당 비용은 지난해보다 ${v.cost} ${v.costDown ? '낮아졌습니다' : '높아졌습니다'}.`,
+      nav: ['개요', '운영'],
+      s1: { t: '개요', p: '10월에 도착한 곳: 서비스 등급과 경쟁사, 주문과 허브' },
+      s2: { t: '운영', p: '그 결과를 만든 것: 경로 변경, 자동 배차, 제안 경로, 기사들의 생각' },
+      kpi: { ontime: '정시 배송률', orders: '주문', cost: '주문당 비용', csat: '고객 만족도', vs: '전년 동월 대비' },
+      pts: '%p', ordersUnit: '만 건', hoursUnit: '시간', per1000: '1,000건당',
+      series: { d26: '비즈니', d25: '비즈니 2025', ra: '경쟁사 A', rb: '경쟁사 B' },
+      tiers: ['이코노미', '익일', '새벽', '당일', '익스프레스'],
+      tiersLong: ['이코노미', '익일배송', '새벽배송', '당일배송', '익스프레스'],
+      f1: {
+        label: '그림 1 · 서비스 등급', tabs: ['만족도', '정시율', '재주문'],
+        ys: ['만족도(%)', '정시율(%)', '30일 내 재주문(%)'], x: '주문당 비용(달러, 로그 눈금)',
+        subs: ['등급별 만족도와 주문당 비용, 2026년 10월', '등급별 정시 배송률과 주문당 비용, 2026년 10월', '등급별 30일 내 재주문과 주문당 비용, 2026년 10월'],
+        tCsat: p => `새벽배송이 지난해 익스프레스보다 만족도가 높고, 비용은 ${p}% 수준입니다`,
+        tCsatAlt: '비즈니는 모든 등급에서 지난해보다 만족도가 높습니다',
+        tOntime: (all, a) => all && a ? '약속이 빠를수록 지키기 어렵지만, 모든 등급에서 지난해와 경쟁사 A를 앞섭니다' : all ? '약속이 빠를수록 지키기 어렵지만, 모든 등급이 지난해보다 나아졌습니다' : '약속이 빠를수록 지키기 어렵고, 대부분의 등급이 지난해보다 나아졌습니다',
+        tRepeat: (tier, x, d, up) => `${tier} 고객이 가장 많이 다시 주문합니다. 30일 안에 ${x}, 지난해보다 ${d} ${up ? '늘었습니다' : '줄었습니다'}`,
+        notes: ['주: 만족도는 별점 4~5점을 받은 배송 완료 주문의 비율입니다. 경쟁사 수치는 미스터리 쇼핑 패널에서 얻었고, 등급은 약속 배송 시간으로 맞췄습니다.', '주: 정시는 약속한 배송 시간 안에 도착한 주문입니다. 경쟁사 수치는 미스터리 쇼핑 패널에서 얻었습니다.', '주: 배송 후 30일 안에 다시 주문한 고객의 비율입니다. 경쟁사 수치는 미스터리 쇼핑 패널에서 얻었습니다.'],
+        aria: (t, s) => `${t}. ${s}. 화살표 키로 점을 옮기고, 위아래 키로 계열을 바꿉니다.`
+      },
+      t1: {
+        label: '표 1 · 경쟁사', title: (n, cheaper) => cheaper ? `비즈니가 7개 지표 중 ${n}개에서 앞서고, 비용은 ${cheaper}가 낮습니다` : `비즈니가 7개 지표 중 ${n}개에서 앞섭니다`,
+        sub: '2026년 10월. 굵은 값이 세 회사 중 최고이며, 속도와 비용은 낮을수록 좋습니다.', key: '경쟁사가 앞선 지표', cols: ['비즈니', '경쟁사 A', '경쟁사 B', '2025'], ref: '참고',
+        rows: [['만족도', 'CSAT', 1], ['신뢰성', '정시 배송률'], ['속도', '배송 시간 중앙값'], ['비용', '주문당 비용'], ['관리', '파손 없음', 2], ['범위', '새벽배송 가능 가구', 3], ['반품', '24시간 내 회수']],
+        note: '주: 2025 열은 1년 전 비즈니의 수치이며 참고용입니다. 각주 ¹–³은 보고서 끝에 있습니다.'
+      },
+      f2: { label: '그림 2 · 주문', title: n => `주문은 12개월 중 ${n}개월 지난해보다 많았습니다`, sub: '월별 배송 완료 주문, 최근 12개월과 그 전해', y26: '올해', y25: '지난해', note: '주: 반품은 뺐습니다. 2월은 겨울 폭풍으로 허브들이 며칠씩 문을 닫아 줄었습니다.', generic: '월별 주문', aria: (s, p) => `월 주문 추이. 최근 12개월 ${s}, 지난해 ${p}. 좌우 화살표 키로 달을 옮깁니다.` },
+      t2: {
+        label: '표 2 · 허브', title: (top, all) => all ? `${top} 허브의 정시율이 가장 높고, 모든 허브가 지난해보다 나아졌습니다` : `${top} 허브의 정시율이 가장 높습니다`,
+        sub: '허브별 정시 배송률과 계약 SLA 97%, 2026년 10월', cols: ['허브', '주문', '정시 배송률', '전년 대비', '메모'],
+        keys: ['2026년 10월', '계약 SLA 97%', '2025년 10월'], note: '주: 막대는 90%에서 시작합니다. 주문은 10월 배송 완료 기준입니다.'
+      },
+      f3: {
+        label: '그림 3 · 경로 변경', title: v => `채택한 경로 변경 ${v.kept}개로 지연이 주문 1,000건당 ${v.start}건에서 ${v.end}건으로 줄었습니다`,
+        sub: '3월부터 경로 최적화기가 시도한 변경마다의 주문 1,000건당 지연',
+        keys: ['지금까지의 최선', '시도한 변경', '기각(비용 증가)', '계약 SLA'], y: '주문 1,000건당 지연', x: '시도한 경로 변경(순서대로)',
+        sla: '계약 SLA, 1,000건당 30건', better: '좋아짐', kinds: { kept: '채택', tried: '효과 없음', rejected: '기각(비용 증가)' }, change: i => `변경 ${i}번`,
+        note: v => `주: 2주 시험에서 주문당 비용을 늘리지 않고 지연을 줄인 변경만 채택합니다. ${v.n}개 중 ${v.rej}개는 비용을 늘려 기각했습니다.`,
+        aria: v => `주문 1,000건당 지연의 추이. 시작 ${v.start}건, 지금 ${v.end}건. 화살표 키로 변경을 하나씩 봅니다.`
+      },
+      f4: {
+        label: '그림 4 · 배차', title: '자동으로 배차한 주문의 지연은 사람이 배차한 주문의 절반 수준입니다', sub: '배차 방식별 주문 1,000건당 지연, 2026년 10월',
+        bars: ['자동 배차', '사람이 배차'], keys: ['95% 신뢰구간'], ci: '95% 신뢰구간', share: '주문 비중',
+        note: v => `주: 오차 막대는 95% 신뢰구간입니다. 10월 주문의 ${v}를 자동으로 배차했습니다.`,
+        aria: v => `자동 배차 ${v.auto}건, 사람이 배차 ${v.manual}건(1,000건당).`
+      },
+      types: [['신선식품', '신선식품은'], ['일반 택배', '일반 택배는'], ['대형 화물', '대형 화물은'], ['냉장·냉동', '냉장·냉동은'], ['반품 회수', '반품 회수는']],
+      f5: {
+        label: '그림 5 · 제안 경로', title: type => `제안 경로를 따를 때 ${type} 정시율이 가장 많이 오릅니다`,
+        sub: '주문 유형별 정시율: 기사가 제안 경로를 따른 날과 바꾼 날, 10월', changed: '경로를 바꾼 날', followed: '제안 경로를 따른 날', diff: '차이', axis: '정시율',
+        note: (top, g, low, g2, punctual) => `주: 같은 허브·같은 요일끼리 비교했습니다. ${top} ${g} 올랐고, ${punctual ? '이미 정시율이 가장 높은 ' : ''}${low} ${g2} 오르는 데 그쳤습니다.`,
+        aria: '주문 유형별 정시율. 위아래 화살표 키로 행을 옮깁니다.'
+      },
+      f6: {
+        label: '그림 6 · 기사 설문', title: p => `기사 ${p}가 오늘 경로를 자기 것보다 앱의 것에 가깝다고 답했습니다`, sub: n => `“오늘 달린 경로는 누구의 것이었나요?” 퇴근 후 인터뷰, n = ${n}`,
+        app: '앱의 것에 가깝다', mine: '내 것에 가깝다', levels: ['완전히', '대체로', '약간'], people: n => `${n}명`,
+        note: '주: 6점 척도. 10월 마지막 주 퇴근 후 인터뷰입니다.', aria: '기사 응답 분포. 좌우 화살표 키로 단계를 옮깁니다.'
+      },
+      notes: {
+        label: '주석', t: '방법과 출처', src: '출처: 배차 로그, 배송 스캔, 앱 별점, 미스터리 쇼핑 패널.', upd: '2026년 10월 31일 09:00(태평양 시간) 갱신.',
+        items: ['CSAT는 앱에서 별점 4~5점을 받은 배송 완료 주문의 비율입니다.', '파손 없음은 배송 후 7일 안에 파손 신고가 없었던 주문의 비율입니다.', '새벽배송 가능 가구는 그 지역에서 새벽배송을 주문할 수 있는 가구의 비율입니다.',
+          '경쟁사 수치는 경쟁사마다 한 달에 약 1,200건을 주문하는 미스터리 쇼핑 패널에서 얻었고, 등급은 약속 배송 시간으로 맞췄습니다.', '경로 변경은 2주 시험에서 주문당 비용을 늘리지 않고 지연을 줄일 때만 채택합니다.', '기사 인터뷰는 10월 마지막 주 퇴근 후에 했습니다.']
+      },
+      rel: { label: '함께 볼 보고서', t: '관련 보고서', note: '샘플 화면이라 관련 보고서는 열리지 않습니다.', sample: '관련 보고서는 이 샘플에 들어 있지 않습니다', items: [['2026-09-30', '2026년 9월 30일', '3분기 허브 처리량 점검'], ['2026-10-22', '2026년 10월 22일', '기사 인터뷰: 경로 제안이 바꾸는 것'], ['2026-10-29', '2026년 10월 29일', '새벽배송 가격 실험 중간 결과']] },
+      md: { title: '비즈니 로지스틱스 · 배송 운영 보고 · 2026년 10월', kpis: '핵심 수치', figs: '그림과 표' },
+      note: '가상의 배송 회사와 가상 데이터로 구성한 샘플 화면입니다.',
+      notice: 'Anthropic의 공식 디자인이 아니며 제휴·승인 관계가 없습니다. 공개된 웹사이트(anthropic.com, claude.com)에서 보이는 디자인을 읽어 낸 참고용 스타일이며 로고·서체·데이터는 포함하지 않습니다. 상표는 각 소유자의 것입니다.',
+      back: { post: '← 포스트로', gallery: '← 갤러리로' }
+    },
+    en: {
+      locale: 'en-US', docTitle: 'Anthropic style · Delivery operations report sample',
+      brand: 'Vizney Logistics', brandSub: 'Delivery operations report', period: 'October 2026', pdf: 'Read in PDF', copy: 'Copy as markdown', copied: 'Report copied as markdown',
+      tabsLabel: 'Region', regions: { all: 'All regions', california: 'California', texas: 'Texas', washington: 'Washington' },
+      aside: 'As of October 31, 2026 · vs October 2025', eyebrow: 'Operations analytics · Oct 31, 2026',
+      headline: (x, name, met) => met ? `On-time delivery${name ? ' in ' + name : ''} reached ${x} in October, above the 97% contract SLA.` : `On-time delivery${name ? ' in ' + name : ''} reached ${x} in October, the closest ${name ? 'it has' : 'Vizney Logistics has'} come to the 97% contract SLA.`,
+      lede: v => `Automated dispatch now runs in ${v.hubs === 2 ? 'both' : 'all ' + (v.hubs === 7 ? 'seven' : 'three')} ${v.name ? v.name + ' ' : ''}hubs. Since March, ${v.kept} kept routing changes cut late deliveries from ${v.start} to ${v.end} per 1,000 orders, and the cost per order is ${v.cost} ${v.costDown ? 'lower' : 'higher'} than a year ago.`,
+      nav: ['Overview', 'Operations'],
+      s1: { t: 'Overview', p: 'Where October landed: service tiers and rivals, orders and hubs' },
+      s2: { t: 'Operations', p: 'What moved it: routing changes, automated dispatch, suggested routes and what drivers think' },
+      kpi: { ontime: 'On-time rate', orders: 'Orders', cost: 'Cost per order', csat: 'Satisfaction', vs: 'vs Oct 2025' },
+      pts: ' pts', ordersUnit: 'M', hoursUnit: ' h', per1000: 'per 1,000',
+      series: { d26: 'Vizney', d25: 'Vizney 2025', ra: 'Rival A', rb: 'Rival B' },
+      tiers: ['Economy', 'Next-day', 'Dawn', 'Same-day', 'Express'],
+      tiersLong: ['Economy', 'Next-day', 'Dawn-delivery', 'Same-day', 'Express'],
+      f1: {
+        label: 'Figure 1 · Service tiers', tabs: ['Satisfaction', 'On-time', 'Reorders'],
+        ys: ['Satisfaction (%)', 'On-time (%)', 'Reorders within 30 days (%)'], x: 'Cost per order ($, log scale)',
+        subs: ['Satisfaction against cost per order, by service tier, October 2026', 'On-time rate against cost per order, by service tier, October 2026', 'Reorders within 30 days against cost per order, by service tier, October 2026'],
+        tCsat: p => `Dawn delivery now satisfies more customers than last year’s Express, at ${p}% of the cost`,
+        tCsatAlt: 'Vizney satisfies more customers than last year in every tier',
+        tOntime: (all, a) => all && a ? 'Faster promises are harder to keep, yet every tier beat last year and Rival A' : all ? 'Faster promises are harder to keep, yet every tier beat last year' : 'Faster promises are harder to keep; most tiers beat last year',
+        tRepeat: (tier, x, d, up) => `${tier} customers reorder most: ${x} within 30 days, ${d} ${up ? 'more' : 'fewer'} than last year`,
+        notes: ['Note: Satisfaction is the share of delivered orders rated 4 or 5 stars. Rival figures come from a mystery-shopping panel, with tiers matched by promised delivery time.', 'Note: On time means delivered within the promised window. Rival figures come from a mystery-shopping panel.', 'Note: Customers who ordered again within 30 days of a delivery. Rival figures come from a mystery-shopping panel.'],
+        aria: (t, s) => `${t}. ${s}. Arrow keys move between points; up and down switch series.`
+      },
+      t1: {
+        label: 'Table 1 · Rivals', title: (n, cheaper) => cheaper ? `Vizney leads on ${n} of 7 measures; ${cheaper} is cheaper` : `Vizney leads on ${n} of 7 measures`,
+        sub: 'October 2026. Bold is the best of the three; lower is better for speed and cost.', key: 'A rival is best', cols: ['Vizney', 'Rival A', 'Rival B', '2025'], ref: 'For reference',
+        rows: [['Satisfaction', 'CSAT', 1], ['Reliability', 'On-time rate'], ['Speed', 'Median hours to door'], ['Cost', 'Cost per order'], ['Care', 'Damage-free rate', 2], ['Reach', 'Dawn-delivery coverage', 3], ['Returns', 'Picked up within 24 h']],
+        note: 'Note: 2025 is Vizney a year earlier, for reference only. Notes ¹–³ are at the end of the report.'
+      },
+      f2: { label: 'Figure 2 · Orders', title: n => `Orders grew on last year in ${n} of 12 months`, sub: 'Delivered orders per month, last 12 months against the year before', y26: 'This year', y25: 'Last year', note: 'Note: Returns excluded. February was lower because winter storms closed hubs for days at a time.', generic: 'Monthly Orders', aria: (s, p) => `Monthly orders. ${s} in the last 12 months, ${p} a year earlier. Left and right arrow keys move between months.` },
+      t2: {
+        label: 'Table 2 · Hubs', title: (top, all) => all ? `${top} is the most punctual hub, and every hub beat last year` : `${top} is the most punctual hub`,
+        sub: 'On-time rate by hub against the 97% contract SLA, October 2026', cols: ['Hub', 'Orders', 'On-time rate', 'vs Oct 2025', 'Note'],
+        keys: ['October 2026', 'Contract SLA 97%', 'October 2025'], note: 'Note: Bars start at 90%. Orders are delivered orders in October.'
+      },
+      f3: {
+        label: 'Figure 3 · Routing changes', title: v => `${v.kept} kept routing changes cut late deliveries from ${v.start} to ${v.end} per 1,000 orders`,
+        sub: 'Late deliveries per 1,000 orders after each change the route optimizer tried since March',
+        keys: ['Best so far', 'Change tried', 'Rejected (raised cost)', 'Contract SLA'], y: 'Late per 1,000 orders', x: 'Routing changes tried, in order',
+        sla: 'Contract SLA, 30 per 1,000', better: 'Better', kinds: { kept: 'kept', tried: 'no gain', rejected: 'rejected, raised cost' }, change: i => `Change ${i}`,
+        note: v => `Note: A change is kept only if a two-week test shows fewer late deliveries with no rise in cost per order; ${v.rej} of ${v.n} were rejected for raising cost.`,
+        aria: v => `Late deliveries per 1,000 orders, from ${v.start} to ${v.end}. Arrow keys step through the changes.`
+      },
+      f4: {
+        label: 'Figure 4 · Dispatch', title: 'Orders dispatched automatically were late about half as often', sub: 'Late deliveries per 1,000 orders by dispatch, October 2026',
+        bars: ['Automated', 'By hand'], keys: ['95% confidence interval'], ci: '95% CI', share: 'of orders',
+        note: v => `Note: Error bars are 95% confidence intervals. ${v} of October orders were dispatched automatically.`,
+        aria: v => `Automated dispatch ${v.auto}, dispatched by hand ${v.manual}, late per 1,000 orders.`
+      },
+      types: [['Groceries', 'Groceries', 'gain'], ['Parcels', 'Parcels', 'gain'], ['Bulky items', 'Bulky items', 'gain'], ['Cold chain', 'Cold chain', 'gains'], ['Returns pickup', 'Returns pickup', 'gains']],
+      f5: {
+        label: 'Figure 5 · Suggested routes', title: (type, verb) => `${type} ${verb} the most when drivers follow the suggested route`,
+        sub: 'On-time rate by order type on days drivers followed the suggested route and days they changed it, October', changed: 'Changed route', followed: 'Followed route', diff: 'Difference', axis: 'On-time rate',
+        note: (top, g, low, g2, punctual) => `Note: Days are compared within the same hub and weekday. ${top} gained ${g}; ${low}${punctual ? ', already the most punctual,' : ''} gained only ${g2}.`,
+        aria: 'On-time rate by order type. Up and down arrow keys move between rows.'
+      },
+      f6: {
+        label: 'Figure 6 · Driver survey', title: p => `${p} of drivers called today’s route more the app’s than their own`, sub: n => `“Whose route did you drive today?” Post-shift interviews, n = ${n}`,
+        app: 'More the app’s', mine: 'More mine', levels: ['Entirely', 'Mostly', 'Slightly'], people: n => `${n} ${n === 1 ? 'driver' : 'drivers'}`,
+        note: 'Note: Six-point scale, asked after shifts in the last week of October.', aria: 'Driver answers. Left and right arrow keys move between the six answers.'
+      },
+      notes: {
+        label: 'Notes', t: 'Method and sources', src: 'Sources: dispatch logs, delivery scans, in-app ratings, mystery-shopping panel.', upd: 'Updated Oct 31, 2026, 09:00 PT.',
+        items: ['CSAT is the share of delivered orders rated 4 or 5 stars in the app.', 'Damage-free rate is the share of orders with no damage claim within 7 days.', 'Dawn-delivery coverage is the share of households in the region that can order dawn delivery.',
+          'Rival figures come from a mystery-shopping panel of about 1,200 orders a month per rival; rival tiers are matched to ours by promised delivery time.', 'A routing change is kept only if a two-week test shows fewer late deliveries with no rise in cost per order.', 'Driver interviews were held after shifts in the last week of October.']
+      },
+      rel: { label: 'Read next', t: 'Related reports', note: 'This is a sample screen; related reports do not open.', sample: 'Related reports are not part of this sample', items: [['2026-09-30', 'Sep 30, 2026', 'Q3 hub capacity review'], ['2026-10-22', 'Oct 22, 2026', 'Driver interviews: what route suggestions change'], ['2026-10-29', 'Oct 29, 2026', 'Dawn-delivery pricing test: interim results']] },
+      md: { title: 'Vizney Logistics · Delivery operations report · October 2026', kpis: 'Key figures', figs: 'Figures and tables' },
+      note: 'A sample screen built around a fictional delivery company and fictional data.',
+      notice: 'Not an official Anthropic design, and not affiliated with or endorsed by Anthropic. A reference style read from the publicly visible design of anthropic.com and claude.com; it carries no logo, typeface or data of theirs. Trademarks belong to their owners.',
+      back: { post: '← Back to the post', gallery: '← Back to the gallery' }
+    }
+  };
+
+  const qs = new URLSearchParams(location.search);
+  const state = { lang: qs.get('lang') === 'ko' ? 'ko' : 'en', region: REGIONS.includes(qs.get('region')) ? qs.get('region') : 'all', tab: 0, hidden: new Set(), code: 'js', mode: 'with' };
+  const L = () => T[state.lang];
+  const KO = () => state.lang === 'ko';
+  const S = () => DATA.scopes[state.region];
+  const pick = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
+  // 돌아가는 길: 블로그가 나가는 링크에 붙이는 ?ref=kr.vizney.com · www.vizney.com(없으면 referrer)로 포스트에서 왔는지 본다.
+  // 포스트는 화면 언어를 따른다(ko → kr.vizney.com, en → www.vizney.com). 슬러그는 style-<폴더 이름>.
+  const BLOG = { ko: 'https://kr.vizney.com/', en: 'https://www.vizney.com/' };
+  const FROM_BLOG = (() => {
+    const hosts = ['kr.vizney.com', 'www.vizney.com', 'vizney.com'];
+    const host = v => { try { return new URL(/^https?:\/\//i.test(v) ? v : 'https://' + v).hostname.toLowerCase(); } catch (e) { return ''; } };
+    return hosts.includes(host(qs.get('ref') || '')) || (!!document.referrer && hosts.includes(host(document.referrer)));
+  })();
+  const SLUG = 'anthropic';
+
+  /* ================= 도우미 ================= */
+  const sum = a => a.reduce((s, x) => s + x, 0);
+  function setAttrs(e, a) {
+    if (!a) return;
+    for (const k in a) {
+      const v = a[k];
+      if (v == null || v === false) continue;
+      if (k === 'text') e.textContent = v;
+      else if (k === 'html') e.innerHTML = v;
+      else if (k === 'style') for (const p in v) { if (v[p] == null) continue; if (p.startsWith('--')) e.style.setProperty(p, v[p]); else e.style[p] = v[p]; }
+      else e.setAttribute(k, v);
+    }
+  }
+  function add(e, kids) { for (const k of kids.flat()) { if (k == null || k === false) continue; e.append(k instanceof Node ? k : document.createTextNode(String(k))); } }
+  function h(tag, attrs, ...kids) { const e = document.createElement(tag); setAttrs(e, attrs); add(e, kids); return e; }
+  function sv(tag, attrs, ...kids) { const e = document.createElementNS(SVGNS, tag); setAttrs(e, attrs); add(e, kids); return e; }
+  const animOK = a => a && !REDUCE;
+  const refade = (el, a) => { el.classList.remove('fade'); if (animOK(a)) { void el.offsetWidth; el.classList.add('fade'); } };
+  let measureCtx = null;
+  const textW = (txt, font) => { measureCtx = measureCtx || document.createElement('canvas').getContext('2d'); measureCtx.font = font; return measureCtx.measureText(txt).width; };
+  const fam = el => getComputedStyle(el).fontFamily;
+  // 한국어에서 숫자·%와 뒤따르는 조사가 다른 줄로 갈라지지 않게 잇는다(U+2060, 보이지 않음)
+  const glue = str => KO() ? String(str).replace(/([0-9%])(?=[가-힣])/g, '$1⁠') : str;
+
+  /* 숫자: 한국어 억·만·건·달러·%p, 영어 $·M·K·pts. 비용은 미국 달러(센트까지). 부호는 진짜 마이너스 */
+  const nf = (n, d = 0) => Number(n).toLocaleString(L().locale, { minimumFractionDigits: d, maximumFractionDigits: d });
+  const signed = (n, d = 1) => { const v = Number(Number(n).toFixed(d)); return (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.abs(v), d); };
+  const pct = (v, d = 1) => nf(v, d) + '%';
+  const pts = (v, d = 1) => signed(v, d) + L().pts;
+  const won = v => KO() ? `${nf(v, 2)}달러` : `$${nf(v, 2)}`;
+  const compact = v => KO() ? `${nf(v / 1e4)}만` : (v >= 1e6 ? `${nf(v / 1e6, 2)}M` : `${nf(v / 1e3)}K`);
+  const compactTick = v => KO() ? `${nf(v / 1e4)}만` : `${nf(v / 1e6, 1)}M`;
+  const costTick = v => KO() ? nf(v) : `$${nf(v)}`;
+  const ym = i => { const [y, m] = DATA.months[i].split('-').map(Number); return { y, m }; };
+  const monShort = i => KO() ? `${ym(i).m}월` : MON_EN[ym(i).m - 1];
+  const monLong = i => { const { y, m } = ym(i); return KO() ? `${y}년 ${m}월` : `${MON_EN[m - 1]} ${y}`; };
+  const figNodes = parts => parts.map(p => p.u ? h('span', { class: p.pre ? 'u pre' : 'u', text: p.t }) : document.createTextNode(p.t));
+  function deltaNodes(d, digits, suffix, vs, goodWhenUp = true) {
+    const shown = Number(d.toFixed(digits)), cls = shown === 0 ? 'flat' : (shown > 0) === goodWhenUp ? null : 'bad';
+    return [h('b', { class: cls, text: signed(shown, digits) + suffix }), vs];
+  }
+  function niceTicks(lo, hi, count) {
+    const span = hi - lo, raw = span / count, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const step = [1, 2, 2.5, 5, 10].map(x => x * mag).find(x => x >= raw);
+    const out = [];
+    for (let v = Math.floor(lo / step) * step; v <= hi + step * .999; v += step) out.push(Number(v.toFixed(6)));
+    if (out[out.length - 1] < hi) out.push(Number((out[out.length - 1] + step).toFixed(6)));
+    return out;
+  }
+  // 범례 견본(카드 머리의 keys): 점(잉크 테두리), 선, 점선, ×, 막대
+  function keySwatch(kind, color) {
+    const g = sv('svg', { viewBox: '0 0 18 12', 'aria-hidden': 'true' });
+    if (kind === 'dot') g.append(sv('circle', { cx: 9, cy: 6, r: 5, fill: color, stroke: C.ink, 'stroke-width': 1 }));
+    else if (kind === 'line') g.append(sv('path', { d: 'M1 6h16', stroke: color, 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
+    else if (kind === 'dash') g.append(sv('path', { d: 'M1 6h16', stroke: color, 'stroke-width': 2, 'stroke-dasharray': '4 3' }));
+    else if (kind === 'dotted') g.append(sv('path', { d: 'M1 6h16', stroke: color, 'stroke-width': 1.4, 'stroke-dasharray': '1.5 3', 'stroke-linecap': 'round' }));
+    else if (kind === 'small') g.append(sv('circle', { cx: 9, cy: 6, r: 3.2, fill: color }));
+    else if (kind === 'x') g.append(sv('path', { d: 'M6 3l6 6M12 3l-6 6', stroke: color, 'stroke-width': 1.4 }));
+    else if (kind === 'bar') g.append(sv('rect', { x: 2, y: 2, width: 14, height: 8, fill: color, stroke: C.ink, 'stroke-width': 1 }));
+    else if (kind === 'tick') g.append(sv('path', { d: 'M9 0v12', stroke: color, 'stroke-width': 2 }));
+    else if (kind === 'ci') g.append(sv('path', { d: 'M9 1v10M5 1h8M5 11h8', stroke: color, 'stroke-width': 1.4, fill: 'none' }));
+    else if (kind === 'cell') g.append(sv('rect', { x: 1, y: 0, width: 16, height: 12, rx: 1.5, fill: color, stroke: 'rgba(20,20,19,.12)', 'stroke-width': 1 }));
+    return g;
+  }
+  const keyItems = (ul, items) => ul.replaceChildren(...items.map(([kind, color, label]) => h('li', null, keySwatch(kind, color), label)));
+
+  /* ================= 툴팁: 카드 안에서 위 → 왼쪽 → 오른쪽 → 아래 순으로 자리를 찾는다 ================= */
+  function tipNodes(title, rows) {
+    return [h('div', { class: 'tip-h', text: title })].concat(rows.map(r => h('div', { class: 'tip-r' },
+      r.key ? h('i', { class: r.line ? ('ln' + (r.dash ? ' dash' : '')) : null, style: { '--c': r.key } }) : null,
+      h('b', { text: r.value }), r.label ? h('span', { text: r.label }) : null)));
+  }
+  function placeTip(host, nodes, ax, ayTop, ayBottom) {
+    const tip = $(':scope > .tip', host);
+    tip.replaceChildren(...nodes);
+    const cw = host.clientWidth, ch = host.clientHeight, tw = tip.offsetWidth, th = tip.offsetHeight, gap = 12, mid = (ayTop + ayBottom) / 2;
+    const cx = l => Math.max(6, Math.min(cw - tw - 6, l)), cy = y => Math.max(6, Math.min(ch - th - 6, y));
+    const options = [
+      ['above', cx(ax - tw / 2), ayTop - gap - th, ayTop - gap - th >= 6],
+      ['left', ax - gap - tw, cy(mid - th / 2), ax - gap - tw >= 6],
+      ['right', ax + gap, cy(mid - th / 2), ax + gap + tw <= cw - 6],
+      ['below', cx(ax - tw / 2), ayBottom + gap, ayBottom + gap + th <= ch - 6]
+    ];
+    const [side, left, top] = options.find(o => o[3]) || options[1];
+    tip.dataset.side = side;
+    tip.style.left = Math.round(left) + 'px';
+    tip.style.top = Math.round(top) + 'px';
+    if (side === 'above' || side === 'below') tip.style.setProperty('--ax', Math.max(10, Math.min(tw - 10, ax - left)) + 'px');
+    else tip.style.setProperty('--ay', Math.max(10, Math.min(th - 10, mid - top)) + 'px');
+    tip.classList.add('on');
+  }
+  const hideTip = host => { const tip = $(':scope > .tip', host); if (tip) tip.classList.remove('on'); };
+  const offsetIn = (host, el) => { const a = host.getBoundingClientRect(), b = el.getBoundingClientRect(); return { x: b.left - a.left, y: b.top - a.top }; };
+  function keyStep(e, cur, n) {
+    const k = e.key;
+    let i = null;
+    if (k === 'ArrowRight' || k === 'ArrowDown') i = cur + 1;
+    else if (k === 'ArrowLeft' || k === 'ArrowUp') i = cur - 1;
+    else if (k === 'Home') i = 0;
+    else if (k === 'End') i = n - 1;
+    else if (k === 'Escape') i = -1;
+    if (i === null) return null;
+    e.preventDefault();
+    return k === 'Escape' ? -1 : Math.max(0, Math.min(n - 1, i));
+  }
+  function srTable(caption, head, rows) {
+    return h('table', null, h('caption', { text: caption }),
+      h('thead', null, h('tr', null, head.map(x => h('th', { scope: 'col', text: x })))),
+      h('tbody', null, rows.map(r => h('tr', null, r.map((c, j) => h(j ? 'td' : 'th', j ? { text: c } : { scope: 'row', text: c }))))));
+  }
+  const say = msg => { $('#live').textContent = msg; };
+  // 차트 공통 이벤트: 포인터와 키보드가 같은 show(i)를 부른다
+  function wire(svg, host, n, getCur, show, nearest, announce) {
+    svg.addEventListener('pointermove', e => { const r = svg.getBoundingClientRect(); show(nearest(e.clientX - r.left, e.clientY - r.top)); });
+    svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && document.activeElement !== svg) show(null); });
+    svg.addEventListener('focus', () => show(getCur()));
+    svg.addEventListener('blur', () => show(null));
+    svg.addEventListener('keydown', e => { const i = keyStep(e, getCur(), n); if (i === null) return; if (i < 0) { show(null); return; } show(i); say(announce(i)); });
+  }
+
+  /* ================= 머리 문장과 핵심 수치 ================= */
+  function heroValues() {
+    const s = S(), o = s.overall, p = s.steps.points;
+    return { on: o.d26.ontime, on25: o.d25.ontime, orders: s.orders[11], orders25: s.prev[11], cost: o.d26.cost, cost25: o.d25.cost, csat: o.d26.csat, csat25: o.d25.csat,
+      kept: p.filter(x => x[2] === 'kept').length, rej: p.filter(x => x[2] === 'rejected').length };
+  }
+  function renderHero(animate) {
+    const t = L(), s = S(), v = heroValues(), name = state.region === 'all' ? null : t.regions[state.region];
+    $('#headline').textContent = glue(t.headline(pct(v.on), name, v.on >= DATA.sla));
+    const costCh = (v.cost / v.cost25 - 1) * 100;
+    $('#lede').textContent = glue(t.lede({ name, hubs: s.hubs.length, kept: v.kept, start: nf(s.steps.start), end: nf(s.steps.end), cost: pct(Math.abs(costCh)), costDown: costCh < 0 }));
+    refade($('#headline'), animate); refade($('#lede'), animate);
+    const kpi = (label, parts, delta) => h('div', { class: 'kpi' + (animOK(animate) ? ' fade' : '') }, h('div', { class: 'k', text: label }), h('div', { class: 'v' }, figNodes(parts)), h('div', { class: 'd' }, delta));
+    const ordersParts = KO() ? [{ t: nf(v.orders / 1e4) }, { t: t.ordersUnit, u: 1 }] : [{ t: nf(v.orders / 1e6, 2) }, { t: 'M', u: 1 }];
+    const costParts = KO() ? [{ t: nf(v.cost, 2) }, { t: '달러', u: 1 }] : [{ t: '$', u: 1, pre: 1 }, { t: nf(v.cost, 2) }];
+    $('#kpis').replaceChildren(
+      kpi(t.kpi.ontime, [{ t: nf(v.on, 1) }, { t: '%', u: 1 }], deltaNodes(v.on - v.on25, 1, t.pts, t.kpi.vs)),
+      kpi(t.kpi.orders, ordersParts, deltaNodes((v.orders / v.orders25 - 1) * 100, 1, '%', t.kpi.vs)),
+      kpi(t.kpi.cost, costParts, deltaNodes(costCh, 1, '%', t.kpi.vs, false)),
+      kpi(t.kpi.csat, [{ t: nf(v.csat, 1) }, { t: '%', u: 1 }], deltaNodes(v.csat - v.csat25, 1, t.pts, t.kpi.vs)));
+  }
+  function renderSecnav() {
+    $('#secnav').replaceChildren(...L().nav.map((x, i) => h('li', null, h('a', { href: '#s' + (i + 1) }, h('span', { class: 'n', text: String(i + 1).padStart(2, '0') }), x))));
+  }
+
+  /* ================= 그림 1: 서비스 등급(비용 대 성과, 연결 산점도, 로그 비용 축) ================= */
+  const F1 = { series: 3, point: 2 };
+  function f1Series() {
+    const s = S(), mk = F1KEYS[state.tab], t = L();
+    return SERIES.map(se => ({ ...se, name: t.series[se.key], pts: DATA.tiers.map((tk, i) => ({ i, cost: s.tiers[se.key].cost[i], v: s.tiers[se.key][mk][i] })).filter(p => p.cost != null && p.v != null) }));
+  }
+  function renderF1Chrome() {
+    const t = L();
+    $('#f1Tabs').replaceChildren(...t.f1.tabs.map((x, i) => {
+      const b = h('button', { type: 'button', role: 'tab', id: 'f1tab-' + i, 'aria-selected': i === state.tab ? 'true' : 'false', tabindex: i === state.tab ? 0 : -1, text: x });
+      b.addEventListener('click', () => { if (state.tab !== i) { state.tab = i; renderF1Chrome(); renderF1(true); } });
+      return b;
+    }));
+    $('#f1Tabs').setAttribute('aria-label', KO() ? '지표' : 'Measure');
+    $('#f1Keys').replaceChildren(...['d26', 'd25', 'ra', 'rb'].map(k => {
+      const se = SERIES.find(x => x.key === k);
+      const b = h('button', { type: 'button', 'aria-pressed': state.hidden.has(k) ? 'false' : 'true' }, keySwatch('dot', se.color), t.series[k]);
+      b.addEventListener('click', () => { if (state.hidden.has(k)) state.hidden.delete(k); else if (state.hidden.size < 3) state.hidden.add(k); renderF1Chrome(); drawF1(false); });
+      return h('li', null, b);
+    }));
+  }
+  function f1Title() {
+    const s = S(), t = L(), d26 = s.tiers.d26, d25 = s.tiers.d25, ra = s.tiers.ra, mk = F1KEYS[state.tab];
+    if (mk === 'csat') return d26.csat[2] > d25.csat[4] ? t.f1.tCsat(Math.round(d26.cost[2] / d25.cost[4] * 100 / 5) * 5) : t.f1.tCsatAlt;
+    if (mk === 'ontime') {
+      const all = d26.ontime.every((v, i) => v == null || d25.ontime[i] == null || v > d25.ontime[i]);
+      const a = ra.ontime.every((v, i) => v == null || (d26.ontime[i] != null && d26.ontime[i] > v));
+      return t.f1.tOntime(all, a);
+    }
+    const i = d26.repeat.indexOf(Math.max(...d26.repeat.filter(v => v != null))), dd = d26.repeat[i] - d25.repeat[i];
+    return t.f1.tRepeat(t.tiersLong[i], pct(d26.repeat[i]), pts(Math.abs(dd)).replace(/^\+/, ''), dd >= 0);
+  }
+  function renderF1(animate) {
+    const t = L(), s = S(), mk = F1KEYS[state.tab];
+    $('#f1Title').textContent = glue(f1Title());
+    $('#f1Sub').textContent = t.f1.subs[state.tab];
+    $('#f1Note').textContent = t.f1.notes[state.tab];
+    refade($('#f1Title'), animate);
+    $('#f1Table').replaceChildren(srTable(`${t.f1.subs[state.tab]} · ${t.regions[state.region]}`, [KO() ? '계열 · 등급' : 'Series · tier', t.f1.ys[state.tab], t.f1.x],
+      SERIES.slice().reverse().flatMap(se => DATA.tiers.map((tk, i) => [`${t.series[se.key]} · ${t.tiers[i]}`, s.tiers[se.key][mk][i] == null ? '—' : pct(s.tiers[se.key][mk][i]), s.tiers[se.key].cost[i] == null ? '—' : won(s.tiers[se.key].cost[i])]))));
+    drawF1(animate);
+  }
+  function drawF1(animate) {
+    const box = $('#f1Plot'), host = $('#f1'), W = Math.round(box.clientWidth), H = Math.round(box.clientHeight);
+    if (!W || !H) return;
+    box._w = W; box._h = H;
+    const t = L(), all = f1Series(), vis = all.filter(se => !state.hidden.has(se.key));
+    const costs = all.flatMap(a => a.pts.map(p => p.cost)), vals = all.flatMap(a => a.pts.map(p => p.v));
+    const x0 = Math.min(...costs) * 0.86, x1 = Math.max(...costs) * 1.14, span = Math.max(...vals) - Math.min(...vals);
+    const yt = niceTicks(Math.min(...vals) - span * .08, Math.max(...vals) + span * .1, 5), y0 = yt[0], y1 = yt[yt.length - 1];
+    const f = fam(box), tickW = Math.ceil(Math.max(...yt.map(v => textW(nf(v), `400 11px ${f}`))));
+    const L0 = 26 + tickW, R0 = 12, T0 = 18, B0 = 44, lx0 = Math.log(x0), lx1 = Math.log(x1);
+    const X = v => L0 + (Math.log(v) - lx0) / (lx1 - lx0) * (W - L0 - R0), Y = v => H - B0 - (v - y0) / (y1 - y0) * (H - B0 - T0);
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', tabindex: 0, 'aria-label': t.f1.aria(t.f1.subs[state.tab], $('#f1Title').textContent) });
+    for (const v of yt) {
+      const y = Math.round(Y(v)) + .5;
+      if (v !== y0) svg.append(sv('line', { x1: L0, x2: W - R0, y1: y, y2: y, stroke: C.grid, 'stroke-width': 1 }));
+      svg.append(sv('text', { x: L0 - 8, y, dy: '.35em', 'text-anchor': 'end', class: 'ax', text: nf(v) }));
+    }
+    for (const v of [2, 3, 4, 6, 10, 15, 25, 40].filter(v => v >= x0 && v <= x1)) svg.append(sv('text', { x: X(v), y: H - B0 + 17, 'text-anchor': 'middle', class: 'ax', text: costTick(v) }));
+    svg.append(sv('line', { x1: L0 + .5, x2: L0 + .5, y1: T0 - 8, y2: H - B0, stroke: C.ink }));
+    svg.append(sv('line', { x1: L0, x2: W - R0, y1: H - B0 + .5, y2: H - B0 + .5, stroke: C.ink }));
+    svg.append(sv('text', { x: 11, y: (T0 + H - B0) / 2, transform: `rotate(-90 11 ${(T0 + H - B0) / 2})`, 'text-anchor': 'middle', class: 'axt', text: t.f1.ys[state.tab] }));
+    svg.append(sv('text', { x: L0 + (W - L0 - R0) / 2, y: H - 6, 'text-anchor': 'middle', class: 'axt', text: t.f1.x }));
+    const marks = [], draw = animOK(animate);
+    vis.forEach(se => {
+      const ps = se.pts.slice().sort((a, b) => a.cost - b.cost);
+      svg.append(sv('path', { d: ps.map((p, i) => (i ? 'L' : 'M') + X(p.cost).toFixed(1) + ',' + Y(p.v).toFixed(1)).join(''), fill: 'none', stroke: se.color, 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', pathLength: draw ? 1 : null, class: draw ? 'draw' : null }));
+      ps.forEach(p => { svg.append(sv('circle', { cx: X(p.cost), cy: Y(p.v), r: 5, fill: se.color, stroke: C.ink, 'stroke-width': 1, class: draw ? 'fade' : null })); marks.push({ se, p, x: X(p.cost), y: Y(p.v) }); });
+      if (se.subject) ps.forEach(p => svg.append(sv('text', { x: X(p.cost), y: Y(p.v) - 11, 'text-anchor': 'middle', class: 'plab' + (draw ? ' fade' : ''), text: t.tiers[p.i] })));
+    });
+    const ring = sv('circle', { r: 8, fill: 'none', stroke: C.ink, 'stroke-width': 1.5, style: { opacity: 0 } });
+    svg.append(ring, sv('rect', { x: 0, y: 0, width: W, height: H, fill: 'transparent' }));
+    box.replaceChildren(svg);
+    const mk = F1KEYS[state.tab], measure = t.f1.ys[state.tab].replace(/\s*\(%\)|\(%\)/, '');
+    const show = m => {
+      if (!m) { ring.style.opacity = 0; hideTip(host); return; }
+      ring.setAttribute('cx', m.x); ring.setAttribute('cy', m.y); ring.style.opacity = 1;
+      const o = offsetIn(host, svg);
+      placeTip(host, tipNodes(`${m.se.name} · ${t.tiers[m.p.i]}`, [{ key: m.se.color, value: pct(m.p.v), label: measure }, { value: won(m.p.cost), label: KO() ? '주문당 비용' : 'cost per order' }]), o.x + m.x, o.y + m.y - 9, o.y + m.y + 9);
+    };
+    const nearest = (px, py) => { let best = null, bd = 1e9; for (const m of marks) { const d = Math.hypot(m.x - px, m.y - py); if (d < bd) { bd = d; best = m; } } return bd < 44 ? best : null; };
+    svg.addEventListener('pointermove', e => { const r = svg.getBoundingClientRect(); show(nearest(e.clientX - r.left, e.clientY - r.top)); });
+    svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && document.activeElement !== svg) show(null); });
+    const visKeys = vis.map(se => se.key);
+    const cur = () => {
+      if (!visKeys.length) return null;
+      F1.series = Math.max(0, Math.min(visKeys.length - 1, F1.series));
+      const ms = marks.filter(m => m.se.key === visKeys[F1.series]);
+      F1.point = Math.max(0, Math.min(ms.length - 1, F1.point));
+      return ms[F1.point];
+    };
+    svg.addEventListener('focus', () => { F1.series = visKeys.indexOf('d26') < 0 ? visKeys.length - 1 : visKeys.indexOf('d26'); show(cur()); });
+    svg.addEventListener('blur', () => show(null));
+    svg.addEventListener('keydown', e => {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); F1.series += e.key === 'ArrowUp' ? 1 : -1; }
+      else {
+        const n = marks.filter(m => m.se.key === visKeys[F1.series]).length;
+        const i = ['ArrowLeft', 'ArrowRight', 'Home', 'End', 'Escape'].includes(e.key) ? keyStep(e, F1.point, n) : null;
+        if (i === null) return;
+        if (i < 0) { show(null); return; }
+        F1.point = i;
+      }
+      const m = cur(); show(m);
+      if (m) say(`${m.se.name}, ${t.tiers[m.p.i]}: ${pct(m.p.v)}, ${won(m.p.cost)}`);
+    });
+    host._reset = () => show(null);
+  }
+
+  /* ================= 표 1: 경쟁사 비교 ================= */
+  const CMP = [
+    { key: 'csat', src: 'overall', d: 1, f: 'pct', best: 'high' }, { key: 'ontime', src: 'overall', d: 1, f: 'pct', best: 'high' },
+    { key: 'hours', src: 'extra', d: 1, f: 'hours', best: 'low' }, { key: 'cost', src: 'overall', d: 2, f: 'won', best: 'low' },
+    { key: 'damage', src: 'extra', d: 2, f: 'pct', best: 'high' }, { key: 'reach', src: 'extra', d: 0, f: 'pct', best: 'high' },
+    { key: 'returns', src: 'extra', d: 1, f: 'pct', best: 'high' }
+  ];
+  const cmpVal = (row, key) => row.src === 'overall' ? S().overall[key][row.key] : S().extra[row.key][key];
+  const cmpFmt = (row, v) => v == null ? '—' : row.f === 'pct' ? pct(v, row.d) : row.f === 'won' ? won(v) : nf(v, row.d) + L().hoursUnit;
+  function cmpWinners() {
+    const keys = ['d26', 'ra', 'rb'];
+    return CMP.map(row => {
+      const shown = keys.map(k => { const v = cmpVal(row, k); return v == null ? null : Number(Number(v).toFixed(row.d)); });
+      const best = row.best === 'high' ? Math.max(...shown.filter(v => v != null)) : Math.min(...shown.filter(v => v != null));
+      return shown[0] === best ? 0 : shown.indexOf(best);
+    });
+  }
+  function renderCmp() {
+    keyItems($('#t1Keys'), [['cell', C.rivalCell, L().t1.key]]);
+    const t = L(), table = $('#cmp'), win = cmpWinners();
+    const n = win.filter(w => w === 0).length, costWinner = win[3];
+    $('#t1Title').textContent = glue(t.t1.title(n, costWinner > 0 ? t.t1.cols[costWinner] : null));
+    $('thead', table).replaceChildren(h('tr', null, h('th', { class: 'l rh', scope: 'col' }),
+      h('th', { scope: 'col', class: 'subj', text: t.t1.cols[0] }), h('th', { scope: 'col', text: t.t1.cols[1] }), h('th', { scope: 'col', text: t.t1.cols[2] }),
+      h('th', { scope: 'col', class: 'ref' }, t.t1.cols[3], h('small', { text: t.t1.ref }))));
+    $('tbody', table).replaceChildren(...CMP.map((row, ri) => {
+      const [cat, met, sup] = t.t1.rows[ri];
+      const cell = (k, i) => { const v = cmpVal(row, k); return h('td', { class: [i === 0 ? 'subj' : null, v == null ? 'na' : null, win[ri] === i ? (i === 0 ? 'best' : 'rbest') : null].filter(Boolean).join(' ') || null, text: cmpFmt(row, v) }); };
+      return h('tr', null,
+        h('th', { scope: 'row', class: 'l rh' }, h('b', { text: cat }), h('span', null, met, sup ? h('sup', null, h('a', { href: '#note-' + sup, 'aria-label': (KO() ? '주석 ' : 'Note ') + sup, text: ['', '¹', '²', '³'][sup] })) : null)),
+        cell('d26', 0), cell('ra', 1), cell('rb', 2), h('td', { class: 'ref' + (cmpVal(row, 'd25') == null ? ' na' : ''), text: cmpFmt(row, cmpVal(row, 'd25')) }));
+    }));
+  }
+
+  /* ================= 그림 2: 월 주문과 지난해 ================= */
+  const ORD = { f2: 11, wb: 11 };
+  function ordersGrew() { const s = S(); return s.orders.filter((v, i) => v > s.prev[i]).length; }
+  function drawOrders(boxSel, hostSel, opts) {
+    const box = $(boxSel), host = $(hostSel), W = Math.round(box.clientWidth), H = Math.round(box.clientHeight);
+    if (!W || !H) return;
+    box._w = W; box._h = H;
+    const t = L(), s = S(), f = fam(box), n = 12, last = 11, without = opts.mode === 'without', bg = opts.bg || C.card, key = opts.key;
+    const layer = (step, ...kids) => sv('g', opts.layers ? { class: 'layer', 'data-step': step } : null, ...kids);
+    let yt, L0, R0, T0 = 10, B0 = 26, endA, endB;
+    if (without) {
+      yt = niceTicks(0, Math.max(...s.orders, ...s.prev) * 1.05, 4);
+      L0 = Math.ceil(Math.max(...yt.map(v => textW(String(v), `400 11px ${f}`)))) + 12; R0 = 12; B0 = 40; T0 = 34;
+    } else {
+      const vals = s.orders.concat(s.prev);
+      yt = niceTicks(Math.min(...vals) * .94, Math.max(...vals) * 1.02, 4);
+      endA = `${t.f2.y26} ${compact(s.orders[last])}`; endB = `${t.f2.y25} ${compact(s.prev[last])}`;
+      const lw = Math.ceil(Math.max(textW(endA, `600 12px ${f}`), textW(endB, `600 12px ${f}`)));
+      L0 = Math.ceil(Math.max(...yt.map(v => textW(compactTick(v), `400 11px ${f}`)))) + 10; R0 = lw + 18;
+    }
+    const y0 = yt[0], y1 = yt[yt.length - 1];
+    const X = i => L0 + i / (n - 1) * (W - L0 - R0), Y = v => H - B0 - (v - y0) / (y1 - y0) * (H - B0 - T0);
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', tabindex: 0, 'aria-label': t.f2.aria(compact(sum(s.orders)), compact(sum(s.prev))) });
+    const path = (vals) => vals.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join('');
+    let subjPath = null;
+    if (without) {
+      // 흔한 첫 초안: 0부터 시작하는 축, 날것의 숫자, 두 방향 격자, 모든 점에 표식, 원색 두 개, 오른쪽 위 범례, 필드 이름 그대로
+      const g = sv('g');
+      for (const v of yt) { const y = Math.round(Y(v)) + .5; g.append(sv('line', { x1: L0, x2: W - R0, y1: y, y2: y, stroke: C.genericGrid })); g.append(sv('text', { x: L0 - 6, y, dy: '.35em', 'text-anchor': 'end', style: { fontSize: '11px' }, fill: '#6b7280', text: String(v) })); }
+      for (let i = 0; i < n; i++) { g.append(sv('line', { x1: X(i), x2: X(i), y1: T0, y2: H - B0, stroke: C.genericGrid })); g.append(sv('text', { x: X(i), y: H - B0 + 14, 'text-anchor': 'end', transform: `rotate(-35 ${X(i)} ${H - B0 + 14})`, style: { fontSize: '10px' }, fill: '#6b7280', text: DATA.months[i] })); }
+      [[s.prev, C.generic[0]], [s.orders, C.generic[1]]].forEach(([vals, col]) => { g.append(sv('path', { d: path(vals), fill: 'none', stroke: col, 'stroke-width': 2 })); vals.forEach((v, i) => g.append(sv('circle', { cx: X(i), cy: Y(v), r: 3, fill: col }))); });
+      const lg = sv('g', { transform: `translate(${W - R0 - 230},4)` });
+      lg.append(sv('rect', { x: 0, y: 0, width: 230, height: 22, rx: 4, fill: '#fff', stroke: C.genericGrid }));
+      [['orders_last_year', C.generic[0], 10], ['orders', C.generic[1], 140]].forEach(([lab, col, x]) => { lg.append(sv('rect', { x, y: 7, width: 10, height: 8, fill: col })); lg.append(sv('text', { x: x + 15, y: 15, style: { fontSize: '11px' }, fill: '#374151', text: lab })); });
+      g.append(lg);
+      svg.append(g);
+    } else {
+      const frame = layer(1);
+      for (const v of yt) {
+        const y = Math.round(Y(v)) + .5;
+        frame.append(sv('line', { x1: L0, x2: W - R0 + 6, y1: y, y2: y, stroke: v === y0 ? C.ink : (opts.layers ? C.wbGrid : C.grid), 'stroke-width': 1 }));
+        frame.append(sv('text', { x: L0 - 8, y, dy: '.35em', 'text-anchor': 'end', class: 'ax', text: compactTick(v) }));
+      }
+      [0, 3, 6, 9, last].forEach(i => frame.append(sv('text', { x: X(i), y: H - 7, 'text-anchor': i === 0 ? 'start' : 'middle', class: 'ax', style: i === last ? { fill: C.ink } : null, text: monShort(i) })));
+      svg.append(frame);
+      svg.append(layer(2, sv('path', { d: path(s.prev), fill: 'none', stroke: C.comparison, 'stroke-width': 2, 'stroke-dasharray': '6 4', 'stroke-linejoin': 'round' })));
+      subjPath = sv('path', { d: path(s.orders), fill: 'none', stroke: C.subject, 'stroke-width': 2.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', pathLength: animOK(opts.animate) ? 1 : null, class: animOK(opts.animate) ? 'draw' : null });
+      svg.append(layer(3, subjPath, sv('circle', { cx: X(last), cy: Y(s.orders[last]), r: 4, fill: bg, stroke: C.subject, 'stroke-width': 2.5 })));
+      let ya = Y(s.orders[last]), yb = Y(s.prev[last]);
+      if (Math.abs(ya - yb) < 16) { const m = (ya + yb) / 2; ya = m - 8; yb = m + 8; }
+      svg.append(layer(4,
+        sv('text', { x: X(last) + 10, y: ya, dy: '.35em', style: { fontSize: '12px', fontWeight: 600 }, fill: C.subjectText }, sv('tspan', { text: t.f2.y26 + ' ' }), sv('tspan', { fill: C.text2, style: { fontWeight: 400 }, text: compact(s.orders[last]) })),
+        sv('text', { x: X(last) + 10, y: yb, dy: '.35em', style: { fontSize: '12px', fontWeight: 600 }, fill: C.ink }, sv('tspan', { text: t.f2.y25 + ' ' }), sv('tspan', { fill: C.text2, style: { fontWeight: 400 }, text: compact(s.prev[last]) }))));
+    }
+    const cross = sv('line', { y1: T0, y2: H - B0, stroke: C.cross, style: { opacity: 0 } });
+    const dA = sv('circle', { r: 4.5, fill: bg, stroke: without ? C.generic[1] : C.subject, 'stroke-width': 2.5, style: { opacity: 0 } });
+    const dB = sv('circle', { r: 3.5, fill: bg, stroke: without ? C.generic[0] : C.comparison, 'stroke-width': 2, style: { opacity: 0 } });
+    svg.append(cross, dB, dA, sv('rect', { x: 0, y: 0, width: W, height: H, fill: 'transparent' }));
+    box.replaceChildren(svg);
+    box._subj = subjPath;
+    const show = i => {
+      [cross, dA, dB].forEach(e => { e.style.opacity = i == null ? 0 : 1; });
+      if (i == null) { hideTip(host); return; }
+      ORD[key] = i;
+      setAttrs(cross, { x1: X(i), x2: X(i) }); setAttrs(dA, { cx: X(i), cy: Y(s.orders[i]) }); setAttrs(dB, { cx: X(i), cy: Y(s.prev[i]) });
+      const o = offsetIn(host, svg), a = Y(s.orders[i]), b = Y(s.prev[i]);
+      placeTip(host, tipNodes(monLong(i), [{ key: without ? C.generic[1] : C.subject, line: true, value: nf(s.orders[i]), label: t.f2.y26 }, { key: without ? C.generic[0] : C.comparison, line: true, dash: !without, value: nf(s.prev[i]), label: t.f2.y25 }]), o.x + X(i), o.y + Math.min(a, b) - 6, o.y + Math.max(a, b) + 6);
+    };
+    const idxAt = px => Math.max(0, Math.min(last, Math.round((px - L0) / ((W - L0 - R0) / (n - 1)))));
+    svg.addEventListener('pointermove', e => {
+      const r = svg.getBoundingClientRect(), i = idxAt(e.clientX - r.left); show(i);
+    });
+    svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && document.activeElement !== svg) show(null); });
+    svg.addEventListener('focus', () => show(ORD[key]));
+    svg.addEventListener('blur', () => show(null));
+    svg.addEventListener('keydown', e => { const i = keyStep(e, ORD[key], n); if (i === null) return; if (i < 0) { show(null); return; } show(i); say(`${monLong(i)}: ${t.f2.y26} ${nf(s.orders[i])}, ${t.f2.y25} ${nf(s.prev[i])}`); });
+  }
+  function renderF2(animate) {
+    const t = L(), s = S();
+    $('#f2Title').textContent = glue(t.f2.title(ordersGrew()));
+    refade($('#f2Title'), animate);
+    $('#f2Table').replaceChildren(srTable(t.f2.sub, [KO() ? '월' : 'Month', t.f2.y26, t.f2.y25], s.orders.map((v, i) => [monLong(i), nf(v), nf(s.prev[i])])));
+    drawOrders('#f2Plot', '#f2', { key: 'f2', animate });
+  }
+
+  /* ================= 표 2: 허브(불릿 막대: 90%에서 시작, SLA 97% 선, 지난해 눈금) ================= */
+  function bullet(v, v25) {
+    // 폭은 CSS가 정한다(넓은 화면 150px, 좁아지면 112 · 88px). 가로로만 늘이고 선 굵기는 그대로 둔다
+    const W = 150, X = x => (Math.max(90, Math.min(100, x)) - 90) / 10 * W, ns = { 'vector-effect': 'non-scaling-stroke' };
+    return sv('svg', { viewBox: `0 0 ${W} 18`, preserveAspectRatio: 'none', 'aria-hidden': 'true' },
+      sv('rect', { x: 0, y: 5, width: W, height: 8, fill: '#e6e3d9' }),
+      sv('rect', { x: 0, y: 5, width: X(v), height: 8, fill: C.subject, stroke: C.ink, 'stroke-width': 1, ...ns }),
+      sv('path', { d: `M${X(97)} 1v16`, stroke: C.ink, 'stroke-width': 1.5, ...ns }),
+      sv('path', { d: `M${X(v25)} 3v12`, stroke: C.rejected, 'stroke-width': 2, ...ns }));
+  }
+  function renderHubs(animate) {
+    const t = L(), hubs = S().hubs.slice().sort((a, b) => b.ontime - a.ontime), all = hubs.every(hb => hb.ontime > hb.ontime25);
+    const top = HUBS[hubs[0].id][KO() ? 0 : 1];
+    $('#t2Title').textContent = glue(t.t2.title(top, all));
+    keyItems($('#t2Keys'), [['bar', C.subject, t.t2.keys[0]], ['tick', C.ink, t.t2.keys[1]], ['tick', C.rejected, t.t2.keys[2]]]);
+    const table = $('#hubs');
+    $('thead', table).replaceChildren(h('tr', null, h('th', { scope: 'col', class: 'l', text: t.t2.cols[0] }), h('th', { scope: 'col', class: 'ord', text: t.t2.cols[1] }), h('th', { scope: 'col', class: 'l', text: t.t2.cols[2] }), h('th', { scope: 'col', text: t.t2.cols[3] }), h('th', { scope: 'col', class: 'l note', text: t.t2.cols[4] })));
+    $('tbody', table).replaceChildren(...hubs.map((hb, i) => {
+      const [ko, en, nko, nen] = HUBS[hb.id], d = hb.ontime - hb.ontime25;
+      return h('tr', { class: animOK(animate) ? 'fade' : null, style: animOK(animate) ? { animationDelay: (i * 35) + 'ms' } : null },
+        h('th', { scope: 'row', class: 'l hn' }, h('b', { text: KO() ? ko : en }), h('span', { text: t.regions[HUB_REGION[hb.id]] })),
+        h('td', { class: 'ord', text: KO() ? `${nf(hb.orders / 1e4)}만` : compact(hb.orders) }),
+        h('td', { class: 'l' }, h('span', { class: 'bul' }, bullet(hb.ontime, hb.ontime25), h('span', { text: pct(hb.ontime) }))),
+        h('td', { class: d >= 0 ? 'ch-good' : 'ch-bad', text: pts(d) }),
+        h('td', { class: 'note', text: KO() ? nko : nen }));
+    }));
+  }
+
+  /* ================= 그림 3·4: 경로 변경(계단선)과 배차(막대 + 95% 구간). 같은 세로 눈금 ================= */
+  const F3 = { cur: null, bar: 0 };
+  const F34T = 20, F34B = 44;
+  function f34Ticks() { const s = S(); return niceTicks(0, Math.max(s.steps.start, ...s.steps.points.map(p => p[1]), s.dispatch.manual + s.dispatch.manual_ci) * 1.08, 4); }
+  function starPath(cx, cy, r) { let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; d += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(1) + ',' + (cy + rr * Math.sin(a)).toFixed(1); } return d + 'Z'; }
+  function renderF34(animate) {
+    const t = L(), s = S(), st = s.steps, d = s.dispatch;
+    const v = { start: nf(st.start), end: nf(st.end), n: st.points.length, kept: st.points.filter(p => p[2] === 'kept').length, rej: st.points.filter(p => p[2] === 'rejected').length };
+    $('#f3Title').textContent = glue(t.f3.title(v)); refade($('#f3Title'), animate);
+    $('#f3Note').textContent = glue(t.f3.note(v));
+    $('#f4Note').textContent = glue(t.f4.note(pct(d.share * 100, 0)));
+    keyItems($('#f3Keys'), [['line', C.subject, t.f3.keys[0]], ['small', C.tried, t.f3.keys[1]], ['x', C.rejected, t.f3.keys[2]], ['dotted', C.text2, t.f3.keys[3]]]);
+    keyItems($('#f4Keys'), [['ci', C.ink, t.f4.keys[0]]]);
+    $('#f3Table').replaceChildren(srTable(t.f3.y, [KO() ? '변경' : 'Change', t.f3.y, KO() ? '결과' : 'Result'], st.points.map(p => [String(p[0]), nf(p[1], 1), t.f3.kinds[p[2]]])));
+    $('#f4Table').replaceChildren(srTable(t.f4.sub, [KO() ? '방식' : 'Dispatch', t.f3.y, t.f4.ci], [[t.f4.bars[0], nf(d.auto, 1), `${nf(d.auto - d.auto_ci, 1)}–${nf(d.auto + d.auto_ci, 1)}`], [t.f4.bars[1], nf(d.manual, 1), `${nf(d.manual - d.manual_ci, 1)}–${nf(d.manual + d.manual_ci, 1)}`]]));
+    drawSteps(animate); drawBars(animate);
+  }
+  function drawSteps(animate) {
+    const box = $('#f3Plot'), host = $('#f3'), W = Math.round(box.clientWidth), H = Math.round(box.clientHeight);
+    if (!W || !H) return;
+    box._w = W; box._h = H;
+    const t = L(), st = S().steps, pts_ = st.points, n = pts_.length, yt = f34Ticks(), yMax = yt[yt.length - 1];
+    const L0 = 50, R0 = 10, T0 = F34T, B0 = F34B;
+    const X = i => L0 + i / n * (W - L0 - R0), Y = v => H - B0 - v / yMax * (H - B0 - T0);
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', tabindex: 0, 'aria-label': t.f3.aria({ start: nf(st.start), end: nf(st.end) }) });
+    for (const v of yt) {
+      if (v) svg.append(sv('line', { x1: L0, x2: W - R0, y1: Math.round(Y(v)) + .5, y2: Math.round(Y(v)) + .5, stroke: C.grid }));
+      svg.append(sv('text', { x: L0 - 8, y: Y(v), dy: '.35em', 'text-anchor': 'end', class: 'ax', text: nf(v) }));
+    }
+    for (const v of niceTicks(0, n, 4).filter(v => v <= n)) svg.append(sv('text', { x: X(v), y: H - B0 + 17, 'text-anchor': 'middle', class: 'ax', text: nf(v) }));
+    svg.append(sv('line', { x1: L0, x2: W - R0, y1: H - B0 + .5, y2: H - B0 + .5, stroke: C.ink }));
+    svg.append(sv('text', { x: 11, y: (T0 + H - B0) / 2, transform: `rotate(-90 11 ${(T0 + H - B0) / 2})`, 'text-anchor': 'middle', class: 'axt', text: t.f3.y }));
+    svg.append(sv('text', { x: L0 + (W - L0 - R0) / 2, y: H - 6, 'text-anchor': 'middle', class: 'axt', text: t.f3.x }));
+    const ys = Y((100 - DATA.sla) * 10);   // SLA 97% = 주문 1,000건당 지연 30건
+    svg.append(sv('line', { x1: L0, x2: W - R0, y1: ys, y2: ys, stroke: C.text2, 'stroke-width': 1.4, 'stroke-dasharray': '1.5 3.5', 'stroke-linecap': 'round' }));
+    svg.append(sv('text', { x: L0 + 8, y: ys + 15, class: 'ax halo', text: t.f3.sla }));
+    svg.append(sv('g', { transform: `translate(${L0 + 10},${T0})` }, sv('path', { d: 'M4 0v12M0 8l4 4 4-4', fill: 'none', stroke: C.text2, 'stroke-width': 1.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }), sv('text', { x: 14, y: 10, class: 'ax', style: { fontSize: '12px' }, text: t.f3.better })));
+    const marks = [], g = sv('g', { class: animOK(animate) ? 'fade' : null });
+    for (const p of pts_) {
+      const x = X(p[0]), y = Y(p[1]);
+      if (p[2] === 'rejected') g.append(sv('path', { d: `M${x - 3.2},${y - 3.2}l6.4,6.4M${x + 3.2},${y - 3.2}l-6.4,6.4`, stroke: C.rejected, 'stroke-width': 1.3 }));
+      else if (p[2] === 'tried') g.append(sv('circle', { cx: x, cy: y, r: 3.2, fill: C.tried }));
+      marks.push({ p, x, y });
+    }
+    svg.append(g);
+    let d = `M${X(0).toFixed(1)},${Y(st.start).toFixed(1)}`, lastKept = null;
+    for (const p of pts_) if (p[2] === 'kept') { d += `H${X(p[0]).toFixed(1)}V${Y(p[1]).toFixed(1)}`; lastKept = p; }
+    d += `H${X(n).toFixed(1)}`;
+    svg.append(sv('path', { d, fill: 'none', stroke: C.subject, 'stroke-width': 2.5, 'stroke-linejoin': 'round', pathLength: animOK(animate) ? 1 : null, class: animOK(animate) ? 'draw' : null }));
+    if (lastKept) {
+      const sx = X(lastKept[0]), sy = Y(lastKept[1]);
+      svg.append(sv('path', { d: starPath(sx, sy, 8), fill: C.subject, stroke: C.ink, 'stroke-width': 1, class: animOK(animate) ? 'fade' : null }));
+      svg.append(sv('text', { x: sx - 12, y: sy - 11, 'text-anchor': 'end', class: 'halo', style: { fontSize: '13px', fontWeight: 600 }, fill: C.subjectText, text: nf(st.end) }));
+    }
+    const hl = sv('circle', { r: 6, fill: 'none', stroke: C.ink, 'stroke-width': 1.5, style: { opacity: 0 } });
+    svg.append(hl, sv('rect', { x: 0, y: 0, width: W, height: H, fill: 'transparent' }));
+    box.replaceChildren(svg);
+    const show = i => {
+      if (i == null) { hl.style.opacity = 0; hideTip(host); return; }
+      F3.cur = i; const m = marks[i]; hl.setAttribute('cx', m.x); hl.setAttribute('cy', m.y); hl.style.opacity = 1;
+      const o = offsetIn(host, svg);
+      placeTip(host, tipNodes(t.f3.change(m.p[0]), [{ key: m.p[2] === 'kept' ? C.subject : C.tried, value: `${nf(m.p[1], 1)} ${t.per1000}`, label: t.f3.kinds[m.p[2]] }]), o.x + m.x, o.y + m.y - 8, o.y + m.y + 8);
+    };
+    const nearest = (px, py) => { let best = null, bd = 1e9; marks.forEach((m, i) => { const dd = Math.hypot(m.x - px, (m.y - py) * .8); if (dd < bd) { bd = dd; best = i; } }); return bd < 30 ? best : null; };
+    wire(svg, host, marks.length, () => F3.cur == null || F3.cur >= marks.length ? marks.length - 1 : F3.cur, show, nearest, i => `${t.f3.change(marks[i].p[0])}: ${nf(marks[i].p[1], 1)} ${t.per1000}, ${t.f3.kinds[marks[i].p[2]]}`);
+    host._reset = () => show(null);
+  }
+  function drawBars(animate) {
+    const box = $('#f4Plot'), host = $('#f4'), W = Math.round(box.clientWidth), H = Math.round(box.clientHeight);
+    if (!W || !H) return;
+    box._w = W; box._h = H;
+    const t = L(), d = S().dispatch, yt = f34Ticks(), yMax = yt[yt.length - 1], T0 = F34T, B0 = F34B;
+    const Y = v => H - B0 - v / yMax * (H - B0 - T0);
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', tabindex: 0, 'aria-label': t.f4.aria({ auto: nf(d.auto), manual: nf(d.manual) }) });
+    // 그림 3과 같은 눈금(같은 줄에 놓이면 격자가 이어진다)
+    const L0 = 30;
+    for (const v of yt) {
+      if (v) svg.append(sv('line', { x1: L0, x2: W, y1: Math.round(Y(v)) + .5, y2: Math.round(Y(v)) + .5, stroke: C.grid }));
+      svg.append(sv('text', { x: L0 - 8, y: Y(v), dy: '.35em', 'text-anchor': 'end', class: 'ax', text: nf(v) }));
+    }
+    svg.append(sv('line', { x1: L0, x2: W, y1: H - B0 + .5, y2: H - B0 + .5, stroke: C.ink }));
+    const bw = Math.min(72, (W - L0) * .24), cx = [L0 + (W - L0) * .3, L0 + (W - L0) * .7];
+    const bars = [{ v: d.auto, ci: d.auto_ci, color: C.subject, label: t.f4.bars[0], share: d.share }, { v: d.manual, ci: d.manual_ci, color: C.manual, label: t.f4.bars[1], share: 1 - d.share }];
+    bars.forEach((b, i) => {
+      const y = Y(b.v), yt_ = Y(b.v + b.ci), yb = Y(Math.max(0, b.v - b.ci));
+      svg.append(sv('rect', { x: cx[i] - bw / 2, y, width: bw, height: H - B0 - y, fill: b.color, stroke: C.ink, 'stroke-width': 1, class: animOK(animate) ? 'fade' : null }));
+      svg.append(sv('path', { d: `M${cx[i]},${yt_}V${yb}M${cx[i] - 7},${yt_}h14M${cx[i] - 7},${yb}h14`, stroke: C.ink, 'stroke-width': 1.5, fill: 'none' }));
+      svg.append(sv('text', { x: cx[i], y: yt_ - 9, 'text-anchor': 'middle', style: { fontSize: '14px', fontWeight: 600 }, fill: C.ink, text: nf(b.v) }));
+      svg.append(sv('text', { x: cx[i], y: H - B0 + 18, 'text-anchor': 'middle', class: 'ax', style: { fontSize: '12px', fill: C.ink }, text: b.label }));
+      svg.append(sv('text', { x: cx[i], y: H - B0 + 33, 'text-anchor': 'middle', class: 'ax', text: `${pct(b.share * 100, 0)} ${KO() ? '' : t.f4.share}`.trim() }));
+    });
+    const hl = sv('rect', { fill: 'none', stroke: C.ink, 'stroke-width': 1.5, style: { opacity: 0 } });
+    svg.append(hl, sv('rect', { x: 0, y: 0, width: W, height: H, fill: 'transparent' }));
+    box.replaceChildren(svg);
+    const show = i => {
+      if (i == null) { hl.style.opacity = 0; hideTip(host); return; }
+      F3.bar = i; const b = bars[i], y = Y(b.v);
+      setAttrs(hl, { x: cx[i] - bw / 2 - 3, y: y - 3, width: bw + 6, height: H - B0 - y + 3 }); hl.style.opacity = 1;
+      const o = offsetIn(host, svg);
+      placeTip(host, tipNodes(b.label, [{ key: b.color, value: `${nf(b.v, 1)} ${t.per1000}` }, { value: `${nf(b.v - b.ci, 1)}–${nf(b.v + b.ci, 1)}`, label: t.f4.ci }, { value: pct(b.share * 100, 0), label: KO() ? '주문 비중' : 'of orders' }]), o.x + cx[i], o.y + Y(b.v + b.ci) - 22, o.y + y);
+    };
+    wire(svg, host, 2, () => F3.bar, show, (px) => (px < (cx[0] + cx[1]) / 2 ? 0 : 1), i => `${bars[i].label}: ${nf(bars[i].v, 1)} ${t.per1000}`);
+  }
+
+  /* ================= 그림 5: 제안 경로(덤벨): 바꾼 날(보라) → 따른 날(초록), 오른쪽에 차이 ================= */
+  const F5 = { cur: 0 };
+  function f5Stats() {
+    const db = S().dumbbell, gaps = db.followed.map((g, i) => g - db.changed[i]);
+    const top = gaps.indexOf(Math.max(...gaps)), punctual = db.followed.indexOf(Math.max(...db.followed));
+    const low = punctual === top ? gaps.indexOf(Math.min(...gaps)) : punctual;
+    return { db, gaps, top, low, punctual: low === punctual };
+  }
+  function renderF5(animate) {
+    const t = L(), { db, gaps, top, low, punctual } = f5Stats();
+    $('#f5Title').textContent = glue(t.f5.title(t.types[top][0], t.types[top][2])); refade($('#f5Title'), animate);
+    $('#f5Note').textContent = glue(t.f5.note(t.types[top][1], pts(gaps[top]).replace(/^\+/, ''), t.types[low][1], pts(gaps[low]).replace(/^\+/, ''), punctual));
+    keyItems($('#f5Keys'), [['dot', C.violet, t.f5.changed], ['dot', C.green, t.f5.followed]]);
+    $('#f5Table').replaceChildren(srTable(t.f5.sub, [KO() ? '주문 유형' : 'Order type', t.f5.changed, t.f5.followed, t.f5.diff], t.types.map((ty, i) => [ty[0], pct(db.changed[i]), pct(db.followed[i]), pts(gaps[i])])));
+    drawF5(animate);
+  }
+  function drawF5(animate) {
+    const box = $('#f5Plot'), host = $('#f5'), W = Math.round(box.clientWidth), H = Math.round(box.clientHeight);
+    if (!W || !H) return;
+    box._w = W; box._h = H;
+    const t = L(), { db, gaps } = f5Stats(), f = fam(box);
+    const labW = Math.ceil(Math.max(...t.types.map(ty => textW(ty[0], `600 13px ${f}`))));
+    const diffW = Math.max(62, Math.ceil(textW(t.f5.diff, `600 12px ${f}`)) + 4);
+    const narrow = W < 480;   // 좁으면 유형 이름을 막대 위에 올리고 점 옆 값은 툴팁·표에 맡긴다
+    const L0 = narrow ? 8 : labW + 18 + 34, R0 = diffW + (narrow ? 14 : 30), T0 = 22, B0 = 38;
+    const lo = Math.floor(Math.min(...db.changed) / 10) * 10, hi = 100;
+    const X = v => L0 + (v - lo) / (hi - lo) * (W - L0 - R0);
+    const n = db.followed.length, rowH = (H - T0 - B0) / n, Yr = i => T0 + rowH * (narrow ? i + .64 : i + .5);
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', tabindex: 0, 'aria-label': t.f5.aria });
+    for (let v = lo; v <= hi; v += 10) {
+      svg.append(sv('line', { x1: X(v) + .5, x2: X(v) + .5, y1: T0 - 6, y2: H - B0 + 4, stroke: C.grid, 'stroke-width': 1 }));
+      svg.append(sv('text', { x: X(v), y: H - B0 + 19, 'text-anchor': 'middle', class: 'ax', text: pct(v, 0) }));
+    }
+    svg.append(sv('text', { x: W - 2, y: T0 - 8, 'text-anchor': 'end', style: { fontSize: '12px', fontWeight: 600 }, fill: C.text2, text: t.f5.diff }));
+    const rows = [];
+    for (let i = 0; i < n; i++) {
+      const y = Yr(i), xc = X(db.changed[i]), xf = X(db.followed[i]);
+      const g = sv('g', { class: animOK(animate) ? 'fade' : null, style: animOK(animate) ? { animationDelay: (i * 50) + 'ms' } : null });
+      g.append(narrow ? sv('text', { x: 0, y: y - 15, style: { fontSize: '13px', fontWeight: 600 }, fill: C.text2, text: t.types[i][0] })
+        : sv('text', { x: labW + 18 - 6, y, dy: '.35em', 'text-anchor': 'end', style: { fontSize: '13px', fontWeight: 600 }, fill: C.text2, text: t.types[i][0] }));
+      g.append(sv('line', { x1: xc, x2: xf, y1: y, y2: y, stroke: C.track, 'stroke-width': 8, 'stroke-linecap': 'round' }));
+      g.append(sv('circle', { cx: xc, cy: y, r: 7, fill: C.violet, stroke: C.ink, 'stroke-width': 1 }));
+      g.append(sv('circle', { cx: xf, cy: y, r: 7, fill: C.green, stroke: C.ink, 'stroke-width': 1 }));
+      if (!narrow) {
+        g.append(sv('text', { x: xc - 13, y, dy: '.35em', 'text-anchor': 'end', style: { fontSize: '12.5px', fontWeight: 600 }, fill: C.violet, text: pct(db.changed[i], 0) }));
+        g.append(sv('text', { x: xf + 13, y, dy: '.35em', style: { fontSize: '12.5px', fontWeight: 600 }, fill: C.green, text: pct(db.followed[i], 0) }));
+      }
+      g.append(sv('text', { x: W - 2, y, dy: '.35em', 'text-anchor': 'end', style: { fontSize: '14px', fontWeight: 600 }, fill: C.ink, text: pts(gaps[i]) }));
+      svg.append(g);
+      rows.push({ y, xc, xf });
+    }
+    const hl = sv('rect', { x: 2, width: W - 4, height: rowH - 4, rx: 6, fill: 'rgba(20,20,19,.05)', style: { opacity: 0 } });
+    svg.insertBefore(hl, svg.firstChild);
+    svg.append(sv('rect', { x: 0, y: 0, width: W, height: H, fill: 'transparent' }));
+    box.replaceChildren(svg);
+    const show = i => {
+      if (i == null) { hl.style.opacity = 0; hideTip(host); return; }
+      F5.cur = i; hl.setAttribute('y', T0 + rowH * i + 2); hl.style.opacity = 1;
+      const o = offsetIn(host, svg);
+      placeTip(host, tipNodes(t.types[i][0], [{ key: C.green, value: pct(db.followed[i]), label: t.f5.followed }, { key: C.violet, value: pct(db.changed[i]), label: t.f5.changed }, { value: pts(gaps[i]), label: t.f5.diff }]), o.x + (rows[i].xc + rows[i].xf) / 2, o.y + rows[i].y - 12, o.y + rows[i].y + 12);
+    };
+    wire(svg, host, n, () => F5.cur, show, (px, py) => { const i = Math.floor((py - T0) / rowH); return i >= 0 && i < n ? i : null; }, i => `${t.types[i][0]}: ${t.f5.followed} ${pct(db.followed[i])}, ${t.f5.changed} ${pct(db.changed[i])}, ${pts(gaps[i])}`);
+  }
+
+  /* ================= 그림 6: 기사 설문(점 단위). 왼쪽 앱의 것(주황 3단계), 오른쪽 내 것(파랑 3단계) ================= */
+  const F6 = { cur: 2 };
+  function renderF6(animate) {
+    const t = L(), cnt = S().survey, n = sum(cnt), app = cnt[0] + cnt[1] + cnt[2];
+    $('#f6Title').textContent = glue(t.f6.title(pct(app / n * 100, 0))); refade($('#f6Title'), animate);
+    $('#f6Sub').textContent = glue(t.f6.sub(n));
+    const lv = t.f6.levels, names = [`${t.f6.app} · ${lv[0]}`, `${t.f6.app} · ${lv[1]}`, `${t.f6.app} · ${lv[2]}`, `${t.f6.mine} · ${lv[2]}`, `${t.f6.mine} · ${lv[1]}`, `${t.f6.mine} · ${lv[0]}`];
+    $('#f6Table').replaceChildren(srTable(t.f6.sub(n), [KO() ? '응답' : 'Answer', KO() ? '기사 수' : 'Drivers'], names.map((x, i) => [x, String(cnt[i])])));
+    drawF6(animate);
+  }
+  function drawF6(animate) {
+    const box = $('#f6Plot'), host = $('#f6'), W = Math.round(box.clientWidth);
+    if (!W) return;
+    box._w = W;
+    const t = L(), cnt = S().survey, lv = t.f6.levels, app = cnt[0] + cnt[1] + cnt[2], mine = cnt[3] + cnt[4] + cnt[5];
+    const colors = [C.app[0], C.app[1], C.app[2], C.mine[0], C.mine[1], C.mine[2]], labels = [lv[0], lv[1], lv[2], lv[2], lv[1], lv[0]];
+    // 점이 가장 큰 배치를 고른다: 줄 수 1~5, 나란히 → 위아래로 쌓기
+    const dGap = 1.22, ggap = 14, cands = [];
+    for (const stacked of [false, true]) for (const rows of [1, 2, 3, 4, 5]) {
+      const cols = cnt.map(c => Math.max(1, Math.ceil(c / rows)));
+      const sideCols = stacked ? Math.max(cols[0] + cols[1] + cols[2], cols[3] + cols[4] + cols[5]) : sum(cols);
+      const mid = stacked ? 0 : 34, gaps = stacked ? 2 : 4;
+      cands.push({ stacked, rows, cols, mid, d: Math.min(20, Math.floor((W - mid - gaps * ggap) / (sideCols * dGap))) });
+    }
+    const plan = cands.slice().sort((a, b) => b.d - a.d || a.stacked - b.stacked || a.rows - b.rows)[0];
+    const { stacked, rows, cols, mid } = plan, d = Math.max(7, plan.d), step = d * dGap;
+    const gw = i => cols[i] * step - (step - d), sideW = a => sum([a, a + 1, a + 2].map(gw)) + 2 * ggap;
+    const headH = 28, dotsH = rows * step - (step - d), blockH = headH + dotsH + 12 + 46;
+    const H = Math.ceil(stacked ? blockH * 2 + 18 : blockH);
+    box.style.minHeight = H + 'px';
+    const BH = Math.max(H, Math.round(box.clientHeight)), oy = Math.round((BH - H) / 2);   // 남는 높이에서는 가운데에 둔다
+    box._h = BH;
+    const svg = sv('svg', { width: W, height: BH, viewBox: `0 0 ${W} ${BH}`, role: 'img', tabindex: 0, 'aria-label': t.f6.aria });
+    const groups = [];
+    const drawSide = (side, x0, y0) => {
+      const idx = side === 'app' ? [0, 1, 2] : [3, 4, 5], total = side === 'app' ? app : mine, w = sideW(idx[0]);
+      svg.append(sv('text', { x: x0 + w / 2, y: y0 + 16, 'text-anchor': 'middle', style: { fontSize: '14.5px', fontWeight: 600 }, fill: side === 'app' ? C.app[0] : C.mine[2], text: side === 'app' ? `← ${t.f6.app} (${total})` : `${t.f6.mine} (${total}) →` }));
+      let x = x0;
+      idx.forEach(i => {
+        const gwi = gw(i), gy = y0 + headH, g = sv('g', { class: animOK(animate) ? 'fade' : null, style: animOK(animate) ? { animationDelay: (i * 60) + 'ms' } : null });
+        if (cnt[i] === 0) g.append(sv('circle', { cx: x + d / 2, cy: gy + d / 2, r: d / 2 - .75, fill: 'none', stroke: colors[i], 'stroke-width': 1.5, 'stroke-dasharray': '2.5 2' }));
+        for (let k = 0; k < cnt[i]; k++) g.append(sv('circle', { cx: x + Math.floor(k / rows) * step + d / 2, cy: gy + (k % rows) * step + d / 2, r: d / 2 - .5, fill: colors[i], stroke: C.ink, 'stroke-width': 1 }));
+        const by = gy + dotsH + 8;
+        g.append(sv('path', { d: `M${x + .5},${by - 4}V${by}H${x + gwi - .5}V${by - 4}`, fill: 'none', stroke: C.comparison, 'stroke-width': 1.2 }));
+        g.append(sv('text', { x: x + gwi / 2, y: by + 24, 'text-anchor': 'middle', style: { fontSize: '20px', fontWeight: 600 }, fill: C.ink, text: nf(cnt[i]) }));
+        g.append(sv('text', { x: x + gwi / 2, y: by + 40, 'text-anchor': 'middle', class: 'ax', style: { fontSize: '11.5px' }, text: labels[i] }));
+        svg.append(g);
+        groups[i] = { x, w: gwi, y: gy, h: dotsH };
+        x += gwi + ggap;
+      });
+    };
+    if (!stacked) {
+      const x0 = (W - (sideW(0) + mid + sideW(3))) / 2, mx = x0 + sideW(0) + mid / 2;
+      drawSide('app', x0, oy);
+      svg.append(sv('line', { x1: mx, x2: mx, y1: oy + headH - 2, y2: oy + headH + dotsH + 10, stroke: C.text2, 'stroke-width': 1.5 }));
+      drawSide('mine', mx + mid / 2, oy);
+    } else {
+      drawSide('app', (W - sideW(0)) / 2, oy);
+      svg.append(sv('line', { x1: W * .2, x2: W * .8, y1: oy + blockH + 9, y2: oy + blockH + 9, stroke: C.grid }));
+      drawSide('mine', (W - sideW(3)) / 2, oy + blockH + 18);
+    }
+    const hl = sv('rect', { rx: 4, fill: 'none', stroke: C.ink, 'stroke-width': 1.5, style: { opacity: 0 } });
+    svg.append(hl, sv('rect', { x: 0, y: 0, width: W, height: BH, fill: 'transparent' }));
+    box.replaceChildren(svg);
+    const names = [t.f6.app, t.f6.app, t.f6.app, t.f6.mine, t.f6.mine, t.f6.mine];
+    const show = i => {
+      if (i == null) { hl.style.opacity = 0; hideTip(host); return; }
+      F6.cur = i; const gr = groups[i];
+      setAttrs(hl, { x: gr.x - 4, y: gr.y - 4, width: gr.w + 8, height: gr.h + 8 }); hl.style.opacity = 1;
+      const o = offsetIn(host, svg);
+      placeTip(host, tipNodes(`${names[i]} · ${labels[i]}`, [{ key: colors[i], value: t.f6.people(cnt[i]), label: pct(cnt[i] / sum(cnt) * 100, 0) }]), o.x + gr.x + gr.w / 2, o.y + gr.y - 4, o.y + gr.y + gr.h + 4);
+    };
+    wire(svg, host, 6, () => F6.cur, show, (px, py) => { const i = groups.findIndex(gr => gr && px >= gr.x - 6 && px <= gr.x + gr.w + 6 && py >= gr.y - 30 && py <= gr.y + gr.h + 60); return i < 0 ? null : i; }, i => `${names[i]}, ${labels[i]}: ${t.f6.people(cnt[i])}`);
+  }
+
+  /* ================= 주석·관련 보고서 ================= */
+  function renderNotes() {
+    const t = L();
+    $('#notesList').replaceChildren(...t.notes.items.map((x, i) => h('li', { id: i < 3 ? 'note-' + (i + 1) : null, text: x })));
+    const arrow = () => sv('svg', { viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' }, sv('path', { d: 'M3 8h10M9 4l4 4-4 4' }));
+    $('#relList').replaceChildren(...t.rel.items.map(([iso, date, title]) => {
+      const a = h('a', { href: '#' }, h('time', { datetime: iso, text: date }), h('span', { text: title }), arrow());
+      a.addEventListener('click', e => { e.preventDefault(); toast(L().rel.sample); });
+      return h('li', null, a);
+    }));
+  }
+
+  /* ================= 마크다운으로 복사 · PDF ================= */
+  function toMarkdown() {
+    const t = L(), s = S(), lines = [];
+    lines.push(`# ${t.md.title}`, '', `**${$('#headline').textContent}** ${$('#lede').textContent}`, '', `## ${t.md.kpis} · ${t.regions[state.region]}`, '');
+    $$('#kpis .kpi').forEach(k => lines.push(`- ${$('.k', k).textContent}: ${$('.v', k).textContent} (${$('.d', k).textContent})`));
+    lines.push('', `## ${t.md.figs}`, '');
+    [['#f1', '#f1Title', '#f1Note'], ['#t1', '#t1Title'], ['#f2', '#f2Title'], ['#t2', '#t2Title'], ['#f3', '#f3Title', '#f3Note'], ['#f4'], ['#f5', '#f5Title', '#f5Note'], ['#f6', '#f6Title']].forEach(([id, ti, no]) => {
+      const card = $(id), label = $('.fl', card).textContent, title = ti ? $(ti).textContent : $('.ct', card).textContent;
+      lines.push(`### ${label}`, '', `**${title}**`, '');
+      if (id === '#t1') {
+        lines.push(`| | ${t.t1.cols.join(' | ')} |`, '|---|---:|---:|---:|---:|');
+        CMP.forEach((row, ri) => lines.push(`| ${t.t1.rows[ri][0]} · ${t.t1.rows[ri][1]} | ${['d26', 'ra', 'rb', 'd25'].map(k => cmpFmt(row, cmpVal(row, k))).join(' | ')} |`));
+        lines.push('');
+      }
+      if (id === '#t2') { s.hubs.forEach(hb => lines.push(`- ${HUBS[hb.id][KO() ? 0 : 1]}: ${compact(hb.orders)}, ${pct(hb.ontime)} (${pts(hb.ontime - hb.ontime25)})`)); lines.push(''); }
+      const note = no ? $(no).textContent : $('.cf', card).textContent;
+      if (note) lines.push(note, '');
+    });
+    lines.push(`## ${t.notes.t}`, '');
+    t.notes.items.forEach((x, i) => lines.push(`${i + 1}. ${x}`));
+    lines.push('', t.notes.src, '', t.note, t.notice, '');
+    return lines.join('\n').replace(/⁠/g, '');
+  }
+  async function copyText(txt) {
+    try { await navigator.clipboard.writeText(txt); } catch (e) { const ta = h('textarea', { class: 'sr-only', text: txt }); document.body.append(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} ta.remove(); }
+  }
+  let toastTimer = null;
+  function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), 2200); }
+  $('#btnMd').addEventListener('click', async () => { await copyText(toMarkdown()); toast(L().copied); });
+  $('#btnPdf').addEventListener('click', () => window.print());
+
+  /* ================= 필터(지역 알약) ================= */
+  const tabsEl = $('#tabs');
+  for (const k of REGIONS) { const b = h('button', { type: 'button', class: 'tab', id: 'tab-' + k, role: 'tab', 'aria-controls': 'panel', 'data-k': k }); b.addEventListener('click', () => select(k)); tabsEl.append(b); }
+  const arrowNav = (el, keys, cur, go) => el.addEventListener('keydown', e => {
+    const idx = keys.indexOf(cur()), next = { ArrowRight: idx + 1, ArrowLeft: idx - 1, Home: 0, End: keys.length - 1 }[e.key];
+    if (next == null) return;
+    e.preventDefault(); go(keys[(next + keys.length) % keys.length]);
+  });
+  arrowNav(tabsEl, REGIONS, () => state.region, k => { select(k); $('#tab-' + k).focus(); });
+  arrowNav($('#f1Tabs'), [0, 1, 2], () => state.tab, i => { state.tab = i; renderF1Chrome(); renderF1(true); $('#f1tab-' + i).focus(); });
+  function syncTabs() {
+    for (const b of $$('.tab', tabsEl)) { const on = b.dataset.k === state.region; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; }
+    $('#panel').setAttribute('aria-labelledby', 'tab-' + state.region);
+  }
+
+  /* ================= 언어와 그리기 ================= */
+  function applyLang() {
+    const t = L();
+    document.documentElement.lang = state.lang;
+    document.title = t.docTitle;
+    for (const el of $$('[data-i18n]')) { const val = pick(t, el.dataset.i18n); if (typeof val === 'string') el.textContent = val; }
+    for (const b of $$('.tab', tabsEl)) b.textContent = t.regions[b.dataset.k];
+    tabsEl.setAttribute('aria-label', t.tabsLabel);
+    for (const b of $$('.lang button')) b.setAttribute('aria-pressed', b.dataset.lang === state.lang ? 'true' : 'false');
+    const back = $('#backLink');
+    back.textContent = FROM_BLOG ? L().back.post : L().back.gallery;
+    back.href = FROM_BLOG ? BLOG[state.lang] + 'style-' + SLUG + '/' : BLOG[state.lang] + 'gallery/';
+    renderSecnav(); renderNotes();
+  }
+  function renderAll(animate) {
+    renderHero(animate); renderF1Chrome(); renderF1(animate); renderCmp(); renderF2(animate); renderHubs(animate);
+    renderF34(animate); renderF5(animate); renderF6(animate);
+  }
+  function select(k) {
+    if (k === state.region) return;
+    state.region = k;
+    syncTabs(); renderAll(true);
+  }
+  for (const b of $$('.lang button')) b.addEventListener('click', () => { if (b.dataset.lang === state.lang) return; state.lang = b.dataset.lang; applyLang(); renderAll(false); });
+  document.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; for (const id of ['#f1', '#f3']) { const el = $(id); if (el._reset && !el.contains(e.target)) el._reset(); } });
+
+  syncTabs();
+  applyLang();
+  renderAll(true);
+  const redraws = [['#f1Plot', () => drawF1(false)], ['#f2Plot', () => drawOrders('#f2Plot', '#f2', { key: 'f2' })], ['#f3Plot', () => drawSteps(false)], ['#f4Plot', () => drawBars(false)], ['#f5Plot', () => drawF5(false)], ['#f6Plot', () => drawF6(false)]];
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(entries => {
+      for (const en of entries) {
+        const r = redraws.find(x => $(x[0]) === en.target);
+        if (!r) continue;
+        const el = en.target;
+        if (Math.round(el.clientWidth) !== el._w || Math.round(el.clientHeight) !== el._h) r[1]();
+      }
+    });
+    redraws.forEach(([sel]) => ro.observe($(sel)));
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => redraws.forEach(r => r[1]()));
+})();
+</script>
+</body>
+</html>
