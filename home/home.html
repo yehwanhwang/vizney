@@ -28,14 +28,14 @@ html:has(#vizney-home) { scroll-behavior: smooth; }
 #vizney-home .vz-tab-sub { margin-top: 16px; text-wrap: pretty; }
 #vizney-home .vz-stage { margin-top: 28px; position: relative; }
 #vizney-home .vz-stage iframe { display: block; max-width: none; margin: 0; border: 0; width: 100%; height: calc(var(--vz-h) * 1px); }
-#vizney-home .vz-example-more { display: inline-block; margin-top: 20px; }
+#vizney-home .vz-example-links { margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
 @media (max-width: 767px) {
   #vizney-home .vz-tabs { margin: 20px -20px 0; padding: 4px 20px; gap: 6px; }
   #vizney-home .vz-tabs button { padding: 0 14px; font-size: 15px; }
   #vizney-home .vz-tab-sub { margin-top: 12px; min-height: 3.4em; }
   #vizney-home .vz-stage { margin-top: 20px; }
   #vizney-home .vz-stage:not([data-h]) iframe { height: calc(var(--vz-hm) * 1px); }
-  #vizney-home .vz-example-more { margin-top: 16px; }
+  #vizney-home .vz-example-links { margin-top: 16px; }
 }
 </style>
 <div class="vz-tabs" role="tablist" aria-label="Where the example screen sits">
@@ -49,7 +49,7 @@ html:has(#vizney-home) { scroll-behavior: smooth; }
 <iframe src="https://git.vizney.com/gallery/one-decision/?lang=en&amp;stage=1" title="An example screen that settles a weekly meeting one question at a time" loading="lazy" scrolling="no"></iframe>
 <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" style="display:none" onload="(function(i){var b=i.parentNode,s=b.parentNode,f=b.querySelector('iframe'),t=[].slice.call(s.querySelectorAll('[role=tab]')),p=s.querySelector('.vz-tab-sub'),m=s.querySelector('.vz-example-more');window.addEventListener('message',function(e){var d=e.data;if(e.source===f.contentWindow&&d&&d.vizneyEmbed&&d.height>0){b.style.setProperty('--vz-h',Math.round(d.height));b.setAttribute('data-h','')}});function go(x,k){if(x.getAttribute('aria-selected')!=='true'){t.forEach(function(y){var on=y===x;y.setAttribute('aria-selected',on);y.tabIndex=on?0:-1});b.removeAttribute('data-h');b.style.setProperty('--vz-h',740);b.style.setProperty('--vz-hm',x.getAttribute('data-hm'));b.setAttribute('aria-labelledby',x.id);p.textContent=x.getAttribute('data-sub');m.href=x.getAttribute('data-open');var n=f.cloneNode(false);n.removeAttribute('loading');n.src=x.getAttribute('data-src');n.title=x.getAttribute('data-title');b.replaceChild(n,f);f=n}if(k)x.focus()}s.addEventListener('click',function(e){var x=e.target.closest('[role=tab]');if(x)go(x)});s.addEventListener('keydown',function(e){var x=e.target.closest('[role=tab]'),d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(x&&d){e.preventDefault();go(t[(t.indexOf(x)+d+t.length)%t.length],1)}})})(this)">
 </div>
-<a class="vz-more vz-example-more" href="https://git.vizney.com/gallery/one-decision/?lang=en">Open the example screen →</a>
+<p class="vz-example-links"><a class="vz-more vz-example-more" href="https://git.vizney.com/gallery/one-decision/?lang=en">Open the example screen →</a><a class="vz-more" href="/gallery/">See the gallery →</a></p>
 </div>
 </section>
 
@@ -127,30 +127,6 @@ html:has(#vizney-home) { scroll-behavior: smooth; }
 <p class="vz-desc">We set up the working rules, data connections and security settings your people need to draw charts with AI, each where they work.</p>
 <a class="vz-rel" href="/claude-dashboards-data-security/"><span class="vz-label">Related</span>Claude Data security: what reaches Anthropic →</a>
 </div>
-</div>
-</div>
-</section>
-
-<section class="vz-sec vz-gray" id="gallery">
-<div class="vz-in">
-<div class="vz-head">
-<h2>More screens in the gallery</h2>
-<a class="vz-more" href="/gallery/">See the gallery →</a>
-</div>
-<style>
-/* Written here, not in home.css, for the same cache reason as the Trends section. */
-#vizney-home #gallery .vz-cards { margin-top: 32px; }
-#vizney-home #gallery .vz-card img { aspect-ratio: 16 / 9; object-position: top; border: 1px solid #e3e3e3; }
-#vizney-home #gallery .vz-card .vz-post-title { display: block; margin-top: 16px; }
-#vizney-home #gallery .vz-card .vz-desc { display: none; }
-@media (max-width: 767px) {
-  #vizney-home #gallery .vz-cards { margin-top: 24px; gap: 32px; }
-}
-</style>
-<div class="vz-cards" data-gallery>
-<a class="vz-card" href="/store-month-check/"><img src="https://storage.ghost.io/c/6a/50/6a50f03c-1922-4e90-bf18-c5abd0f819d4/content/images/size/w1000/2026/12/store-month-check-en.png" alt="" loading="lazy"><span class="vz-post-title">Store Mid-Month Sales Check</span><span class="vz-desc">A mid-month sales check for the manager of a fictional shop: a one-line verdict, a model of the shop showing where each department sits and how big it is, and next steps that lead to assigning and notifying.</span></a>
-<a class="vz-card" href="/style-starbucks/"><img src="https://git.vizney.com/gallery/starbucks/cover-en.png" alt="" loading="lazy"><span class="vz-post-title">Starbucks Dashboard Style — Coffeehouse, Stars, Warm</span><span class="vz-desc">A Starbucks-style dashboard that stands its numbers on green, gold and black status cards over a cream page of large rounded panels. The sample is Vizney Roasters’ fictional rewards monthly report.</span></a>
-<a class="vz-card" href="/style-seoul/"><img src="https://git.vizney.com/gallery/seoul/cover-en.png" alt="" loading="lazy"><span class="vz-post-title">Seoul Dashboard Style — Civic, Flow, Bright</span><span class="vz-desc">A Seoul-style dashboard that tells a city’s results with heavy letters, one tall number and a single pink on white. The sample is Vizney City’s fictional monthly policy report.</span></a>
 </div>
 </div>
 </section>

@@ -28,14 +28,14 @@ html:has(#vizney-home) { scroll-behavior: smooth; }
 #vizney-home .vz-tab-sub { margin-top: 16px; text-wrap: pretty; }
 #vizney-home .vz-stage { margin-top: 28px; position: relative; }
 #vizney-home .vz-stage iframe { display: block; max-width: none; margin: 0; border: 0; width: 100%; height: calc(var(--vz-h) * 1px); }
-#vizney-home .vz-example-more { display: inline-block; margin-top: 20px; }
+#vizney-home .vz-example-links { margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
 @media (max-width: 767px) {
   #vizney-home .vz-tabs { margin: 20px -20px 0; padding: 4px 20px; gap: 6px; }
   #vizney-home .vz-tabs button { padding: 0 14px; font-size: 15px; }
   #vizney-home .vz-tab-sub { margin-top: 12px; min-height: 3.4em; }
   #vizney-home .vz-stage { margin-top: 20px; }
   #vizney-home .vz-stage:not([data-h]) iframe { height: calc(var(--vz-hm) * 1px); }
-  #vizney-home .vz-example-more { margin-top: 16px; }
+  #vizney-home .vz-example-links { margin-top: 16px; }
 }
 </style>
 <div class="vz-tabs" role="tablist" aria-label="예시 화면이 놓이는 자리">
@@ -49,7 +49,7 @@ html:has(#vizney-home) { scroll-behavior: smooth; }
 <iframe src="https://git.vizney.com/gallery/one-decision/?lang=ko&amp;stage=1" title="주간 회의에서 안건을 하나씩 정하는 예시 화면" loading="lazy" scrolling="no"></iframe>
 <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" style="display:none" onload="(function(i){var b=i.parentNode,s=b.parentNode,f=b.querySelector('iframe'),t=[].slice.call(s.querySelectorAll('[role=tab]')),p=s.querySelector('.vz-tab-sub'),m=s.querySelector('.vz-example-more');window.addEventListener('message',function(e){var d=e.data;if(e.source===f.contentWindow&&d&&d.vizneyEmbed&&d.height>0){b.style.setProperty('--vz-h',Math.round(d.height));b.setAttribute('data-h','')}});function go(x,k){if(x.getAttribute('aria-selected')!=='true'){t.forEach(function(y){var on=y===x;y.setAttribute('aria-selected',on);y.tabIndex=on?0:-1});b.removeAttribute('data-h');b.style.setProperty('--vz-h',740);b.style.setProperty('--vz-hm',x.getAttribute('data-hm'));b.setAttribute('aria-labelledby',x.id);p.textContent=x.getAttribute('data-sub');m.href=x.getAttribute('data-open');var n=f.cloneNode(false);n.removeAttribute('loading');n.src=x.getAttribute('data-src');n.title=x.getAttribute('data-title');b.replaceChild(n,f);f=n}if(k)x.focus()}s.addEventListener('click',function(e){var x=e.target.closest('[role=tab]');if(x)go(x)});s.addEventListener('keydown',function(e){var x=e.target.closest('[role=tab]'),d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(x&&d){e.preventDefault();go(t[(t.indexOf(x)+d+t.length)%t.length],1)}})})(this)">
 </div>
-<a class="vz-more vz-example-more" href="https://git.vizney.com/gallery/one-decision/?lang=ko">예시 화면 열어 보기 →</a>
+<p class="vz-example-links"><a class="vz-more vz-example-more" href="https://git.vizney.com/gallery/one-decision/?lang=ko">예시 화면 열어 보기 →</a><a class="vz-more" href="/gallery/">갤러리 모두 보기 →</a></p>
 </div>
 </section>
 
@@ -127,30 +127,6 @@ html:has(#vizney-home) { scroll-behavior: smooth; }
 <p class="vz-desc">직원들이 각자의 자리에서 AI로 차트를 그릴 때 따를 작업 규칙과 데이터 연결, 보안 설정을 회사 환경에 맞춰 갖춥니다.</p>
 <a class="vz-rel" href="/claude-dashboards-data-security/"><span class="vz-label">관련 글</span>Claude Data 보안: 회사 데이터는 어디까지 넘어갈까 →</a>
 </div>
-</div>
-</div>
-</section>
-
-<section class="vz-sec vz-gray" id="gallery">
-<div class="vz-in">
-<div class="vz-head">
-<h2>더 많은 화면은 갤러리에 있습니다</h2>
-<a class="vz-more" href="/gallery/">갤러리 모두 보기 →</a>
-</div>
-<style>
-/* Written here, not in home.css, for the same cache reason as the Trends section. */
-#vizney-home #gallery .vz-cards { margin-top: 32px; }
-#vizney-home #gallery .vz-card img { aspect-ratio: 16 / 9; object-position: top; border: 1px solid #e3e3e3; }
-#vizney-home #gallery .vz-card .vz-post-title { display: block; margin-top: 16px; }
-#vizney-home #gallery .vz-card .vz-desc { display: none; }
-@media (max-width: 767px) {
-  #vizney-home #gallery .vz-cards { margin-top: 24px; gap: 32px; }
-}
-</style>
-<div class="vz-cards" data-gallery>
-<a class="vz-card" href="/store-month-check/"><img src="https://storage.ghost.io/c/71/f6/71f6ee37-5711-4588-b703-c29372b31c0a/content/images/size/w1000/2026/12/store-month-check-ko.png" alt="" loading="lazy"><span class="vz-post-title">매장 월중 매출 점검</span><span class="vz-desc">가상의 매장 점장이 월중에 보는 매출 점검 화면입니다. 판정 한 줄, 코너마다 자리와 면적을 그린 매장 그림, 담당 지정과 알림으로 이어지는 할 일을 한 화면에 담았습니다.</span></a>
-<a class="vz-card" href="/style-starbucks/"><img src="https://git.vizney.com/gallery/starbucks/cover-ko.png" alt="" loading="lazy"><span class="vz-post-title">Starbucks 대시보드 스타일 — 커피하우스, 별, 따뜻함</span><span class="vz-desc">크림 바탕의 큰 둥근 판과 초록·골드·검정 등급 카드로 숫자를 세우는 Starbucks 스타일의 대시보드입니다. 샘플은 비즈니 로스터스의 가상 리워드 월간 보고입니다.</span></a>
-<a class="vz-card" href="/style-seoul/"><img src="https://git.vizney.com/gallery/seoul/cover-ko.png" alt="" loading="lazy"><span class="vz-post-title">서울 대시보드 스타일 — 시정, 흐름, 산뜻함</span><span class="vz-desc">흰 바탕에 굵은 글자와 장체 큰 숫자, 분홍 한 점으로 성과를 말하는 서울 스타일의 대시보드입니다. 샘플은 비즈니 시티의 가상 시정 성과 보고입니다.</span></a>
 </div>
 </div>
 </section>
