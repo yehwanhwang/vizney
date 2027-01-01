@@ -2,94 +2,132 @@
 /* About and Contact pages. Loaded by page.js into the Ghost pages; home.css gives the base (type,
    buttons, the contact band). These rules travel with the page, because home.css and page.js stay
    in a browser's cache for hours while this file is always read fresh.
-   about.html, about.kr.html, contact.html and contact.kr.html carry the same block. */
+   about.html, about.kr.html, contact.html and contact.kr.html carry the same block.
+   The planes follow the home: black head, white and gray bands in turn, one yellow plane per page
+   (the contact band on About, the form on Contact). */
 #vizney-home .pg-head { padding: 48px 0 56px; background: #1b1b1b; color: #ffffff; }
 #vizney-home .pg-head h1 { font-size: 48px; line-height: 1.22; font-weight: 700; letter-spacing: -0.02em; color: #ffffff; }
 #vizney-home .pg-head p { margin-top: 12px; max-width: 36em; font-size: 20px; line-height: 1.6; color: #d4d4d4; }
-#vizney-home .pg-sec { padding: 72px 0 0; }
-#vizney-home .pg-last { padding-bottom: 96px; }
+#vizney-home .pg-sec { padding: 80px 0; }
+#vizney-home .pg-band { background: #f5f5f5; }
 #vizney-home .pg-sec h2 { font-size: 30px; line-height: 1.3; }
 #vizney-home .pg-sec ul, #vizney-home .pg-sec ol { margin: 0; padding: 0; list-style: none; }
 #vizney-home .pg-sec li { margin: 0; padding: 0; }
 #vizney-home .pg-text { max-width: 36em; font-size: 20px; line-height: 1.75; }
 #vizney-home .pg-text + .vz-more { display: inline-block; margin-top: 20px; }
 #vizney-home .pg-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); column-gap: 72px; align-items: start; }
-#vizney-home .pg-box { padding: 28px; border-radius: 12px; background: #f5f5f5; }
+
+/* Boxes: gray by default; the black one asks for contact on About, the yellow one holds the form */
+#vizney-home .pg-box { padding: 32px; border-radius: 12px; background: #f5f5f5; }
 #vizney-home .pg-box-title { font-size: 20px; line-height: 1.45; font-weight: 700; }
 #vizney-home .pg-box-note { margin-top: 4px; font-size: 17px; line-height: 1.7; color: #4a4a4a; }
-#vizney-home .pg-box > .vz-btn { margin-top: 20px; width: 100%; }
-#vizney-home .pg-cols { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 28px; }
-#vizney-home .pg-cols > div { padding-top: 18px; border-top: 3px solid #ffcc00; }
-#vizney-home .pg-cols h3, #vizney-home .pg-rules h3 { margin: 0; font-size: 20px; line-height: 1.45; }
-#vizney-home .pg-cols p { margin-top: 8px; font-size: 17px; line-height: 1.7; color: #4a4a4a; }
+#vizney-home .pg-box > .vz-btn { margin-top: 24px; width: 100%; }
+#vizney-home .pg-box-dark { background: #1b1b1b; color: #ffffff; }
+#vizney-home .pg-box-dark .pg-box-title { font-size: 22px; color: #ffffff; }
+#vizney-home .pg-box-dark .pg-box-note { margin-top: 8px; color: #d4d4d4; }
+#vizney-home .pg-box-accent { background: #ffcc00; }
+#vizney-home .pg-box-accent .pg-box-title { font-size: 22px; }
+#vizney-home .pg-box-accent .pg-box-note { color: #1b1b1b; }
+
+/* Services: the same white cards as the home */
+#vizney-home .pg-cards { margin-top: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+#vizney-home .pg-card { padding: 32px 32px 36px; border: 1px solid #dddddd; border-radius: 12px; background: #ffffff; }
+#vizney-home .pg-num { display: block; font-size: 14px; line-height: 1.7; font-weight: 700; color: #737373; }
+#vizney-home .pg-card h3 { margin-top: 8px; font-size: 22px; line-height: 1.4; }
+#vizney-home .pg-card p { margin-top: 12px; font-size: 17px; line-height: 1.7; color: #4a4a4a; }
+
+#vizney-home .pg-rules h3 { margin: 0; font-size: 20px; line-height: 1.45; }
 #vizney-home ul.pg-rules { margin-top: 28px; border-top: 2px solid #1b1b1b; }
-#vizney-home .pg-rules li { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); column-gap: 40px; padding: 22px 4px; border-bottom: 1px solid #e0e0e0; }
+#vizney-home .pg-rules li { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); column-gap: 40px; padding: 24px 4px; border-bottom: 1px solid #e0e0e0; }
 #vizney-home .pg-rules p { font-size: 17px; line-height: 1.7; color: #4a4a4a; }
-#vizney-home ul.pg-open { margin-top: 24px; display: grid; row-gap: 20px; }
-#vizney-home .pg-open a { display: block; }
+
+/* What we share: link rows beside the person card */
+#vizney-home .pg-split-even { margin-top: 32px; align-items: stretch; }
+#vizney-home ul.pg-open { display: grid; row-gap: 12px; }
+#vizney-home .pg-open a { display: block; padding: 20px 28px 22px; border: 1px solid #dddddd; border-radius: 12px; background: #ffffff; }
+#vizney-home .pg-open a:hover { border-color: #1b1b1b; }
 #vizney-home .pg-open b { font-size: 20px; line-height: 1.45; font-weight: 700; }
-#vizney-home .pg-open a:hover b { text-decoration: underline; text-underline-offset: 4px; }
 #vizney-home .pg-open span { display: block; margin-top: 2px; font-size: 17px; line-height: 1.7; color: #4a4a4a; }
-#vizney-home .pg-person { display: flex; gap: 20px; align-items: flex-start; }
-#vizney-home .pg-person img { flex: none; width: 72px; height: 72px; border-radius: 50%; }
-#vizney-home .pg-person-bio { margin-top: 6px; font-size: 17px; line-height: 1.7; color: #4a4a4a; }
-#vizney-home .pg-ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); column-gap: 72px; align-items: start; }
+#vizney-home .pg-person { padding: 32px; border: 1px solid #dddddd; border-radius: 12px; background: #ffffff; }
+#vizney-home .pg-person img { width: 96px; height: 96px; border-radius: 50%; }
+#vizney-home .pg-person .vz-label { margin-top: 20px; }
+#vizney-home .pg-person-name { margin-top: 2px; font-size: 22px; line-height: 1.4; font-weight: 700; }
+#vizney-home .pg-person-bio { margin-top: 8px; font-size: 17px; line-height: 1.7; color: #4a4a4a; }
+
+/* Contact: the note and the list on the left, the form on the right; the steps in a band below */
+#vizney-home .pg-ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); grid-template-rows: auto 1fr; column-gap: 72px; align-items: start; }
 #vizney-home .pg-ask > .pg-box { grid-column: 2; grid-row: 1 / span 2; }
 #vizney-home .pg-ask-info h2 { margin-top: 56px; }
 #vizney-home ul.pg-list { margin-top: 20px; border-top: 2px solid #1b1b1b; }
-#vizney-home .pg-list li { padding: 16px 4px; border-bottom: 1px solid #e0e0e0; font-size: 20px; line-height: 1.45; font-weight: 500; }
-#vizney-home ol.pg-steps { margin-top: 24px; display: grid; row-gap: 16px; }
-#vizney-home .pg-steps li { display: flex; align-items: flex-start; gap: 16px; }
-#vizney-home .pg-step-no { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #ffcc00; color: #1b1b1b; font-size: 14px; font-weight: 700; line-height: 1; }
-#vizney-home .pg-steps p { padding-top: 2px; font-size: 17px; line-height: 1.7; }
-#vizney-home .pg-form { margin-top: 20px; }
+#vizney-home .pg-list li { padding: 18px 4px; border-bottom: 1px solid #e0e0e0; font-size: 20px; line-height: 1.45; font-weight: 500; text-wrap: pretty; }
+#vizney-home ol.pg-steps { margin-top: 32px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+#vizney-home .pg-steps li { padding: 28px 28px 32px; border: 1px solid #dddddd; border-radius: 12px; background: #ffffff; }
+#vizney-home .pg-step-no { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #ffcc00; color: #1b1b1b; font-size: 17px; font-weight: 700; line-height: 1; }
+#vizney-home .pg-steps p { margin-top: 20px; font-size: 18px; line-height: 1.65; font-weight: 500; }
+#vizney-home .pg-form { margin-top: 24px; }
 #vizney-home .pg-field { display: block; margin: 0 0 20px; }
 #vizney-home .pg-field-label { display: block; margin-bottom: 8px; font-size: 15px; line-height: 1.5; font-weight: 700; }
 #vizney-home .pg-input { display: block; width: 100%; height: 48px; margin: 0; padding: 0 16px; border: 1px solid #d0d0d0; border-radius: 8px; background: #ffffff; color: #1b1b1b; font: inherit; font-size: 16px; -webkit-appearance: none; appearance: none; }
 #vizney-home textarea.pg-input { height: auto; min-height: 160px; padding: 12px 16px; line-height: 1.7; resize: vertical; }
-#vizney-home .pg-input::placeholder { color: #8c8c8c; }
+#vizney-home .pg-input::placeholder { color: #737373; }
 #vizney-home .pg-input:focus { outline: 2px solid #1b1b1b; outline-offset: 0; border-color: #1b1b1b; box-shadow: 0 0 0 5px #ffcc00; }
+#vizney-home .pg-box-accent .pg-input { border-color: #ffffff; }
+#vizney-home .pg-box-accent .pg-input:focus { border-color: #1b1b1b; box-shadow: 0 0 0 5px #ffffff; }
 #vizney-home .pg-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 #vizney-home .pg-form .vz-btn { width: 100%; margin-top: 4px; border: 0; font-family: inherit; cursor: pointer; }
 #vizney-home .pg-form .vz-btn:hover { background: #3a3a3a; }
 #vizney-home .vz-btn:focus-visible, #vizney-home .vz-more:focus-visible, #vizney-home .pg-open a:focus-visible { outline: 2px solid #1b1b1b; outline-offset: 2px; box-shadow: 0 0 0 5px #ffcc00; }
+#vizney-home .pg-box-dark .vz-btn:focus-visible { outline-color: #ffffff; box-shadow: none; }
+#vizney-home .pg-box-accent .vz-btn:focus-visible { box-shadow: 0 0 0 5px #ffffff; }
 @media (max-width: 959px) {
   #vizney-home .pg-split, #vizney-home .pg-ask { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
-  #vizney-home .pg-split .pg-box { max-width: 520px; }
+  #vizney-home .pg-ask { grid-template-rows: none; }
+  #vizney-home .pg-split-even { row-gap: 12px; }
   #vizney-home .pg-ask > .pg-box { grid-column: auto; grid-row: auto; }
   #vizney-home .pg-ask-info h2:first-child { margin-top: 16px; }
+  #vizney-home .pg-cards { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  #vizney-home ol.pg-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  #vizney-home .pg-person { display: flex; gap: 24px; align-items: flex-start; }
+  #vizney-home .pg-person img { flex: none; }
+  #vizney-home .pg-person .vz-label { margin-top: 0; }
 }
 @media (max-width: 767px) {
   #vizney-home .pg-head { padding: 28px 0 36px; }
   #vizney-home .pg-head h1 { font-size: 34px; }
   #vizney-home .pg-head p { margin-top: 8px; font-size: 18px; }
-  #vizney-home .pg-sec { padding: 48px 0 0; }
-  #vizney-home .pg-last { padding-bottom: 64px; }
+  #vizney-home .pg-sec { padding: 56px 0; }
   #vizney-home .pg-sec h2 { font-size: 24px; }
   #vizney-home .pg-text, #vizney-home .pg-list li, #vizney-home .pg-open b { font-size: 18px; }
-  #vizney-home .pg-cols h3, #vizney-home .pg-rules h3, #vizney-home .pg-box-title { font-size: 18px; }
+  #vizney-home .pg-rules h3, #vizney-home .pg-box-title, #vizney-home .pg-steps p { font-size: 18px; }
+  #vizney-home .pg-card h3, #vizney-home .pg-person-name, #vizney-home .pg-box-dark .pg-box-title, #vizney-home .pg-box-accent .pg-box-title { font-size: 20px; }
   #vizney-home .pg-split, #vizney-home .pg-ask { row-gap: 32px; }
-  #vizney-home .pg-split .pg-box { max-width: none; }
-  #vizney-home .pg-box { padding: 24px 20px; }
-  #vizney-home .pg-cols { grid-template-columns: minmax(0, 1fr); margin-top: 20px; gap: 24px; }
+  #vizney-home .pg-split-even { row-gap: 12px; }
+  #vizney-home .pg-box, #vizney-home .pg-card, #vizney-home .pg-person { padding: 24px; }
+  #vizney-home .pg-cards, #vizney-home .pg-split-even { margin-top: 24px; }
   #vizney-home ul.pg-rules { margin-top: 20px; }
   #vizney-home .pg-rules li { grid-template-columns: minmax(0, 1fr); row-gap: 6px; padding: 18px 2px; }
-  #vizney-home .pg-person { flex-direction: column; gap: 14px; }
+  #vizney-home .pg-open a { padding: 18px 24px 20px; }
+  #vizney-home .pg-person { flex-direction: column; gap: 16px; }
+  #vizney-home .pg-person img { width: 72px; height: 72px; }
   #vizney-home .pg-ask-info h2 { margin-top: 40px; }
+  #vizney-home ol.pg-steps { margin-top: 24px; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #vizney-home .pg-steps li { display: flex; align-items: flex-start; gap: 16px; padding: 20px 24px; }
+  #vizney-home .pg-step-no { flex: none; width: 32px; height: 32px; font-size: 14px; }
+  #vizney-home .pg-steps p { margin-top: 1px; }
 }
 </style>
 
 <header class="pg-head">
 <div class="vz-in">
 <h1>Contact</h1>
-<p>Get in touch about dashboard design and build, a dashboard style for your company, or adopting AI-built dashboards.</p>
+<p>Get in touch about AI data visualization consulting, company guidelines for AI, or data visualization design and build, dashboards included.</p>
 </div>
 </header>
 
-<section class="pg-sec pg-last">
+<section class="pg-sec">
 <div class="vz-in pg-ask">
-<p class="pg-text">Small projects are welcome. Tell us briefly which tools you use and what screen you need.</p>
-<div class="pg-box" id="ask">
+<p class="pg-text">Small projects are welcome. Tell us briefly which tools you use, what screen you need, and where it will be used.</p>
+<div class="pg-box pg-box-accent" id="ask">
 <p class="pg-box-title">Send a message</p>
 <p class="pg-box-note">We&#x27;ll reply by email.</p>
 <form class="pg-form" action="https://formspree.io/f/xqajpzbk" method="POST" accept-charset="UTF-8">
@@ -104,18 +142,23 @@
 <div class="pg-ask-info">
 <h2>What you can ask about</h2>
 <ul class="pg-list">
-<li>Planning and building a new dashboard</li>
-<li>Fixing dashboards you already use</li>
-<li>Setting up a dashboard style for your company</li>
-<li>Getting your team ready to build dashboards with AI</li>
+<li>Setting the direction for where and how to use AI with your data</li>
+<li>Writing the guidelines your people follow when they build with AI</li>
+<li>Building a new dashboard, or fixing the ones you already use</li>
+<li>Building screens for meeting decks, approval requests and team chats</li>
 </ul>
+</div>
+</div>
+</section>
+
+<section class="pg-sec pg-band" id="steps">
+<div class="vz-in">
 <h2>How it goes</h2>
 <ol class="pg-steps">
 <li><span class="pg-step-no">1</span><p>We reply by email with a proposed scope and schedule.</p></li>
-<li><span class="pg-step-no">2</span><p>We settle together what the screen needs to show.</p></li>
+<li><span class="pg-step-no">2</span><p>We settle together which work needs which screen.</p></li>
 <li><span class="pg-step-no">3</span><p>We build a draft, show it to you, and revise it with your feedback.</p></li>
 <li><span class="pg-step-no">4</span><p>We check it against the source numbers and hand it over.</p></li>
 </ol>
-</div>
 </div>
 </section>
