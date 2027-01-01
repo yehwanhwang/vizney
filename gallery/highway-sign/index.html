@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Highway Sign style · Vizney Roads Lunar New Year Traffic Center</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="/gallery/lib/embed.js" defer></script>
+<style>
+  /* 고속도로 표지판 스타일. 문법은 하나다: 켜진 것은 지금의 값, 인쇄된 것은 늘 같은 이름.
+     초록은 도로표지규칙 별표 5의 색도 · 휘도율 범위 안에서 고른 값이고, 표지 서체(한길체)와 노선 방패 그림은 쓰지 않는다.
+     LED 글자는 화면 글꼴을 점으로 바꿔 그린다. 번짐이나 반사 같은 실물 흉내는 넣지 않는다. */
+  :root{
+    --page:#1c2632; --ink:#eaf0f4; --ink2:#a9b8c5; --line:#3b4a59;
+    --board:#07090b; --bezel:#46535f; --off:#1a2127;
+    --green:#006a42; --green-s:#cfe7dc; --blue:#0b56b0;
+    --amber:#ffb01f; --red:#ff5340; --go:#35d79a; --cool:#dfe8ee; --soft:#97a5b0;
+    --d-red:#e42f2c; --d-amber:#dc8606; --d-go:#22ad84;
+    --num:"Barlow Semi Condensed","Pretendard Variable",Pretendard,sans-serif;
+    --font:"Barlow Semi Condensed",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    --pad:32px;
+  }
+  html[lang="ko"]{--font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.35;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+  html[lang="ko"] body{word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.01em}
+  h1,h2,h3,p,ul,figure{margin:0;padding:0} ul{list-style:none} canvas,svg{display:block}
+  h1{font:inherit;color:var(--ink)}
+  button{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer}
+  :focus-visible{outline:2.5px solid #fff;outline-offset:2px}
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .wrap{max-width:1400px;margin:0 auto;padding:0 var(--pad)}
+  .n{font-family:var(--num)}
+  svg text{font-family:var(--font)} svg .n{font-family:var(--num)}
+  /* 번호 상자: 파란 노선번호, 검은 출구번호 */
+  .rt,.ex{display:inline-flex;flex:none;align-items:center;justify-content:center;min-width:28px;height:23px;padding:0 6px 1px;border-radius:5px;font-family:var(--num);font-weight:700;font-size:16.5px;line-height:1;color:#fff;letter-spacing:.01em}
+  .rt{background:var(--blue);box-shadow:inset 0 0 0 1.5px #fff}
+  .ex{background:#000;box-shadow:inset 0 0 0 1.5px #fff}
+  /* 머리: 회사와 보고서, 방향 필터, 켜진 시계, 언어 */
+  .hd{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;min-height:62px;padding:8px 0}
+  .hd .co{font-family:var(--num);font-weight:700;font-size:17px;letter-spacing:.08em;text-transform:uppercase}
+  html[lang="ko"] .hd .co{font-family:var(--font);font-weight:800;letter-spacing:.02em;font-size:16px}
+  .hd .rp{font-size:20px;font-weight:600} html[lang="ko"] .hd .rp{font-size:17.5px}
+  .flt{display:flex;gap:8px;margin-left:14px}
+  .flt button{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 15px 1px 12px;border:0;border-radius:8px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:600;font-size:16.5px;color:var(--ink);white-space:nowrap}
+  html[lang="ko"] .flt button{font-size:14.5px;padding-bottom:0}
+  .flt button:hover{box-shadow:inset 0 0 0 1.5px var(--ink2)}
+  .flt button[aria-pressed="true"]{background:var(--green);color:#fff;box-shadow:inset 0 0 0 2px var(--green),inset 0 0 0 4px #fff}
+  .flt svg{width:14px;height:14px;fill:currentColor}
+  .cd{font-style:normal;font-weight:700;font-size:.76em;letter-spacing:.07em;text-transform:uppercase} .cd s{text-decoration:none;font-family:var(--num);font-size:.86em;margin-left:.04em}
+  html[lang="ko"] .cd{font-size:1em;letter-spacing:0;text-transform:none}
+  .clk{display:flex;align-items:center;gap:10px;margin-left:auto}
+  .clk>span{font-size:15.5px;font-weight:500;color:var(--ink2);white-space:nowrap} html[lang="ko"] .clk>span{font-size:14px}
+  .lang{display:flex;gap:2px;margin-left:4px}
+  .lang button{padding:5px 9px 6px;border:0;border-radius:5px;background:transparent;font-family:var(--num);font-weight:700;font-size:15px;line-height:1.3;letter-spacing:.08em;color:var(--ink2)}
+  .lang button:hover{color:var(--ink)} .lang button[aria-pressed="true"]{color:var(--page);background:var(--ink)}
+  /* 전광판과 LED 창 */
+  .board{background:var(--board);border-radius:12px;box-shadow:inset 0 0 0 2px var(--bezel)}
+  .win{display:inline-block;background:var(--board);border-radius:6px;box-shadow:0 0 0 1.5px rgba(255,255,255,.28);padding:4px 6px}
+  .vms{padding:11px;display:flex;justify-content:center;overflow:hidden}
+  /* 초록 판: 이름은 인쇄하고 값은 켜진 창에 */
+  .plate{position:relative;background:var(--green);color:#fff;border-radius:16px}
+  .kpi{margin-top:12px;padding:4px}
+  .kpi>ul{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(4,minmax(0,1fr));gap:3.5px;border:3.5px solid #fff;border-radius:12px;background:#fff;overflow:hidden}
+  .kpi li{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;gap:5px 12px;align-items:center;background:var(--green);padding:8px 12px 10px 18px}
+  .kpi b{grid-column:1/-1;font-size:18.5px;font-weight:600;line-height:1.2;white-space:nowrap} html[lang="ko"] .kpi b{font-size:16px;font-weight:700}
+  .kpi .win{justify-self:start}
+  .kpi p{font-size:15.5px;font-weight:500;line-height:1.16;color:var(--green-s)} html[lang="ko"] .kpi p{font-size:13.5px;line-height:1.3}
+  .kpi p strong{display:block;font-weight:700;color:#fff}
+  /* 그림 카드 */
+  .fig{position:relative;padding:16px 24px 16px}
+  .plate.fig::before{content:"";position:absolute;inset:4px;border:3.5px solid #fff;border-radius:12px;pointer-events:none}
+  .fg-h{display:flex;align-items:center;gap:8px 12px}
+  .fg-h h3{font-size:22px;font-weight:700;line-height:1.2;letter-spacing:.003em;text-wrap:balance} html[lang="ko"] .fg-h h3{font-size:19px;letter-spacing:-.005em}
+  .key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;font-weight:500;color:var(--cool)} html[lang="ko"] .key{font-size:13px}
+  .key li{display:flex;align-items:center;gap:6px;white-space:nowrap}
+  .key i{display:inline-block;width:9px;height:9px;border-radius:50%}
+  .act{flex:none;border:0;border-radius:6px;padding:6px 13px 7px;background:var(--amber);color:#0b0d0f;font-weight:700;font-size:16px;line-height:1.2;white-space:nowrap} html[lang="ko"] .act{font-size:14px;padding:7px 12px}
+  .act:hover{background:#ffc455}
+  .act[aria-pressed="true"]{background:transparent;color:var(--amber);box-shadow:inset 0 0 0 1.5px var(--amber)} .plate .act,.plate .act[aria-pressed="true"]{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff} .plate .act:hover{background:#00573a}
+  #f1{margin-top:12px}
+  #f1 .key{margin-left:auto;align-items:center}
+  .pz{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin:-3px 0;border:0;border-radius:5px;background:transparent;color:var(--cool);box-shadow:inset 0 0 0 1.5px var(--line)} .pz:hover{box-shadow:inset 0 0 0 1.5px var(--ink2)} .pz svg{width:10px;height:10px;fill:currentColor}
+  .plot{position:relative;margin-top:12px} .plot canvas{position:absolute;top:0} .plot svg{position:relative}
+  #road{touch-action:pan-y}
+  /* 절 머리: 출구번호 탭 */
+  .sh{display:flex;align-items:center;gap:16px;margin:40px 0 16px}
+  .tab{display:inline-flex;align-items:stretch;height:44px;padding:3px;border-radius:9px;background:var(--green)}
+  .tab>div{display:flex;align-items:stretch;border:2.5px solid #fff;border-radius:6.5px;overflow:hidden}
+  .tab .no{display:flex;align-items:center;padding:0 11px 1px;background:#000;color:#fff;font-family:var(--num);font-weight:700;font-size:25px;letter-spacing:.01em;border-right:2.5px solid #fff}
+  .tab h2{display:flex;align-items:center;padding:0 16px 1px 13px;color:#fff;font-size:25px;font-weight:600;letter-spacing:.005em;white-space:nowrap}
+  html[lang="ko"] .tab h2{font-size:22px;font-weight:700;padding-bottom:0;letter-spacing:-.005em}
+  .sh::after{content:"";flex:1;height:0;border-top:3px dashed var(--line)}
+  .row2{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:16px}
+  .row2 .fig{padding:22px 26px 20px;min-width:0;display:flex;flex-direction:column}
+  .row2 .fg-h{align-items:flex-start} .row2 .fg-h .ex{margin-top:3px}
+  .row2 .fg-h h3{font-size:25px;line-height:1.18} html[lang="ko"] .row2 .fg-h h3{font-size:21px;line-height:1.3}
+  .row2 .key,.row2 .sub{margin:9px 0 0 40px} .sub{font-size:16px;font-weight:500;line-height:1.3;color:#fff} html[lang="ko"] .sub{font-size:14px} .row2 .sub{margin-top:5px}
+  /* 그림 2 아래의 결과: 흰 선이 켜진 창에 닿는다 */
+  .res{position:relative;height:60px;font-size:19px;font-weight:600} html[lang="ko"] .res{font-size:16.5px;font-weight:700}
+  .res>*{position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap}
+  .res .win{left:var(--x);transform:translate(-50%,-50%);border:3px solid #fff}
+  .res .a{right:calc(100% - var(--x) + var(--g))} .res .b{left:calc(var(--x) + var(--g));font-weight:500;color:var(--green-s)}
+  #f2 .act{margin-left:auto}
+  /* 그림 3: 출발 시각이 단추다 */
+  .dep{flex:1;display:grid;grid-auto-rows:minmax(27px,1fr);margin:6px -10px 0}
+  .dr{display:grid;grid-template-columns:var(--hl) minmax(0,1fr) auto;align-items:center;gap:0 10px;padding:0 10px;border:0;border-radius:7px;background:transparent;text-align:left;color:var(--soft)}
+  .dr .h{font-family:var(--num);font-size:17.5px;font-weight:500;text-align:right} .dr .v{font-family:var(--num);font-size:19px;font-weight:700;min-width:74px;text-align:right;color:var(--cool)}
+  .dr small{font-size:.76em;font-weight:inherit} html[lang="ko"] .dr small{font-size:.68em}
+  .dr.win5 .h,.dr[aria-checked="true"] .h{color:#fff;font-weight:700} .dr.win5 .v{color:var(--go)} .dr.over .v{color:var(--red)}
+  .dr:hover{background:#141b21} .dr[aria-checked="true"]{box-shadow:inset 0 0 0 2.5px #fff}
+  .dh{position:relative;height:18px;margin:8px 0 -6px;font-size:14px;font-weight:600;color:var(--cool)} html[lang="ko"] .dh{font-size:12.5px} .dh span{position:absolute;bottom:0;white-space:nowrap}
+  /* 툴팁 */
+  .tip{position:absolute;z-index:5;left:0;top:0;max-width:270px;padding:8px 12px 9px;border-radius:8px;background:#000;box-shadow:inset 0 0 0 1.5px #fff,0 8px 22px rgba(0,0,0,.55);color:var(--cool);font-size:14.5px;font-weight:500;line-height:1.35;pointer-events:none;visibility:hidden} html[lang="ko"] .tip{font-size:13px;line-height:1.45}
+  .tip.on{visibility:visible} .tip b{display:block;color:#fff;font-weight:700} .tip i{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%} .tip div{white-space:nowrap}
+  .foot{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 40px;margin-top:36px;padding:18px 0 36px;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--ink2)} html[lang="ko"] .foot{font-size:13px;line-height:1.65}
+  .foot p{max-width:112ch} .foot p+p{margin-top:4px}
+  .foot a{flex:none;color:var(--ink);font-weight:600;white-space:nowrap;text-underline-offset:4px;text-decoration-color:var(--bezel)} .foot a:hover{text-decoration-color:var(--ink)}
+  html.vz-embed .foot{display:none} html.vz-embed .wrap{padding-bottom:24px}
+
+  @media (max-width:1359px){:root{--pad:24px}.row2{grid-template-columns:minmax(0,1fr) 384px}}
+  @media (min-width:1160px) and (max-width:1359px){#f3 h3{font-size:22px} .kpi li{grid-template-columns:1fr;grid-template-rows:none;gap:6px;padding:9px 10px 11px 16px} .kpi p strong{display:inline}}
+  @media (max-width:1159px){
+    .kpi>ul{grid-template-columns:repeat(6,minmax(0,1fr))} .kpi li{grid-column:span 2} .kpi li:nth-child(-n+2){grid-column:span 3}
+    .hd{padding:10px 0 12px;gap:8px 12px} .flt{order:9;flex-basis:100%;margin-left:0}
+    .row2{grid-template-columns:minmax(0,1fr)} .dep{grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(6,34px);gap:0 24px}
+    #f1 .fg-h{flex-wrap:wrap} #f1 .key{flex-basis:100%;margin:0 0 0 40px}}
+  @media (max-width:899px){.kpi li{grid-template-columns:1fr;gap:6px;padding:9px 10px 11px 16px} .kpi p strong{display:inline}}
+  @media (max-width:639px){:root{--pad:16px}
+    .hd .rp{order:5;flex:1 1 150px;font-size:18px;line-height:1.2} html[lang="ko"] .hd .rp{font-size:16px} .clk{order:6;margin-left:0} .lang{margin-left:auto}
+    .flt button{flex:1;padding-inline:8px}
+    .vms{padding:8px}
+    .kpi>ul{grid-template-columns:1fr 1fr} .kpi li,.kpi li:nth-child(2){grid-column:auto;padding:9px 8px 11px 12px} .kpi li:first-child{grid-column:1/-1;grid-template-columns:auto 1fr;column-gap:12px} .kpi b{font-size:17px;white-space:normal} .kpi li:first-child p strong{display:block}
+    .fig,.row2 .fig{padding:16px 14px 16px} .fg-h,.row2 .fg-h{align-items:flex-start;flex-wrap:wrap} .fg-h h3{flex:1 1 calc(100% - 41px)} .fg-h h3,.row2 .fg-h h3{font-size:20px} html[lang="ko"] .fg-h h3,html[lang="ko"] .row2 .fg-h h3{font-size:17.5px;line-height:1.35} .fg-h .ex{margin-top:1px}
+    #f1 .key,.row2 .key{margin-left:0} .row2 .sub{margin-left:40px} #f1 .act,#f2 .act{margin-left:40px}
+    .dep{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none;grid-auto-rows:32px}
+    .res{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;height:auto;margin-top:12px} .res>*,.res .win{position:static;transform:none} .res .a{flex-basis:100%;white-space:normal} .res .b{white-space:normal}
+    .foot{flex-direction:column;align-items:flex-start}}
+  @media (prefers-reduced-motion:reduce){.key .pl{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<main class="wrap">
+  <header class="hd">
+    <span class="rt" title="Route 75">75</span><span class="co" data-t="co"></span><span class="rp" data-t="rp"></span>
+    <div class="flt" id="flt" role="group"></div>
+    <div class="clk"><span data-t="day"></span><div class="win"><span class="sr-only">19:00</span><canvas id="clock" aria-hidden="true"></canvas></div></div>
+    <div class="lang" id="lang" role="group"><button type="button" data-l="en">EN</button><button type="button" data-l="ko">KO</button></div>
+  </header>
+  <section class="board vms" id="vms"><h1><span class="sr-only" id="h1t"></span><canvas id="led" aria-hidden="true"></canvas></h1></section>
+  <section class="plate kpi" id="kpi"><ul></ul></section>
+  <figure class="board fig" id="f1">
+    <div class="fg-h"><span class="ex">1</span><h3></h3><button type="button" class="act" data-open></button><ul class="key"></ul></div>
+    <div class="plot" id="road" tabindex="0" role="group"><canvas aria-hidden="true"></canvas><svg aria-hidden="true"></svg><div class="tip"></div></div>
+    <div class="sr-only tbl"></div>
+  </figure>
+  <div class="sh"><div class="tab"><div><span class="no" data-t="s0"></span><h2 data-t="s1"></h2></div></div></div>
+  <div class="row2">
+    <figure class="plate fig" id="f2">
+      <div class="fg-h"><span class="ex">2</span><h3></h3><button type="button" class="act" data-open></button></div><p class="sub"></p><ul class="key"></ul>
+      <div class="plot" id="plan" tabindex="0" role="group"><svg aria-hidden="true"></svg><div class="tip"></div></div>
+      <div class="res"><span class="a"></span><div class="win"><span class="sr-only"></span><canvas aria-hidden="true"></canvas></div><span class="b"></span></div>
+      <div class="sr-only tbl"></div>
+    </figure>
+    <figure class="board fig" id="f3">
+      <div class="fg-h"><span class="ex">3</span><h3></h3></div><p class="key"></p>
+      <div class="dh" aria-hidden="true"></div>
+      <div class="dep" id="dep" role="radiogroup"></div>
+    </figure>
+  </div>
+  <p class="sr-only" id="live" aria-live="polite"></p>
+  <footer class="foot"><div><p data-t="note"></p><p data-t="notice"></p></div><a id="backLink" href="https://www.vizney.com/gallery/"></a></footer>
+</main>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const qs = new URLSearchParams(location.search), REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const C = {}; for (const k of ['amber', 'red', 'go', 'cool', 'off', 'soft', 'board', 'green', 'd-red', 'd-amber', 'd-go']) C[k.replace('d-', 'd_')] = css('--' + k);
+/* 데이터 색(길의 점, 지연 점): 정체 #e42f2c · 서행 #dc8606 · 원활 #22ad84. 판 #07090b 위에서 밝기 띠, 채도, 색각 이상(ΔE 9.6),
+   일반 시각(16.7), 대비 검사를 모두 통과한다. 글자와 신호는 같은 색의 한 단계 밝은 값(#ff5340 · #ffb01f · #35d79a)이다. */
+
+const state = { lang: qs.get('lang') === 'ko' ? 'ko' : 'en', dir: qs.get('to') === 'seoul' ? 'N' : 'S', dep: 19, open: false };
+const KO = () => state.lang === 'ko';
+const SLUG = 'highway-sign', BLOG = { ko: 'https://kr.vizney.com/', en: 'https://www.vizney.com/' };
+const FROM_BLOG = (() => {
+  const hosts = ['kr.vizney.com', 'www.vizney.com', 'vizney.com'];
+  const host = v => { try { return new URL(/^https?:\/\//i.test(v) ? v : 'https://' + v).hostname.toLowerCase(); } catch (e) { return ''; } };
+  return hosts.includes(host(qs.get('ref') || '')) || (!!document.referrer && hosts.includes(host(document.referrer)));
+})();
+
+/* ================= 가상의 교통 모형: Vizney Roads 노선 75번, 서울 ~ 부산 400km, 2027-02-05(금) 19:00 =================
+   km는 그 방향의 출발지에서 잰 거리, t는 금요일 0시부터 잰 시간(25 = 토요일 새벽 1시)이다.
+   병목(bo)마다 [자리, 서행 꼬리, 정체 꼬리, 늦게 오는 시간]이 있고, 꼬리는 두 번의 정점(ep)에 맞춰 늘고 준다.
+   갓길차로(sec)는 [시작, 끝, 출구, 출구, 계획한 개방 시각들]. 정체 구간에서 열리면 일반 세 차로가 네 차로가 되어 속도가 4/3배가 된다.
+   화면의 숫자는 모두 이 값에서 계산하고, Python으로 따로 짠 같은 모형과 모든 방향 · 출발 시각에서 맞춰 보았다. 실제 도로의 값은 쓰지 않았다. */
+const KM = 400, FREE = KM / (13 / 3), SLOW = 62, JAM = 25, LANE = 4 / 3, NOW = 19, NORMAL = 260, HOURS = [...Array(12)].map((_, i) => 19 + i);
+const DIR = {
+  S: { target: 420, year: 6, flow: 1550, bus: 500, rest: [3, 7, 5], city: [[0, 'seoul'], [150, 'daejeon'], [290, 'daegu'], [400, 'busan']],
+    bo: [[64, 56.9, 34.3, .06], [156, 67.2, 36, .7], [236, 62.6, 25.8, 1.62], [304, 35, 28.4, 2.15], [372, 25.5, 0, 3.75]], ep: [[13.51, 19.59, 28.21, 1.02], [28.16, 33.04, 39.82, .71]],
+    sec: [[30, 46, 37, 35, [[15, 22], [31, 37]]], [46, 64, 35, 33, [[15, 22], [31, 37]]], [126, 142, 27, 25, [[16, 22], [31, 37]]], [142, 156, 25, 24, []], [214, 236, 18, 16, [[17, 22], [31, 37]]], [287, 304, 11, 9, []]] },
+  N: { target: 300, year: -3, flow: 800, bus: 300, rest: [0, 7, 1], city: [[0, 'busan'], [110, 'daegu'], [250, 'daejeon'], [400, 'seoul']],
+    bo: [[113, 30, 13, 0], [258, 18, 0, .4]], ep: [[16.4, 18.6, 21.3, 1]],
+    sec: [[96, 113, 9, 11, [[17, 21]]], [164, 186, 16, 18, []], [244, 258, 24, 25, []], [258, 274, 25, 27, []], [336, 354, 33, 35, []], [354, 370, 35, 37, []]] }
+};
+const sum = a => a.reduce((s, x) => s + x, 0), r10 = m => Math.round(m / 10) * 10;
+const tri = (t, [a, p, b, w]) => t <= a || t >= b ? 0 : w * (t <= p ? (t - a) / (p - a) : (b - t) / (b - p));
+const queues = (D, t) => D.bo.map(([head, s, j, lag]) => { const f = Math.max(...D.ep.map(e => tri(t - lag, e))); return { head, J: j * Math.max(0, (f - .28) / .72), S: s * Math.min(1, f * 1.25) }; });
+const level = (x, Q) => { let lv = 0; for (const { head, J, S } of Q) { const d = head - x; if (d < 0) continue; if (d <= J) return 2; if (d <= S) lv = 1; } return lv; };
+const jamIn = (D, i, Q) => { const [a, b] = D.sec[i]; return sum(Q.map(({ head, J }) => Math.max(0, Math.min(b, head) - Math.max(a, head - J)))); };
+const planned = (D, i, t) => D.sec[i][4].some(([p, q]) => t >= p && t < q);
+const isOpen = (D, i, t, Q, extra) => planned(D, i, t) || (extra && t >= NOW && jamIn(D, i, Q) >= 1);
+function drive(D, dep, extra) {
+  let t = dep; const at = [dep], met = new Set(); let jamOpen = false, jamShut = false;
+  for (let k = 0; k < KM; k++) {
+    const x = k + .5, Q = queues(D, t), lv = level(x, Q); let v = [FREE, SLOW, JAM][lv];
+    if (lv === 2) { const i = D.sec.findIndex(([a, b]) => x >= a && x < b); const on = i >= 0 && isOpen(D, i, t, Q, extra); if (on) { v *= LANE; jamOpen = true; } else { jamShut = true; if (i >= 0 && isOpen(D, i, t, Q, true)) met.add(i); } }
+    t += 1 / v; at.push(t);
+  }
+  return { min: r10((t - dep) * 60), raw: (t - dep) * 60, at, met, jamOpen, jamShut };
+}
+for (const D of Object.values(DIR)) {
+  D.base = HOURS.map(h => drive(D, h, false)); D.all = HOURS.map(h => drive(D, h, true)); D.Q = queues(D, NOW);
+  // 갓길차로마다 줄어드는 분: 막혔는데 닫힌 것을 만나는 곳에만 나누고, 10분으로 반올림한 전체와 더해서 맞게 나머지가 큰 곳부터 올린다
+  D.save = HOURS.map((_, n) => {
+    const A = D.base[n], B = D.all[n], T = A.min - B.min, raw = D.sec.map(([a, b], i) => A.met.has(i) ? Math.max(0, (A.at[b] - A.at[a]) - (B.at[b] - B.at[a])) * 60 : 0), s = sum(raw);
+    if (!T || !s) return D.sec.map(() => 0);
+    const ex = raw.map(x => x / s * T), fl = ex.map(Math.floor); let rest = T - sum(fl);
+    ex.map((x, i) => [x - fl[i], i]).sort((p, q) => q[0] - p[0]).slice(0, rest).forEach(([, i]) => fl[i]++); return fl;
+  });
+  D.jam = D.Q.map(q => Math.round(q.J)); D.jamT = sum(D.jam); D.clear = HOURS.find(h => !sum(queues(D, h).map(q => Math.round(q.J))));
+}
+
+/* ---------- 말 ---------- */
+const p2 = n => String(n).padStart(2, '0'), hh = t => p2(t % 24) + ':00';
+const clock = h => { const m = Math.round(h * 6) * 10; return p2(Math.floor(m / 60) % 24) + ':' + p2(m % 60); };
+const span = h => { const m = Math.round(h * 60); return p2(Math.floor(m / 60) % 24) + ':' + p2(m % 60); };
+const hourKo = t => t < 24 ? t + '시' : t === 24 ? '자정' : t < 30 ? `새벽 ${t - 24}시` : `아침 ${t - 24}시`, when = t => t === NOW ? '지금' : hourKo(t) + '에';
+const hm = m => { const a = Math.floor(m / 60), b = m % 60; return KO() ? [a ? a + '시간' : '', b || !a ? b + '분' : ''].filter(Boolean).join(' ') : a ? `${a}h ${p2(b)}m` : `${b}m`; };
+const sg = m => (m > 0 ? '+' : m < 0 ? '−' : '') + hm(Math.abs(m));
+const COUNT = ['', '한', '두', '세', '네', '다섯', '여섯'];
+const T = {
+  en: { co: 'Vizney Roads', rp: 'Lunar New Year Traffic Center', day: 'Fri 5 Feb', s0: '19:00–06:00', s1: 'Tonight',
+    seoul: 'Seoul', busan: 'Busan', daejeon: 'Daejeon', daegu: 'Daegu',
+    note: 'The sample’s company, Vizney Roads, the route and all its numbers are fictional. Travel times are rounded to 10 minutes.',
+    notice: 'This is not an official design of Korea’s Ministry of Land, Infrastructure and Transport or the Korea Expressway Corporation, and there is no affiliation or endorsement. It is a reference style read from public regulations (the Road Sign Rules and the road sign guidelines) and from signs seen on the expressway; it includes no logos, typefaces, photos or data. Trademarks belong to their owners.' },
+  ko: { co: '비즈니 로드', rp: '설 연휴 교통상황판', day: '2월 5일(금)', s0: '19~06시', s1: '오늘 밤',
+    seoul: '서울', busan: '부산', daejeon: '대전', daegu: '대구',
+    note: '샘플의 회사(비즈니 로드)와 노선, 숫자는 모두 가상입니다. 걸리는 시간은 10분 단위로 반올림했습니다.',
+    notice: '국토교통부와 한국도로공사의 공식 디자인이 아니며 제휴·승인 관계가 없습니다. 공개된 규정(도로표지규칙, 도로표지 제작·설치 및 관리지침)과 고속도로의 표지에서 보이는 디자인을 읽어 낸 참고용 스타일이며 로고·서체·사진·데이터는 포함하지 않습니다. 상표는 각 소유자의 것입니다.' }
+};
+const L = k => T[state.lang][k];
+const ends = () => state.dir === 'S' ? [L('seoul'), L('busan')] : [L('busan'), L('seoul')];
+// 지금 화면이 말하는 것 한 벌
+function view() {
+  const D = DIR[state.dir], n = state.dep - 19, runs = state.open ? D.all : D.base, run = runs[n], best = runs.reduce((b, r, i) => r.min < runs[b].min ? i : b, 0);
+  const shut = D.sec.map((_, i) => i).filter(i => jamIn(D, i, D.Q) >= 1 && !isOpen(D, i, NOW, D.Q, state.open)), nOpen = D.sec.filter((_, i) => isOpen(D, i, NOW, D.Q, state.open)).length;
+  return { D, n, runs, run, best, shut, nOpen, save: D.save[n], T10: D.base[n].min - D.all[n].min, can: D.sec.some((_, i) => jamIn(D, i, D.Q) >= 1 && !planned(D, i, NOW)) };
+}
+
+/* ---------- LED: 글자를 점으로 바꾼다. 점은 켜지거나 꺼질 뿐이다 ---------- */
+const HAN = '"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif', LAT = '"Barlow Semi Condensed","Arial Narrow",sans-serif', OS = 4;
+const AR = ['.........XX.....', '.........XXX....', '..........XXX...', '...........XXX..', 'XXXXXXXXXXXXXXX.', 'XXXXXXXXXXXXXXXX', 'XXXXXXXXXXXXXXX.', '...........XXX..', '..........XXX...', '.........XXX....', '.........XX.....'];
+const memo = new Map();
+// runs = [{t: 글자, c: 색, k: 로마자 · 숫자 크기, hk: 한글 크기}]
+function raster(runs, size, thr = .5) {
+  const key = JSON.stringify([runs, size, thr]); if (memo.has(key)) return memo.get(key);
+  const c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }), gl = [], stamps = []; let x = 1;
+  runs.forEach((r, i) => { for (const ch of r.t) {
+    if (ch === '→') { stamps.push([Math.round(x), i]); x += 17; continue; }
+    const H = /[가-힣]/.test(ch), f = `${H ? 800 : 700} ${size * ((H ? r.hk : r.k) || 1)}px ${H ? HAN : LAT}`; g.font = f;
+    const a = g.measureText(ch).width, w = ch === ' ' ? Math.round(a) : Math.max(2, Math.round(a + (H ? -.3 : .6))); gl.push([ch, x + (w - a) / 2, i, f, x, w]); x += w;
+  } });
+  const W = Math.ceil(x) + 1, H = Math.ceil(size * 1.35), base = Math.round(size), m = new Uint8Array(W * H); c.width = W * OS; c.height = H * OS;
+  runs.forEach((r, i) => {
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.setTransform(OS, 0, 0, OS, 0, 0); g.fillStyle = '#fff'; g.textBaseline = 'alphabetic';
+    for (const [ch, gx, j, f] of gl) if (j === i) { g.font = f; g.fillText(ch, gx, base); }
+    const d = g.getImageData(0, 0, c.width, c.height).data;
+    for (let y = 0; y < H; y++) for (let q = 0; q < W; q++) { let s = 0; for (let a = 0; a < OS; a++) for (let b = 0; b < OS; b++) s += d[((y * OS + a) * c.width + q * OS + b) * 4 + 3]; if (s / (OS * OS * 255) > thr) m[y * W + q] = i + 1; }
+  });
+  for (const [ch, , , , gx, gw] of gl) if (/[0-9SCOGBeoascu]/.test(ch)) { // 0처럼 둥근 글자의 끝에 혼자 남은 점
+    const n = y => { let k = 0; for (let q = gx; q < gx + gw; q++) if (m[y * W + q]) k++; return k; }, rows = [...Array(H).keys()].filter(n);
+    for (const [y, z] of [[rows[0], rows[1]], [rows[rows.length - 1], rows[rows.length - 2]]]) if (n(y) <= 2 && n(z) >= n(y) + 2) for (let q = gx; q < gx + gw; q++) m[y * W + q] = 0;
+  }
+  for (const [sx, i] of stamps) AR.forEach((row, y) => [...row].forEach((q, k) => { if (q === 'X') m[(base - Math.round(size * .35) - 5 + y) * W + sx + k] = i + 1; }));
+  let top = H, bot = 0, l = W, rr = 0; for (let y = 0; y < H; y++) for (let q = 0; q < W; q++) if (m[y * W + q]) { top = Math.min(top, y); bot = Math.max(bot, y); l = Math.min(l, q); rr = Math.max(rr, q); }
+  const out = { W, H, m, base, top, bot, l, r: rr, w: rr - l + 1, cols: runs.map(r => r.c) }; memo.set(key, out); return out;
+}
+function panel(cv, cols, rows, pitch, items, lit = .5) {
+  const D = Math.max(2, devicePixelRatio || 1), g = cv.getContext('2d'), map = new Map(), dots = new Map();
+  cv.width = Math.round(cols * pitch * D); cv.height = Math.round(rows * pitch * D); cv.style.width = cols * pitch + 'px'; cv.style.height = rows * pitch + 'px'; g.setTransform(D, 0, 0, D, 0, 0);
+  for (const { b, x, y } of items) for (let r = 0; r < b.H; r++) for (let q = 0; q < b.W; q++) { const v = b.m[r * b.W + q], X = x + q, Y = y + r; if (v && X >= 0 && X < cols && Y >= 0 && Y < rows) map.set(Y * cols + X, b.cols[v - 1]); }
+  for (let i = 0; i < cols * rows; i++) { const c = map.get(i) || C.off; if (!dots.has(c)) dots.set(c, []); dots.get(c).push(i); }
+  for (const [c, a] of dots) { const r = pitch * (c === C.off ? .33 : typeof lit === 'number' ? lit : lit[c] || lit.rest); g.fillStyle = c; g.beginPath(); for (const i of a) { const X = (i % cols + .5) * pitch, Y = (Math.floor(i / cols) + .5) * pitch; g.moveTo(X + r, Y); g.arc(X, Y, r, 0, 7); } g.fill(); }
+}
+// 초록 판에 박힌 작은 창: 숫자는 크게, 단위는 작게
+const parts = (str, c) => str.split(/(\d+(?:\.\d+)?|[+−])/).filter(Boolean).map(t => /^[\d+−]/.test(t) ? { t, c } : { t, c, k: .74, hk: .64 });
+function win(cv, str, c, pitch = 2.3) { const b = raster(parts(str, c), 23, .46); panel(cv, b.w + 4, 20, pitch, [{ b, x: 2 - b.l, y: 18 - b.base }]); }
+
+/* ---------- 머리 문장 ---------- */
+const tone = m => m > DIR[state.dir].target ? C.red : C.go;
+function renderHead() {
+  const V = view(), box = $('#vms'), w = box.clientWidth - 2 * parseFloat(getComputedStyle(box).paddingLeft), [A, B] = ends(), d = state.dep, now = d === NOW, bd = HOURS[V.best], isBest = V.run.min === V.runs[V.best].min;
+  const a = C.amber, v1 = hm(V.run.min), v2 = isBest ? hm(V.runs[0].min - V.run.min) : hm(V.runs[V.best].min);
+  const long1 = KO() ? `${when(d)} 떠나면 ${A} → ${B} ` : now ? `Leave now, ${A} → ${B} ` : `At ${hh(d)}, ${A} → ${B} `, short1 = KO() ? `${when(d)} 떠나면 ` : now ? 'Leave now ' : `Leave at ${hh(d)} `;
+  const t2 = isBest ? (KO() ? ['지금보다 ', ' 빠르다'] : ['', ' faster than now']) : (KO() ? [`${when(bd)} 떠나면 `, ''] : [`Leave at ${hh(bd)} ${bd < 24 ? 'tonight' : 'tomorrow'}, `, '']), s2 = isBest ? t2 : (KO() ? t2 : [`Leave at ${hh(bd)} `, '']);
+  const wide = w >= 900, mid = w >= 520, run2 = q => [{ t: q[0], c: a }, { t: v2, c: C.go }, { t: q[1], c: a }].filter(r => r.t);
+  let lines;
+  if (wide) lines = [[[{ t: long1, c: a }, { t: v1, c: tone(V.run.min) }], 1, 0], [run2(t2), 1, 10]];
+  else if (mid) lines = [[[{ t: short1, c: a }, { t: v1, c: tone(V.run.min) }], 1, 0], [run2(s2), 1, 10]];
+  else lines = [[[{ t: short1, c: a }], .66, 0], [[{ t: v1, c: tone(V.run.min) }], 1, 6], [[{ t: s2[0] || (KO() ? '' : 'Saves '), c: a }], .66, 12], [[{ t: v2, c: C.go }], 1, 6]];
+  const S = KO() ? 26 : 29, cap = KO() ? .9 : .72, R = lines.map(([r, k, gap]) => ({ b: raster(r, S * k), h: Math.round(S * k * cap), gap }));
+  const need = Math.max(...R.map(r => r.b.w)) + (wide ? 16 : 10), pitch = wide ? w / Math.max(437, need) : Math.min(3, w / need), cols = Math.floor(w / pitch), pad = wide ? 8 : 7;
+  let y = pad; const items = R.map(r => { y += r.gap; const it = { b: r.b, x: Math.round((cols - r.b.w) / 2) - r.b.l, y: y - r.b.top }; y += r.h; return it; });
+  panel($('#led'), cols, y + pad, pitch, items, { [C.amber]: .43, rest: .5 });
+  $('#h1t').textContent = `${long1}${v1}. ${t2[0]}${v2}${t2[1]}.`;
+}
+
+/* ---------- 핵심 숫자 ---------- */
+function renderKpi() {
+  const V = view(), D = V.D, k = KO(), over = V.run.min - D.target, back = V.runs.findIndex((r, i) => i > V.n && r.min <= D.target), veh = vehicles(D), [f, tot, f21] = D.rest;
+  const rows = [
+    [k ? `목표 ${hm(D.target)} 대비` : `Against the ${D.target / 60}h target`, sg(over), over > 0 ? C.red : C.go, over > 0 ? (k ? [`${HOURS[back]}시 출발부터`, '목표 안'] : ['Back inside it', `from ${hh(HOURS[back])}`]) : over ? (k ? [clock(state.dep + V.run.min / 60), '도착'] : ['Arrives', 'at ' + clock(state.dep + V.run.min / 60)]) : (k ? ['목표와', '같음'] : ['Right on', 'target'])],
+    [k ? '정체 길이' : 'Jammed road', D.jamT + 'km', C.red, k ? [hourKo(D.clear), '모두 풀림'] : ['All clear', `by ${hh(D.clear)}`]],
+    [k ? `${ends()[1]} 방향 차량` : `Vehicles to ${ends()[1]}`, k ? (veh / 1e4).toFixed(1) + '만 대' : Math.round(veh / 1e3) + 'K', C.amber, k ? ['지난 설보다', (D.year > 0 ? '+' : '−') + Math.abs(D.year) + '%'] : [`${D.year > 0 ? '+' : '−'}${Math.abs(D.year)}% on`, 'last year']],
+    [k ? '열린 갓길차로' : 'Shoulder lanes open', k ? `${V.nOpen}/${D.sec.length}곳` : `${V.nOpen} of ${D.sec.length}`, V.shut.length ? C.amber : C.go, V.shut.length ? (k ? [`막힌 ${COUNT[V.shut.length]} 곳`, '아직 닫힘'] : [`${V.shut.length} jammed,`, 'still shut']) : (k ? ['막힌 곳은', '모두 열림'] : ['Open at', 'every jam'])],
+    [k ? '만차 휴게소' : 'Service areas full', k ? `${f}/${tot}곳` : `${f} of ${tot}`, f ? C.amber : C.go, k ? [`21시 ${f21}곳`, '예보'] : [`${f21} full`, 'by 21:00']]
+  ];
+  $('#kpi ul').innerHTML = rows.map(r => `<li><b>${r[0]}</b><div class="win"><span class="sr-only">${r[1]}</span><canvas aria-hidden="true"></canvas></div><p><strong>${r[3][0]}</strong> ${r[3][1]}</p></li>`).join('');
+  $$('#kpi canvas').forEach((c, i) => win(c, rows[i][1].replace(/^(\d+) of (\d+)$/, '$1 of $2'), rows[i][2]));
+}
+
+/* ---------- 차로 신호 ---------- */
+const DN = ['....XXX....', '....XXX....', '....XXX....', '....XXX....', 'X...XXX...X', 'XX..XXX..XX', 'XXX.XXX.XXX', '.XXXXXXXXX.', '..XXXXXXX..', '...XXXXX...', '....XXX....'];
+const XX = ['XX.......XX', 'XXX.....XXX', '.XXX...XXX.', '..XXX.XXX..', '...XXXXX...', '....XXX....', '...XXXXX...', '..XXX.XXX..', '.XXX...XXX.', 'XXX.....XXX', 'XX.......XX'];
+// 아직 열리지 않은 곳은 가는 화살표다. 색을 못 가려도 열림과 구별된다
+const DO = ['.....X.....', '.....X.....', '.....X.....', '.....X.....', 'X....X....X', 'XX...X...XX', '.XX..X..XX.', '..XX.X.XX..', '...XXXXX...', '....XXX....', '.....X.....'];
+const SIG = { go: [DN, C.go, '#6d7b87'], add: [DO, C.amber, '#6d7b87'], jam: [XX, C.red, '#6d7b87'], off: [XX, '#74302a', '#55626d'] };
+$('#defs').innerHTML = Object.entries(SIG).map(([id, [g, c, ring]]) => `<symbol id="s-${id}" viewBox="0 0 33 33"><rect x=".75" y=".75" width="31.5" height="31.5" rx="4.5" fill="#050608" stroke="${ring}" stroke-width="1.5"/>` + [1, 0].map(on => `<path d="${g.flatMap((r, y) => [...r].map((q, x) => (q === 'X') === !!on ? `M${(3 + (x + .5) * 27 / 11).toFixed(2)} ${(3 + (y + .5) * 27 / 11).toFixed(2)}h0` : '')).join('')}" stroke="${on ? c : '#161c21'}" stroke-width="${on ? 2.26 : 1.5}" stroke-linecap="round"/>`).join('') + '</symbol>').join('');
+const sig = (id, x, y, s, extra = '') => `<use href="#s-${id}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${s}" height="${s}"${extra}/>`;
+
+/* ---------- 그림 1: 지금의 길. 켜진 점 하나 = 차 50대, 색 = 속도 ----------
+   차로마다 차는 같은 시간 간격으로 들어온다. 막힌 곳에서는 느려져 저절로 촘촘해진다. 점은 실제의 150배로 흐른다. */
+const UNIT = 50, RATE = 150 / 3600, JF = [-.1, .02, .08], SF = [.05, -.08, .03], hash = (a, b) => { const v = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return v - Math.floor(v); };
+const secAt = (D, x) => D.sec.findIndex(([a, b]) => x >= a && x < b);
+function lanes(D, COL, extra) { // 0 버스전용, 1~3 일반, 그 뒤는 열린 갓길차로
+  const kc = KM / COL, mk = (id, q, from, to, lvAt) => {
+    const lv = [], cum = [0]; for (let c = from; c < to; c++) { const x = (c + .5) * kc, l = lvAt(x), i = secAt(D, x); lv.push(l); cum.push(cum[cum.length - 1] + kc / (l === 2 ? JAM * (i >= 0 && isOpen(D, i, NOW, D.Q, extra) ? LANE : 1) : l ? SLOW : FREE)); }
+    const T = cum[cum.length - 1]; return { id, from, lv, cum, T, n: Math.round(q * T / (UNIT * 200 / COL)) };
+  };
+  const rag = lane => x => { let l = 0; D.Q.forEach(({ head, J, S }, k) => { const d = head - x, f = (lane + k) % 3; if (d < 0) return; if (d <= J * (1 + JF[f])) l = 2; else if (d <= S * (1 + SF[f])) l = Math.max(l, 1); }); return l; };
+  const out = [mk(0, D.bus, 0, COL, () => 0), ...[1, 2, 3].map(i => mk(i, D.flow, 0, COL, rag(i)))];
+  D.sec.forEach(([a, b], i) => { if (isOpen(D, i, NOW, D.Q, extra)) out.push(mk(4, D.flow, Math.round(a / kc), Math.round(b / kc), rag(2))); });
+  return out;
+}
+const vehicles = D => D.veh || (D.veh = sum(lanes(D, 200, false).map(l => l.n)) * UNIT);
+const road = { t: 0, raf: 0, paused: false, seen: false };
+function renderRoad() {
+  const V = view(), D = V.D, O = DIR[state.dir === 'S' ? 'N' : 'S'], k = KO(), host = $('#road'), W = host.clientWidth, full = W >= 860, slim = W < 640, Lx = full ? 106 : 0, COL = W - Lx >= 760 ? 200 : 100, P = (W - Lx - 1) / COL, LG = Math.max(2, P * .65), LH = 3 * P + LG;
+  const medH = (slim ? 50 : 40) + (full ? 0 : 30), head = full ? 0 : 24, yU = 4 + head, yD = yU + 4 * LH + medH - LG, ySh = yD + 4 * LH + 2, yB = ySh + 3 * P + 3, SZ = slim ? 24 : Math.min(33, Math.floor(14 / KM * (W - Lx)) - 2), H = Math.round(yB + 8 + (slim ? SZ + 36 : 38)), X = km => Lx + km / KM * (W - Lx - 1);
+  // 점이 놓이는 칸
+  const cv = $('canvas', host), dpr = Math.max(2, devicePixelRatio || 1), cw = W - Lx, g = cv.getContext('2d'); cv.style.left = Lx + 'px'; cv.style.width = cw + 'px'; cv.style.height = H + 'px'; cv.width = Math.round(cw * dpr); cv.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const rowsY = []; for (const i of [3, 2, 1, 0]) for (let r = 0; r < 3; r++) rowsY[i * 3 + r] = yU + (3 - i) * LH + (r + .5) * P; for (let i = 0; i < 5; i++) for (let r = 0; r < 3; r++) rowsY[12 + i * 3 + r] = (i === 4 ? ySh : yD + i * LH) + (r + .5) * P;
+  const NR = 27, cur = new Uint8Array(NR * COL), next = new Uint8Array(NR * COL), has = new Uint8Array(NR * COL); has.fill(1, 0, 24 * COL);
+  D.sec.forEach(([a, b]) => { const kc = KM / COL; for (let r = 24; r < 27; r++) for (let c = Math.round(a / kc); c < Math.round(b / kc); c++) has[r * COL + c] = 1; });
+  const sets = [[lanes(O, COL, false).filter(l => l.id < 4), 0, true], [lanes(D, COL, state.open), 12, false]], FILL = ['#1d252c', C.d_go, C.d_amber, C.d_red];
+  const dot = (i, v) => { const r = Math.floor(i / COL), c = i % COL, x = (c + .5) * P, y = rowsY[r], q = P * (v ? .45 : .3); g.fillStyle = C.board; g.fillRect(x - P / 2 - .2, y - P / 2 - .2, P + .4, P + .4); g.globalAlpha = v && r < 12 ? .6 : 1; g.fillStyle = FILL[v]; g.beginPath(); g.arc(x, y, q, 0, 7); g.fill(); g.globalAlpha = 1; };
+  const place = () => {
+    next.fill(0);
+    for (const [ls, off, back] of sets) ls.forEach((l, li) => {
+      for (let j = 0; j < l.n; j++) {
+        const u = ((j + .5 + (hash(j, li + off) - .5) * .8) / l.n * l.T + road.t * RATE) % l.T; let lo = 0, hi = l.cum.length - 1; while (hi - lo > 1) { const m = lo + hi >> 1; if (l.cum[m] <= u) lo = m; else hi = m; }
+        const r0 = Math.floor(hash(Math.floor(j / 3), li + off + 9) * 6), ord = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]][r0];
+        for (let s = 0, ok = false; s < 9 && !ok; s++) { const c = lo - Math.floor(s / 3); if (c < 0) break; const r = ord[(j + s) % 3], i = (off + l.id * 3 + r) * COL + (back ? COL - 1 - (c + l.from) : c + l.from); if (!next[i]) { next[i] = l.lv[c] + 1; ok = true; } }
+      }
+    });
+  };
+  place(); for (let i = 0; i < cur.length; i++) if (has[i]) dot(i, next[i]); cur.set(next);
+  road.step = () => { place(); for (let i = 0; i < cur.length; i++) if (has[i] && cur[i] !== next[i]) dot(i, next[i]); cur.set(next); }; road.lit = () => cur.reduce((s, v, i) => s + (v && i >= 12 * COL ? 1 : 0), 0);
+
+  // 이름과 시각, 신호
+  const fs = k ? 14.5 : 16.5, f2 = k ? 12.5 : 14, [A, B] = ends(), arw = (x, y, dir) => `<path transform="translate(${x} ${y}) scale(.66) rotate(${dir * 90} 12 12)" d="M12 1.5 22.5 13.5H16V22.5H8V13.5H1.5Z" fill="#fff"/>`;
+  const gut = (y, dir, a, b) => arw(0, y - 13, dir) + `<text x="22" y="${y}" font-size="${fs}" font-weight="700" fill="#fff">${a}</text><text x="${full ? 22 : 30 + tw(a, fs, 700)}" y="${full ? y + 17 : y}" font-size="${f2}" font-weight="500" fill="${C.soft}">${b}</text>`, toCity = c => k ? c + ' 방향' : 'to ' + c;
+  const first = Z => hm((state.open ? Z.all : Z.base)[0].min); let s = '';
+  if (full) { const sm = (y, t) => `<text x="${Lx - 9}" y="${y.toFixed(1)}" font-size="${k ? 11.5 : 13}" font-weight="500" fill="${C.soft}" text-anchor="end">${t}</text>`, bl = k ? '버스차로' : 'Bus lane';
+    s += gut(yU + Math.min(31, 3 * LH + 1.5 * P - 32), -1, toCity(A), first(O)) + gut(yD + Math.min(LH + 31, 4 * LH + 1.5 * P - 29), 1, toCity(B), first(D)) + sm(yU + 3 * LH + 1.5 * P + 4, bl) + sm(yD + 1.5 * P + 4, bl) + sm(ySh + 1.5 * P + 4, k ? '갓길차로' : 'Shoulder');
+  } else s += gut(16, -1, toCity(A), first(O)) + gut(yU + 4 * LH - LG + 24, 1, toCity(B), first(D));
+  const yM = yD - (slim ? 25 : 20), chips = D.city.map(([km, id]) => {
+    const nm = L(id), tm = km === 0 ? hh(state.dep) : km === KM ? clock(state.dep + V.run.min / 60) : clock(V.run.at[km]), sfx = W - Lx < 900 ? '' : km === 0 ? (k ? '출발' : 'leave') : km === KM ? (k ? '도착' : 'arrive') : '';
+    const pw = tw(nm, k ? 14 : 16, 600) + (slim ? 12 : 18), t2 = tw(tm, slim ? 17 : 19, 700, 1), sw = sfx ? tw(sfx, f2, 500) + 6 : 0, all = slim ? Math.max(pw, t2) : pw + 8 + t2 + sw; let x = X(km) - pw / 2; if (!km) x = X(0); if (km === KM) x = X(KM) - all + 1;
+    const y = slim ? yM - 23 : yM - 13; return { x0: x, x1: x + all, h: `<rect x="${x.toFixed(1)}" y="${y}" width="${pw.toFixed(1)}" height="${slim ? 23 : 26}" rx="5" fill="${C.green}"/><rect x="${(x + 1.8).toFixed(1)}" y="${y + 1.8}" width="${(pw - 3.6).toFixed(1)}" height="${slim ? 19.4 : 22.4}" rx="3.6" fill="none" stroke="#fff" stroke-width="1.5"/><text x="${(x + pw / 2).toFixed(1)}" y="${y + (slim ? 16.6 : 18.3)}" font-size="${k ? 14 : 16}" font-weight="600" fill="#fff" text-anchor="middle">${nm}</text>`
+      + (slim ? `<text class="n" x="${(km === KM ? x + pw : x).toFixed(1)}" y="${y + 41}" font-size="17" font-weight="700" fill="${C.amber}"${km === KM ? ' text-anchor="end"' : ''}>${tm}</text>` : `<text class="n" x="${(x + pw + 8).toFixed(1)}" y="${y + 20}" font-size="19" font-weight="700" fill="${C.amber}">${tm}</text>${sfx ? `<text x="${(x + pw + 8 + t2 + 6).toFixed(1)}" y="${y + 19}" font-size="${f2}" font-weight="500" fill="${C.soft}">${sfx}</text>` : ''}`) };
+  });
+  if (!slim) chips.slice(1).forEach((c, i) => { const a = chips[i].x1 + 12, b = c.x0 - 10; if (b - a > 14) s += `<path d="M${a.toFixed(1)} ${yM}H${b.toFixed(1)}" stroke="${C.amber}" stroke-width="2" stroke-dasharray="0 8" stroke-linecap="round" opacity=".75"/>`; });
+  s += chips.map(c => c.h).join('');
+  const jams = D.Q.map((q, i) => ({ q, km: D.jam[i], sec: D.sec.map((_, j) => j).filter(j => D.sec[j][1] > q.head - q.J && D.sec[j][0] < q.head) })).filter(j => j.km);
+  D.sec.forEach(([a, b], i) => { const on = isOpen(D, i, NOW, D.Q, state.open), jam = jamIn(D, i, D.Q) >= 1, c = on ? C.go : jam ? C.red : '#55626d'; s += `<path d="M${X(a).toFixed(1)} ${yB.toFixed(1)}v4H${(X(b) - 1).toFixed(1)}v-4" fill="none" stroke="${c}" stroke-width="1.5"/>`; if (!slim || jam) { const own = jams.find(j => j.sec.includes(i)), x = slim && own ? X(D.sec[own.sec[0]][0]) + own.sec.indexOf(i) * (SZ + 2) : X(a); s += sig(on ? 'go' : jam ? 'jam' : 'off', x, yB + 8, SZ); } });
+  for (const [ji, j] of jams.entries()) { const last = j.sec[j.sec.length - 1], x = slim ? X(D.sec[j.sec[0]][0]) : X(D.sec[last][0]) + SZ + 6, y = slim ? yB + 8 + SZ + 15 : yB + 22, sh = j.sec.filter(i => !isOpen(D, i, NOW, D.Q, state.open)), t0 = D.sec[j.sec[0]][4][0];
+    const t2 = sh.length ? (k ? `${slim ? '' : '갓길 '}${D.sec[sh[0]][2]} → ${D.sec[sh[sh.length - 1]][3]} 닫힘` : `${W < 1100 ? '' : 'shoulder '}${D.sec[sh[0]][2]} → ${D.sec[sh[sh.length - 1]][3]} shut`) : state.open && j.sec.some(i => !planned(D, i, NOW)) ? (k ? '방금 열림' : 'just opened') : k ? `${t0[0]}시부터 열림` : `open since ${hh(t0[0])}`;
+    s += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${slim ? fs - 1.5 : fs}" font-weight="700" fill="#fff">${slim && ji ? j.km + 'km' : k ? '정체 ' + j.km + 'km' : j.km + 'km jam'}</text>` + (slim && !sh.length ? '' : `<text x="${x.toFixed(1)}" y="${(y + 17).toFixed(1)}" font-size="${f2}" font-weight="${sh.length ? 700 : 500}" fill="${sh.length ? C.red : C.soft}">${t2}</text>`); }
+  s += `<path class="mk" d="" stroke="#fff" stroke-width="1.5" fill="none"/>`;
+  const svg = $('svg', host); svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
+  road.geo = { X, Lx, W, yU, yD, yB, LH, P, D, O, V };
+
+  $('#f1 h3').textContent = V.shut.length ? (k ? `막힌 구간 ${COUNT[V.shut.length]} 곳은 아직 갓길차로가 닫혀 있다` : `${V.shut.length > 1 ? 'Two' : 'One'} jammed stretch${V.shut.length > 1 ? 'es' : ''} still ha${V.shut.length > 1 ? 've' : 's'} the shoulder shut`) : state.open && V.can ? (k ? '막힌 구간마다 갓길차로를 열었다' : 'Every jam now has its shoulder open') : (k ? `${B} 방향 정체 한 곳은 갓길차로가 이미 열려 있다` : `The one jam to ${B} already has its shoulder open`);
+  const dd = (c, t) => `<li><i style="background:${c}"></i>${t}</li>`;
+  $('#f1 .key').innerHTML = `<li>${k ? `지금, 점 하나 = 차 ${UNIT * 200 / COL}대` : `Now, 1 dot = ${UNIT * 200 / COL} vehicles`}</li>` + dd(C.d_red, k ? '시속 40km 미만' : 'under 40 km/h') + dd(C.d_amber, k ? '40~80km' : '40 to 80') + dd(C.d_go, k ? '80km 이상' : 'over 80') + `<li class="pl"><button type="button" class="pz" id="pz"></button></li>`;
+  pz(); $('#pz').onclick = () => { road.paused = !road.paused; pz(); tick(); };
+  host.setAttribute('aria-label', k ? '지금의 길. 좌우 화살표로 구간을 옮겨 본다' : 'The road now. Use the left and right arrow keys to move along it');
+  $('#f1 .tbl').innerHTML = `<table><caption>${$('#f1 h3').textContent}</caption><tr>${(k ? ['출구', '길이', '정체', '갓길차로'] : ['Exits', 'Length', 'Jam', 'Shoulder lane']).map(x => `<th>${x}</th>`).join('')}</tr>${D.sec.map(([a, b, p, q], i) => `<tr><td>${p} → ${q}</td><td>${b - a}km</td><td>${Math.round(jamIn(D, i, D.Q))}km</td><td>${stat(D, i)}</td></tr>`).join('')}</table>`;
+}
+const stat = (D, i) => { const on = isOpen(D, i, NOW, D.Q, state.open), t0 = D.sec[i][4][0]; return on ? (planned(D, i, NOW) ? (KO() ? `${t0[0]}시부터 열림` : `open since ${hh(t0[0])}`) : KO() ? '방금 열림' : 'just opened') : KO() ? '닫힘' : 'shut'; };
+function pz() { const b = $('#pz'); if (!b) return; b.innerHTML = road.paused ? '<svg viewBox="0 0 10 10"><path d="M1 0 10 5 1 10Z"/></svg>' : '<svg viewBox="0 0 10 10"><path d="M1 0h3v10H1zM6 0h3v10H6z"/></svg>'; b.title = road.paused ? (KO() ? '점 움직이기' : 'Play') : (KO() ? '점 멈추기(실제의 150배로 흐른다)' : 'Pause (the dots run at 150 times real speed)'); b.setAttribute('aria-label', b.title); }
+function tick() {
+  cancelAnimationFrame(road.raf); if (REDUCE || road.paused || !road.seen || document.hidden) return; let last = performance.now(), due = 0;
+  const f = now => { const dt = Math.min(200, now - last); last = now; due += dt; road.t += dt / 1000; if (due >= 60) { due = 0; road.step(); } road.raf = requestAnimationFrame(f); }; road.raf = requestAnimationFrame(f);
+}
+const mc = document.createElement('canvas').getContext('2d');
+function tw(t, size, w, num) { mc.font = `${w} ${size}px ${num ? LAT : KO() ? HAN : LAT}`; return mc.measureText(t.replace(/\d/g, '0')).width; } // 화면의 숫자는 고정폭이라 모두 0의 폭으로 잰다
+
+/* ---------- 툴팁 ---------- */
+function showTip(host, html, x, y, below) { const t = $('.tip', host); t.innerHTML = html; t.classList.add('on'); const w = t.offsetWidth, h = t.offsetHeight, W = host.clientWidth; t.style.left = Math.max(0, Math.min(W - w, x - w / 2)) + 'px'; t.style.top = (below ? y : y - h - 10 < -60 ? y + 24 : y - h - 10) + 'px'; }
+function hideTip(host) { const t = $('.tip', host); if (t) t.classList.remove('on'); const m = $('.mk', host); if (m) m.setAttribute('d', ''); }
+const say = t => { $('#live').textContent = t; }, strip = h => h.replace(/<\/(b|div)>/g, '. ').replace(/<[^>]+>/g, '').trim();
+let rk = null;
+function roadTip(km, top, voice) {
+  const G = road.geo, k = KO(), D = top ? G.O : G.D, own = top ? KM - km : km, S = D === DIR.S, lv = level(own, D.Q), i = secAt(D, own), on = i >= 0 && isOpen(D, i, NOW, D.Q, state.open && !top), v = Math.round(lv === 2 ? JAM * (on ? LANE : 1) : lv ? SLOW : FREE), name = S ? L('busan') : L('seoul'), post = Math.round(S ? KM - own : own);
+  const col = [C.d_go, C.d_amber, C.d_red][lv], st = k ? ['원활', '서행', '정체'][lv] : ['Clear', 'Slow', 'Jammed'][lv];
+  const html = `<b>${k ? `${name} 방향, 기점 ${post}km` : `To ${name}, km ${post}`}</b><div><i style="background:${col}"></i>${k ? `${st}, 시속 ${v}km` : `${st}, ${v} km/h`}</div>` + (i >= 0 ? `<div>${k ? `갓길차로 ${D.sec[i][2]} → ${D.sec[i][3]} 출구: ${stat2(D, i, top)}` : `Shoulder, exits ${D.sec[i][2]} → ${D.sec[i][3]}: ${stat2(D, i, top)}`}</div>` : '');
+  const x = G.X(km), y0 = top ? G.yU : G.yD, y1 = y0 + 4 * G.LH; $('#road .mk').setAttribute('d', `M${x.toFixed(1)} ${y0 - 3}V${(top ? y1 : G.yB).toFixed(1)}`); showTip($('#road'), html, x, top ? y1 + 6 : y0, top); if (voice) say(strip(html));
+}
+const stat2 = (D, i, top) => { const o = state.open; if (top) state.open = false; const r = stat(D, i); state.open = o; return r; };
+{ const host = $('#road'), at = e => { const r = host.getBoundingClientRect(), G = road.geo, x = e.clientX - r.left, y = e.clientY - r.top, km = (x - G.Lx) / (G.W - G.Lx) * KM; if (km < 0 || km > KM || y < G.yU || y > G.yB + 46) return hideTip(host); rk = km; roadTip(km, y < (G.yU + 4 * G.LH + G.yD) / 2); };
+  host.addEventListener('pointermove', at); host.addEventListener('pointerdown', at); host.addEventListener('pointerleave', () => hideTip(host)); host.addEventListener('blur', () => hideTip(host));
+  let top = false; host.addEventListener('keydown', e => { const d = { ArrowLeft: -10, ArrowRight: 10 }[e.key]; if (e.key === 'Escape') return hideTip(host); if (e.key === 'ArrowUp' || e.key === 'ArrowDown') top = e.key === 'ArrowUp'; else if (e.key === 'Home') rk = 5; else if (e.key === 'End') rk = 395; else if (d) rk = Math.max(5, Math.min(395, rk == null ? 5 : Math.round((rk - 5) / 10) * 10 + 5 + d)); else return; e.preventDefault(); roadTip(rk == null ? 5 : rk, top, true); }); }
+
+/* ---------- 그림 2: 지금 떠난 차가 지나는 차로 신호 ---------- */
+let plan = null;
+function renderPlan() {
+  const V = view(), D = V.D, k = KO(), host = $('#plan'), W = host.clientWidth, slim = W < 560, st = slim ? 1 : .5, N = slim ? 9 : 18, Lx = slim ? 62 : 122, RR = slim ? 50 : 62, CW = (W - Lx - RR) / N, BX = Math.min(33, CW - 2), RH = slim ? 40 : 44, top = 32, H = top + 6 * RH + (slim ? 2 : 14), t0 = state.dep - 1, X = i => Lx + i * CW, sf = k ? 13 : 15;
+  const pass = D.sec.map(([a, b]) => { const p = (V.run.at[a] - t0) / st, q = (V.run.at[b] - t0) / st, mn = .07 / st; let c0 = Math.floor(p), c1 = Math.floor(q); if (c1 > c0 && c0 + 1 - p < mn) c0++; if (c1 > c0 && q - c1 < mn) c1--; return [c0, Math.min(N - 1, c1)]; });
+  const cell = (i, c) => { const a = t0 + c * st, m = a + st / 2, Q = queues(D, m), jam = jamIn(D, i, Q); return planned(D, i, m) ? 'go' : jam < 1 ? 'off' : a < NOW ? 'jam' : state.open ? 'go' : V.save[i] && c >= pass[i][0] && c <= pass[i][1] ? 'add' : 'jam'; };
+  const grid = D.sec.map((_, i) => [...Array(N)].map((_, c) => cell(i, c))), seen = new Set(grid.flat());
+  let s = ''; for (let c = 0; c < N; c += slim ? 1 : 2) { const t = t0 + c * st, now = t === state.dep; s += `<text class="n" x="${(slim ? X(c) + CW / 2 : X(c) + 3).toFixed(1)}" y="17" font-size="15.5" font-weight="${now ? 700 : 600}" fill="${now ? '#fff' : 'var(--green-s)'}"${slim ? ' text-anchor="middle"' : ''}>${p2(t % 24)}${slim ? '' : k ? '시' : ':00'}</text>`; }
+  const box = (x, y, t) => `<rect x="${x}" y="${y}" width="${slim ? 27 : 29}" height="22" rx="4.5" fill="#000" stroke="#fff" stroke-width="1.4"/><text class="n" x="${x + (slim ? 13.5 : 14.5)}" y="${y + 16.3}" font-size="15.5" font-weight="700" fill="#fff" text-anchor="middle">${t}</text>`;
+  let hot = '', d = `M${X(1 / st).toFixed(1)} ${top - 6}`, px = X(1 / st); const pad = (CW - BX) / 2, mid = c => X(c) + CW / 2;
+  D.sec.forEach(([a, b, p, q], i) => { const y = top + i * RH, [c0, c1] = pass[i], sv = V.save[i];
+    s += box(1, y + 6.5, p) + box(slim ? 32 : 36, y + 6.5, q) + (slim ? '' : `<text class="n" x="74" y="${y + 23}" font-size="16" font-weight="600" fill="#fff">${b - a}<tspan font-size="13" dx="1">km</tspan></text>`) + grid[i].map((c, n) => sig(c, X(n) + pad, y + 17.5 - BX / 2, BX)).join('');
+    hot += `<rect x="${(X(c0) + pad - .5).toFixed(1)}" y="${(y + 17 - BX / 2).toFixed(1)}" width="${((c1 - c0) * CW + BX + 1).toFixed(1)}" height="${BX + 1}" rx="6" fill="none" stroke="#fff" stroke-width="3"/>`;
+    const gy = i ? y - (RH - BX) / 2 + (17.5 - BX / 2) - 1 : top - 6; d += `L${px.toFixed(1)} ${gy.toFixed(1)}H${mid(c0).toFixed(1)}V${(y + 17 - BX / 2).toFixed(1)}`; px = mid(c1); d += `M${px.toFixed(1)} ${(y + 18 + BX / 2).toFixed(1)}`;
+    s += `<text class="n" x="${W}" y="${y + 24}" font-size="${slim ? 18 : 20}" font-weight="700" fill="${sv ? '#fff' : 'var(--green-s)'}" text-anchor="end">${sv}<tspan font-size="${k ? 12.5 : 14.5}" font-weight="600" dx="1">${k ? '분' : 'm'}</tspan></text>`; });
+    plan = { X, CW, RH, top, N, st, t0, grid, D, V, pass };
+  const n = V.save.filter(Boolean).length, base = D.base[V.n], little = D.base[V.n].raw - D.all[V.n].raw >= .5, now = state.dep === NOW, car = hh(state.dep), T10 = V.T10;
+  $('#f2 h3').textContent = !T10 ? (k ? `${when(state.dep)} 떠난 차는 갓길차로를 더 열어도 ${little ? '거의 ' : ''}빨라지지 않는다` : `More open lanes would ${little ? 'barely' : 'not'} speed up the ${car} car`) : state.open ? (k ? `갓길차로를 더 열어 ${when(state.dep)} 떠난 차가 ${T10}분 빨라졌다` : `With the lanes open, the ${car} car saves ${T10}m`) : k ? `갓길차로 ${COUNT[n]} 곳을 더 열면 ${when(state.dep)} 떠난 차가 ${T10}분 빨라진다` : `Open ${n} more shoulder lane${n > 1 ? 's' : ''} and the ${car} car saves ${T10}m`;
+  const late = D.sec.map(([a, , p, q, win], i) => { const tp = base.at[a], was = win.filter(w => w[1] <= tp).pop(), nx = win.find(w => w[0] > tp); return V.save[i] && !planned(D, i, tp) && was ? { sv: V.save[i], p, q, tp, close: !nx || tp - was[1] < nx[0] - tp, at: !nx || tp - was[1] < nx[0] - tp ? was[1] : nx[0] } : null; }).filter(Boolean).sort((x, y) => y.sv - x.sv)[0];
+  $('#f2 .sub').textContent = !T10 ? (base.jamShut ? (k ? '이 차가 만나는 정체는 짧다' : 'The queues it meets are short') : base.jamOpen ? (k ? '막히는 곳에는 갓길차로가 이미 열려 있다' : 'Where it meets a queue, the shoulder is already open') : k ? '가는 길에 막히는 곳이 없다' : 'It meets no queue on the way')
+    : state.open ? (k ? '정체가 풀릴 때까지 막힌 구간을 모두 연다' : 'Every jammed stretch stays open until its queue clears')
+    : late ? (k ? `갓길차로 ${late.p} → ${late.q}${/[2459]$/.test(late.q) ? '는' : '은'} ${late.at % 24}시에 ${late.close ? '닫히는데' : '열리는데'} 이 차는 ${clock(late.tp)}에 지난다` : `Shoulder ${late.p} → ${late.q} ${late.close ? 'closes' : 'opens'} at ${hh(late.at)}, but this car gets there at ${clock(late.tp)}`) : '';
+  const ic = id => `<svg width="22" height="22" viewBox="0 0 33 33"><use href="#s-${id}"/></svg>`, rt = '<svg width="26" height="22" viewBox="0 0 26 22"><path d="M1 11H7M19 11H25" stroke="#fff" stroke-width="2.4"/><rect x="7" y="5" width="12" height="12" rx="3" fill="none" stroke="#fff" stroke-width="2.4"/></svg>';
+  $('#f2 .key').innerHTML = `<li>${rt}${k ? `${when(state.dep)} 떠난 차` : `the ${car} car`}</li>` + [['go', k ? '열림' : 'open'], ['add', k ? '이 차를 위해 더 열 곳' : 'open for this car'], ['jam', k ? '막혔는데 닫힘' : 'jammed but shut'], ['off', k ? '닫힘' : 'shut']].filter(([id]) => seen.has(id)).map(([id, t]) => `<li>${ic(id)}${t}</li>`).join('');
+  const goal = state.open || !T10 ? V.run.min : D.all[V.n].min, df = goal - D.target, res = $('.res', $('#f2')), str = hm(goal), ww = (raster(parts(str, C.go), 23, .46).w + 4) * 2.3 + 18, rf = k ? 16.5 : 19;
+  const ta = T10 && !state.open ? (k ? `${n > 1 ? '모두 ' : ''}열면 ${when(state.dep)} 떠나도` : `With ${n > 2 ? `all ${n}` : n > 1 ? 'both' : 'it'} open, ${now ? 'leaving now' : `a ${car} start`} takes`) : (k ? `${when(state.dep)} 떠나면` : now ? 'Leaving now takes' : `A ${car} start takes`);
+  const tb = !df ? (k ? '목표 달성' : 'on target') : df < 0 ? (k ? `목표보다 ${hm(-df)} 빠르다` : `${hm(-df)} inside the target`) : (k ? `목표보다 ${hm(df)} 늦다` : `${hm(df)} over the target`);
+  const rx = Math.max(ww / 2 + 14 + tw(ta, rf, k ? 700 : 600), Math.min(W - ww / 2 - 14 - tw(tb, rf, 500), px));
+  res.style.setProperty('--x', rx.toFixed(1) + 'px'); res.style.setProperty('--g', (ww / 2 + 12).toFixed(0) + 'px'); $('.a', res).textContent = ta; $('.b', res).textContent = tb; $('.win .sr-only', res).textContent = str; win($('canvas', res), str, df > 0 ? C.red : C.go);
+  if (!slim) d += Math.abs(rx - px) < 2 ? `V${H}` : `V${H - 6}H${rx.toFixed(1)}V${H}`;
+  s = `<text x="0" y="17" font-size="${sf}" font-weight="500" fill="var(--green-s)">${k ? '출구' : 'Exits'}</text><text x="${W}" y="17" font-size="${sf}" font-weight="500" fill="var(--green-s)" text-anchor="end">${k ? '줄어듦' : 'Saves'}</text>` + s + `<path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>${hot}<circle cx="${X(1 / st).toFixed(1)}" cy="${top - 6}" r="5.5" fill="#fff"/>`;
+  const svg = $('svg', host); svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
+  host.setAttribute('aria-label', k ? '갓길차로 신호표. 화살표 키로 칸을 옮겨 본다' : 'Shoulder lane signals. Use the arrow keys to move between cells');
+  $('#f2 .tbl').innerHTML = `<table><caption>${$('#f2 h3').textContent}</caption><tr>${(k ? ['출구', '지나는 때', '줄어드는 시간'] : ['Exits', 'Passed at', 'Saves']).map(x => `<th>${x}</th>`).join('')}</tr>${D.sec.map(([a, b2, p, q], i) => `<tr><td>${p} → ${q}</td><td>${span(V.run.at[a])}–${span(V.run.at[b2])}</td><td>${V.save[i]}${k ? '분' : ' min'}</td></tr>`).join('')}</table>`;
+}
+let cell = null;
+function planTip(i, c, voice) {
+  const G = plan, k = KO(), [a, b, p, q] = G.D.sec[i], s = G.grid[i][c], t = G.t0 + c * G.st, J = Math.round(jamIn(G.D, i, queues(G.D, t + G.st / 2))), hit = c >= G.pass[i][0] && c <= G.pass[i][1];
+  const w = { go: k ? '열림' : 'Open', add: k ? '막혔는데 닫힘. 이 차를 위해 더 열 곳' : 'Jammed but shut. Open it for this car', jam: k ? '막혔는데 닫힘' : 'Jammed but shut', off: k ? '닫힘' : 'Shut' }[s];
+  const html = `<b>${k ? `${p} → ${q} 출구, ${span(t)}~${span(t + G.st)}` : `Exits ${p} → ${q}, ${span(t)}–${span(t + G.st)}`}</b><div>${w}. ${J ? (k ? `정체 ${J}km` : `${J}km jam`) : k ? '정체 없음' : 'No jam'}</div>` + (hit ? `<div>${k ? `이 차는 ${span(G.V.run.at[a])}~${span(G.V.run.at[b])}에 지난다` : `This car passes ${span(G.V.run.at[a])}–${span(G.V.run.at[b])}`}</div>` : '');
+  cell = [i, c]; showTip($('#plan'), html, G.X(c) + G.CW / 2, G.top + i * G.RH); if (voice) say(strip(html));
+}
+{ const host = $('#plan'), at = e => { const r = host.getBoundingClientRect(), G = plan, c = Math.floor((e.clientX - r.left - G.X(0)) / G.CW), i = Math.floor((e.clientY - r.top - G.top) / G.RH); if (c < 0 || c >= G.N || i < 0 || i > 5) return hideTip(host); planTip(i, c); };
+  host.addEventListener('pointermove', at); host.addEventListener('pointerdown', at); host.addEventListener('pointerleave', () => hideTip(host)); host.addEventListener('blur', () => hideTip(host));
+  host.addEventListener('keydown', e => { const m = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key]; if (e.key === 'Escape') return hideTip(host); let [i, c] = cell || [0, plan.pass[0][0]]; if (m) { if (cell) { i += m[0]; c += m[1]; } } else if (e.key === 'Home') c = 0; else if (e.key === 'End') c = plan.N - 1; else return; e.preventDefault(); planTip(Math.max(0, Math.min(5, i)), Math.max(0, Math.min(plan.N - 1, c)), true); }); }
+
+/* ---------- 그림 3: 출발 시각마다 평소보다 더 걸리는 시간. 점 하나 = 10분 ---------- */
+function renderDeps() {
+  const V = view(), D = V.D, k = KO(), box = $('#dep'), t16 = (D.target - NORMAL) / 10, MAX = Math.max(19, t16 + 3), good = V.runs.map((r, i) => r.min < 300 ? i : -1).filter(i => i >= 0), col2 = matchMedia('(min-width:640px) and (max-width:1159px)').matches;
+  $('#f3 h3').textContent = good.length === 12 ? (k ? '오늘 밤 언제 떠나도 5시간 안에 닿는다' : 'Any start tonight takes under 5 hours') : k ? `새벽 ${HOURS[good[0]] - 24}시부터 ${HOURS[good[good.length - 1]] - 24}시까지 떠나면 5시간 안에 닿는다` : `Start between ${hh(HOURS[good[0]])}\u00a0and\u00a0${hh(HOURS[good[good.length - 1]])} for a trip under 5 hours`;
+  $('#f3 .key').textContent = k ? '점 하나 = 평소 4시간 20분보다 10분 더' : '1 dot = 10m over the usual 4h 20m';
+  box.style.setProperty('--hl', k ? '38px' : '44px'); box.setAttribute('aria-label', k ? '출발 시각' : 'Departure time');
+  const un = s => s.replace(/(시간|분|h|m)/g, '<small>$1</small>');
+  box.innerHTML = V.runs.map((r, i) => `<button type="button" role="radio" class="dr${r.min < 300 ? ' win5' : r.min > D.target ? ' over' : ''}" data-d="${HOURS[i]}" aria-checked="${i === V.n}" tabindex="${i === V.n ? 0 : -1}" aria-label="${hh(HOURS[i])}, ${hm(r.min)}"><span class="h">${k ? p2(HOURS[i] % 24) + '<small>시</small>' : hh(HOURS[i])}</span><span class="d"></span><span class="v">${un(hm(r.min))}</span></button>`).join('');
+  const w = $('.d', box).clientWidth, P = Math.min(col2 ? 16 : 12.6, w / MAX), h = 26;
+  $$('.d', box).forEach((el, i) => { const r = V.runs[i], n = Math.round((r.min - NORMAL) / 10), no = !n && i === V.best ? (k ? '지연 없음' : 'no delay') : '', c0 = no ? Math.ceil((tw(no, k ? 13 : 15, 600) + 8) / P) : 0; let s = no ? `<text x="${(P * .06).toFixed(1)}" y="18" font-size="${k ? 13 : 15}" font-weight="600" fill="${C.go}">${no}</text>` : ''; for (let c = c0; c < MAX; c++) { const on = c < n; s += `<circle cx="${((c + .5) * P).toFixed(1)}" cy="13" r="${on ? (P * .44).toFixed(2) : (P * .23).toFixed(2)}" fill="${on ? (c >= t16 ? C.d_red : r.min < 300 ? C.d_go : C.d_amber) : '#1d252c'}"/>`; }
+    el.innerHTML = `<svg width="${(MAX * P).toFixed(1)}" height="${h}" viewBox="0 0 ${(MAX * P).toFixed(1)} ${h}" style="overflow:visible"><path d="M${(t16 * P).toFixed(1)} -4V${h + 4}" stroke="#8d989f" stroke-width="1.5"/>${s}</svg>`; });
+  const d0 = $$('.d', box), hb = $('.dh').getBoundingClientRect(), lab = k ? `목표 ${hm(D.target)}` : `${D.target / 60}h target`, hint = k ? '출발 시각 고르기' : 'Pick a start', lw = tw(lab, k ? 12.5 : 14, 600); $('.dh').innerHTML = `<span>${hint}</span>` + (col2 ? [0, 6] : [0]).map(i => { const x = d0[i].getBoundingClientRect().left - hb.left + t16 * P - lw / 2; return `<span style="left:${(i ? x : Math.max(x, tw(hint, k ? 12.5 : 14, 600) + 14)).toFixed(1)}px">${lab}</span>`; }).join('');
+}
+{ const box = $('#dep'), pick = (d, focus) => { if (d !== state.dep) { state.dep = d; render(); } if (focus) $(`[data-d="${d}"]`, box).focus(); };
+  box.addEventListener('click', e => { const b = e.target.closest('.dr'); if (b) pick(+b.dataset.d, true); });
+  box.addEventListener('keydown', e => { const m = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[e.key], d = e.key === 'Home' ? 19 : e.key === 'End' ? 30 : m ? (state.dep - 19 + m + 12) % 12 + 19 : 0; if (d) { e.preventDefault(); pick(d, true); say($('#h1t').textContent); } }); }
+
+/* ---------- 그리기, 언어, 필터 ---------- */
+function renderStatic() {
+  const k = KO(); document.documentElement.lang = state.lang; document.title = k ? '고속도로 표지판 스타일 · 비즈니 로드 설 연휴 교통상황판' : 'Highway Sign style · Vizney Roads Lunar New Year Traffic Center';
+  $$('[data-t]').forEach(e => { e.textContent = L(e.dataset.t); });
+  const ar = d => `<svg viewBox="0 0 24 24" style="transform:rotate(${d}deg)" aria-hidden="true"><path d="M12 1.5 22.5 13.5H16V22.5H8V13.5H1.5Z"/></svg>`, cd = S => k ? `<i class="cd">${S ? '남' : '북'}<s>${S ? 'S' : 'N'}</s></i>` : `<i class="cd">${S ? 'South' : 'North'}</i>`;
+  $('#flt').setAttribute('aria-label', k ? '방향' : 'Direction'); $('#flt').innerHTML = ['S', 'N'].map(d => `<button type="button" data-d="${d}" aria-pressed="${state.dir === d}">${ar(d === 'S' ? 180 : 0)}${cd(d === 'S')}<span>${k ? (d === 'S' ? '부산 방향' : '서울 방향') : d === 'S' ? 'to Busan' : 'to Seoul'}</span></button>`).join('');
+  $('#lang').setAttribute('aria-label', k ? '언어' : 'Language'); $$('#lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === state.lang));
+  $('#kpi').setAttribute('aria-label', k ? '핵심 숫자' : 'Key figures');
+  const a = $('#backLink'); a.textContent = FROM_BLOG ? (k ? '← 포스트로' : '← Back to the post') : (k ? '← 갤러리로' : '← Back to the gallery'); a.href = BLOG[state.lang] + (FROM_BLOG ? `style-${SLUG}/` : 'gallery/');
+  const b = raster([{ t: '19:00', c: C.amber }], 20, .46); panel($('#clock'), b.w + 4, 18, 2, [{ b, x: 2 - b.l, y: 2 - b.top }]);
+}
+function renderActs() {
+  const V = view(), k = KO(), show = V.can;
+  $$('[data-open]').forEach(b => { const two = b.closest('#f2'), on = two ? show && V.T10 > 0 : show; b.hidden = !on; b.style.display = on ? '' : 'none'; b.setAttribute('aria-pressed', state.open); b.textContent = state.open ? (k ? '되돌리기' : 'Undo') : (k ? '갓길차로 열기' : 'Open the lanes'); });
+}
+function render() { renderHead(); renderKpi(); renderActs(); renderRoad(); renderPlan(); renderDeps(); tick(); }
+const keep = () => { try { const u = new URL(location.href); u.searchParams.set('lang', state.lang); state.dir === 'N' ? u.searchParams.set('to', 'seoul') : u.searchParams.delete('to'); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) { /* 주소를 못 바꾸는 환경에서는 화면만 바뀐다 */ } };
+$('#flt').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.d === state.dir) return; Object.assign(state, { dir: b.dataset.d, dep: NOW, open: false }); cell = null; rk = null; renderStatic(); render(); keep(); $(`#flt [data-d="${state.dir}"]`).focus(); say($('#h1t').textContent); });
+$('#lang').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.l === state.lang) return; state.lang = b.dataset.l; renderStatic(); render(); keep(); });
+document.addEventListener('click', e => { if (!e.target.closest('[data-open]')) return; state.open = !state.open; render(); say($('#h1t').textContent); });
+document.addEventListener('visibilitychange', tick);
+if ('IntersectionObserver' in window) new IntersectionObserver(es => { road.seen = es[es.length - 1].isIntersecting; tick(); }).observe($('#road')); else road.seen = true;
+renderStatic(); render();
+let wasW = innerWidth, q = 0; addEventListener('resize', () => { if (innerWidth === wasW) return; wasW = innerWidth; cancelAnimationFrame(q); q = requestAnimationFrame(render); });
+// 글꼴이 오면 LED 글자를 그 글꼴로 다시 찍는다
+const LED = '0123456789:+−/.hmkK →Leave now, Seoul Busan at and it is faster than of 지금떠나면서울부산시간분자정새벽아침에보다빠르만대곳목표';
+Promise.all([500, 600, 700].map(w => document.fonts.load(`${w} 20px "Barlow Semi Condensed"`, LED)).concat([600, 700, 800].map(w => document.fonts.load(`${w} 20px "Pretendard Variable"`, LED)))).catch(() => 0).then(() => document.fonts.ready).then(() => { memo.clear(); renderStatic(); render(); });
+if (qs.has('check')) window.__vz = { state, DIR, road, view, vehicles, render, renderStatic }; // 검산할 때만 안을 들여다본다
+})();
+</script>
+</body>
+</html>
