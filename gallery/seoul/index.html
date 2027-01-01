@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Seoul style · Vizney City monthly policy report</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.css">
+<script src="/gallery/lib/embed.js" defer></script>
+<style>
+  /* 서울 스타일. 서울시 도시 브랜드의 특징을 읽었다: 세로로 긴 굵은 글자 사이에 색 글자 하나, 흰 바탕, 선명한 네 색.
+     로고 · 픽토그램 · 캐릭터 · 슬로건 · 서울 서체는 쓰지 않는다. 글자는 Wanted Sans(OFL), 큰 숫자는 장체 Anton(OFL). */
+  :root{
+    --page:#ffffff; --ink:#30333a; --body:#464a52; --mute:#6e727b; --line:#cfd1d6; --hair:#e4e5e9; --soft:#f4f5f7; --panel:#f7f8fa;
+    --grey:#d9dbe0; --grey2:#b3b6bd; --grey3:#8a8e97;
+    --blue:#0f7bea; --blue-t:#0b6bd0; --blue-l:#b7d7f9;
+    --green:#00c97a; --green-t:#007d44; --green-l:#b3efd7;
+    --gold:#ee9500; --gold-t:#9a5a00; --gold-l:#fadfb3;
+    --pink:#e00f68; --pink-t:#d10c60; --pink-l:#fbd0e1;
+    --yellow:#fabf13;
+    --font:"Wanted Sans Variable","Wanted Sans",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    --num:"Anton","Wanted Sans Variable",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --pad:32px; --gap:28px; --sec:76px; --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{margin:0;background:var(--page);color:var(--body);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum"}
+  h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+  ul,ol{list-style:none}
+  button{font:inherit;color:inherit}
+  a{color:inherit}
+  .an{font-family:var(--num);font-weight:400;letter-spacing:0}
+  html[lang="ko"] body{word-break:keep-all;overflow-wrap:break-word}
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 5px var(--yellow)}
+  .wrap{max-width:1400px;margin:0 auto;padding:0 var(--pad)}
+
+  /* ---------- 머리: 회사는 장체, 아래 3px 먹 괘선 ---------- */
+  .top .wrap.hd{display:flex;align-items:center;gap:10px 18px;min-height:70px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+  .co{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;min-width:0;margin-right:auto}
+  .co-n{font-family:var(--num);font-size:27px;line-height:1;letter-spacing:.03em;color:var(--ink);white-space:nowrap}
+  .co-r{padding-left:16px;border-left:1px solid var(--line);font-size:16px;font-weight:800;line-height:1.15;color:var(--ink);white-space:nowrap}
+  .co-p{font-size:14px;font-weight:600;color:var(--mute);white-space:nowrap}
+  .seg{display:flex;border:1px solid var(--line);border-radius:2px;background:#fff}
+  .seg button{position:relative;display:flex;align-items:center;gap:8px;height:38px;padding:0 15px;border:0;border-left:1px solid var(--line);background:none;font-size:14px;font-weight:600;color:var(--mute);cursor:pointer;white-space:nowrap}
+  .seg button:first-child{border-left:0}
+  .seg button i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+  .seg button:hover{color:var(--ink);background:var(--soft)}
+  .seg button[aria-selected="true"]{color:var(--ink);font-weight:800}
+  .seg button[aria-selected="true"]::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:3px;background:var(--ink)}
+  .lang{display:flex;gap:2px}
+  .lang button{height:38px;padding:0 9px;border:0;background:none;font-size:13.5px;font-weight:700;color:var(--mute);cursor:pointer}
+  .lang button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+  .rule{height:2px;background:var(--ink)}
+
+  /* ---------- 첫 화면: 결과 문장과 KPI 줄 | 기념비 숫자. 흐름 그림이 810px 안에 들어오게 낮게 짠다 ---------- */
+  .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 48px;align-items:stretch;padding:16px 0 0}
+  .hero > .hl{display:flex;flex-direction:column;gap:18px;min-width:0}
+  .hl-t{display:flex;flex-direction:column;gap:12px}
+  .hero > .mn{align-self:end}
+  .eyebrow{font-size:14px;font-weight:800;color:var(--mute);padding-top:1px}
+  h1{font-size:44px;line-height:1.17;font-weight:800;letter-spacing:-.035em;color:var(--ink);max-width:15.5em;text-wrap:balance}
+  html[lang="en"] h1{font-size:36px;letter-spacing:-.025em;max-width:none}
+  h1 em{font-style:normal;color:var(--hl,var(--pink))}
+  .mn{position:relative}
+  .mn-top{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:800;color:var(--ink)}
+  .mn-top span{font-weight:600;color:var(--mute)}
+  .mn-num{display:flex;align-items:flex-end;gap:10px;margin:2px 0 12px;color:var(--ink)}
+  .mn-num b{font-family:var(--num);font-weight:400;font-size:124px;line-height:.86}
+  .mn-num span{font-size:26px;font-weight:800;padding-bottom:2px}
+  html[lang="en"] .mn-num span{font-family:var(--num);font-weight:400;font-size:48px;line-height:.86;padding-bottom:0}
+  .mn-bar{display:flex;gap:3px;height:18px;outline-offset:4px}
+  .mn-g{display:flex;min-width:0}
+  .mn-g s{display:block;height:100%}
+  .mn-g.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+  .mn-leg{display:flex;gap:3px;margin-top:9px}
+  .mn-leg > div{min-width:0}
+  .mn-leg em{display:block;font-style:normal;font-size:17px;font-weight:800;line-height:1.1;color:var(--c,var(--ink))}
+  .mn-leg b{display:block;margin-top:3px;font-size:13px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mn-leg span{display:block;font-size:12.5px;font-weight:600;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* ---------- KPI 줄: 머리 문장 아래 괘선 표, 장체 숫자 ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto auto;margin-top:auto;border-top:1px solid var(--ink)}
+  .kpi{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start;padding:11px 16px 0;border-left:1px solid var(--hair)}
+  .kpi:first-child{border-left:0;padding-left:0}
+  .k-l{font-size:13.5px;font-weight:800;color:var(--ink)}
+  .k-v{display:flex;align-items:flex-end;gap:5px;margin:3px 0 5px;color:var(--ink)}
+  .k-v b{font-family:var(--num);font-weight:400;font-size:46px;line-height:.92}
+  .k-v span{font-size:15px;font-weight:800;padding-bottom:2px}
+  .k-d{font-size:13px;font-weight:700;color:var(--ink);text-wrap:balance}
+  .k-d.bad{color:var(--pink-t)}
+  .k-d.flat{color:var(--mute)}
+
+  /* ---------- 그림: 위 1px 먹 괘선, 그림 번호 → 제목 → 부제 → 범례 → 그림 → 주석 ---------- */
+  .row{display:grid;gap:var(--gap);margin-top:36px;align-items:stretch}
+  .r84{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+  .r75{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+  .r66{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .r1{grid-template-columns:minmax(0,1fr)}
+  .row.lead{margin-top:22px}
+  @media (min-width:1200px){#f2 .key{position:absolute;right:0;top:63px;margin:0}}
+  .fig{position:relative;display:flex;flex-direction:column;min-width:0;border-top:1px solid var(--ink);padding-top:12px}
+  .fn{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--mute)}
+  .fig h3{margin-top:5px;font-size:20px;line-height:1.32;font-weight:800;letter-spacing:-.025em;color:var(--ink)}
+  html[lang="en"] .fig h3{letter-spacing:-.012em}
+  .sub{margin-top:3px;font-size:13.5px;font-weight:600;color:var(--mute)}
+  .key{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:13px;font-weight:700;color:var(--body)}
+  .key li{display:flex;align-items:center;gap:7px;white-space:nowrap}
+  .key svg{flex:none}
+  .plot{position:relative;flex:1;min-height:300px;margin-top:12px;outline-offset:3px}
+  .plot > svg{position:absolute;left:0;top:0;display:block;overflow:visible}
+  .plot text{font-family:var(--font)}
+  .plot .an{font-family:var(--num)}
+  .note{margin-top:8px;font-size:12.5px;font-weight:500;color:var(--mute)}
+  #f2Plot{min-height:342px}
+  #f3Plot{min-height:330px}
+  #f4Plot{min-height:330px}
+  #f5Plot{min-height:330px}
+
+  /* ---------- 절: 3px 먹 괘선, 장체 번호 ---------- */
+  .sec{margin-top:var(--sec)}
+  .sh{display:flex;align-items:flex-end;gap:16px;border-top:2px solid var(--ink);padding-top:14px}
+  .sh .no{font-family:var(--num);font-size:56px;line-height:.84;color:var(--ink)}
+  .sh h2{font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.035em;color:var(--ink)}
+  html[lang="en"] .sh h2{letter-spacing:-.02em}
+  .sec > .row:first-of-type{margin-top:24px}
+
+  /* ---------- 표 1: 괘선, 숫자 옆 막대, 계획에 못 미친 값만 분홍 ---------- */
+  .tb{position:relative;flex:1;margin-top:12px;outline-offset:3px}
+  .t1{width:100%;border-collapse:collapse;font-size:14px;color:var(--body)}
+  .t1 th{padding:0 10px 8px;font-size:12.5px;font-weight:800;color:var(--mute);text-align:right;white-space:nowrap;border-bottom:1px solid var(--ink);vertical-align:bottom}
+  .t1 th:first-child{text-align:left;padding-left:0}
+  .t1 td{padding:0 10px;height:52px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .t1 td:first-child{padding-left:0;text-align:left;font-weight:800;color:var(--ink)}
+  .t1 tbody tr{cursor:default}
+  .t1 tbody tr.on td{background:#fff7da}
+  .t1 tfoot td{border-bottom:0;border-top:1px solid var(--ink);font-weight:800;color:var(--ink)}
+  .t1 th.tu,.t1 td.tu{text-align:left}
+  .t1 .u{display:flex;align-items:center;gap:10px}
+  .t1 .u .ub{display:block;flex:1 1 84px;min-width:84px;max-width:300px}
+  .t1 .u i{display:block;height:12px;background:var(--c,var(--grey2))}
+  .t1 th.tu{width:36%}
+  .t1 .u b{min-width:3.6em;text-align:right;font-weight:700;color:var(--ink)}
+  .t1 .bad{color:var(--pink-t);font-weight:800}
+  .t1 .dl{display:inline-block;min-width:4.4em;margin-left:6px;font-size:12.5px;font-weight:700;color:var(--mute);text-align:left}
+  .t1 .dl.bad{color:var(--pink-t)}
+  .t1 td.big{font-size:16px;color:var(--ink);font-weight:800}
+  .t1 td.big.bad{color:var(--pink-t)}
+
+  /* ---------- 툴팁 ---------- */
+  .tip{position:absolute;z-index:8;left:0;top:0;pointer-events:none;min-width:190px;max-width:320px;background:#fff;color:var(--body);border:1px solid var(--line);border-radius:3px;padding:10px 13px 11px;box-shadow:0 6px 22px rgba(30,33,40,.14);opacity:0;transition:opacity .12s ease}
+  .tip.on{opacity:1}
+  .tip-h{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:3px}
+  .tip-s{font-size:12.5px;color:var(--mute);margin:-1px 0 5px;white-space:normal}
+  .tip-r{display:flex;align-items:center;gap:8px;font-size:13.5px;line-height:1.6}
+  .tip-r i{width:10px;height:10px;flex:none;border-radius:50%;background:var(--c)}
+  .tip-r i.sq{border-radius:1px}
+  .tip-r i.ln{width:14px;height:0;border-radius:0;background:none;border-top:2px dashed var(--c)}
+  .tip-r b{font-size:14.5px;font-weight:800;color:var(--ink)}
+  .tip-r span{color:var(--mute)}
+  .tip-r .bad{color:var(--pink-t);font-weight:700}
+
+  /* ---------- 바닥 ---------- */
+  .foot{margin-top:80px;border-top:1px solid var(--ink);color:var(--body);font-size:13px;line-height:1.65}
+  .foot .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 40px;padding-top:22px;padding-bottom:36px}
+  .foot .back{flex:none;font-weight:800;color:var(--ink);white-space:nowrap;text-decoration:underline;text-decoration-color:var(--grey2);text-decoration-thickness:1px;text-underline-offset:4px}
+  .foot .back:hover{text-decoration-color:var(--ink)}
+  .foot p{max-width:108ch}
+  .foot p + p{margin-top:6px}
+  .foot .cat{font-weight:800;color:var(--ink)}
+  .foot .cat a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--grey2)}
+  .foot .cat a:hover{text-decoration-color:var(--ink)}
+  .foot .cat .ser{font-size:12px;font-weight:800;letter-spacing:.08em;margin-right:10px}
+  .foot .cat .w{font-weight:500;color:var(--body);margin-left:6px}
+  .toast{position:fixed;left:50%;bottom:24px;z-index:9;transform:translate(-50%,8px);padding:9px 18px;border-radius:2px;background:var(--ink);color:#fff;font-size:15px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- 움직임 ---------- */
+  .fade{animation:fade .4s ease both}
+  @keyframes fade{from{opacity:0}}
+  .grow{transform-box:fill-box;animation:grow .6s var(--ease) both}
+  .grow.x{transform-origin:left} .grow.y{transform-origin:bottom} .grow.yt{transform-origin:top}
+  @keyframes grow{from{transform:scale(0,1)}}
+  .grow.y,.grow.yt{animation-name:growy}
+  @keyframes growy{from{transform:scale(1,0)}}
+  .pop{transform-box:fill-box;transform-origin:center;animation:pop .45s var(--ease) both}
+  @keyframes pop{from{transform:scale(0);opacity:0}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  /* ---------- 임베드(?embed=1 · lib/embed.js): 고지는 포스트가 싣는다 ---------- */
+  html.vz-embed .foot{display:none}
+  html.vz-embed main{padding-bottom:24px}
+  @media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.lang,.cbtns,.build-cta,.foot .back{display:none}.building .code .ln{visibility:visible!important}.building .layer{opacity:1!important}.fig{break-inside:avoid}}
+
+  /* ---------- 반응형 ---------- */
+  @media (max-width:1359px){
+    :root{--pad:24px;--gap:24px}
+    h1{font-size:42px}
+    html[lang="en"] h1{font-size:34px}
+    .mn-num b{font-size:112px}
+    .kpi{padding:11px 12px 0}
+    .k-d{font-size:12.5px}
+    .t1 .u .ub{flex-basis:52px;min-width:52px}
+    .t1 th.tu{width:auto}
+    .win{grid-template-columns:230px minmax(0,1fr) minmax(0,1fr)}
+  }
+  @media (max-width:1199px){
+    .hero{grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:24px 36px}
+    h1{font-size:38px}
+    html[lang="en"] h1{font-size:32px}
+    .mn-num b{font-size:104px}
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto auto auto auto}
+    .kpi{padding:10px 16px 10px}
+    .kpi:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--hair)}
+    .kpi:nth-child(4){border-top:1px solid var(--hair)}
+    .kpi:nth-child(n+3){padding-bottom:0}
+    .r84{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+    .r66{grid-template-columns:minmax(0,1fr)}
+    .win{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .side{grid-column:1 / -1;border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px}
+    .side-h{grid-column:1 / -1}
+    .get{margin-top:0;border-top:0;padding-top:0}
+    .codepane{contain:none;min-height:440px}
+  }
+  @media (max-width:1023px){
+    .top .wrap.hd{gap:12px 18px}
+    .seg{order:3;flex:1 1 100%}
+    .seg button{flex:1 1 0;justify-content:center;padding:0 8px}
+    .hero{grid-template-columns:minmax(0,1fr);gap:22px}
+    .hero > .hl{display:contents}
+    .hero > .mn{order:2;align-self:auto;max-width:620px}
+    .kpis{order:3;margin-top:0;border-bottom:1px solid var(--hair)}
+    .kpi:nth-child(n+3){padding-bottom:10px}
+    .r84,.r75,.r66{grid-template-columns:minmax(0,1fr)}
+    .build-intro{grid-template-columns:minmax(0,1fr)}
+    .build-cta{justify-content:flex-start}
+    .steps{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:899px){
+    .win{grid-template-columns:minmax(0,1fr)}
+    .side{grid-template-columns:minmax(0,1fr)}
+    .figpane{border-right:0;border-bottom:1px solid var(--line)}
+  }
+  @media (max-width:639px){
+    .t1 .u .ub{flex-basis:36px;min-width:36px}
+    .t1 th.tu{width:auto}
+    :root{--pad:16px;--sec:52px;--gap:16px}
+    .co-n{font-size:22px}
+    .co-r{font-size:14.5px;padding-left:12px}
+    .co-p{flex:1 1 100%;font-size:13px}
+    .seg button{height:36px;font-size:12.5px;padding:0 4px;gap:5px}
+    .seg button i{width:7px;height:7px}
+    .lang button{height:32px}
+    .hero{padding:20px 0 0}
+    h1{font-size:28px;letter-spacing:-.03em}
+    html[lang="en"] h1{font-size:26px}
+    .mn-num b{font-size:88px}
+    .mn-num span{font-size:22px}
+    .mn-leg b{font-size:12px}
+    .mn-leg em{font-size:15px}
+    .mn-leg span{font-size:11.5px}
+    html[lang="en"] .mn-num span{font-size:38px}
+    .kpi{padding:12px 12px 13px}
+    .k-l{font-size:13px}
+    .k-v b{font-size:42px}
+    .k-v span{font-size:13px}
+    .k-d{font-size:12.5px}
+    .fig h3{font-size:18px}
+    .sh .no{font-size:44px}
+    .sh h2{font-size:25px}
+    .t1 th:nth-child(4),.t1 td:nth-child(4),.t1 th:nth-child(5),.t1 td:nth-child(5),.t1 th:nth-child(6),.t1 td:nth-child(6){display:none}
+    .t1 td{height:48px;padding:0 6px}
+    .t1 th{padding:0 6px 8px}
+    .t1 .u i{display:none}
+    .t1 .dl{display:block;margin:0;min-width:0;text-align:right}
+    .modes{display:grid;grid-template-columns:1fr 1fr;width:100%}
+    .modes button{padding:0 8px;font-size:12.5px}
+    .foot .wrap{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap hd">
+    <div class="co"><span class="co-n">VIZNEY CITY</span><span class="co-r" data-i18n="report"></span><span class="co-p" data-i18n="when"></span></div>
+    <div class="seg" id="polSeg" role="tablist"></div>
+    <div class="lang" id="langSeg" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ko" aria-pressed="false">KO</button></div>
+  </div>
+  <div class="wrap"><div class="rule"></div></div>
+</header>
+<main class="wrap" id="panel" role="tabpanel">
+  <section class="hero" aria-labelledby="h1">
+    <div class="hl"><div class="hl-t"><p class="eyebrow" id="eyebrow"></p><h1 id="h1"></h1></div><div class="kpis" id="kpis"></div></div>
+    <div class="mn" id="mn">
+      <div class="mn-top"><b data-i18n="mn.label"></b><span id="mnT"></span></div>
+      <div class="mn-num" id="mnNum"></div>
+      <div class="mn-bar" id="mnBar" tabindex="0" role="img"></div>
+      <div class="mn-leg" id="mnLeg" aria-hidden="true"></div>
+      <div class="sr-only" id="mnSr"></div>
+    </div>
+  </section>
+
+  <div class="row r1 lead">
+    <figure class="fig" id="f2" aria-labelledby="f2T">
+      <p class="fn" data-i18n="f2.n"></p><h3 id="f2T"></h3><p class="sub" id="f2S"></p><ul class="key" id="f2K"></ul>
+      <div class="plot" id="f2Plot" tabindex="0"></div><div class="sr-only" id="f2Sr"></div>
+      <div class="tip" aria-hidden="true"></div>
+    </figure>
+  </div>
+
+  <section class="sec" id="s1" aria-labelledby="s1T">
+    <div class="sh"><span class="no">01</span><h2 id="s1T" data-i18n="s1"></h2></div>
+    <div class="row r75">
+      <figure class="fig" id="f3" aria-labelledby="f3T">
+        <p class="fn" data-i18n="f3.n"></p><h3 id="f3T"></h3><p class="sub" id="f3S"></p><ul class="key" id="f3K"></ul>
+        <div class="plot" id="f3Plot" tabindex="0"></div><div class="sr-only" id="f3Sr"></div>
+        <div class="tip" aria-hidden="true"></div>
+      </figure>
+      <figure class="fig" id="f4" aria-labelledby="f4T">
+        <p class="fn" data-i18n="f4.n"></p><h3 id="f4T"></h3><p class="sub" id="f4S"></p><ul class="key" id="f4K"></ul>
+        <div class="plot" id="f4Plot" tabindex="0"></div><div class="sr-only" id="f4Sr"></div>
+        <div class="tip" aria-hidden="true"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="s2" aria-labelledby="s2T">
+    <div class="sh"><span class="no">02</span><h2 id="s2T" data-i18n="s2"></h2></div>
+    <div class="row r66">
+      <figure class="fig" id="f5" aria-labelledby="f5T">
+        <p class="fn" data-i18n="f5.n"></p><h3 id="f5T"></h3><p class="sub" id="f5S"></p><ul class="key" id="f5K"></ul>
+        <div class="plot" id="f5Plot" tabindex="0"></div><div class="sr-only" id="f5Sr"></div>
+        <div class="tip" aria-hidden="true"></div>
+      </figure>
+      <figure class="fig" id="t1" aria-labelledby="t1T">
+        <p class="fn" data-i18n="t1.n"></p><h3 id="t1T"></h3><p class="sub" id="t1S"></p>
+        <div class="tb" id="t1Box"></div>
+        <p class="note" id="t1N"></p>
+        <div class="tip" aria-hidden="true"></div>
+      </figure>
+    </div>
+  </section>
+
+  <p class="sr-only" id="live" aria-live="polite"></p>
+  <div class="toast" id="toast" role="status"></div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div>
+  <p data-i18n="note"></p>
+  <p data-i18n="notice"></p>
+  </div>
+  <a class="back" id="backLink" href="https://www.vizney.com/gallery/">← Back to the gallery</a>
+</div></footer>
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 색: 서울시 도시 브랜드의 네 색(분홍 #ff0a73 · 노랑 #fabf13 · 파랑 #0082ff · 초록 #00d778, seoul.go.kr 2026-11-24)과
+     2026 서울색 모닝옐로우(#fe9c00)를 읽었다. 데이터에는 브랜드 값에서 한 단계 옮긴 값을 쓴다.
+       정책 셋: 교통 정기권 파랑 #0f7bea · 걷기 포인트 초록 #00c97a · 아이 돌봄 모닝옐로우 #ee9500
+         (validate_palette.js, 흰 바탕, --pairs all 통과: 색각 이상 최소 ΔE 9.9, 일반 23.7). 초록과 노랑은 흰 바탕 2.2 · 2.4:1이라 늘 값 글자와 표가 함께 간다.
+       옅은 단계(#b7d7f9 · #b3efd7 · #fadfb3)는 같은 정책의 '남은 몫'과 강조하지 않는 막대다. 늘 진한 칸 옆에 이름과 함께 놓인다.
+       글자용 단계: #0b6bd0 · #007d44 · #9a5a00(흰 바탕 5.2 · 5.2 · 5.5:1).
+     분홍(브랜드의 주인공 색) #e00f68 · 글자 #d10c60은 정책에 쓰지 않고 '여기를 보라'에만 쓴다: 머리 문장의 강조, 모자란 몫, 막힌 단계,
+       계획에 못 미친 값과 ▼. 노랑 #fabf13은 주 버튼과 포커스 테에만 쓴다. */
+  const C = {
+    ink: '#30333a', body: '#464a52', mute: '#6e727b', line: '#cfd1d6', hair: '#e4e5e9', soft: '#f4f5f7',
+    grey: '#d9dbe0', grey2: '#b3b6bd', grey3: '#8a8e97', dark: '#5c606a',
+    P: { T: '#0f7bea', W: '#00c97a', N: '#ee9500' },
+    PT: { T: '#0b6bd0', W: '#007d44', N: '#9a5a00' },
+    PL: { T: '#b7d7f9', W: '#b3efd7', N: '#fadfb3' },
+    pink: '#e00f68', pinkT: '#d10c60', pinkL: '#fbd0e1', yellow: '#fabf13',
+    generic: ['#4e79a7', '#f28e2b', '#e15759', '#76b7b2']
+  };
+
+  /* ================= 가상 데이터: 비즈니 시티(Vizney City), 2026년 11월호, 1~11월 누적 =================
+     새해에 달라진 정책 셋 × 권역 다섯. 사람 수는 천 명(K) 정수로 두어 합계가 그대로 맞는다(1만 = 10K).
+     Python(gen.py)으로 만들고 정책 필터의 모든 선택지에서 합계와 비율을 검산했다. 실제 도시의 정책 · 지명 · 숫자는 쓰지 않았다. */
+  const DATA = {"pol":[{"id":"T","ko":"교통 정기권","en":"Transit Pass"},{"id":"W","ko":"걷기 포인트","en":"Walk Rewards"},{"id":"N","ko":"아이 돌봄","en":"Child Care"}],"reg":[{"id":"C","ko":"도심권","en":"Central"},{"id":"NE","ko":"동북권","en":"Northeast"},{"id":"NW","ko":"서북권","en":"Northwest"},{"id":"SW","ko":"서남권","en":"Southwest"},{"id":"SE","ko":"동남권","en":"Southeast"}],"months":11,"plan":{"T":[40,45,50,55,60,60,65,65,70,70,80,90],"W":[24,27,30,33,36,36,39,39,42,42,48,54],"N":[16,18,20,22,24,24,26,26,28,28,32,36]},"ages":{"T":[62,189,171,110,79,50,29],"W":[10,30,41,61,79,99,70],"N":[0,31,100,58,11,0,0]},"satTarget":85,"actions":[{"id":"cap","p":"N","k":50,"ko":"아이 돌봄 정원 확대","en":"More child-care places"},{"id":"nudge","p":"W","k":19,"ko":"걷기 첫 이용 알림","en":"First-walk reminders"}],"R":{"C":{"T":{"t":165,"u":166,"m":[10,12,13,14,15,16,16,17,17,18,18],"appl":181,"appr":177,"re":136,"reOct":118,"sat":90,"bud":616,"ex":542,"px":524},"W":{"t":99,"u":93,"m":[4,5,7,9,10,10,9,9,10,10,10],"appl":117,"appr":116,"re":69,"reOct":59,"sat":87,"bud":99,"ex":83,"px":81},"N":{"t":66,"u":50,"m":[1,2,3,4,5,5,6,6,6,6,6],"appl":74,"appr":56,"re":39,"reOct":33,"sat":85,"bud":275,"ex":187,"px":217}},"NE":{"T":{"t":180,"u":163,"m":[10,11,13,14,15,16,15,16,17,18,18],"appl":178,"appr":173,"re":130,"reOct":113,"sat":89,"bud":672,"ex":578,"px":571},"W":{"t":108,"u":96,"m":[4,5,7,9,11,10,10,10,10,10,10],"appl":121,"appr":120,"re":69,"reOct":59,"sat":87,"bud":108,"ex":89,"px":89},"N":{"t":72,"u":51,"m":[1,2,3,4,4,5,6,6,7,7,6],"appl":77,"appr":57,"re":39,"reOct":33,"sat":86,"bud":300,"ex":198,"px":237}},"NW":{"T":{"t":135,"u":130,"m":[8,9,11,11,12,12,12,13,14,14,14],"appl":142,"appr":138,"re":105,"reOct":92,"sat":90,"bud":504,"ex":438,"px":428},"W":{"t":81,"u":76,"m":[3,4,5,7,9,8,8,8,8,8,8],"appl":96,"appr":95,"re":55,"reOct":48,"sat":88,"bud":81,"ex":66,"px":66},"N":{"t":54,"u":40,"m":[1,2,2,3,4,4,4,5,5,5,5],"appl":56,"appr":44,"re":31,"reOct":26,"sat":87,"bud":225,"ex":158,"px":178}},"SW":{"T":{"t":105,"u":87,"m":[5,6,7,7,8,8,8,9,9,10,10],"appl":97,"appr":93,"re":66,"reOct":57,"sat":85,"bud":392,"ex":306,"px":333},"W":{"t":63,"u":46,"m":[2,2,3,4,5,5,5,5,5,5,5],"appl":59,"appr":58,"re":31,"reOct":27,"sat":84,"bud":63,"ex":44,"px":52},"N":{"t":42,"u":19,"m":[0,1,1,2,2,2,2,2,3,2,2],"appl":36,"appr":21,"re":14,"reOct":12,"sat":76,"bud":175,"ex":66,"px":138}},"SE":{"T":{"t":165,"u":144,"m":[9,10,11,12,13,14,14,14,15,16,16],"appl":158,"appr":153,"re":114,"reOct":99,"sat":88,"bud":616,"ex":524,"px":524},"W":{"t":99,"u":79,"m":[3,4,5,7,9,9,8,8,9,9,8],"appl":100,"appr":99,"re":56,"reOct":48,"sat":86,"bud":99,"ex":79,"px":81},"N":{"t":66,"u":40,"m":[1,2,2,3,4,4,4,5,5,5,5],"appl":63,"appr":44,"re":30,"reOct":26,"sat":82,"bud":275,"ex":160,"px":217}}}};
+  const PIDS = DATA.pol.map(p => p.id), RIDS = DATA.reg.map(r => r.id);
+  const VIEWS = ['ALL'].concat(PIDS);
+  const PARAM = { ALL: null, T: 'transit', W: 'walk', N: 'care' };
+  const qs = new URLSearchParams(location.search);
+  const qPol = (qs.get('policy') || '').toLowerCase();
+  const state = { lang: qs.get('lang') === 'ko' ? 'ko' : 'en', view: VIEWS.find(v => PARAM[v] === qPol) || 'ALL', mode: 'with', code: 'js' };
+  const L = () => T[state.lang];
+  const KO = () => state.lang === 'ko';
+  const pick = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
+  const BLOG = { ko: 'https://kr.vizney.com/', en: 'https://www.vizney.com/' };
+  const FROM_BLOG = (() => {
+    const hosts = ['kr.vizney.com', 'www.vizney.com', 'vizney.com'];
+    const host = v => { try { return new URL(/^https?:\/\//i.test(v) ? v : 'https://' + v).hostname.toLowerCase(); } catch (e) { return ''; } };
+    return hosts.includes(host(qs.get('ref') || '')) || (!!document.referrer && hosts.includes(host(document.referrer)));
+  })();
+  const SLUG = 'seoul';
+
+  /* ================= 도우미 ================= */
+  const sum = a => a.reduce((s, x) => s + x, 0);
+  const range = n => Array.from({ length: n }, (_, i) => i);
+  function setAttrs(e, a) {
+    if (!a) return;
+    for (const k in a) {
+      const v = a[k];
+      if (v == null || v === false) continue;
+      if (k === 'text') e.textContent = v;
+      else if (k === 'html') e.innerHTML = v;
+      else if (k === 'style') for (const p in v) { if (v[p] == null) continue; if (p.startsWith('--')) e.style.setProperty(p, v[p]); else e.style[p] = v[p]; }
+      else e.setAttribute(k, v);
+    }
+  }
+  function add(e, kids) { for (const k of kids.flat(Infinity)) { if (k == null || k === false) continue; e.append(k instanceof Node ? k : document.createTextNode(String(k))); } }
+  function h(tag, attrs, ...kids) { const e = document.createElement(tag); setAttrs(e, attrs); add(e, kids); return e; }
+  function sv(tag, attrs, ...kids) { const e = document.createElementNS(SVGNS, tag); setAttrs(e, attrs); add(e, kids); return e; }
+  const anim = a => a && !REDUCE;
+  // 한국어에서 숫자와 뒤따르는 말이 줄에서 갈라지지 않게 묶는다
+  const glue = str => KO() ? String(str).replace(/([0-9%])(?=[가-힣])/g, '$1⁠') : String(str);
+  const NF = d => new Intl.NumberFormat('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const trim = s => s.replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
+  const pct = r => Math.round(r * 100) + '%';
+  /* 사람 수(K 정수): 한국어 만 단위(128만 · 14.1만 · 8.4만), 영어 K · M(1.28M · 141K · 84K) */
+  function ppl(k) {
+    if (KO()) { const v = Math.abs(k) / 10; return (Math.abs(k) % 10 ? NF(1).format(v) : String(v)) + '만'; }
+    return Math.abs(k) >= 1000 ? trim(NF(2).format(Math.abs(k) / 1000)) + 'M' : Math.abs(k) + 'K';
+  }
+  // 표: 한국어는 늘 소수 한 자리(31.0만), 영어는 K 정수
+  const pplFix = k => KO() ? NF(1).format(k / 10) + '만' : ppl(k);
+  // 큰 숫자와 단위를 나눠서: [숫자, 단위]
+  function pplParts(k) {
+    if (KO()) { const v = k / 10; return [k % 10 ? NF(1).format(v) : String(v), '만 명']; }
+    return k >= 1000 ? [trim(NF(2).format(k / 1000)), 'M'] : [String(k), 'K'];
+  }
+  const pts = d => KO() ? `${Math.abs(d)}%p` : `${Math.abs(d)} ${Math.abs(d) === 1 ? 'pt' : 'pts'}`;
+  // 돈: 천만 원 단위 정수 → 351억 원 · ₩35.2B
+  const won = x => KO() ? (x >= 1000 ? `${N0(x / 10)}억 원` : `${trim(NF(1).format(x / 10))}억 원`) : `₩${trim(NF(1).format(x / 100))}B`;
+  const N0 = v => NF(0).format(Math.round(v));
+  const andList = a => a.length < 2 ? a.join('') : a.length === 2 ? a.join(' and ') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  const nm = o => KO() ? o.ko : o.en;
+  const polOf = id => DATA.pol.find(p => p.id === id);
+  const regOf = id => DATA.reg.find(r => r.id === id);
+  const MON = { ko: m => `${m + 1}월`, en: m => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m] };
+  const MONF = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const monL = m => MON[state.lang](m);
+  /* 한국어 조사: 앞말의 받침으로 고른다. 숫자는 읽는 소리(영 일 이 삼 사 오 육 칠 팔 구), %는 '퍼센트' */
+  function jong(word) {
+    const s = String(word).replace(/[\s)\]"'’]+$/, '');
+    const ch = s[s.length - 1];
+    if (!ch) return 0;
+    if (ch === '%') return 0;
+    if (/[0-9]/.test(ch)) return { 0: 21, 1: 8, 2: 0, 3: 16, 4: 0, 5: 0, 6: 1, 7: 8, 8: 8, 9: 0 }[ch];
+    const c = ch.charCodeAt(0);
+    if (c >= 0xac00 && c <= 0xd7a3) return (c - 0xac00) % 28;
+    return 0;
+  }
+  function jo(word, kind) {
+    const j = jong(word);
+    const pair = { '이': ['가', '이'], '은': ['는', '은'], '을': ['를', '을'], '과': ['와', '과'], '으로': ['로', '으로'] }[kind];
+    if (kind === '으로') return word + (j === 0 || j === 8 ? '로' : '으로');
+    return word + (j ? pair[1] : pair[0]);
+  }
+  // 글자 폭: 그 자리의 서체로 잰다
+  const TW = document.createElement('canvas').getContext('2d');
+  const textW = (str, size, weight = 400, num) => { TW.font = `${weight} ${size}px ${getComputedStyle(document.documentElement).getPropertyValue(num ? '--num' : '--font')}`; return TW.measureText(String(str)).width; };
+
+  /* ================= 툴팁 · 키보드 · 스크린 리더 ================= */
+  function tipNodes(head, rows, sub) {
+    return [h('div', { class: 'tip-h', text: glue(head) }), sub ? h('div', { class: 'tip-s', text: glue(sub) }) : null].concat(rows.filter(Boolean).map(r => h('div', { class: 'tip-r' },
+      r.key ? h('i', { class: r.kind || null, style: { '--c': r.key } }) : null,
+      h('b', null, glue(r.value)), r.label ? h('span', { class: r.tone || null, text: glue(r.label) }) : null)));
+  }
+  function placeTip(host, nodes, ax, ayTop, ayBottom) {
+    const tip = $(':scope > .tip', host);
+    tip.replaceChildren(...nodes.filter(Boolean));
+    const cw = host.clientWidth, ch = host.clientHeight, tw = tip.offsetWidth, th = tip.offsetHeight, gap = 12, mid = (ayTop + ayBottom) / 2;
+    const cx = l => Math.max(4, Math.min(cw - tw - 4, l)), cy = y => Math.max(4, Math.min(ch - th - 4, y));
+    const options = [
+      [cx(ax - tw / 2), ayTop - gap - th, ayTop - gap - th >= 4],
+      [ax + gap, cy(mid - th / 2), ax + gap + tw <= cw - 4],
+      [ax - gap - tw, cy(mid - th / 2), ax - gap - tw >= 4],
+      [cx(ax - tw / 2), ayBottom + gap, ayBottom + gap + th <= ch - 4]
+    ];
+    const [left, top] = options.find(o => o[2]) || options[1];
+    tip.style.left = Math.round(left) + 'px';
+    tip.style.top = Math.round(top) + 'px';
+    tip.classList.add('on');
+  }
+  const hideTip = host => { const tip = $(':scope > .tip', host); if (tip) tip.classList.remove('on'); };
+  const offsetIn = (host, el) => { const a = host.getBoundingClientRect(), b = el.getBoundingClientRect(); return { x: b.left - a.left, y: b.top - a.top, w: b.width, h: b.height }; };
+  function keyStep(e, cur, n) {
+    const k = e.key;
+    let i = null;
+    if (k === 'ArrowRight' || k === 'ArrowDown') i = cur + 1;
+    else if (k === 'ArrowLeft' || k === 'ArrowUp') i = cur - 1;
+    else if (k === 'Home') i = 0;
+    else if (k === 'End') i = n - 1;
+    else if (k === 'Escape') i = -1;
+    if (i === null) return null;
+    e.preventDefault();
+    return k === 'Escape' ? -1 : Math.max(0, Math.min(n - 1, i));
+  }
+  function srTable(caption, head, rows) {
+    return h('table', null, h('caption', { text: caption }),
+      h('thead', null, h('tr', null, head.map(x => h('th', { scope: 'col', text: x })))),
+      h('tbody', null, rows.map(r => h('tr', null, r.map((c, j) => h(j ? 'td' : 'th', j ? { text: c } : { scope: 'row', text: c }))))));
+  }
+  const say = msg => { $('#live').textContent = String(msg).replace(/⁠/g, ''); };
+  const sayRows = (hd, rows) => hd + ': ' + rows.filter(Boolean).map(r => r.value + ' ' + (r.label || '')).join(', ');
+  // 여러 표식이 있는 그림: 포인터는 가장 가까운 것, 키보드는 방향키로 하나씩
+  function wireItems(host, plot, n, cur, nearest, show, clear) {
+    const go = i => { if (i == null || i < 0) { clear(); hideTip(host); return; } cur.i = i; show(i); };
+    plot.onpointermove = e => { const b = plot.getBoundingClientRect(); go(nearest(e.clientX - b.left, e.clientY - b.top)); };
+    plot.onpointerleave = e => { if (e.pointerType === 'mouse' && document.activeElement !== plot) go(-1); };
+    plot.onfocus = () => go(Math.min(cur.i, n - 1));
+    plot.onblur = () => go(-1);
+    plot.onkeydown = e => { const i = keyStep(e, cur.i, n); if (i === null) return; go(i); if (i >= 0 && cur.say) say(cur.say(i)); };
+  }
+  function wireRows(host, list, rowSel, cur, show) {
+    const rows = () => $$(rowSel, list);
+    const pickRow = i => { rows().forEach((r, k) => r.classList.toggle('on', k === i)); if (i == null || i < 0) { hideTip(host); return; } cur.i = i; show(i, rows()[i]); };
+    list.onpointermove = e => { const r = e.target.closest(rowSel); if (r && list.contains(r)) pickRow(rows().indexOf(r)); };
+    list.onpointerleave = e => { if (e.pointerType === 'mouse' && document.activeElement !== list) pickRow(-1); };
+    list.onfocus = () => pickRow(Math.min(cur.i, rows().length - 1));
+    list.onblur = () => pickRow(-1);
+    list.onkeydown = e => { const i = keyStep(e, cur.i, rows().length); if (i === null) return; pickRow(i); if (i >= 0) say(rows()[i].dataset.say || rows()[i].textContent); };
+  }
+
+  /* ================= 사실: 정책 필터마다 =================
+     모든 카드는 권역 × 정책 값을 더해 쓴다. Python 검산(gen.py facts)과 같은 식. */
+  const FC = {};
+  function facts(v = state.view) {
+    if (FC[v]) return FC[v];
+    const ps = v === 'ALL' ? PIDS : [v];
+    const regs = RIDS.map(r => {
+      const X = DATA.R[r], s = k => sum(ps.map(p => X[p][k]));
+      const t = s('t'), u = s('u'), m = range(DATA.months).map(k => sum(ps.map(p => X[p].m[k])));
+      return { r, t, u, rate: u / t, nov: m[10], oct: m[9], re: s('re'), reR: s('re') / u, sat: sum(ps.map(p => X[p].sat * X[p].u)) / u,
+        bud: s('bud'), ex: s('ex'), px: s('px'), exR: s('ex') / s('bud'), pxR: s('px') / s('bud'),
+        pol: ps.map(p => ({ p, t: X[p].t, u: X[p].u, rate: X[p].u / X[p].t, nov: X[p].m[10], ex: X[p].ex, bud: X[p].bud })) };
+    }).sort((a, b) => a.rate - b.rate);
+    const t = sum(regs.map(x => x.t)), u = sum(regs.map(x => x.u));
+    const month = range(DATA.months).map(k => sum(RIDS.map(r => sum(ps.map(p => DATA.R[r][p].m[k])))));
+    const cum = month.map((_, k) => sum(month.slice(0, k + 1)));
+    const plan = range(12).map(k => sum(ps.map(p => DATA.plan[p][k])));
+    const pcum = plan.map((_, k) => sum(plan.slice(0, k + 1)));
+    const byPolMonth = Object.fromEntries(ps.map(p => [p, range(DATA.months).map(k => sum(RIDS.map(r => DATA.R[r][p].m[k])))]));
+    const pace = month[10], proj = u + pace;
+    const acts = DATA.actions.filter(a => ps.includes(a.p));
+    const end = proj + sum(acts.map(a => a.k));
+    const fun = ps.map(p => { const g = k => sum(RIDS.map(r => DATA.R[r][p][k])); return { p, appl: g('appl'), appr: g('appr'), u: g('u'), re: g('re') }; });
+    // 단계마다 잃은 사람: 등록 대기(신청 - 등록), 아직 안 씀(등록 - 첫 이용)
+    fun.forEach(f => { f.wait = f.appl - f.appr; f.unused = f.appr - f.u; f.apR = f.appr / f.appl; f.fuR = f.u / f.appr; f.reR = f.re / f.u; f.neck = f.wait >= f.unused ? 'wait' : 'unused'; });
+    const re = sum(regs.map(x => x.re)), reOct = sum(RIDS.map(r => sum(ps.map(p => DATA.R[r][p].reOct))));
+    const uOct = u - month[10];
+    const sat = sum(regs.map(x => x.sat * x.u)) / u;
+    const bud = sum(regs.map(x => x.bud)), ex = sum(regs.map(x => x.ex)), px = sum(regs.map(x => x.px));
+    const ages = range(7).map(k => sum(ps.map(p => DATA.ages[p][k])));
+    const pol = ps.map(p => { const tt = sum(RIDS.map(r => DATA.R[r][p].t)), uu = sum(RIDS.map(r => DATA.R[r][p].u)); return { p, t: tt, u: uu, left: tt - uu, rate: uu / tt }; });
+    // 이야기의 주인공 정책: 남은 몫이 가장 큰 정책
+    const hero = pol.reduce((a, b) => (b.left > a.left ? b : a));
+    const worst = regs[0];
+    const cells = regs.flatMap(x => x.pol.map(c => ({ r: x.r, ...c })));
+    const worstCell = cells.reduce((a, b) => (b.rate < a.rate ? b : a));
+    const planShare = pcum[10] / pcum[11];
+    const execGap = regs.map(x => ({ r: x.r, d: Math.round(x.exR * 100) - Math.round(x.pxR * 100) })).reduce((a, b) => (b.d < a.d ? b : a));
+    return FC[v] = { v, ps, regs, t, u, rate: u / t, left: t - u, month, cum, plan, pcum, byPolMonth, pace, proj, acts, end, fun, reR: re / u, reOctR: reOct / uOct,
+      sat, bud, ex, px, exR: ex / bud, pxR: px / bud, ages, pol, hero, worst, worstCell, planShare, execGap };
+  }
+
+  /* ================= 글: 한국어와 영어 =================
+     제목은 한 줄로 결과를 말한다. 숫자는 facts()에서 와서 필터마다 바뀐다. */
+  const pn = (id, ko) => ko ? polOf(id).ko : polOf(id).en;
+  const rn = (id, ko) => ko ? regOf(id).ko : regOf(id).en;
+  const T = {
+    ko: {
+      docTitle: '서울 스타일 · 비즈니 시티 시정 성과 보고',
+      report: '시정 성과 보고', when: '2026년 11월호 · 1~11월 누적',
+      viewLabel: '정책', views: { ALL: '전체', T: '교통 정기권', W: '걷기 포인트', N: '아이 돌봄' },
+      shortName: { T: '교통', W: '걷기', N: '돌봄' },
+      eyebrow: F => F.v === 'ALL' ? '새해 달라진 정책 셋 · 1~11월' : `${pn(F.v, 1)} · 1~11월`,
+      // 결과 문장: [보통 글, ['em', 강조]]
+      head: F => {
+        if (F.v === 'ALL') return [`연말 목표까지 ${ppl(F.left)} 명 남았습니다. 그 가운데 `, ['em', `${ppl(F.hero.left)} 명이 ${pn(F.hero.p, 1)}`], '입니다.'];
+        const f = F.fun[0], P = pn(F.v, 1);
+        if (F.proj >= F.t) return [`${jo(P, '은')} 목표까지 ${ppl(F.left)} 명 남았습니다. `, ['em', '지금 속도면 12월에 넘습니다'], '.'];
+        if (f.neck === 'wait') return [`${jo(P, '은')} 목표까지 ${ppl(F.left)} 명 남았습니다. 정원이 모자라 `, ['em', `${ppl(f.wait)} 명이 자리를 기다립니다`], '.'];
+        return [`${jo(P, '은')} 목표까지 ${ppl(F.left)} 명 남았습니다. 등록하고 `, ['em', `아직 안 쓴 ${ppl(f.unused)} 명`], '이 열쇠입니다.'];
+      },
+      mn: { label: '이용 시민', target: F => `목표 ${ppl(F.t)}`, ofT: r => `목표의 ${pct(r)}`, left: k => `${ppl(k)} 남음`, over: k => `${ppl(k)} 넘음`,
+        bar: F => `이용 시민 ${ppl(F.u)} 명, 연말 목표 ${ppl(F.t)} 명의 ${pct(F.rate)}` },
+      kpi: {
+        nov: '11월 새 이용 시민', re: '다시 쓴 시민', sat: '만족한다는 시민', bud: '예산 집행',
+        novD: (d, F) => d === 0 ? `계획 ${ppl(F.plan[10])}만큼` : `${d < 0 ? '▼' : '▲'} 계획 ${ppl(F.plan[10])}보다 ${Math.abs(d)}%`,
+        reD: d => d === 0 ? '10월과 같음' : `${d < 0 ? '▼' : '▲'} 10월보다 ${pts(d)}`,
+        satD: d => d === 0 ? `목표 ${DATA.satTarget}%만큼` : `${d < 0 ? '▼' : '▲'} 목표 ${DATA.satTarget}%보다 ${pts(d)}`,
+        budD: (d, p) => d === 0 ? `계획 ${p}%만큼` : `${d < 0 ? '▼' : '▲'} 계획 ${p}%보다 ${pts(d)}`
+      },
+      f2: {
+        n: '그림 1',
+        title: F => {
+          const f = F.v === 'ALL' ? F.fun.find(x => x.p === F.hero.p) : F.fun[0];
+          const who = F.v === 'ALL' ? jo(pn(f.p, 1), '은') + ' ' : '';
+          if (F.v !== 'ALL' && F.proj >= F.t) return `등록한 시민의 ${pct(f.fuR)}가 쓰기 시작했습니다`;
+          if (f.neck === 'wait') return `${who}${ppl(f.wait)} 명이 자리를 기다립니다`;
+          return `${who}등록하고 안 쓴 시민이 ${ppl(f.unused)} 명입니다`;
+        },
+        sub: '신청한 시민이 어느 권역에서 와서 지금 어디에 있나 · 띠의 굵기가 시민 수',
+        kGo: '이용한 시민', kStop: '이용 전에 멈춘 시민', kLow: '앞 단계의 85%를 못 넘긴 정책',
+        cols: ['권역 · 신청', '정책', '지금 상태'], colsShort: ['권역', '정책', '지금'], applied: '신청',
+        outs: ['다시 이용', '한 번만 씀', '아직 안 씀', '등록 전'], outHead: ['두 번 넘게 이용', '한 번만 쓰고 멈춤', '등록하고 아직 안 씀', '신청하고 아직 등록 전'],
+        sr: ['정책', '신청', '등록', '첫 이용', '다시 이용'], srCap: '그림 1 표: 정책마다 단계별 시민(천 명)'
+      },
+      f3: {
+        n: '그림 2',
+        title: F => F.v === 'ALL'
+          ? `${jo(rn(F.worst.r, 1), '이')} 목표의 ${pct(F.worst.rate)}로 가장 멀고, ${jo(pn(F.worstCell.p, 1), '은')} ${pct(F.worstCell.rate)}입니다`
+          : `${jo(pn(F.v, 1), '은')} ${jo(rn(F.worst.r, 1), '이')} 목표의 ${jo(pct(F.worst.rate), '으로')} 가장 멉니다`,
+        sub: '권역별 연말 목표 달성률, 먼 곳부터',
+        keyAll: '권역 전체', keyTarget: '목표',
+        tipOf: (u, t) => `${ppl(u)} / 목표 ${ppl(t)}`,
+        sr: ['권역', '달성률'], srCap: '그림 2 표: 권역별 목표 달성률'
+      },
+      f4: {
+        n: '그림 3',
+        ages: ['10대', '20대', '30대', '40대', '50대', '60대', '70대 이상'], short: ['10', '20', '30', '40', '50', '60', '70+'],
+        title: F => {
+          const p = F.v === 'ALL' ? F.hero.p : F.v, a = DATA.ages[p], i = a.indexOf(Math.max(...a)), sh = a[i] / sum(a), ag = T.ko.f4.ages[i];
+          return Math.abs(sh - .5) < .03 ? `${jo(pn(p, 1), '을')} 쓰는 시민의 절반이 ${ag}입니다` : `${jo(pn(p, 1), '은')} ${jo(ag, '이')} 가장 많이 씁니다`;
+        },
+        sub: '연령대별 이용 시민', unit: '연령대',
+        sr: ['연령대', '이용 시민'], srCap: '그림 3 표: 연령대별 이용 시민'
+      },
+      s1: '어디서, 누가 쓰나',
+      s2: '12월에 할 일',
+      f5: {
+        n: '그림 4',
+        title: F => {
+          const g = F.t - F.end;
+          if (!F.acts.length) return g <= 0 ? `조치 없이도 목표를 ${ppl(-g)} 명 넘습니다` : `지금 속도로는 ${ppl(g)} 명이 모자랍니다`;
+          const what = F.acts.length > 1 ? `${jo('조치 ' + ['', '하나', '둘', '셋'][F.acts.length], '을')} 더해도` : `${jo(T.ko.f5.act[F.acts[0].id], '을')} 더해도`;
+          if (g > 0) return `${what} ${ppl(g)} 명이 모자랍니다`;
+          return F.acts.length > 1 ? `12월 조치로 목표를 채웁니다` : `${jo(T.ko.f5.act[F.acts[0].id], '으로')} 목표를 채웁니다`;
+        },
+        sub: '남은 몫을 채우는 법',
+        left: '남은 몫', pace: '12월 속도', short: '모자람', over: '넘음', act: { cap: '정원 확대', nudge: '첫 이용 알림' },
+        tip: { left: '연말 목표까지', pace: '12월에 11월만큼 새로 쓰면', act: '12월 조치로 더할 시민', short: '조치를 더하고도 모자란 몫', over: '목표를 넘는 몫' },
+        sr: ['단계', '시민'], srCap: '그림 4 표: 남은 몫을 채우는 단계'
+      },
+      t1: {
+        n: '표 1',
+        title: F => F.execGap.d < 0 ? `${jo(rn(F.execGap.r, 1), '은')} 예산 집행도 계획보다 ${pts(F.execGap.d)} 늦습니다` : `모든 권역이 예산 집행 계획을 지켰습니다`,
+        sub: '권역별 상세, 목표에서 먼 곳부터',
+        cols: ['권역', '이용 시민', '목표 대비', '11월 새 이용', '다시 쓴', '만족', '예산 집행'],
+        total: '합계',
+        note: F => `분홍: 11월 계획(목표의 ${pct(F.planShare)})이나 만족 목표(${DATA.satTarget}%)에 못 미친 값, 예산 계획보다 3%p 이상 늦은 집행`,
+        tip: { users: '이용 시민', oct: '10월 새 이용', bud: '예산', ex: '집행', plan: '계획' }
+      },
+      note: '샘플: 비즈니 시티(Vizney City)와 정책 · 권역 · 숫자는 모두 가상입니다. 2026년 1~11월 누적, 12월 2일 기준.',
+      notice: '서울특별시의 공식 디자인이 아니며 제휴·승인 관계가 없습니다. 공개된 웹사이트(seoul.go.kr)와 홍보물 등 공개된 접점에서 보이는 디자인을 읽어 낸 참고용 스타일이며 로고·서체·사진·데이터는 포함하지 않습니다. 상표는 각 소유자의 것입니다.',
+      back: { post: '← 포스트로', gallery: '← 갤러리로' }
+    },
+    en: {
+      docTitle: 'Seoul style · Vizney City monthly policy report',
+      report: 'Monthly policy report', when: 'November 2026 · January to November',
+      viewLabel: 'Policy', views: { ALL: 'All', T: 'Transit Pass', W: 'Walk Rewards', N: 'Child Care' },
+      shortName: { T: 'Transit', W: 'Walk', N: 'Care' },
+      eyebrow: F => F.v === 'ALL' ? 'Three new policies this year · January to November' : `${pn(F.v)} · January to November`,
+      head: F => {
+        if (F.v === 'ALL') return [`${ppl(F.left)} to go before the year-end target. `, ['em', `${ppl(F.hero.left)} of them are in ${pn(F.hero.p)}`], '.'];
+        const f = F.fun[0], P = pn(F.v);
+        if (F.proj >= F.t) return [`${P} is ${ppl(F.left)} from its target. `, ['em', 'At this pace it gets there in December'], '.'];
+        if (f.neck === 'wait') return [`${P} is ${ppl(F.left)} from its target. With too few places, `, ['em', `${ppl(f.wait)} are waiting for one`], '.'];
+        return [`${P} is ${ppl(F.left)} from its target. The key is the `, ['em', `${ppl(f.unused)} enrolled who haven't started`], '.'];
+      },
+      mn: { label: 'People using them', target: F => `Target ${ppl(F.t)}`, ofT: r => `${pct(r)} of target`, left: k => `${ppl(k)} to go`, over: k => `${ppl(k)} over`,
+        bar: F => `${ppl(F.u)} users, ${pct(F.rate)} of the ${ppl(F.t)} year-end target` },
+      kpi: {
+        nov: 'New users in Nov', re: 'Used it again', sat: 'Satisfied', bud: 'Budget spent',
+        novD: (d, F) => d === 0 ? `On the ${ppl(F.plan[10])} plan` : `${d < 0 ? '▼' : '▲'} ${Math.abs(d)}% ${d < 0 ? 'below' : 'above'} the ${ppl(F.plan[10])} plan`,
+        reD: d => d === 0 ? 'Same as October' : `${d < 0 ? '▼' : '▲'} ${pts(d)} on October`,
+        satD: d => d === 0 ? `On the ${DATA.satTarget}% target` : `${d < 0 ? '▼' : '▲'} ${pts(d)} ${d < 0 ? 'below' : 'above'} the ${DATA.satTarget}% target`,
+        budD: (d, p) => d === 0 ? `On the ${p}% plan` : `${d < 0 ? '▼' : '▲'} ${pts(d)} ${d < 0 ? 'behind' : 'ahead of'} the ${p}% plan`
+      },
+      f2: {
+        n: 'FIGURE 1',
+        title: F => {
+          const f = F.v === 'ALL' ? F.fun.find(x => x.p === F.hero.p) : F.fun[0];
+          if (F.v !== 'ALL' && F.proj >= F.t) return `${pct(f.fuR)} of those enrolled have started using it`;
+          if (f.neck === 'wait') return F.v === 'ALL' ? `${ppl(f.wait)} are waiting for a ${pn(f.p)} place` : `${ppl(f.wait)} are waiting for a place`;
+          return F.v === 'ALL' ? `${ppl(f.unused)} enrolled in ${pn(f.p)} haven't started` : `${ppl(f.unused)} enrolled haven't started yet`;
+        },
+        sub: 'Where applicants came from and where they are now · band width is people',
+        kGo: 'Used it', kStop: 'Stopped before first use', kLow: 'Policy under 85% of the step before',
+        cols: ['Area · applied', 'Policy', 'Where they are now'], colsShort: ['Area', 'Policy', 'Now'], applied: 'applied',
+        outs: ['Used again', 'Used once', 'Not started', 'Not enrolled'], outHead: ['Used it more than once', 'Used once, then stopped', 'Enrolled, not started', 'Applied, not yet enrolled'],
+        sr: ['Policy', 'Applied', 'Enrolled', 'First use', 'Used again'], srCap: 'Figure 1 as a table: people at each step by policy (thousands)'
+      },
+      f3: {
+        n: 'FIGURE 2',
+        title: F => F.v === 'ALL'
+          ? `The ${rn(F.worst.r)} is furthest from its target at ${pct(F.worst.rate)}, and ${pn(F.worstCell.p)} there at ${pct(F.worstCell.rate)}`
+          : `${pn(F.v)}: the ${rn(F.worst.r)} is furthest from its target at ${pct(F.worst.rate)}`,
+        sub: 'Share of the year-end target reached, by area, furthest first',
+        keyAll: 'Whole area', keyTarget: 'Target',
+        tipOf: (u, t) => `${ppl(u)} of ${ppl(t)}`,
+        sr: ['Area', 'Share of target'], srCap: 'Figure 2 as a table: share of target by area'
+      },
+      f4: {
+        n: 'FIGURE 3',
+        ages: ['10s', '20s', '30s', '40s', '50s', '60s', '70+'], short: ['10s', '20s', '30s', '40s', '50s', '60s', '70+'],
+        title: F => {
+          const p = F.v === 'ALL' ? F.hero.p : F.v, a = DATA.ages[p], i = a.indexOf(Math.max(...a)), sh = a[i] / sum(a), ag = T.en.f4.ages[i];
+          return Math.abs(sh - .5) < .03 ? `Half of ${pn(p)} users are in their ${ag}` : `${pn(p)} is used most by people in their ${ag}`;
+        },
+        sub: 'Users by age', unit: 'Age',
+        sr: ['Age', 'Users'], srCap: 'Figure 3 as a table: users by age'
+      },
+      s1: 'Where and who',
+      s2: 'What December needs',
+      f5: {
+        n: 'FIGURE 4',
+        title: F => {
+          const g = F.t - F.end;
+          if (!F.acts.length) return g <= 0 ? `On pace to beat the target by ${ppl(-g)} with no extra action` : `At this pace we fall ${ppl(g)} short`;
+          const what = F.acts.length > 1 ? `Even with both December actions` : `Even with ${F.acts[0].en.toLowerCase()}`;
+          if (g > 0) return `${what}, we fall ${ppl(g)} short`;
+          return F.acts.length > 1 ? 'December’s actions close the gap' : `${F.acts[0].en} close the gap`;
+        },
+        sub: 'How the rest of the target gets closed',
+        left: 'Still to go', pace: 'December pace', short: 'Short', over: 'Over', act: { cap: 'More places', nudge: 'Walk reminders' },
+        tip: { left: 'to the year-end target', pace: 'if December matches November', act: 'added by a December action', short: 'still short after the actions', over: 'over the target' },
+        sr: ['Step', 'People'], srCap: 'Figure 4 as a table: steps that close the rest of the target'
+      },
+      t1: {
+        n: 'TABLE 1',
+        title: F => F.execGap.d < 0 ? `The ${rn(F.execGap.r)} is also ${pts(F.execGap.d)} behind its spending plan` : 'Every area kept to its spending plan',
+        sub: 'By area, furthest from target first',
+        cols: ['Area', 'Users', 'Of target', 'New in Nov', 'Reused', 'Satisfied', 'Budget spent'],
+        total: 'Total',
+        note: F => `Pink: below the November plan (${pct(F.planShare)} of target) or the ${DATA.satTarget}% satisfaction target, or spending 3 pts or more behind plan`,
+        tip: { users: 'users', oct: 'new in October', bud: 'budget', ex: 'spent', plan: 'plan' }
+      },
+      note: 'Sample: Vizney City, its policies, areas and numbers are all fictional. January to November 2026, as of 2 December.',
+      notice: 'Not an official design of the Seoul Metropolitan Government, and not affiliated with or endorsed by it. A reference style read from what can be seen on its public website (seoul.go.kr) and public materials such as brochures; it includes no logos, typefaces, photos or data. Trademarks belong to their owners.',
+      back: { post: '← Back to the post', gallery: '← Back to the gallery' }
+    }
+  };
+
+  /* ================= 범례 ================= */
+  function keyIcon(kind, a) {
+    const s = sv('svg', { width: 18, height: 12, viewBox: '0 0 18 12', 'aria-hidden': 'true' });
+    if (kind === 'sq') s.append(sv('rect', { x: 2, y: 1, width: 14, height: 10, fill: a }));
+    else if (kind === 'dot') { s.setAttribute('width', 12); s.setAttribute('viewBox', '0 0 12 12'); s.append(sv('circle', { cx: 6, cy: 6, r: 5, fill: a })); }
+    else if (kind === 'dash') s.append(sv('line', { x1: 1, x2: 17, y1: 6, y2: 6, stroke: a || C.grey3, 'stroke-width': 2, 'stroke-dasharray': '4 3' }));
+    else if (kind === 'vline') { s.setAttribute('width', 10); s.setAttribute('viewBox', '0 0 10 12'); s.append(sv('line', { x1: 5, x2: 5, y1: 0, y2: 12, stroke: a || C.ink, 'stroke-width': 1.8 })); }
+    else if (kind === 'vdash') { s.setAttribute('width', 10); s.setAttribute('viewBox', '0 0 10 12'); s.append(sv('line', { x1: 5, x2: 5, y1: 0, y2: 12, stroke: a || C.ink, 'stroke-width': 1.6, 'stroke-dasharray': '3 2' })); }
+    else if (kind === 'stack') { s.setAttribute('width', 22); s.setAttribute('viewBox', '0 0 22 12'); [['T', 7], ['W', 4], ['N', 1]].forEach(([p, y]) => s.append(sv('rect', { x: 1, y, width: 20, height: 3.4, fill: C.PL[p] }))); s.append(sv('line', { x1: 1, x2: 21, y1: 1, y2: 1, stroke: C.ink, 'stroke-width': 1.6 })); }
+    else if (kind === 'proj') { s.setAttribute('width', 24); s.setAttribute('viewBox', '0 0 24 12'); s.append(sv('line', { x1: 1, x2: 17, y1: 9, y2: 4, stroke: C.ink, 'stroke-width': 1.8, 'stroke-dasharray': '3 2.5' }), sv('circle', { cx: 19.5, cy: 3.6, r: 2.6, fill: '#fff', stroke: C.ink, 'stroke-width': 1.6 })); }
+    else if (kind === 'gap') { s.setAttribute('width', 10); s.setAttribute('viewBox', '0 0 10 12'); s.append(sv('rect', { x: 2, y: 0, width: 6, height: 12, fill: a })); }
+    else if (kind === 'trio') { s.setAttribute('width', 26); s.setAttribute('viewBox', '0 0 26 12'); ['T', 'W', 'N'].forEach((p, i) => s.append(sv('rect', { x: 1 + i * 8.5, y: 1, width: 7, height: 10, fill: C.P[p] }))); }
+    else if (kind === 'ghost') s.append(sv('rect', { x: 1.5, y: 2.5, width: 15, height: 7, fill: 'none', stroke: a || C.grey3, 'stroke-width': 1.2, 'stroke-dasharray': '3 2' }));
+    return s;
+  }
+  const keys = (sel, list) => $(sel).replaceChildren(...list.map(([kind, a, label]) => h('li', null, keyIcon(kind, a), label)));
+  const polKeys = F => F.ps.map(p => ['dot', C.P[p], pn(p, KO())]);
+  // 그림 칸의 크기. 칸이 그려지지 않았으면 기본값
+  const box = el => ({ W: Math.max(240, Math.round(el.clientWidth)), H: Math.max(200, Math.round(el.clientHeight)) });
+  const mark = el => { el._w = Math.round(el.clientWidth); el._h = Math.round(el.clientHeight); };
+  const yTicks = (mx, n = 3) => { const steps = [50, 100, 200, 250, 500, 1000]; const st = steps.find(s => mx / s <= n) || 1000; return range(Math.floor(mx / st) + 1).map(i => i * st); };
+
+  /* ================= 첫 화면: 결과 문장, 기념비 숫자, KPI 줄 ================= */
+  function renderHead() {
+    const t = L(), F = facts();
+    $('#eyebrow').textContent = glue(t.eyebrow(F));
+    const heroP = F.v === 'ALL' ? F.hero.p : F.v;
+    const h1 = $('#h1');
+    h1.style.setProperty('--hl', C.pink);
+    const nb = x => { let o = KO() ? x.replace(/만 명/g, '만\u00a0명') : x.replace(/(\d[\d.,]*[KM]?) (people|are)/g, '$1\u00a0$2'); DATA.pol.forEach(p => { const n = nm(p); o = o.split(n).join(n.replace(/ /g, '\u00a0')); }); return o; };
+    const parts = [];
+    t.head(F).forEach((x, i) => {
+      if (typeof x !== 'string') { parts.push(h('em', { text: nb(glue(x[1])) })); return; }
+      const str = (i && KO() && /^[가-힣]/.test(x) ? '\u2060' : '') + nb(glue(x));
+      // 첫 문장 뒤에서 줄을 바꾼다
+      const m = /^(.*?[.!?])\s+(.*)$/s.exec(str);
+      if (i === 0 && m) parts.push(m[1], h('br'), m[2]); else parts.push(str);
+    });
+    h1.replaceChildren(...parts);
+    renderMonument(F);
+    renderKpis(F);
+  }
+
+  const MN = { i: 0 };
+  function renderMonument(F) {
+    const t = L().mn, ko = KO(), mn = $('#mn');
+    if (!$(':scope > .tip', mn)) mn.append(h('div', { class: 'tip', 'aria-hidden': 'true' }));
+    mn.style.position = 'relative';
+    $('#mnT').textContent = glue(t.target(F));
+    const [n, u] = pplParts(F.u);
+    $('#mnNum').replaceChildren(h('b', { text: n }), h('span', { text: u }));
+    const groups = F.pol.map(x => ({ ...x, over: Math.max(0, x.u - x.t) }));
+    const bar = $('#mnBar'), leg = $('#mnLeg');
+    bar.replaceChildren(...groups.map(g => h('div', { class: 'mn-g', style: { flex: `${g.t} 1 0` }, 'data-p': g.p },
+      h('s', { style: { flex: `${Math.min(g.u, g.t)} 1 0`, background: C.P[g.p] } }),
+      g.t > g.u ? h('s', { style: { flex: `${g.t - g.u} 1 0`, background: C.PL[g.p] } }) : null)));
+    leg.replaceChildren(...groups.map(g => h('div', { style: { flex: `${g.t} 1 0`, '--c': g.p === 'W' ? C.PT.W : C.PT[g.p] } },
+      h('em', { text: pct(g.rate) }),
+      h('b', { text: F.v === 'ALL' ? pn(g.p, ko) : (ko ? '연말 목표 대비' : 'Of the year-end target') }),
+      h('span', { text: glue(F.v === 'ALL' ? `${ppl(g.u)} / ${ppl(g.t)}` : `${ppl(g.u)} / ${ppl(g.t)} · ${g.u < g.t ? t.left(g.left) : t.over(-g.left)}`) }))));
+    bar.setAttribute('aria-label', t.bar(F));
+    $('#mnSr').replaceChildren(srTable(t.bar(F), [ko ? '정책' : 'Policy', ko ? '이용 시민' : 'Users', ko ? '목표' : 'Target', ko ? '달성률' : 'Share'], groups.map(g => [pn(g.p, ko), ppl(g.u), ppl(g.t), pct(g.rate)])));
+    const gs = () => $$('.mn-g', bar);
+    const show = i => {
+      const g = groups[i], el = gs()[i];
+      gs().forEach((x, k) => x.classList.toggle('on', k === i && groups.length > 1));
+      const o = offsetIn(mn, el);
+      const rows = [{ key: C.P[g.p], value: ppl(g.u), label: ko ? '이용 시민' : 'users' }, { key: C.PL[g.p], value: ppl(Math.max(0, g.left)), label: ko ? '남은 몫' : 'still to go' }, { value: pct(g.rate), label: ko ? `목표 ${ppl(g.t)}의` : `of the ${ppl(g.t)} target` }];
+      placeTip(mn, tipNodes(pn(g.p, ko), rows), o.x + o.w / 2, o.y, o.y + o.h);
+      MN.say = k => sayRows(pn(groups[k].p, ko), [{ value: ppl(groups[k].u), label: ko ? '이용' : 'users' }, { value: pct(groups[k].rate), label: ko ? '목표 대비' : 'of target' }]);
+    };
+    MN.say = k => sayRows(pn(groups[k].p, ko), [{ value: ppl(groups[k].u), label: '' }, { value: pct(groups[k].rate), label: '' }]);
+    wireItems(mn, bar, groups.length, MN, (x) => { const b = bar.getBoundingClientRect(); let acc = 0; const tot = sum(groups.map(g => g.t)); for (let i = 0; i < groups.length; i++) { acc += groups[i].t; if (x <= acc / tot * b.width) return i; } return groups.length - 1; }, show, () => gs().forEach(x => x.classList.remove('on')));
+  }
+
+  function renderKpis(F) {
+    const k = L().kpi;
+    const dNov = Math.round((F.month[10] / F.plan[10] - 1) * 100);
+    const reNow = Math.round(F.reR * 100), reOct = Math.round(F.reOctR * 100), satNow = Math.round(F.sat), exNow = Math.round(F.exR * 100), pxNow = Math.round(F.pxR * 100);
+    const tone = d => d < 0 ? 'bad' : d > 0 ? '' : 'flat';
+    const [nn, nu] = pplParts(F.month[10]);
+    const tiles = [
+      { l: k.nov, v: [nn, nu], d: k.novD(dNov, F), tone: tone(dNov) },
+      { l: k.re, v: [String(reNow), '%'], d: k.reD(reNow - reOct), tone: tone(reNow - reOct) },
+      { l: k.sat, v: [String(satNow), '%'], d: k.satD(satNow - DATA.satTarget), tone: tone(satNow - DATA.satTarget) },
+      { l: k.bud, v: [String(exNow), '%'], d: k.budD(exNow - pxNow, pxNow), tone: tone(exNow - pxNow) }
+    ];
+    $('#kpis').replaceChildren(...tiles.map(x => h('div', { class: 'kpi', role: 'group', 'aria-label': `${x.l}: ${x.v.join('')}, ${x.d.replace(/[▲▼]/g, '').trim()}` },
+      h('p', { class: 'k-l', text: x.l }),
+      h('p', { class: 'k-v', 'aria-hidden': 'true' }, h('b', { text: x.v[0] }), h('span', { text: x.v[1] })),
+      h('p', { class: 'k-d ' + x.tone, 'aria-hidden': 'true', text: glue(x.d) }))));
+  }
+
+  /* ================= 그림 1(내부 id f2): 흐름 그림. 권역 → 정책 → 지금 상태, 가로 전체 =================
+     신청한 시민이 어느 권역에서 와서 어느 정책으로 가고 지금 어디에 있는지. 띠가 모였다가 다시 갈라진다.
+     화면 번호와 내부 id: f2 = 그림 1, f3 = 그림 2, f4 = 그림 3, f5 = 그림 4. */
+  const F2 = { i: 0 };
+  function fig2Svg(F, W, H, opt = {}) {
+    const t = L().f2, ko = KO(), cols = F.fun, n = cols.length, single = F.v !== 'ALL', LOW = .85, ps = cols.map(f => f.p);
+    const lay = k => opt.layers ? { class: 'layer', 'data-step': k } : {};
+    // 지금 상태 넷: 다시 이용 · 한 번만 씀 · 아직 안 씀(등록 - 첫 이용) · 등록 전(신청 - 등록)
+    const OUT = f => [f.re, f.u - f.re, f.appr - f.u, f.appl - f.appr];
+    // 분홍: 이용 전에 멈춘 곳 가운데 앞 단계의 85%를 못 넘긴 정책(등록/신청, 첫 이용/등록)
+    const low = (f, o) => o === 2 ? f.u / f.appr < LOW : o === 3 ? f.appr / f.appl < LOW : false;
+    const regs = RIDS.map(r => { const v = Object.fromEntries(ps.map(p => [p, DATA.R[r][p].appl])); return { r, v, tot: sum(ps.map(p => v[p])) }; });
+    const total = sum(cols.map(f => f.appl)), outTot = range(4).map(o => sum(cols.map(f => OUT(f)[o])));
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t.title(F) });
+    // 폭: 좁음(휴대폰) · 중간(작업대) · 넓음. 좁으면 이름을 줄이고 값은 툴팁에 둔다
+    const narrow = W < 440, mid = !narrow && W < 720, wide = W >= 1000, fs = narrow ? 11.5 : mid ? 12.5 : wide ? 14 : 13;
+    const lowTxt = o => cols.filter(f => low(f, o)).map(f => `${L().shortName[f.p]} ${ppl(OUT(f)[o])}`).join(' · ');
+    const outW = o => textW(t.outs[o], fs, 800) + 6 + textW(ppl(outTot[o]), fs, 800) + (narrow ? 0 : 7 + (!single && lowTxt(o) ? textW('· ' + lowTxt(o), fs, 800) : textW(pct(outTot[o] / total), 12, 700)));
+    const lw = Math.ceil(Math.max(...RIDS.map(r => textW(rn(r, ko), fs + (narrow ? 0 : .5), 800)))) + (narrow ? 8 : 12);
+    const rw = Math.ceil(Math.max(...range(4).map(outW))) + (narrow ? 8 : 14);
+    const headH = 40, footH = 12, nodeW = narrow ? 6 : wide ? 11 : 9, gapR = narrow ? 5 : 8;
+    const availH = H - headH - footH, k = (availH - gapR * 4) / total;
+    const gapOf = m => m > 1 ? (availH - k * total) / (m - 1) : 0;
+    const X = c => lw + c * (W - lw - rw - nodeW) / 2;
+    // 마디 자리: 세 열 모두 같은 높이를 쓰고, 마디 사이 틈으로 맞춘다
+    let y = headH; const RN = {}, PN = {}, ON = [];
+    regs.forEach(x => { RN[x.r] = { y, h: x.tot * k, a: 0 }; y += x.tot * k + gapOf(5); });
+    y = headH + (n === 1 ? (availH - k * total) / 2 : 0);
+    cols.forEach(f => { PN[f.p] = { y, h: f.appl * k, a: 0, b: 0 }; y += f.appl * k + gapOf(n); });
+    y = headH; range(4).forEach(o => { ON[o] = { y, h: outTot[o] * k, a: 0 }; y += outTot[o] * k + gapOf(4); });
+    const band = (x1, a1, b1, x2, a2, b2) => { const m = (x1 + x2) / 2; return `M${x1} ${a1}C${m} ${a1} ${m} ${a2} ${x2} ${a2}L${x2} ${b2}C${m} ${b2} ${m} ${b1} ${x1} ${b1}Z`; };
+    // 층: 1 틀(세 열의 마디와 이름) · 2 권역 → 정책 띠 · 3 정책 → 이용한 시민 띠 · 4 이용 전에 멈춘 곳(회색, 85% 아래는 분홍)
+    const gIn = sv('g', lay(2)), gStop = sv('g', lay(4)), gLow = sv('g', lay(4)), gUse = sv('g', lay(3)), gNode = sv('g', lay(1)), gNode4 = sv('g', lay(4));
+    const gT1 = sv('g', lay(1)), gT2 = sv('g', lay(2)), gT3 = sv('g', lay(3)), gT4 = sv('g', lay(4));
+    const links = [];
+    const fade = c => anim(opt.animate) ? { class: 'fade', style: { animationDelay: `${c * .22}s`, mixBlendMode: 'multiply' } } : { style: { mixBlendMode: 'multiply' } };
+    regs.forEach(x => ps.forEach(p => {
+      const h = x.v[p] * k, a = RN[x.r], b = PN[p];
+      const el = sv('path', Object.assign({ d: band(X(0) + nodeW, a.y + a.a, a.y + a.a + h, X(1), b.y + b.a, b.y + b.a + h), fill: C.PL[p] }, fade(0)));
+      a.a += h; b.a += h; gIn.append(el); links.push({ el, r: x.r, p });
+    }));
+    cols.forEach(f => OUT(f).forEach((v, o) => {
+      if (v <= 0) return;
+      const h = v * k, a = PN[f.p], b = ON[o], isLow = low(f, o), stop = o >= 2;
+      const el = sv('path', Object.assign({ d: band(X(1) + nodeW, a.y + a.b, a.y + a.b + h, X(2), b.y + b.a, b.y + b.a + h), fill: !stop ? C.PL[f.p] : isLow ? C.pinkL : C.grey, 'fill-opacity': stop && !isLow ? .75 : 1 }, fade(1)));
+      if (isLow) gNode4.append(sv('rect', { x: X(2), y: b.y + b.a, width: nodeW, height: Math.max(1, h), fill: C.pink }));
+      a.b += h; b.a += h; (!stop ? gUse : isLow ? gLow : gStop).append(el); links.push({ el, p: f.p, o });
+    }));
+    // 마디: 권역은 먹, 정책은 정책 색, 지금 상태는 먹(다시 이용)과 회색
+    const items = [];
+    regs.forEach(x => { const nd = RN[x.r]; gNode.append(sv('rect', { x: X(0), y: nd.y, width: nodeW, height: nd.h, fill: C.ink })); items.push({ kind: 'reg', x: X(0), y: nd.y, h: nd.h, d: x }); });
+    cols.forEach(f => { const nd = PN[f.p]; gNode.append(sv('rect', { x: X(1), y: nd.y, width: nodeW, height: nd.h, fill: C.P[f.p] })); items.push({ kind: 'pol', x: X(1), y: nd.y, h: nd.h, f }); });
+    range(4).forEach(o => { const nd = ON[o]; gNode.append(sv('rect', { x: X(2), y: nd.y, width: nodeW, height: Math.max(1, nd.h), fill: o === 0 ? C.ink : C.grey3 })); items.push({ kind: 'out', x: X(2), y: nd.y, h: nd.h, o }); });
+    // 글자: 열 이름, 권역 이름과 신청 시민, 정책 이름, 지금 상태 이름과 값
+    const cn = narrow || mid ? t.colsShort : t.cols;
+    [[0, cn[0], ppl(total)], [X(1), cn[1], ''], [X(2), cn[2], '']].forEach(([x, name, val]) => {
+      const tx = sv('text', { x, y: 14, 'font-size': narrow ? 11.5 : 13, 'font-weight': 800, fill: C.ink, text: name });
+      if (val && !narrow && !mid) tx.append(sv('tspan', { dx: 7, 'font-weight': 600, fill: C.mute, text: val }));
+      gT1.append(tx);
+    });
+    regs.forEach(x => {
+      const nd = RN[x.r], cy = nd.y + nd.h / 2 + 4.5;
+      gT1.append(sv('text', { x: lw - (narrow ? 6 : 10), y: cy, 'text-anchor': 'end', 'font-size': fs + (narrow ? 0 : .5), 'font-weight': 800, fill: C.ink, text: rn(x.r, ko) }));
+      if (!narrow && nd.h >= 15) gT2.append(sv('text', { x: X(0) + nodeW + 8, y: cy, 'font-size': fs - .5, 'font-weight': 800, fill: C.ink, text: ppl(x.tot) }));
+    });
+    cols.forEach(f => {
+      const nd = PN[f.p], tx = sv('text', { x: X(1) + nodeW + (narrow ? 5 : 9), y: nd.y + nd.h / 2 + 4.5, 'font-size': fs + (narrow ? 0 : .5), 'font-weight': 800, fill: C.ink, text: narrow || mid ? L().shortName[f.p] : pn(f.p, ko) });
+      if (!narrow && !mid) tx.append(sv('tspan', { dx: 8, 'font-size': fs - .5, 'font-weight': 700, fill: C.body, text: ppl(f.appl) }));
+      gT1.append(tx);
+    });
+    range(4).forEach(o => {
+      const nd = ON[o], lowT = single ? '' : lowTxt(o), anyLow = cols.some(f => low(f, o));
+      const tx = sv('text', { x: X(2) + nodeW + (narrow ? 6 : 10), y: nd.y + Math.max(nd.h, 8) / 2 + 4.5, 'font-size': fs, 'font-weight': 800, fill: C.ink, text: t.outs[o] });
+      tx.append(sv('tspan', { dx: 6, fill: anyLow && single ? C.pinkT : C.ink, text: ppl(outTot[o]) }));
+      if (!narrow) tx.append(lowT ? sv('tspan', { dx: 7, fill: C.pinkT, text: '· ' + lowT }) : sv('tspan', { dx: 7, 'font-size': 12, 'font-weight': 700, fill: C.body, text: pct(outTot[o] / total) }));
+      (o < 2 ? gT3 : gT4).append(tx);
+    });
+    const hl = sv('rect', { x: 0, y: 0, width: 0, height: 0, fill: 'none', stroke: C.ink, 'stroke-width': 1.5, opacity: 0 });
+    svg.append(gIn, gStop, gLow, gUse, gNode, gNode4, gT1, gT2, gT3, gT4, hl);
+    return { svg, items, links, hl, nodeW, OUT, low, cols, total, outTot };
+  }
+  function renderF2(animate) {
+    const F = facts(), t = L().f2, ko = KO(), host = $('#f2'), plot = $('#f2Plot');
+    $('#f2T').textContent = glue(t.title(F));
+    $('#f2S').textContent = t.sub;
+    const single = F.v !== 'ALL';
+    keys('#f2K', [['sq', single ? C.PL[F.fun[0].p] : C.PL.T, t.kGo], ['sq', C.grey, t.kStop], ['sq', C.pinkL, t.kLow]]);
+    const { W, H } = box(plot); mark(plot);
+    const { svg, items, links, hl, nodeW, OUT, low, cols, total, outTot } = fig2Svg(F, W, H, { animate });
+    plot.replaceChildren(svg);
+    const pOff = () => offsetIn(host, plot);
+    const head = it => it.kind === 'reg' ? `${rn(it.d.r, ko)} · ${t.applied} ${ppl(it.d.tot)}` : it.kind === 'pol' ? `${pn(it.f.p, ko)} · ${t.applied} ${ppl(it.f.appl)}` : `${t.outHead[it.o]} · ${ppl(outTot[it.o])}`;
+    const rowsOf = it => it.kind === 'reg' ? cols.map(f => ({ key: C.P[f.p], value: ppl(it.d.v[f.p]), label: pn(f.p, ko) }))
+      : it.kind === 'pol' ? OUT(it.f).map((v, o) => ({ key: o >= 2 ? (low(it.f, o) ? C.pink : C.grey3) : C.P[it.f.p], value: ppl(v), label: `${t.outs[o]} · ${pct(v / it.f.appl)}`, tone: low(it.f, o) ? 'bad' : null }))
+        : cols.map(f => ({ key: low(f, it.o) ? C.pink : C.P[f.p], value: ppl(OUT(f)[it.o]), label: `${pn(f.p, ko)} · ${pct(OUT(f)[it.o] / f.appl)}`, tone: low(f, it.o) ? 'bad' : null }));
+    F2.say = i => { const it = items[i]; return sayRows(head(it), rowsOf(it).map(r => ({ value: r.value, label: r.label }))); };
+    const dim = fn => links.forEach(l => { l.el.style.opacity = fn(l) ? 1 : .22; });
+    const show = i => {
+      const it = items[i], o = pOff();
+      hl.setAttribute('x', it.x - 3); hl.setAttribute('y', it.y - 3); hl.setAttribute('width', nodeW + 6); hl.setAttribute('height', Math.max(1, it.h) + 6); hl.setAttribute('opacity', 1);
+      dim(l => it.kind === 'reg' ? l.r === it.d.r : it.kind === 'pol' ? l.p === it.f.p : l.o === it.o);
+      placeTip(host, tipNodes(head(it), rowsOf(it)), o.x + it.x + nodeW / 2, o.y + it.y - 4, o.y + it.y + Math.max(1, it.h) + 4);
+    };
+    wireItems(host, plot, items.length, F2, (px, py) => {
+      let best = 0, bd = 1e9;
+      items.forEach((it, i) => { const dx = Math.abs(px - it.x - nodeW / 2), dy = Math.max(it.y - py, 0, py - it.y - it.h), d = dx + dy * 4; if (d < bd) { bd = d; best = i; } });
+      return best;
+    }, show, () => { hl.setAttribute('opacity', 0); dim(() => true); });
+    $('#f2Sr').replaceChildren(srTable(t.srCap, t.sr, F.fun.map(f => [pn(f.p, ko), f.appl, f.appr, f.u, f.re].map(String))));
+  }
+
+  /* ================= 그림 2(내부 id f3): 권역별 목표 달성률, 먼 곳부터. 정책은 점 ================= */
+  const F3 = { i: 0 };
+  function fig3Svg(F, W, H, opt = {}) {
+    const t = L().f3, ko = KO(), single = F.v !== 'ALL', rows = F.regs;
+    const lay = n => opt.layers ? { class: 'layer', 'data-step': n } : {};
+    const lw = Math.ceil(Math.max(...rows.map(r => textW(rn(r.r, ko), 16, 800)))) + (single ? 18 : 74);
+    const padT = 26, padB = 24, padR = single ? 56 : 18, rowH = (H - padT - padB) / rows.length;
+    const dom = Math.max(1.1, Math.max(...rows.flatMap(r => r.pol.map(c => c.rate).concat(r.rate))) * 1.04);
+    const X0 = lw + 8, PW = W - X0 - padR, x = r => X0 + r / dom * PW;
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t.title(F) });
+    const g1 = sv('g', lay(1)), g2 = sv('g', lay(2)), g3 = sv('g', lay(3)), g4 = sv('g', lay(4));
+    // 1 · 틀: 50% 격자, 눈금, 줄 이름과 전체 달성률
+    [0, .5, 1].forEach(v => g1.append(sv('text', { x: x(v), y: H - 6, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 600, fill: C.mute, text: pct(v) })));
+    g1.append(sv('line', { x1: x(.5), x2: x(.5), y1: padT - 6, y2: H - padB + 2, stroke: C.hair }));
+    g1.append(sv('line', { x1: x(0), x2: x(0), y1: padT - 6, y2: H - padB + 2, stroke: C.ink, 'stroke-width': 1.2 }));
+    const items = [];
+    rows.forEach((r, i) => {
+      const cy = padT + rowH * i + rowH / 2, hero = i === 0;
+      g1.append(sv('text', { x: 0, y: cy + 5.5, 'font-size': 16, 'font-weight': 800, fill: C.ink, text: rn(r.r, ko) }));
+      const behind = r.rate < F.planShare - 1e-9;
+      if (!single) g1.append(sv('text', { x: lw - 4, y: cy + 7.5, 'text-anchor': 'end', 'font-size': 21, 'font-weight': 800, fill: behind ? C.pinkT : C.ink, text: pct(r.rate) }));
+      // 2 · 막대: 권역 전체는 회색, 한 정책이면 그 정책의 옅은 단계(가장 먼 권역은 진하게)
+      const bh = Math.min(24, rowH * .42);
+      const fill = single ? (hero ? C.P[F.v] : C.PL[F.v]) : '#e3e5e9';
+      g2.append(sv('rect', { x: x(0), y: cy - bh / 2, width: Math.max(1, x(r.rate) - x(0)), height: bh, fill, class: opt.animate ? 'grow x' : null, style: opt.animate ? { animationDelay: `${i * .06}s` } : null }));
+      if (single) g2.append(sv('text', { x: x(r.rate) + 8, y: cy + 7, 'font-size': 19, 'font-weight': 800, fill: behind ? C.pinkT : C.ink, text: pct(r.rate) }));
+      items.push({ r, cy, y: padT + rowH * i, h: rowH });
+    });
+    // 목표 100%: 먹 선
+    g2.append(sv('line', { x1: x(1), x2: x(1), y1: padT - 6, y2: H - padB + 2, stroke: C.ink, 'stroke-width': 1.5 }));
+    g2.append(sv('text', { x: x(1), y: padT - 12, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: C.ink, text: t.keyTarget }));
+    // 3 · 정책 점: 흰 테, 가장 먼 점만 크게
+    if (!single) rows.forEach((r, i) => {
+      const cy = items[i].cy;
+      r.pol.slice().sort((a, b) => (a.p === F.worstCell.p && r.r === F.worstCell.r) - (b.p === F.worstCell.p && r.r === F.worstCell.r)).forEach(c => {
+        const w = r.r === F.worstCell.r && c.p === F.worstCell.p;
+        g3.append(sv('circle', { cx: x(c.rate), cy, r: w ? 10 : 8, fill: C.P[c.p], stroke: '#fff', 'stroke-width': 2.5, class: opt.animate ? 'pop' : null, style: opt.animate ? { animationDelay: `${.25 + i * .05}s` } : null }));
+        // 4 · 가장 먼 점 하나에만 이름과 값
+        if (w) g4.append(sv('text', { x: x(c.rate), y: cy + 28, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 800, fill: C.pinkT, text: `${pn(c.p, ko)} ${pct(c.rate)}` }));
+      });
+    });
+    svg.append(g1, g2, g3, g4);
+    return { svg, items, x };
+  }
+  function renderF3(animate) {
+    const F = facts(), t = L().f3, ko = KO(), host = $('#f3'), plot = $('#f3Plot'), single = F.v !== 'ALL';
+    $('#f3T').textContent = glue(t.title(F));
+    $('#f3S').textContent = t.sub;
+    keys('#f3K', single ? [['sq', C.PL[F.v], pn(F.v, ko)], ['vline', C.ink, t.keyTarget]] : [['sq', '#e3e5e9', t.keyAll]].concat(polKeys(F), [['vline', C.ink, t.keyTarget]]));
+    const { W, H } = box(plot); mark(plot);
+    const { svg, items } = fig3Svg(F, W, H, { animate: anim(animate) });
+    const hl = sv('rect', { x: 0, y: 0, width: W, height: 0, fill: 'none', stroke: C.ink, 'stroke-width': 1, opacity: 0, rx: 2 });
+    svg.prepend(hl);
+    plot.replaceChildren(svg);
+    const pOff = () => offsetIn(host, plot);
+    F3.say = i => { const r = items[i].r; return sayRows(rn(r.r, ko), [{ value: pct(r.rate), label: t.tipOf(r.u, r.t) }]); };
+    const show = i => {
+      const it = items[i], r = it.r, o = pOff();
+      hl.setAttribute('y', it.y + 2); hl.setAttribute('height', it.h - 4); hl.setAttribute('x', -6); hl.setAttribute('width', W + 6); hl.setAttribute('opacity', .4);
+      const rows = [{ value: pct(r.rate), label: t.tipOf(r.u, r.t) }].concat(single ? [] : r.pol.map(c => ({ key: C.P[c.p], value: pct(c.rate), label: `${pn(c.p, ko)} · ${t.tipOf(c.u, c.t)}`, tone: r.r === F.worstCell.r && c.p === F.worstCell.p ? 'bad' : null })));
+      placeTip(host, tipNodes(rn(r.r, ko), rows), o.x + W * .72, o.y + it.y, o.y + it.y + it.h);
+    };
+    wireItems(host, plot, items.length, F3, (px, py) => Math.max(0, Math.min(items.length - 1, items.findIndex(it => py < it.y + it.h) < 0 ? items.length - 1 : items.findIndex(it => py < it.y + it.h))), show, () => hl.setAttribute('opacity', 0));
+    $('#f3Sr').replaceChildren(srTable(t.srCap, single ? t.sr : t.sr.concat(F.ps.map(p => pn(p, ko))), F.regs.map(r => [rn(r.r, ko), pct(r.rate)].concat(single ? [] : r.pol.map(c => pct(c.rate))))));
+  }
+
+  /* ================= 그림 3(내부 id f4): 연령대별 이용 시민 ================= */
+  const F4 = { i: 0 };
+  function renderF4(animate) {
+    const F = facts(), t = L().f4, ko = KO(), host = $('#f4'), plot = $('#f4Plot'), single = F.v !== 'ALL';
+    $('#f4T').textContent = glue(t.title(F));
+    $('#f4S').textContent = t.sub;
+    keys('#f4K', single ? [['sq', C.PL[F.v], pn(F.v, ko)], ['sq', C.P[F.v], ko ? '가장 많은 연령대' : 'Largest age group']] : [['trio', null, ko ? '진한 막대: 정책마다 가장 많은 연령대' : 'Dark bar: each policy\u2019s largest age group']]);
+    const { W, H } = box(plot); mark(plot);
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t.title(F) });
+    const nP = F.ps.length, gapP = single ? 0 : 18, pw = (W - gapP * (nP - 1)) / nP;
+    const headH = single ? 8 : 26, padB = 24, topPad = 30, PH = H - headH - topPad - padB;
+    const mx = Math.max(...F.ps.flatMap(p => DATA.ages[p]));
+    const heroAge = F.v === 'ALL' ? F.hero.p : F.v;
+    const items = [];
+    F.ps.forEach((p, pi) => {
+      const x0 = pi * (pw + gapP), a = DATA.ages[p], top = a.indexOf(Math.max(...a)), cw = pw / 7, bw = Math.min(single ? 44 : 20, cw - (single ? 10 : 4));
+      if (!single) svg.append(sv('circle', { cx: x0 + 5, cy: 11, r: 4.5, fill: C.P[p] }), sv('text', { x: x0 + 15, y: 15.5, 'font-size': 12.5, 'font-weight': 800, fill: C.ink, text: textW(pn(p, ko), 12.5, 800) + 20 > pw ? L().shortName[p] : pn(p, ko) }));
+      const baseY = headH + topPad + PH;
+      svg.append(sv('line', { x1: x0, x2: x0 + pw, y1: baseY, y2: baseY, stroke: C.ink, 'stroke-width': 1.2 }));
+      a.forEach((v, k) => {
+        const cx = x0 + cw * k + cw / 2, bh = v / mx * PH, peak = k === top;
+        svg.append(sv('rect', { x: cx - bw / 2, y: baseY - bh, width: bw, height: Math.max(v ? 1 : 0, bh), fill: peak ? C.P[p] : C.PL[p], class: anim(animate) ? 'grow y' : null, style: anim(animate) ? { animationDelay: `${pi * .08 + k * .03}s` } : null }));
+        if (peak || single) svg.append(sv('text', { x: cx, y: baseY - bh - 7, 'text-anchor': 'middle', class: peak ? 'an' : null, 'font-size': peak ? (single ? 22 : 19) : 12.5, 'font-weight': peak ? 400 : 700, fill: peak ? C.PT[p] : C.body, text: v ? ppl(v) : '0' }));
+        // 제목이 말하는 정책은 가장 많은 막대에 비중을 적는다(절반 = 50%)
+        if (peak && p === heroAge) svg.append(sv('text', { x: cx + (single ? 0 : 2), y: baseY - bh - (single ? 33 : 30), 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: C.PT[p], text: pct(v / sum(a)) }));
+        if (cw >= 24 || peak || ((k === 0 || k === 6) && Math.abs(k - top) >= 2)) svg.append(sv('text', { x: cx, y: H - 6, 'text-anchor': 'middle', 'font-size': single ? 12.5 : 11.5, 'font-weight': peak ? 800 : 500, fill: peak ? C.ink : C.mute, text: (single && cw >= 46 ? t.ages : t.short)[k] }));
+        items.push({ p, k, v, x: cx - cw / 2, w: cw, y: baseY - bh, b: baseY, share: v / sum(a) });
+      });
+    });
+    const hl = sv('rect', { x: 0, y: headH, width: 0, height: H - headH - 4, fill: 'none', stroke: C.ink, 'stroke-width': 1, opacity: 0, rx: 2 });
+    svg.append(hl);
+    plot.replaceChildren(svg);
+    const pOff = () => offsetIn(host, plot);
+    F4.say = i => { const it = items[i]; return sayRows(`${pn(it.p, ko)} · ${t.ages[it.k]}`, [{ value: ppl(it.v), label: pct(it.share) }]); };
+    const show = i => {
+      const it = items[i], o = pOff();
+      hl.setAttribute('x', it.x + 1); hl.setAttribute('width', it.w - 2); hl.setAttribute('opacity', .4);
+      placeTip(host, tipNodes(`${pn(it.p, ko)} · ${t.ages[it.k]}`, [{ key: C.P[it.p], value: ppl(it.v), label: ko ? `이용 시민의 ${pct(it.share)}` : `${pct(it.share)} of users` }]), o.x + it.x + it.w / 2, o.y + it.y - 4, o.y + it.b);
+    };
+    wireItems(host, plot, items.length, F4, px => { let best = 0, bd = 1e9; items.forEach((it, i) => { const d = Math.abs(px - (it.x + it.w / 2)); if (d < bd) { bd = d; best = i; } }); return best; }, show, () => hl.setAttribute('opacity', 0));
+    $('#f4Sr').replaceChildren(srTable(t.srCap, [t.sr[0]].concat(F.ps.map(p => pn(p, ko))), range(7).map(k => [t.ages[k]].concat(F.ps.map(p => ppl(DATA.ages[p][k]))))));
+  }
+
+  /* ================= 그림 4(내부 id f5): 남은 몫을 채우는 법(폭포) ================= */
+  const F5 = { i: 0 };
+  function renderF5(animate) {
+    const F = facts(), t = L().f5, ko = KO(), host = $('#f5'), plot = $('#f5Plot');
+    $('#f5T').textContent = glue(t.title(F));
+    $('#f5S').textContent = t.sub;
+    const gapEnd = F.t - F.end;
+    $('#f5K').replaceChildren();
+    const { W, H } = box(plot); mark(plot);
+    const steps = [{ id: 'left', lab: t.left, a: 0, b: F.left, fill: C.grey3, tip: t.tip.left, v: F.left }];
+    let lvl = F.left;
+    steps.push({ id: 'pace', lab: t.pace, a: lvl - F.pace, b: lvl, fill: C.grey, tip: t.tip.pace, v: F.pace }); lvl -= F.pace;
+    F.acts.forEach(a => { steps.push({ id: a.id, lab: t.act[a.id], a: lvl - a.k, b: lvl, fill: C.P[a.p], p: a.p, tip: t.tip.act, v: a.k }); lvl -= a.k; });
+    steps.push({ id: 'end', lab: gapEnd > 0 ? t.short : t.over, a: Math.min(0, gapEnd), b: Math.max(0, gapEnd), end: true, tip: gapEnd > 0 ? t.tip.short : t.tip.over, v: Math.abs(gapEnd) });
+    const lo = Math.min(0, ...steps.map(s => s.a)), hi = Math.max(...steps.map(s => s.b));
+    const padT = 34, padB = 48, padL = ko ? 44 : 42, PH = H - padT - padB, PW = W - padL - 6;
+    const y = v => padT + (hi * 1.06 - v) / (hi * 1.06 - lo) * PH;
+    const cw = PW / steps.length, bw = Math.min(78, cw * .58);
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t.title(F) });
+    yTicks(hi * 1.06, 4).forEach(v => svg.append(sv('line', { x1: padL, x2: W - 6, y1: y(v), y2: y(v), stroke: v ? C.hair : C.ink, 'stroke-width': v ? 1 : 1.2 }), v ? sv('text', { x: padL - 8, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 11.5, 'font-weight': 600, fill: C.mute, text: ppl(v) }) : null));
+    if (lo < 0) svg.append(sv('line', { x1: padL, x2: W - 6, y1: y(0), y2: y(0), stroke: C.ink, 'stroke-width': 1.2 }));
+    const items = [];
+    steps.forEach((s, i) => {
+      const cx = padL + cw * i + cw / 2, x0 = cx - bw / 2, ya = y(s.b), yb = y(s.a);
+      const g = sv('g', { class: anim(animate) ? 'fade' : null, style: anim(animate) ? { animationDelay: `${i * .12}s` } : null });
+      if (s.end) g.append(sv('rect', { x: x0 + 1, y: ya, width: bw - 2, height: Math.max(2, yb - ya), fill: gapEnd > 0 ? C.pinkL : '#fff', stroke: gapEnd > 0 ? C.pink : C.ink, 'stroke-width': 2 }));
+      else g.append(sv('rect', { x: x0, y: ya, width: bw, height: Math.max(2, yb - ya), fill: s.fill }));
+      // 다음 막대로 이어지는 수평 점선
+      if (i < steps.length - 1 && !s.end) { const lv = i === 0 ? s.b : s.a; g.append(sv('line', { x1: x0 + bw, x2: x0 + cw, y1: y(lv), y2: y(lv), stroke: C.grey2, 'stroke-width': 1 })); }
+      const big = i === 0 || s.end, tcol = s.end ? (gapEnd > 0 ? C.pinkT : C.ink) : s.p ? C.PT[s.p] : C.ink;
+      g.append(sv('text', { x: cx, y: Math.min(ya, yb) - 8, 'text-anchor': 'middle', class: big ? 'an' : null, 'font-size': big ? 26 : 16, 'font-weight': big ? 400 : 800, fill: tcol, text: ppl(s.v) }));
+      // 이름: 두 줄까지
+      // 이름은 칸 폭 안에서 두 줄까지. 조치는 첫 줄 앞에 정책 점
+      const room = cw - (s.p ? 22 : 8), words = s.lab.split(' '), lines = [];
+      words.forEach(w => { const cur = lines[lines.length - 1]; if (cur && textW(cur + ' ' + w, 12.5, 700) <= room) lines[lines.length - 1] = cur + ' ' + w; else lines.push(w); });
+      if (s.p && lines.length < 2) lines.push(L().shortName[s.p]);
+      lines.slice(0, 2).forEach((ln, li) => g.append(sv('text', { x: cx + (li === 0 && s.p ? 7 : 0), y: H - padB + 20 + li * 15, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': s.end ? 800 : li && s.p ? 600 : 700, fill: s.end ? tcol : li && s.p ? C.mute : C.body, text: ln })));
+      if (s.p) { const lw0 = textW(lines[0], 12.5, 700); g.append(sv('circle', { cx: cx + 7 - lw0 / 2 - 9, cy: H - padB + 15.5, r: 4, fill: C.P[s.p] })); }
+      svg.append(g);
+      items.push({ s, x: cx - cw / 2, w: cw, y: Math.min(ya, yb) });
+    });
+    const hl = sv('rect', { x: 0, y: padT - 26, width: 0, height: H - padT + 22, fill: 'none', stroke: C.ink, 'stroke-width': 1, opacity: 0, rx: 2 });
+    svg.append(hl);
+    plot.replaceChildren(svg);
+    const pOff = () => offsetIn(host, plot);
+    F5.say = i => sayRows(items[i].s.lab, [{ value: ppl(items[i].s.v), label: items[i].s.tip }]);
+    const show = i => {
+      const it = items[i], s = it.s, o = pOff();
+      hl.setAttribute('x', it.x + 2); hl.setAttribute('width', it.w - 4); hl.setAttribute('opacity', .4);
+      const rows = [{ key: s.end ? (gapEnd > 0 ? C.pink : C.ink) : s.p ? C.P[s.p] : s.fill, kind: 'sq', value: ppl(s.v), label: s.tip, tone: s.end && gapEnd > 0 ? 'bad' : null }, s.p ? { value: pn(s.p, ko), label: '' } : null];
+      placeTip(host, tipNodes(s.lab, rows), o.x + it.x + it.w / 2, o.y + it.y - 30, o.y + H - padB);
+    };
+    wireItems(host, plot, items.length, F5, px => Math.max(0, Math.min(items.length - 1, Math.floor((px - padL) / cw))), show, () => hl.setAttribute('opacity', 0));
+    $('#f5Sr').replaceChildren(srTable(t.srCap, t.sr, steps.map(s => [s.lab, ppl(s.v)])));
+  }
+
+  /* ================= 표 1: 권역 상세 ================= */
+  const T1 = { i: 0 };
+  function renderT1() {
+    const F = facts(), t = L().t1, ko = KO(), host = $('#t1'), single = F.v !== 'ALL';
+    $('#t1T').textContent = glue(t.title(F));
+    $('#t1S').textContent = t.sub;
+    $('#t1N').textContent = glue(t.note(F));
+    const mxU = Math.max(...F.regs.map(r => r.u));
+    const barC = single ? C.P[F.v] : C.grey2;
+    const row = (r, total) => {
+      const behind = r.rate < F.planShare - 1e-9, satR = Math.round(r.sat), satBad = satR < DATA.satTarget, d = Math.round(r.exR * 100) - Math.round(r.pxR * 100);
+      return [
+        h('td', { text: total ? t.total : rn(r.r, ko) }),
+        h('td', { class: 'tu' }, h('span', { class: 'u' }, h('b', { text: pplFix(r.u) }), total ? null : h('span', { class: 'ub' }, h('i', { style: { width: (r.u / mxU * 100).toFixed(1) + '%', '--c': barC } })))),
+        h('td', { class: 'big' + (behind ? ' bad' : ''), text: pct(r.rate) }),
+        h('td', { text: pplFix(r.nov) }),
+        h('td', { text: pct(r.reR) }),
+        h('td', { class: satBad ? 'bad' : null, text: satR + '%' }),
+        h('td', null, h('span', { class: d <= -3 ? 'bad' : null, text: pct(r.exR) }), h('span', { class: 'dl' + (d <= -3 ? ' bad' : ''), text: d ? `${d < 0 ? '−' : '+'}${pts(d)}` : '±0' }))
+      ];
+    };
+    const tot = { r: null, t: F.t, u: F.u, rate: F.rate, nov: F.month[10], reR: F.reR, sat: F.sat, exR: F.exR, pxR: F.pxR };
+    const table = h('table', { class: 't1' },
+      h('caption', { class: 'sr-only', text: t.title(F) }),
+      h('thead', null, h('tr', null, t.cols.map((c, i) => h('th', { scope: 'col', class: i === 1 ? 'tu' : null, text: c })))),
+      h('tbody', null, F.regs.map(r => h('tr', { 'data-say': `${rn(r.r, ko)}: ${ppl(r.u)}, ${pct(r.rate)}` }, row(r)))),
+      h('tfoot', null, h('tr', null, row(tot, true))));
+    const boxEl = $('#t1Box'), tb = $('tbody', table);
+    boxEl.replaceChildren(table);
+    tb.setAttribute('tabindex', '0');
+    tb.setAttribute('aria-label', t.title(F));
+    wireRows(host, $('tbody', table), 'tr', T1, (i, tr) => {
+      const r = F.regs[i], o = offsetIn(host, tr), tp = t.tip;
+      const rows = (single ? [] : r.pol.map(c => ({ key: C.P[c.p], value: `${ppl(c.u)} / ${ppl(c.t)}`, label: `${pn(c.p, ko)} ${pct(c.rate)}` }))).concat([
+        { value: ppl(r.oct), label: tp.oct },
+        { value: won(r.ex), label: `${tp.ex} / ${tp.bud} ${won(r.bud)}` },
+        { value: won(r.px), label: tp.plan }]);
+      placeTip(host, tipNodes(rn(r.r, ko), rows), o.x + o.w * .62, o.y, o.y + o.h);
+    });
+  }
+
+  /* ================= 필터: 정책(전체 · 교통 정기권 · 걷기 포인트 · 아이 돌봄). 고른 칸은 먹 밑줄 ================= */
+  const segEl = $('#polSeg');
+  for (const v of VIEWS) {
+    const b = h('button', { type: 'button', id: 'tab-' + v, role: 'tab', 'aria-controls': 'panel', 'data-k': v }, v === 'ALL' ? null : h('i', { style: { '--c': C.P[v] }, 'aria-hidden': 'true' }), h('span'));
+    b.addEventListener('click', () => select(v));
+    segEl.append(b);
+  }
+  const arrowNav = (el, keysList, cur, go) => el.addEventListener('keydown', e => {
+    const idx = keysList.indexOf(cur()), next = { ArrowRight: idx + 1, ArrowLeft: idx - 1, Home: 0, End: keysList.length - 1 }[e.key];
+    if (next == null) return;
+    e.preventDefault(); go(keysList[(next + keysList.length) % keysList.length]);
+  });
+  arrowNav(segEl, VIEWS, () => state.view, k => { select(k); $('#tab-' + k).focus(); });
+  function syncTabs() {
+    for (const b of $$('button', segEl)) {
+      const v = b.dataset.k, on = v === state.view;
+      b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      $('span', b).textContent = L().views[v];
+    }
+    $('#panel').setAttribute('aria-labelledby', 'tab-' + state.view);
+  }
+
+  /* ================= 언어와 그리기 ================= */
+  function applyLang() {
+    const t = L();
+    document.documentElement.lang = state.lang;
+    document.title = t.docTitle;
+    for (const el of $$('[data-i18n]')) { const val = pick(t, el.dataset.i18n); if (typeof val === 'string') el.textContent = glue(val); }
+    segEl.setAttribute('aria-label', t.viewLabel);
+    for (const b of $$('#langSeg button')) b.setAttribute('aria-pressed', b.dataset.lang === state.lang ? 'true' : 'false');
+    $('#langSeg').setAttribute('aria-label', KO() ? '언어' : 'Language');
+    const back = $('#backLink');
+    back.textContent = FROM_BLOG ? t.back.post : t.back.gallery;
+    back.href = FROM_BLOG ? BLOG[state.lang] + 'style-' + SLUG + '/' : BLOG[state.lang] + 'gallery/';
+    syncTabs();
+  }
+  function renderAll(animate) {
+    renderHead(); renderF2(animate); renderF3(animate); renderF4(animate); renderF5(animate); renderT1();
+  }
+  function keepInUrl() {
+    try {
+      const u = new URL(location.href);
+      u.searchParams.set('lang', state.lang);
+      if (state.view === 'ALL') u.searchParams.delete('policy'); else u.searchParams.set('policy', PARAM[state.view]);
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) { /* 주소를 못 바꾸는 환경에서는 화면만 바뀐다 */ }
+  }
+  function select(v) {
+    if (v === state.view) return;
+    state.view = v;
+    syncTabs(); renderAll(true); keepInUrl();
+  }
+  for (const b of $$('#langSeg button')) b.addEventListener('click', () => { if (b.dataset.lang === state.lang) return; state.lang = b.dataset.lang; applyLang(); renderAll(false); keepInUrl(); });
+
+  applyLang();
+  renderAll(true);
+  // 처음 1.2초 안에 다시 그리면(서체가 늦게 오거나 칸 크기가 자리 잡을 때) 움직임을 다시 보인다. 그 뒤로는 바로 그린다
+  const T0 = performance.now(), early = () => performance.now() - T0 < 1200;
+  const redraws = [['#f2Plot', () => renderF2(early())], ['#f3Plot', () => renderF3(early())], ['#f4Plot', () => renderF4(early())], ['#f5Plot', () => renderF5(early())]];
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(entries => {
+      for (const en of entries) {
+        const r = redraws.find(x => $(x[0]) === en.target);
+        if (!r) continue;
+        const el = en.target;
+        if (Math.round(el.clientWidth) !== el._w || (el._h != null && Math.round(el.clientHeight) !== el._h)) r[1]();
+      }
+    });
+    redraws.forEach(([sel]) => ro.observe($(sel)));
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { renderHead(); redraws.forEach(r => r[1]()); });
+})();
+
+</script>
+</body>
+</html>

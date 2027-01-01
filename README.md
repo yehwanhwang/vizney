@@ -19,6 +19,6 @@ Static files served at **https://git.vizney.com** (GitHub Pages, `main` branch).
 | `home/` | The blog home screen, loaded by the Ghost "Home" page. See [home/README.md](home/README.md). **These paths are public: never move or rename them.** |
 | `gallery/` | Vizney example screens, one folder each. See [gallery/README.md](gallery/README.md). |
 
-Named dashboard styles such as Chalk live in [Vizney Styles](https://styles.vizney.com) ([repository](https://github.com/yehwanhwang/vizney-styles)).
+Dashboard styles read from real brands and places (formerly Vizney Styles) are in `gallery/` too.
 
 Everything pushed to `main` is published immediately. Keep work in progress off `main`.

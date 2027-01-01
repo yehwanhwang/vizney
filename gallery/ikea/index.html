@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>IKEA style · Vizney Home delivery and assembly weekly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap">
+<script src="/gallery/lib/embed.js" defer></script>
+<style>
+  /* IKEA 스타일. ikea.com(2026-12-30 실측)의 파랑 · 노랑과 알약 단추, 조립 설명서의 단계 숫자, 부품 목록(56x와 세로 부품 번호),
+     꼬리 달린 확대 원과 굵은 X, 치수 도면의 파란 치수선을 읽었다. 로고 · 자체 서체(Noto IKEA) · 사진 · 설명서의 그림 · 실제 제품 이름과 번호는 쓰지 않는다.
+     글자는 Noto Sans(OFL), 한국어는 Noto Sans KR(OFL). 굵기는 400과 700 둘뿐이다. */
+  :root{
+    --page:#ffffff; --ink:#111111; --body:#484848; --muted:#767676; --line:#dfdfdf; --panel:#f5f5f5; --ghost:#cccccc;
+    --blue:#0058a3; --yellow:#fdca0c; --fix:#007cc1;
+    --font:"Noto Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    --pad:32px; --sec:64px; --rule:1.5px solid var(--ink); --ease:cubic-bezier(.4,0,.4,1);
+  }
+  html[lang="ko"]{--font:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{margin:0;background:var(--page);color:var(--body);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+  h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+  ul,ol{list-style:none}
+  button{font:inherit;color:inherit;letter-spacing:inherit}
+  a{color:inherit}
+  html[lang="ko"] body{word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.02em}
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 2px #fff}
+  .wrap{max-width:1400px;margin:0 auto;padding:0 var(--pad)}
+  /* 수량 뒤의 x는 설명서처럼 작고 보통 굵기 */
+  .x{font-size:.62em;font-weight:400;letter-spacing:0;margin-left:.02em}
+  .xs{font-weight:400}
+  /* ---------- 머리: 파란 띠. 회사와 보고서 | 가구 종류 알약 | EN/KO ---------- */
+  .top{background:var(--blue);color:#fff}
+  .hd{display:flex;align-items:center;gap:10px 28px;min-height:62px;padding-top:12px;padding-bottom:12px}
+  .co{display:flex;align-items:baseline;gap:2px 14px;min-width:0;margin-right:auto;font-size:15px;line-height:1.35;white-space:nowrap}
+  .co b{font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+  html[lang="ko"] .co b{letter-spacing:0}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .seg button{height:36px;padding:0 15px;border:1px solid rgba(255,255,255,.6);border-radius:64px;background:none;font-size:14px;font-weight:700;line-height:1;color:#fff;cursor:pointer;white-space:nowrap;transition:background-color .2s var(--ease)}
+  .seg button:hover{background:rgba(255,255,255,.14);border-color:#fff}
+  .seg button[aria-selected="true"]{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+  .lang{display:flex;flex:none;gap:2px}
+  .lang button{height:36px;padding:0 6px;border:0;background:none;font-size:14px;font-weight:700;color:#fff;opacity:.72;cursor:pointer}
+  .lang button[aria-pressed="true"]{opacity:1;box-shadow:inset 0 -3px 0 0 var(--yellow)}
+  .top :focus-visible{outline-color:var(--yellow);box-shadow:none}
+  /* ---------- 결과 문장: 넓으면 한 줄 ---------- */
+  .lead{padding:15px 0 13px}
+  h1{font-size:40px;line-height:46px;font-weight:700;letter-spacing:-.034em;color:var(--ink)}
+  html[lang="ko"] h1{font-size:38px;line-height:48px;letter-spacing:-.05em}
+  /* ---------- 설명서 한 쪽: 둥근 잉크 테 하나, 안은 잉크 선으로만 나눈다 ---------- */
+  .page{position:relative;border:var(--rule);border-radius:16px;background:var(--page)}
+  .no{display:block;font-weight:700;line-height:.76;letter-spacing:-.04em;color:var(--ink);font-size:72px}
+  .strip{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) auto;align-items:center;padding:0 28px;border-bottom:var(--rule)}
+  .stp{position:relative;display:grid;grid-template-columns:auto auto auto;grid-template-rows:auto auto;align-items:end;column-gap:14px;padding:11px 0 10px;outline-offset:2px;cursor:default}
+  .stp .no{grid-row:span 2;align-self:center;font-size:68px;min-width:48px;margin-right:10px}
+  .stp h2{grid-column:2 / 4;font-size:16px;line-height:21px;font-weight:700;color:var(--ink);white-space:nowrap}
+  .stp .q{font-size:40px;line-height:42px;font-weight:700;letter-spacing:-.04em;color:var(--ink);white-space:nowrap}
+  .stp .nt{display:grid;padding-bottom:4px;font-size:13.5px;line-height:17px;color:var(--body);white-space:nowrap}
+  .stp .nt b{font-weight:400;color:var(--ink)}
+  .stp .nt .miss{color:var(--ink);font-weight:700}
+  .hop{display:grid;justify-items:center;gap:5px;min-width:0;padding:0 26px;text-align:center}
+  .hop p{font-size:14px;line-height:18px;color:var(--body);white-space:nowrap}
+  .hop b{font-size:18px;color:var(--blue)}
+  .shaft{display:flex;align-items:center;width:100%;max-width:150px;margin-bottom:16px}
+  .shaft i{flex:1;height:7px;margin-right:-1px;background:var(--ink)}
+  .shaft svg{flex:none;width:15px;height:22px}
+  .cx{display:inline-block;width:.78em;height:.78em;margin-right:.32em;vertical-align:-.03em}
+  .s4h{display:grid;grid-template-columns:auto auto minmax(0,1fr) minmax(0,560px) 190px;grid-template-rows:auto auto;align-items:end;gap:0 20px;padding:12px 28px 0}
+  .s4h .no{grid-row:span 2;font-size:100px;margin-left:-3px;margin-right:4px}
+  .s4h h2{grid-column:2 / 4;font-size:20px;line-height:25px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+  .s4h .q{grid-column:2;font-size:40px;line-height:42px;margin-bottom:-3px;font-weight:700;letter-spacing:-.04em;color:var(--ink);white-space:nowrap}
+  .s4h p.s{grid-column:3;padding-bottom:2px;font-size:15px;line-height:20px;color:var(--body)}
+  .s4h p.s span{display:block}
+  .trend{grid-column:4;grid-row:1 / 3;align-self:start;height:84px;margin-top:0}
+  .trend > svg{position:absolute;left:0;top:0}
+  .plot{position:relative;border-radius:10px;outline-offset:8px}
+  #f4Plot{outline-offset:-5px}
+  @media (max-width:1199px){#f4Plot{margin-top:7px}}
+  .plot:focus-visible,.tb:focus-visible{box-shadow:none}
+  .plot > svg{display:block;overflow:visible}
+  .plot text{font-family:var(--font)}
+  /* ---------- 절: 제목 아래 설명서 한 쪽, 그림 둘을 잉크 선 하나로 나눈다 ---------- */
+  .sec{margin-top:var(--sec)}
+  .sec > h2{font-size:32px;line-height:40px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+  .sec .page{display:grid;margin-top:16px}
+  .g57{grid-template-columns:minmax(0,500fr) minmax(0,836fr)}
+  .g75{grid-template-columns:minmax(0,800fr) minmax(0,536fr)}
+  .fig{position:relative;display:flex;flex-direction:column;min-width:0;padding:26px 28px 24px}
+  .fig + .fig{border-left:var(--rule)}
+  .fh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;align-items:start}
+  .fh .no{margin-top:4px;font-size:60px}
+  .fh h3{font-size:20px;line-height:26px;font-weight:700;letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
+  html[lang="ko"] .fh h3{letter-spacing:-.04em}
+  .fh .sub{text-wrap:balance;margin-top:3px;font-size:14px;line-height:20px;color:var(--body)}
+  .key{display:flex;flex-wrap:wrap;gap:3px 20px;margin-top:8px;font-size:13px;line-height:18px;color:var(--body)}
+  .key li{display:flex;align-items:center;gap:7px;white-space:nowrap}
+  .key svg{display:block;flex:none}
+  .fig .plot{flex:1;min-height:0;margin-top:18px}
+  .fig .plot > svg{position:absolute;left:0;top:0}
+  #f5Plot{min-height:430px} #f7Plot{min-height:440px} #f8Plot{min-height:440px}
+  .note{margin-top:10px;font-size:12.5px;line-height:18px;color:var(--muted)}
+  /* ---------- 표: 검정 품번 상자, 대문자 이름과 설명, 한도 점선에서 시작하는 막대. --u = 한 건의 길이, 가격표와 줄이 함께 쓴다 ---------- */
+  .tb{position:relative;margin-top:16px;outline-offset:6px;container-type:inline-size}
+  .t{width:100%;border-collapse:collapse;font-size:15px;color:var(--ink)}
+  .t th{padding:0 0 8px 14px;font-size:12px;line-height:16px;font-weight:700;color:var(--body);text-align:right;white-space:nowrap;border-bottom:var(--rule)}
+  .t td{padding:0 0 0 14px;height:42px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  .t th:first-child,.t td:first-child{padding-left:0}
+  .t th:nth-last-child(2),.t td:nth-last-child(2){padding-left:34px}
+  .t th:last-child,.t td:last-child{padding-left:22px}
+  .t .l{text-align:left}
+  .t tbody tr.on td{background:var(--panel)}
+  .t tfoot td{height:44px;border-top:var(--rule);border-bottom:0;font-weight:700}
+  .art{display:inline-block;padding:0 6px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;line-height:22px;letter-spacing:.02em}
+  .t .an{font-size:13px;color:var(--body)}
+  .t .nm b{display:block;font-size:14px;line-height:18px;letter-spacing:.02em}
+  .t .nm span{display:block;font-size:13px;line-height:17px;color:var(--body)}
+  .of b{font-size:16px} .of span{color:var(--body)} .t .rest .of b{font-weight:400;font-size:15px}
+  .bar,.lim{--u:calc((50cqw - 168px) / var(--mx));position:relative;display:flex;align-items:center;gap:9px}
+  .bar i,.lim i{flex:none;display:block;width:calc(var(--n) * var(--u));height:18px;background:var(--fix);border:var(--rule);border-left:0}
+  .bar b{font-size:16px} .bar .in{padding-left:11px;font-weight:400;color:var(--body)} .t tfoot .ovt{padding-left:45px}
+  .bar{height:100%} .ov{position:relative}
+  .ov::before,.lim::before{content:"";position:absolute;z-index:1;left:33.25px;top:0;bottom:-1px;width:1.5px;background:repeating-linear-gradient(var(--ink) 0 5px,transparent 5px 8.4px)}
+  .lim::before{left:-.75px;top:-5px;bottom:-5px}
+  .t .rest td{height:46px;color:var(--body);border-bottom:0}
+  .more{height:32px;margin-left:-2px;padding:0 15px;border:0;border-radius:64px;background:var(--panel);font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer;transition:background-color .2s var(--ease)}
+  .more:hover{background:var(--line)}
+  /* 선반의 가격표: 왼쪽에 이름과 설명, 오른쪽에 큰 검정 숫자와 위로 붙인 작은 글자, 아래에 품번과 까닭, 맨 아래에 한도에서 시작하는 막대 */
+  .tags{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:18px}
+  .tag{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto;min-height:148px;padding:11px 15px 15px;border:var(--rule);background:#fff;color:var(--ink)}
+  .tag.on{box-shadow:0 0 0 2px var(--ink)}
+  .tg b{display:block;font-size:28px;line-height:32px;letter-spacing:.005em}
+  .tg .ds{display:block;font-size:14px;line-height:18px;color:var(--body)}
+  .pr{grid-row:1 / 3;grid-column:2;display:flex;align-items:flex-start;gap:8px;white-space:nowrap}
+  .pr b{font-size:86px;line-height:.86;letter-spacing:-.055em}
+  .pr sup{display:grid;justify-items:start;margin-top:1px;font-size:13px;line-height:16px;font-weight:400;color:var(--body);vertical-align:baseline}
+  .pr sup span:last-child{margin-top:7px;font-size:20px;line-height:24px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+  .mc{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:13px;line-height:18px;white-space:nowrap}
+  .lim{height:24px;margin-top:13px} .lim i{height:24px} .lim b{font-size:14px;white-space:nowrap}
+  .tag.in .lim{padding-left:10px} .tag.in .lim b{font-weight:400;color:var(--body)}
+  @container (max-width:719px){.tag{padding-left:13px;padding-right:13px} .pr b{font-size:74px} .pr sup{font-size:12.5px;line-height:15px} .pr sup span:last-child{margin-top:3px;font-size:17px;line-height:21px} .t .xs2{display:none}}
+  /* 좁으면 숫자를 이름 아래로 내린다 */
+  @container (max-width:599px){
+    .bar,.lim{--u:calc((50cqw - 164px) / var(--mx))}
+    .tag{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;padding:10px 13px 13px}
+    .pr{grid-row:auto;grid-column:1;margin-top:8px}
+    .mc{flex-wrap:wrap;align-content:flex-start;gap:4px 9px;white-space:normal}
+  }
+  @container (max-width:399px){.bar,.lim{--u:calc((50cqw - 34px) / var(--mx))} .tags{gap:10px} .tag{padding:9px 11px 11px} .tg b{font-size:22px;line-height:27px} .tg .ds,.mc{font-size:12.5px;line-height:16px} .pr b{font-size:60px} .pr sup{font-size:11.5px;line-height:14px} .pr sup span:last-child{margin-top:1px;font-size:15px;line-height:19px} .lim{flex-wrap:wrap;gap:4px;height:auto} .lim i{height:18px} .lim b{flex:1 1 100%;font-size:12.5px;line-height:16px} .lim::before{bottom:18px} .tag.in .lim::before{bottom:-3px}}
+  .few{display:flex;flex-direction:column;flex:1}
+  .few .tags{flex:1;grid-auto-rows:1fr}
+  .few .tag{min-height:160px}
+  .few .tag:first-child:nth-last-child(odd){grid-column:1 / -1}
+  .tot{display:flex;align-items:baseline;gap:5px 26px;padding:11px 0 0;border-top:var(--rule);font-size:15px;line-height:24px;color:var(--ink)}
+  .tot > b:first-child{margin-right:auto}
+  /* ---------- 툴팁: 확대 원과 같은 꼬리 ---------- */
+  .tip{position:absolute;z-index:8;left:0;top:0;pointer-events:none;min-width:150px;max-width:300px;background:#fff;color:var(--body);border:var(--rule);border-radius:16px;padding:10px 16px 11px;opacity:0;transition:opacity .12s ease}
+  .tip.on{opacity:1}
+  .tip-h{font-size:14px;line-height:20px;font-weight:700;color:var(--ink);margin-bottom:2px}
+  .tip-r{display:flex;align-items:baseline;gap:7px;font-size:13.5px;line-height:21px;white-space:nowrap}
+  .tip-r b{font-size:15px;font-weight:700;color:var(--ink)}
+  .tip .tail{position:absolute;width:14px;height:19px}
+  /* ---------- 바닥 ---------- */
+  main{padding-bottom:72px}
+  .foot{border-top:1px solid var(--line);color:var(--body);font-size:13px;line-height:21px}
+  .foot .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 40px;padding-top:28px;padding-bottom:36px}
+  .foot .back{flex:none;font-weight:700;color:var(--ink);white-space:nowrap;text-underline-offset:4px;text-decoration-color:var(--ghost)}
+  .foot .back:hover{text-decoration-color:var(--ink)}
+  .foot p{max-width:112ch}
+  .foot p + p{margin-top:4px}
+  /* ---------- 움직임 ---------- */
+  .fade{animation:fade .35s ease both}
+  @keyframes fade{from{opacity:0}}
+  .growx{transform-box:fill-box;transform-origin:left;animation:growx .6s var(--ease) both}
+  @keyframes growx{from{transform:scale(0,1)}}
+  .growy{transform-box:fill-box;transform-origin:bottom;animation:growy .45s var(--ease) both}
+  @keyframes growy{from{transform:scale(1,0)}}
+  .pop{animation:pop .4s var(--ease) both}
+  @keyframes pop{from{transform:scale(.2);opacity:0}}
+  .stroke{stroke-dasharray:1;stroke-dashoffset:0;animation:stroke .28s var(--ease) both}
+  @keyframes stroke{from{stroke-dashoffset:1}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  /* ---------- 임베드(?embed=1 · lib/embed.js) ---------- */
+  html.vz-embed .foot{display:none}
+  html.vz-embed main{padding-bottom:40px}
+  @media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.lang,.foot .back,.more{display:none}.page{break-inside:avoid}}
+  /* ---------- 반응형 ---------- */
+  @media (max-width:1359px){
+    :root{--pad:24px}
+    h1{font-size:38px;line-height:44px} html[lang="ko"] h1{font-size:35px;line-height:44px}
+    .strip{padding:0 24px} .s4h{padding-left:24px;padding-right:24px}
+    .stp .no{font-size:60px;min-width:44px;margin-right:2px} .stp .q{font-size:34px;line-height:37px}
+    .hop{padding:0 14px}
+    h1 span{display:block}
+    .s4h{grid-template-columns:auto auto minmax(0,1fr) minmax(0,400px) 176px}
+  }
+  @media (max-width:1279px){
+    .hd{gap:10px 18px} .seg{gap:4px} .seg button{padding:0 11px}
+  }
+  @media (max-width:1199px){
+    .hd{flex-wrap:wrap}
+    .seg{order:3;flex:1 1 100%;gap:6px} .seg button{padding:0 15px}
+    .stp{column-gap:10px} .stp .no{font-size:52px;min-width:38px} .stp .q{font-size:30px;line-height:34px} .stp .nt{padding-bottom:3px;font-size:12.5px;line-height:15px}
+    .hop{padding:0 12px} .hop p{font-size:12.5px;line-height:15px;white-space:normal} .hop b{display:block;font-size:16px;line-height:18px}
+    .shaft{max-width:72px;margin-bottom:8px}
+    .s4h{grid-template-columns:auto auto minmax(0,1fr) minmax(0,330px)}
+    .g57,.g75{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .g57{grid-template-columns:minmax(0,420fr) minmax(0,560fr)}
+    .g75{grid-template-columns:minmax(0,560fr) minmax(0,420fr)}
+    .t .md{display:none}
+  }
+  @media (max-width:959px){
+    .stp .nt{grid-column:2 / 4;grid-row:3} .stp .no{grid-row:span 3}
+    .s4h{grid-template-columns:auto auto minmax(0,1fr) minmax(0,252px)}
+    .g57,.g75{grid-template-columns:minmax(0,1fr)}
+    .fig + .fig{border-left:0;border-top:var(--rule)}
+    .t .md{display:table-cell}
+  }
+  @media (max-width:719px){
+    :root{--pad:16px;--sec:48px}
+    .co{flex-wrap:wrap;max-width:calc(100% - 92px)}
+    .co b{flex:1 1 100%}
+    .hd{position:relative;align-items:flex-start}
+    .lang{position:absolute;right:10px;top:4px}
+    .seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+    .seg::-webkit-scrollbar{display:none}
+    h1{font-size:29px;line-height:35px} html[lang="ko"] h1{font-size:25px;line-height:34px}
+    h1 span{display:inline} html[lang="ko"] h1 span{display:block}
+    .key{gap:3px 14px;font-size:12px}
+    .strip{grid-template-columns:minmax(0,1fr);padding:0 16px}
+    .strip .stp{grid-template-columns:auto auto minmax(0,1fr);padding:14px 0 12px;column-gap:14px}
+    .stp .no{font-size:58px;min-width:46px;margin-right:0}
+    .stp .q{font-size:32px;line-height:36px}
+    .stp .nt{grid-column:3;grid-row:2;font-size:13px;line-height:16px} .stp .no{grid-row:span 2}
+    .hop{grid-template-columns:auto auto;justify-content:start;align-items:center;gap:8px;padding:0 0 0 14px}
+    .hop p{font-size:13px} .hop b{display:inline;font-size:15px}
+    .shaft{order:-1;width:20px;max-width:20px;margin:0 12px 0 0;transform:rotate(90deg)}
+    .shaft i{display:none}
+    .shaft svg{margin:0 auto}
+    .strip{padding-bottom:4px}
+    .s4h{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto;padding:18px 16px 0;gap:0 14px}
+    .s4h .no{font-size:76px}
+    .s4h h2{grid-column:2;font-size:18px;line-height:23px}
+    .s4h .q{font-size:36px;line-height:38px;margin-bottom:-3px}
+    .s4h p.s{grid-column:1 / -1;padding:14px 0 0;font-size:13.5px;line-height:19px}
+    .s4h .trend{grid-column:1 / -1;grid-row:auto;margin:10px 0 4px}
+    .fig{padding:20px 16px 18px}
+    .no{font-size:58px}
+    .fh{gap:0 14px}
+    .fh h3{font-size:18px;line-height:24px}
+    .sec > h2{font-size:26px;line-height:34px}
+    .t .xs2,.t .md{display:none}
+    .t{font-size:14px} .t th{vertical-align:bottom} .t th:last-child,.t th:nth-last-child(2){white-space:normal;text-wrap:balance}
+    .t th,.t td{padding-left:10px}
+    .t th:nth-last-child(2),.t td:nth-last-child(2){padding-left:18px} .ov::before{left:17.25px} .t tfoot .ovt{padding-left:29px}
+    .t .nm{white-space:normal;padding-top:6px;padding-bottom:6px}
+    .t .an{font-size:0} .t th:first-child{font-size:0;padding:0} .t .nm,.t th:nth-child(2){padding-left:0}
+    #f5Plot{min-height:400px} #f7Plot{min-height:352px} #f8Plot{min-height:430px}
+    .foot .wrap{flex-direction:column;align-items:flex-start}
+  }
+  @media (max-width:345px){.top,main,.foot{zoom:.86}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap hd">
+    <div class="co"><b data-i18n="co"></b><span data-i18n="report"></span><span data-i18n="when"></span></div>
+    <div class="seg" id="famSeg" role="tablist"></div>
+    <div class="lang" id="langSeg" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ko" aria-pressed="false">KO</button></div>
+  </div>
+</header>
+<main id="panel" role="tabpanel">
+  <div class="wrap">
+    <div class="lead">
+      <h1 id="h1"></h1>
+    </div>
+    <section class="page" id="p1" aria-labelledby="h1">
+      <div class="strip" id="strip"></div>
+      <figure id="f4" aria-labelledby="f4T">
+        <div class="s4h"><span class="no" aria-hidden="true">4</span><h2 id="f4T"></h2><p class="q" id="f4Q"></p><p class="s" id="f4S"></p><div class="plot trend" id="f4t" tabindex="0"></div><div class="sr-only" id="f4tSr"></div></div>
+        <div class="plot" id="f4Plot" tabindex="0"></div>
+        <div class="sr-only" id="f4Sr"></div>
+      </figure>
+      <div class="tip" aria-hidden="true"></div>
+    </section>
+
+    <section class="sec" id="s1" aria-labelledby="s1T">
+      <h2 id="s1T" data-i18n="s1"></h2>
+      <div class="page g57">
+        <figure class="fig" id="f5" aria-labelledby="f5T">
+          <div class="fh"><span class="no" aria-hidden="true">5</span><div><h3 id="f5T"></h3><p class="sub" id="f5S"></p></div></div>
+          <div class="plot" id="f5Plot" tabindex="0"></div><div class="sr-only" id="f5Sr"></div>
+          <div class="tip" aria-hidden="true"></div>
+        </figure>
+        <figure class="fig" id="f6" aria-labelledby="f6T">
+          <div class="fh"><span class="no" aria-hidden="true">6</span><div><h3 id="f6T"></h3><p class="sub" id="f6S"></p></div></div>
+          <div class="tb" id="f6Box" tabindex="0"></div>
+          <div class="tip" aria-hidden="true"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec" id="s2" aria-labelledby="s2T">
+      <h2 id="s2T" data-i18n="s2"></h2>
+      <div class="page g75">
+        <figure class="fig" id="f7" aria-labelledby="f7T">
+          <div class="fh"><span class="no" aria-hidden="true">7</span><div><h3 id="f7T"></h3><p class="sub" id="f7S"></p><ul class="key" id="f7K"></ul></div></div>
+          <div class="plot" id="f7Plot" tabindex="0"></div><div class="sr-only" id="f7Sr"></div>
+          <div class="tip" aria-hidden="true"></div>
+        </figure>
+        <figure class="fig" id="f8" aria-labelledby="f8T">
+          <div class="fh"><span class="no" aria-hidden="true">8</span><div><h3 id="f8T"></h3><p class="sub" id="f8S"></p></div></div>
+          <div class="plot" id="f8Plot" tabindex="0"></div><div class="sr-only" id="f8Sr"></div>
+          <div class="tip" aria-hidden="true"></div>
+        </figure>
+      </div>
+    </section>
+  </div>
+
+  <p class="sr-only" id="live" aria-live="polite"></p>
+</main>
+<footer class="foot"><div class="wrap">
+  <div>
+  <p data-i18n="note"></p>
+  <p data-i18n="notice"></p>
+  </div>
+  <a class="back" id="backLink" href="https://www.vizney.com/gallery/">← Back to the gallery</a>
+</div></footer>
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 색: 바탕과 틀은 ikea.com의 CSS 변수(2026-12-30 실측). 파랑 #0058a3은 머리 띠와 치수선, 회색 사다리 #f5f5f5 #dfdfdf #cccccc #929292 #484848 #111111.
+     데이터 색은 둘이고 뜻도 하나씩이다. 노랑 #fdca0c(IKEA가 연간 보고 차트에 쓰는 노랑) = 한 번에 끝난 집, 파랑 #007cc1(회원가 표시의 파랑) = 고칠 것.
+     두 색은 색각 이상 ΔE 36.5 · 일반 42.5로 구분된다. 노랑은 흰 면 대비가 1.5:1이라 늘 잉크 테 · 값 라벨 · 표가 받친다. 맥락은 회색이다.
+     빨강 · 초록은 쓰지 않고, 틀린 것은 굵은 잉크 X로 한 번 더 표시한다. */
+  const C = {
+    ink: '#111111', body: '#484848', muted: '#767676', line: '#dfdfdf', panel: '#f5f5f5', grey: '#dfdfdf', ghost: '#cccccc', mid: '#929292', pack: '#ededed', blue: '#0058a3', yellow: '#fdca0c', fix: '#007cc1'
+  };
+
+  /* ================= 가상 데이터: 비즈니 홈(Vizney Home) 배송 · 조립 서비스, 2026년 51주차(12월 14~20일) =================
+     제품 16개의 다시 방문과 '부속이 빠져 다시 간 집' 47줄(missing: 제품, 부속 여덟 가지의 빠진 조각 수)에서 모든 카드를 만든다.
+     Python(gen.py)으로 전체와 가구 종류 다섯을 모두 검산했다. 실제 회사의 제품 이름 · 번호 · 매장 · 숫자는 쓰지 않았다. */
+  const DATA = {"fam":[{"id":"W","en":"Wardrobes","ko":"옷장"},{"id":"B","en":"Beds","ko":"침대"},{"id":"S","en":"Storage","ko":"수납장"},{"id":"K","en":"Kitchens","ko":"주방"},{"id":"F","en":"Sofas","ko":"소파"}],"steps":{"W":{"plan":230,"now":[250,244,232,200],"last":[238,233,223,195]},"B":{"plan":250,"now":[256,253,240,213],"last":[247,243,231,208]},"S":{"plan":400,"now":[431,427,412,386],"last":[418,414,396,374]},"K":{"plan":100,"now":[104,101,96,83],"last":[100,98,93,82]},"F":{"plan":220,"now":[243,241,230,219],"last":[233,229,216,205]}},"target":{"loaded":98,"ontime":95,"built":94},"visit":65,"heavy":50,"products":[{"f":"W","no":"412.730","name":"MARU","en":"Wardrobe, 3 doors","ko":"옷장, 문 3짝","kg":86,"n":96,"c":[14,2,1,3],"crew":[34,62,4,1]},{"f":"W","no":"418.256","name":"DARAE","en":"Sliding wardrobe","ko":"옷장, 미닫이문","kg":118,"n":58,"c":[4,3,0,1],"crew":[10,48,3,1]},{"f":"W","no":"406.118","name":"BIDAN","en":"Open wardrobe","ko":"오픈 옷장","kg":31,"n":78,"c":[1,0,2,1],"crew":null},{"f":"B","no":"388.104","name":"SORI","en":"Storage bed","ko":"수납 침대틀","kg":92,"n":88,"c":[3,7,0,3],"crew":[40,48,8,2]},{"f":"B","no":"381.647","name":"DAMSO","en":"Bunk bed","ko":"2층 침대","kg":64,"n":47,"c":[4,3,0,1],"crew":[18,29,3,1]},{"f":"B","no":"384.920","name":"NURI","en":"Slatted bed frame","ko":"침대틀, 갈빗살","kg":38,"n":105,"c":[1,3,1,1],"crew":null},{"f":"S","no":"205.916","name":"GAON","en":"Bookcase with doors","ko":"책장, 유리문","kg":48,"n":110,"c":[7,0,1,1],"crew":null},{"f":"S","no":"630.481","name":"MOA","en":"Wall storage","ko":"벽 수납 세트","kg":57,"n":120,"c":[1,1,6,0],"crew":[30,90,1,0]},{"f":"S","no":"517.262","name":"HARU","en":"Chest of 6 drawers","ko":"서랍장, 6칸","kg":52,"n":84,"c":[4,1,0,1],"crew":[28,56,1,1]},{"f":"S","no":"522.307","name":"NARU","en":"TV bench","ko":"TV 장식장","kg":29,"n":98,"c":[1,0,2,0],"crew":null},{"f":"K","no":"903.415","name":"SOBAN","en":"Kitchen, 8 cabinets","ko":"주방 세트, 장 8개","kg":240,"n":34,"c":[1,1,3,1],"crew":[4,30,1,1]},{"f":"K","no":"907.538","name":"SIRU","en":"Wall cabinets","ko":"주방 상부장","kg":44,"n":41,"c":[2,0,4,0],"crew":null},{"f":"K","no":"911.264","name":"BORAM","en":"Kitchen island","ko":"아일랜드 식탁","kg":61,"n":21,"c":[1,0,0,0],"crew":[8,13,0,0]},{"f":"F","no":"744.059","name":"SARANG","en":"Sofa-bed, 3 seats","ko":"소파베드, 3인용","kg":78,"n":60,"c":[1,3,0,2],"crew":[22,38,3,2]},{"f":"F","no":"749.812","name":"DULLE","en":"Corner sofa, 5 seats","ko":"코너 소파, 5인용","kg":124,"n":52,"c":[2,1,0,0],"crew":[6,46,1,0]},{"f":"F","no":"741.336","name":"ONGI","en":"Sofa, 3 seats","ko":"소파, 3인용","kg":36,"n":118,"c":[0,1,1,0],"crew":null}],"fittings":[{"no":"V10432","en":"Cam lock","ko":"캠 너트"},{"no":"V10118","en":"Dowel","ko":"나무 다보"},{"no":"V10977","en":"Cam bolt","ko":"캠 볼트"},{"no":"V12260","en":"Shelf pin","ko":"선반 핀"},{"no":"V11845","en":"Screw","ko":"나사"},{"no":"V13302","en":"Hinge","ko":"경첩"},{"no":"V14071","en":"Cover cap","ko":"마개"},{"no":"V10586","en":"Nail","ko":"못"}],"kit":[0,1,2],"missing":[[0,[0,4,0,0,0,0,0,0]],[0,[1,0,3,0,0,0,0,0]],[1,[4,1,0,0,0,0,0,0]],[2,[4,0,0,0,0,0,0,0]],[0,[3,0,2,0,0,0,0,0]],[0,[0,2,0,0,0,0,0,0]],[1,[0,0,3,0,0,0,0,0]],[0,[3,0,0,0,0,0,0,0]],[1,[0,0,4,0,0,0,0,0]],[0,[0,3,2,0,0,0,0,0]],[0,[0,3,2,0,0,0,0,0]],[0,[4,0,0,0,0,0,0,0]],[1,[0,1,0,0,0,0,0,0]],[0,[1,0,0,0,0,0,0,0]],[0,[0,0,1,0,0,0,0,0]],[0,[0,0,0,2,2,0,0,2]],[0,[0,0,0,0,2,0,0,0]],[0,[0,0,1,1,0,0,0,2]],[0,[0,0,0,0,0,0,0,1]],[4,[1,0,2,0,0,0,0,0]],[4,[1,6,0,0,0,0,0,0]],[4,[4,0,0,0,0,0,0,0]],[3,[1,0,0,6,0,0,0,0]],[3,[6,0,0,0,0,0,0,0]],[4,[3,0,0,0,0,0,0,0]],[3,[2,0,0,2,1,0,0,0]],[5,[2,3,0,0,0,0,0,0]],[7,[4,0,0,5,0,0,1,0]],[6,[0,0,2,3,0,0,0,0]],[6,[0,2,0,0,0,0,0,0]],[8,[0,5,1,0,0,0,0,0]],[6,[3,0,0,0,0,0,0,0]],[6,[2,0,3,0,0,0,0,0]],[6,[3,2,2,0,0,0,0,0]],[6,[0,3,0,0,0,0,0,0]],[8,[0,1,0,0,0,0,0,0]],[8,[0,0,3,0,0,0,0,0]],[8,[1,0,0,0,0,0,0,0]],[9,[0,0,0,3,0,4,0,0]],[6,[0,0,2,0,0,3,0,0]],[11,[3,0,0,0,0,0,0,0]],[10,[0,5,0,0,2,2,0,0]],[11,[0,0,0,0,3,0,0,0]],[12,[0,0,0,0,0,0,2,0]],[14,[0,0,0,0,0,0,1,0]],[13,[0,0,0,0,4,0,0,0]],[14,[0,0,0,0,0,0,2,0]]],"photo":{"W":1,"B":0,"S":6,"K":4,"F":0},"minutes":[132,68],"next":{"days":[22,23,24],"cap":{"W":[[12,12,8],[12,12,8],[12,12,null]],"B":[[15,15,10],[15,15,10],[15,15,null]],"S":[[24,24,16],[24,24,16],[24,24,null]],"K":[[6,6,4],[6,6,4],[6,6,null]],"F":[[15,15,10],[15,15,10],[15,15,null]]},"book":{"W":[[10,11,11],[11,11,13],[10,10,null]],"B":[[13,14,14],[14,14,15],[13,13,null]],"S":[[21,21,21],[22,22,25],[21,22,null]],"K":[[5,6,6],[5,6,6],[5,5,null]],"F":[[14,13,13],[14,14,15],[13,14,null]]}},"weeks":[44,45,46,47,48,49,50,51],"hist":{"W":[[163,147],[166,150],[180,162],[183,165],[191,169],[213,188],[223,195],[232,200]],"B":[[170,157],[175,160],[179,163],[189,172],[199,180],[212,193],[231,208],[240,213]],"S":[[297,282],[303,287],[319,302],[325,309],[348,328],[368,346],[396,374],[412,386]],"K":[[67,61],[73,66],[72,65],[74,67],[81,72],[88,77],[93,82],[96,83]],"F":[[165,158],[167,160],[171,163],[177,169],[188,180],[202,192],[216,205],[230,219]]}};
+  const FAMS = DATA.fam.map(f => f.id), VIEWS = ['ALL'].concat(FAMS);
+  const PARAM = { ALL: null, W: 'wardrobes', B: 'beds', S: 'storage', K: 'kitchens', F: 'sofas' };
+  const TARGET = DATA.target, KIT = DATA.kit;
+  const qs = new URLSearchParams(location.search);
+  const qFam = (qs.get('furniture') || '').toLowerCase();
+  const state = { lang: qs.get('lang') === 'ko' ? 'ko' : 'en', view: VIEWS.find(v => PARAM[v] === qFam) || 'ALL', all: false };
+  const L = () => T[state.lang];
+  const KO = () => state.lang === 'ko';
+  const pick = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
+  const BLOG = { ko: 'https://kr.vizney.com/', en: 'https://www.vizney.com/' };
+  const FROM_BLOG = (() => {
+    const hosts = ['kr.vizney.com', 'www.vizney.com', 'vizney.com'];
+    const host = v => { try { return new URL(/^https?:\/\//i.test(v) ? v : 'https://' + v).hostname.toLowerCase(); } catch (e) { return ''; } };
+    return hosts.includes(host(qs.get('ref') || '')) || (!!document.referrer && hosts.includes(host(document.referrer)));
+  })();
+  const SLUG = 'ikea';
+
+  /* ================= 도우미 ================= */
+  const sum = a => a.reduce((s, x) => s + x, 0);
+  const range = n => Array.from({ length: n }, (_, i) => i);
+  const f1 = n => n.toFixed(1);
+  function setAttrs(e, a) {
+    if (!a) return;
+    for (const [k, v] of Object.entries(a)) {
+      if (v == null || v === false) continue;
+      if (k === 'text') e.textContent = v;
+      else if (k === 'html') e.innerHTML = v;
+      else if (k === 'style' && typeof v === 'object') for (const [p, x] of Object.entries(v)) e.style.setProperty(p, x);
+      else e.setAttribute(k, v === true ? '' : v);
+    }
+  }
+  function add(e, kids) { for (const k of kids.flat(Infinity)) { if (k == null || k === false) continue; e.append(k instanceof Node ? k : document.createTextNode(String(k))); } }
+  function h(tag, attrs, ...kids) { const e = document.createElement(tag); setAttrs(e, attrs); add(e, kids); return e; }
+  function sv(tag, attrs, ...kids) { const e = document.createElementNS(SVGNS, tag); setAttrs(e, attrs); add(e, kids); return e; }
+  const anim = a => a && !REDUCE;
+  // 한국어에서 숫자와 뒤따르는 말이 줄에서 갈라지지 않게 묶는다
+  const glue = str => KO() ? String(str).replace(/([0-9%])(?=[가-힣])/g, '$1⁠') : String(str);
+  const comma = n => Math.round(n).toLocaleString('en-US');
+  const pct = r => f1(r * 100) + '%';
+  const pts = v => `${f1(Math.abs(v))}${KO() ? '%p' : ' pts'}`;
+  const usd = v => KO() ? comma(v) + '달러' : '$' + comma(v);
+  const plain = str => String(str).replace(/⁠/g, '');
+  /* 수량: 설명서의 56x. 숫자는 굵게, x는 보통 굵기. 24px 이상에서만 x를 작게 쓴다 */
+  const cntr = n => comma(n) + 'x';
+  // 문장 속 '1,200x'의 x도 보통 굵기로
+  const rich = str => glue(str).split(/(\d[\d,]*x)(?![\w])/).map((s, i) => i % 2 ? h('span', { style: { 'white-space': 'nowrap' } }, s.slice(0, -1), h('span', { class: 'xs', text: 'x' })) : s);
+  const setRich = (el, str) => { el.replaceChildren(...rich(str)); return el; };
+  const ctx = document.createElement('canvas').getContext('2d');
+  const fam = () => getComputedStyle(document.documentElement).getPropertyValue('--font');
+  function tw(text, size, weight) { ctx.font = `${weight || 400} ${size}px ${fam()}`; return ctx.measureText(text).width; }
+  function wrapText(str, size, weight, max) {
+    const out = []; let cur = '';
+    for (const w of String(str).split(' ')) { const t = cur ? cur + ' ' + w : w; if (cur && tw(t, size, weight) > max) { out.push(cur); cur = w; } else cur = t; }
+    if (cur) out.push(cur);
+    return out;
+  }
+  // 줄 수는 그대로 두고 줄 길이를 고르게
+  function wrapEven(str, size, weight, max) {
+    const n = wrapText(str, size, weight, max).length; if (n < 2) return wrapText(str, size, weight, max);
+    let w = max; while (w > max * .5 && wrapText(str, size, weight, w - 4).length === n) w -= 4;
+    return wrapText(str, size, weight, w);
+  }
+  /* SVG 부품: 글자, 수량, 잉크 X, 파란 치수선, 화살촉 */
+  const tx = (x, y, text, size, o = {}) => sv('text', { x: f1(x), y: f1(y), 'font-size': size, 'font-weight': o.w || 400, fill: o.fill || C.ink, 'text-anchor': o.a, transform: o.t, 'letter-spacing': o.ls, class: o.cls, text: glue(text) });
+  function Q(x, y, n, size, o = {}) {
+    const small = size >= 24;
+    return sv('text', { x: f1(x), y: f1(y), 'font-size': size, 'text-anchor': o.a, fill: o.fill || C.ink, 'letter-spacing': size >= 30 ? '-.03em' : null, class: o.cls },
+      sv('tspan', { 'font-weight': 700, text: (o.pre || '') + comma(n) }), sv('tspan', { 'font-size': small ? f1(size * .62) : null, 'letter-spacing': 0, text: 'x' }));
+  }
+  function cross(x1, y1, x2, y2, w, animate, color) {
+    const a = anim(animate), l = (d, delay) => sv('path', { d, fill: 'none', stroke: color || C.ink, 'stroke-width': w, pathLength: a ? 1 : null, class: a ? 'stroke' : null, style: a ? { 'animation-delay': delay + 'ms' } : null });
+    return sv('g', { 'pointer-events': 'none' }, l(`M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}`, 420), l(`M${f1(x2)} ${f1(y1)}L${f1(x1)} ${f1(y2)}`, 620));
+  }
+  const crossIcon = () => sv('svg', { class: 'cx', viewBox: '0 0 12 12', 'aria-hidden': 'true' }, sv('path', { d: 'M1.2 1.2 10.8 10.8M10.8 1.2 1.2 10.8', stroke: 'currentColor', 'stroke-width': 2.6, fill: 'none' }));
+  const head = (x, y, dir, color) => { const s = 7, w = 3.6, p = { r: [[-s, -w], [-s, w]], l: [[s, -w], [s, w]], u: [[-w, s], [w, s]], d: [[-w, -s], [w, -s]] }[dir]; return sv('path', { d: `M${f1(x)} ${f1(y)}l${p[0][0]} ${p[0][1]}L${f1(x + p[1][0])} ${f1(y + p[1][1])}z`, fill: color }); };
+  // 가로 치수선. 폭이 좁으면 화살표를 바깥에서 안으로 민다
+  function dimH(x1, x2, y, outside) {
+    const g = sv('g', { stroke: C.blue, 'stroke-width': 1.5, fill: 'none' }), L1 = (d) => sv('path', { d });
+    g.append(L1(`M${f1(x1)} ${y - 7}V${y + 7}M${f1(x2)} ${y - 7}V${y + 7}`));
+    if (outside) g.append(L1(`M${f1(x1 - 20)} ${y}H${f1(x1 - 6)}M${f1(x2 + 6)} ${y}H${f1(x2 + 20)}`)); else g.append(L1(`M${f1(x1 + 6)} ${y}H${f1(x2 - 6)}`));
+    const k = sv('g', null, g, outside ? head(x1, y, 'r', C.blue) : head(x1, y, 'l', C.blue), outside ? head(x2, y, 'l', C.blue) : head(x2, y, 'r', C.blue));
+    return k;
+  }
+  /* 부속 여덟 가지: 우리가 새로 그린 단순한 옆모습(12칸 격자). 표식 하나가 빠진 조각 하나다. p = 몸(채움과 잉크 테), n = 홈(선), m = 홈을 그리는 가장 작은 크기, d = 이름 위에 한 번 크게 그리는 견본의 잔선 */
+  const gC = (x, y, r) => `M${x - r} ${y}A${r} ${r} 0 1 1 ${x + r} ${y}A${r} ${r} 0 1 1 ${x - r} ${y}Z`, gR = (x, y, w, h) => `M${x} ${y}L${x + w} ${y}L${x + w} ${y + h}L${x} ${y + h}Z`;
+  const gRR = (x, y, w, h, r) => `M${x + r} ${y}L${x + w - r} ${y}A${r} ${r} 0 0 1 ${x + w} ${y + r}L${x + w} ${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}L${x + r} ${y + h}A${r} ${r} 0 0 1 ${x} ${y + h - r}L${x} ${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`;
+  const GLYPH = [
+    { p: gC(6, 6, 5), n: 'M3.4 6L8.6 6M6 3.4L6 8.6', m: 0, d: 'M3.3 6L8.7 6M6 3.3L6 8.7' },
+    { p: gRR(3.3, .8, 5.4, 10.4, 1.9), n: 'M5.1 3L5.1 9M6.9 3L6.9 9', m: 20, d: 'M4.7 2.9L4.7 9.1M6 2.9L6 9.1M7.3 2.9L7.3 9.1' },
+    { p: gRR(.7, 4, 5.6, 4, .7) + gR(6.3, 2.6, 1.7, 6.8) + gR(8, 5.2, .9, 1.6) + gC(10, 6, 1.5), n: 'M2.6 4.6L2.6 7.4M4.4 4.6L4.4 7.4', m: 20, d: 'M1.5 4L2.3 8M2.8 4L3.6 8M4.1 4L4.9 8' },
+    { p: gRR(.9, 4.1, 5.3, 3.8, 1.3) + 'M6.2 1.6L8 1.6L8 6.4L11.1 6.4L11.1 8.4L6.2 8.4Z', n: '', m: 0, d: 'M2.2 4.1L2.2 7.9' },
+    { p: 'M1.8 .9L10.2 .9L7.7 3.7L4.3 3.7Z' + 'M4.3 3.7L7.7 3.7L7 9.2L6 11.5L5 9.2Z', n: 'M4.6 6.4L7.2 5.6M4.9 8.6L6.9 8', m: 0, d: 'M4.5 5.2L7.6 4.4M4.7 6.8L7.4 6M4.9 8.4L7.2 7.6M5.1 9.9L6.8 9.3' },
+    { p: gC(3.9, 6, 3.3) + gRR(7.2, 3.9, 4.2, 4.2, .9), n: 'M2.7 6L5.1 6', m: 0, d: 'M2.4 6L5.4 6M9.3 4.9L9.3 7.1' },
+    { p: 'M1 7.2A5 4.6 0 0 1 11 7.2Z' + gR(4.6, 7.2, 2.8, 2.8), n: '', m: 0, d: 'M3.1 5.6A3.6 2.9 0 0 1 5 4.2' },
+    { p: gR(3, .8, 6, 1.7) + 'M4.9 2.5L7.1 2.5L7.1 9.4L6 11.6L4.9 9.4Z', n: '', m: 0, d: 'M4.9 9.4L7.1 9.4M4.9 3.5L7.1 3.5' }
+  ];
+  // 12칸 격자의 경로를 (x, y)에 한 변 s로 놓는다
+  function placeGlyph(d, x, y, s) {
+    const k = s / 12;
+    return d.replace(/([MLAZ])([^MLAZ]*)/g, (_, c, v) => {
+      const n = v.trim() ? v.trim().split(/[\s,]+/).map(Number) : [];
+      if (c === 'Z') return 'Z';
+      if (c === 'A') return `A${(n[0] * k).toFixed(2)} ${(n[1] * k).toFixed(2)} 0 ${n[3]} ${n[4]} ${(x + n[5] * k).toFixed(2)} ${(y + n[6] * k).toFixed(2)}`;
+      return `${c}${(x + n[0] * k).toFixed(2)} ${(y + n[1] * k).toFixed(2)}`;
+    });
+  }
+  const ARROW = 'M2 9.5h12V2.5L28 13 14 23.5v-7H2z';
+
+  /* 툴팁: 확대 원처럼 흰 바탕에 잉크 테, 짚은 곳으로 뻗은 꼬리 */
+  function tipNodes(title, rows) {
+    title = String(title); title = title.charAt(0).toUpperCase() + title.slice(1);
+    return [h('div', { class: 'tip-h' }, rich(title))].concat(rows.filter(Boolean).map(r => h('div', { class: 'tip-r' }, h('b', null, rich(r[0])), r[1] ? h('span', null, rich(r[1])) : null)));
+  }
+  function placeTip(host, nodes, ax, ayTop, ayBottom) {
+    const tip = $(':scope > .tip', host), tail = sv('svg', { class: 'tail', viewBox: '0 0 14 19' }, sv('path', { d: 'M1 0 7 17.5 13 0', fill: '#fff', stroke: C.ink, 'stroke-width': 1.5, 'stroke-linejoin': 'round' }), sv('path', { d: 'M1.8 0h10.4', stroke: '#fff', 'stroke-width': 3.4 }));
+    tip.replaceChildren(...nodes, tail);
+    const cw = host.clientWidth, ch = host.clientHeight, w = tip.offsetWidth, th = tip.offsetHeight, gap = 18, mid = (ayTop + ayBottom) / 2;
+    const cx = l => Math.max(6, Math.min(cw - w - 6, l)), cy = y => Math.max(6, Math.min(ch - th - 6, y));
+    const o = [
+      ['up', cx(ax - w / 2), ayTop - gap - th, ayTop - gap - th >= -40],
+      ['down', cx(ax - w / 2), ayBottom + gap, ayBottom + gap + th <= ch + 40],
+      ['right', ax + gap, cy(mid - th / 2), ax + gap + w <= cw - 6],
+      ['left', ax - gap - w, cy(mid - th / 2), true]
+    ].find(x => x[3]);
+    const [side, left, top] = o;
+    tip.style.left = Math.round(left) + 'px'; tip.style.top = Math.round(top) + 'px';
+    const tl = Math.max(14, Math.min(w - 28, ax - left - 7)), tt = Math.max(12, Math.min(th - 30, mid - top - 9.5));
+    Object.assign(tail.style, { up: { left: tl - 1.5 + 'px', top: th - 3 + 'px', transform: 'none' }, down: { left: tl - 1.5 + 'px', top: '-19px', transform: 'rotate(180deg)' }, right: { left: '-18px', top: tt + 'px', transform: 'rotate(90deg)' }, left: { left: w - 4.5 + 'px', top: tt + 'px', transform: 'rotate(-90deg)' } }[side]);
+    tip.classList.add('on');
+  }
+  const hideTip = host => { const tip = $(':scope > .tip', host); if (tip) tip.classList.remove('on'); };
+  // 345px보다 좁은 화면은 CSS zoom으로 줄여 보인다. 화면에서 잰 값을 그림 안의 값으로 되돌린다
+  const zoomOf = el => { const z = el.getBoundingClientRect().width / el.offsetWidth; return z > .5 && Math.abs(z - 1) > .03 ? z : 1; };
+  const offsetIn = (host, el) => { const a = host.getBoundingClientRect(), b = el.getBoundingClientRect(), z = zoomOf(host); return { x: (b.left - a.left) / z - host.clientLeft, y: (b.top - a.top) / z - host.clientTop, w: b.width / z, h: b.height / z }; };
+  function keyStep(e, cur, n) {
+    const k = e.key;
+    let i = null;
+    if (k === 'ArrowRight' || k === 'ArrowDown') i = cur + 1;
+    else if (k === 'ArrowLeft' || k === 'ArrowUp') i = cur - 1;
+    else if (k === 'Home') i = 0;
+    else if (k === 'End') i = n - 1;
+    else if (k === 'Escape') i = -1;
+    if (i === null) return null;
+    e.preventDefault();
+    return k === 'Escape' ? -1 : Math.max(0, Math.min(n - 1, i));
+  }
+  function srTable(caption, hd, rows) {
+    return h('table', null, h('caption', { text: plain(caption) }),
+      h('thead', null, h('tr', null, hd.map(x => h('th', { scope: 'col', text: plain(x) })))),
+      h('tbody', null, rows.map(r => h('tr', null, r.map((c, j) => h(j ? 'td' : 'th', j ? { text: plain(c) } : { scope: 'row', text: plain(c) }))))));
+  }
+  const say = msg => { $('#live').textContent = plain(msg); };
+  const sayRows = (hd, rows) => hd + ': ' + rows.filter(Boolean).map(r => r[0] + (r[1] ? ' ' + r[1] : '')).join(', ');
+  /* 그림의 표식들: 포인터는 가장 가까운 것, 키보드는 방향키로 하나씩. items = [{b:[x,y,w,h], t:제목, r:[[값, 말]]}] */
+  function wireMarks(host, plot, items, cur, svg) {
+    const ring = sv('rect', { fill: 'none', stroke: C.ink, 'stroke-width': 2, rx: 8, visibility: 'hidden', 'pointer-events': 'none' });
+    svg.append(ring);
+    const clear = () => { ring.setAttribute('visibility', 'hidden'); hideTip(host); };
+    const go = i => {
+      if (i == null || i < 0 || !items[i]) { clear(); return; }
+      cur.i = i;
+      const it = items[i], [x, y, w, hh] = it.b, p = it.ring === false ? null : it.ring || [x - 4, y - 4, w + 8, hh + 8];
+      if (p) setAttrs(ring, { x: f1(p[0]), y: f1(p[1]), width: f1(p[2]), height: f1(p[3]), rx: it.rx == null ? 8 : it.rx, visibility: 'visible' }); else ring.setAttribute('visibility', 'hidden');
+      const o = offsetIn(host, plot); placeTip(host, tipNodes(it.t, it.r), o.x + (it.ax == null ? x + w / 2 : it.ax), o.y + y - (it.up || 0), o.y + y + hh);
+    };
+    const nearest = (px, py) => {
+      let b = -1, bd = 28 * 28;
+      items.forEach((it, i) => { const [x, y, w, hh] = it.hit || it.b, dx = Math.max(x - px, 0, px - x - w), dy = Math.max(y - py, 0, py - y - hh), d = dx * dx + dy * dy; if (d < bd || (d === 0 && bd === 0)) { bd = d; b = i; } });
+      return b;
+    };
+    plot.onpointermove = e => { const b = plot.getBoundingClientRect(), z = zoomOf(plot); go(nearest((e.clientX - b.left) / z, (e.clientY - b.top) / z)); };
+    plot.onpointerleave = e => { if (e.pointerType === 'mouse' && document.activeElement !== plot) go(-1); };
+    plot.onfocus = () => { if (plot.matches(':focus-visible')) go(Math.min(cur.i, items.length - 1)); };
+    plot.onblur = () => go(-1);
+    plot.onkeydown = e => { const i = keyStep(e, cur.i, items.length); if (i === null) return; go(i); if (i >= 0) say(sayRows(items[i].t, items[i].r)); };
+  }
+  function wireRows(host, list, rowSel, cur, show) {
+    const rows = () => $$(rowSel, list);
+    const pickRow = i => { rows().forEach((r, k) => r.classList.toggle('on', k === i)); if (i == null || i < 0) { hideTip(host); return; } cur.i = i; show(i, rows()[i]); };
+    list.onpointermove = e => { const r = e.target.closest(rowSel); if (r && list.contains(r)) pickRow(rows().indexOf(r)); };
+    list.onpointerleave = e => { if (e.pointerType === 'mouse' && document.activeElement !== list) pickRow(-1); };
+    list.onfocus = () => { if (list.matches(':focus-visible')) pickRow(Math.min(cur.i, rows().length - 1)); };
+    list.onblur = () => pickRow(-1);
+    list.onkeydown = e => { const i = keyStep(e, cur.i, rows().length); if (i === null) return; pickRow(i); if (i >= 0) say(rows()[i].dataset.say || rows()[i].textContent); };
+  }
+
+  /* ================= 사실: 가구 종류 필터마다 =================
+     모든 카드는 종류와 제품의 값을 더해 쓴다. Python 검산(gen.py view)과 같은 식. */
+  const FC = {};
+  function facts(v = state.view) {
+    if (FC[v]) return FC[v];
+    const fs = v === 'ALL' ? FAMS : [v], F = { v }, S = DATA.steps;
+    F.plan = sum(fs.map(f => S[f].plan));
+    [F.booked, F.loaded, F.ontime, F.built] = range(4).map(k => sum(fs.map(f => S[f].now[k])));
+    F.last = range(4).map(k => sum(fs.map(f => S[f].last[k])));
+    F.second = F.ontime - F.built; F.rate = F.built / F.ontime; F.lastRate = F.last[3] / F.last[2];
+    F.limit = Math.floor(F.ontime * (100 - TARGET.built) / 100 + 1e-9);
+    F.unfinished = F.booked - F.built;
+    // 제품: 목표를 맞추는 한도(도착한 집의 6%)를 넘긴 건수(ex)가 큰 것부터. 둘째가 첫째의 절반을 넘으면 제목이 둘을 함께 짚는다
+    const cap6 = (100 - TARGET.built) / 100;
+    F.prods = DATA.products.map((p, i) => ({ ...p, i, bad: sum(p.c) })).filter(p => fs.includes(p.f)).map(p => ({ ...p, r: p.bad / p.n, lim: p.n * cap6, ex: Math.round((p.bad - p.n * cap6) * 100) / 100, top: p.c.filter(n => n === Math.max(...p.c)).length > 1 ? 4 : p.c.indexOf(Math.max(...p.c)) })).sort((a, b) => b.ex - a.ex || b.bad - a.bad);
+    F.first = F.prods.slice(0, F.prods.length > 1 && F.prods[1].ex >= F.prods[0].ex / 2 ? 2 : 1); F.short = F.second - F.limit; F.exFirst = Math.round(sum(F.first.map(p => p.ex)));
+    F.cause = range(4).map(k => ({ k, n: sum(F.prods.map(p => p.c[k])), top: F.prods.reduce((m, p) => p.c[k] > m.c[k] ? p : m, F.prods[0]) })).sort((a, b) => b.n - a.n || a.k - b.k);
+    const miss = DATA.missing.filter(m => fs.includes(DATA.products[m[0]].f));
+    F.missHomes = miss.length;
+    F.fit = range(DATA.fittings.length).map(q => {
+      const by = {}; miss.forEach(m => { by[m[0]] = (by[m[0]] || 0) + m[1][q]; });
+      const tp = Object.keys(by).sort((a, b) => by[b] - by[a])[0];
+      return { q, n: sum(miss.map(m => m[1][q])), homes: miss.filter(m => m[1][q]).length, tp: DATA.products[tp], tn: by[tp] };
+    }).filter(x => x.n).sort((a, b) => b.n - a.n || a.q - b.q);
+    F.pieces = sum(F.fit.map(x => x.n)); F.top3 = sum(F.fit.slice(0, 3).map(x => x.n));
+    const hv = F.prods.filter(p => p.crew);
+    F.crew = range(2).map(k => ({ n: sum(hv.map(p => p.crew[k])), bad: sum(hv.map(p => p.crew[k + 2])), min: DATA.minutes[k] }));
+    F.crewX = (F.crew[0].bad / F.crew[0].n) / (F.crew[1].bad / F.crew[1].n);
+    F.crewFew = F.crew[0].bad + F.crew[1].bad < 5;
+    // 조치 셋: 부속 셋만 빠졌던 집, 1인 작업을 2인 비율로 바꿨을 때 줄어드는 집(종류마다 반올림), 전날 벽 사진으로 알 수 있었던 집
+    const kit = miss.filter(m => m[1].every((n, q) => !n || KIT.includes(q))).length;
+    const two = sum(fs.map(f => { const c = range(4).map(k => sum(DATA.products.filter(p => p.f === f && p.crew).map(p => p.crew[k]))); return Math.round(c[2] - c[0] * c[3] / c[1]); }));
+    const photo = sum(fs.map(f => DATA.photo[f]));
+    let left = F.second;
+    F.fixes = [kit, two, photo].map(n => { left -= n; return { n, left, rate: (F.ontime - left) / F.ontime }; });
+    F.bestFix = [kit, two, photo].indexOf(Math.max(kit, two, photo)); F.wall = sum(F.prods.map(p => p.c[2]));
+    // 목표를 넘는 자리: -1 이미 넘음, 0~2 그 조치에서 넘음, 3 셋을 다 해도 모자람
+    const pass = r => +f1(r * 100) >= TARGET.built, at = F.fixes.findIndex(x => pass(x.rate)); F.reach = pass(F.rate) ? -1 : at < 0 ? 3 : at;
+    // 크리스마스 전 사흘: 작업조는 종류마다 따로다. 저녁은 넘치고 낮은 비어 있다. fill = 넘친 저녁 집을 빈 낮 자리에 이른 시각부터 채운 수
+    const N = DATA.next;
+    F.next = N.days.flatMap((_, d) => range(3).map(w => { const cap = N.cap.W[d][w] == null ? null : sum(fs.map(f => N.cap[f][d][w])), n = cap == null ? null : sum(fs.map(f => N.book[f][d][w])); return { d, w, cap, n, fill: 0, over: cap == null ? 0 : Math.max(0, n - cap), free: cap == null ? 0 : Math.max(0, cap - n) }; }));
+    F.over = sum(F.next.map(x => x.over)); F.free = sum(F.next.map(x => x.free)); F.bookedNext = sum(F.next.map(x => x.n || 0));
+    fs.forEach(f => { let q = sum(N.days.map((_, d) => Math.max(0, N.book[f][d][2] - N.cap[f][d][2]))); F.next.forEach(x => { if (x.cap == null || x.w > 1) return; const m = Math.min(q, Math.max(0, N.cap[f][x.d][x.w] - N.book[f][x.d][x.w])); x.fill += m; q -= m; }); });
+    F.thu = sum(F.next.filter(x => x.d === N.days.length - 1).map(x => x.fill));
+    F.hist = DATA.weeks.map((w, i) => { const n = sum(fs.map(f => DATA.hist[f][i][0])), ok = sum(fs.map(f => DATA.hist[f][i][1])); return { w, n, ok, r: ok / n }; });
+    // 마지막 주부터 거슬러 이어진 주 수: 목표 아래면 양수, 위면 음수
+    const low = F.hist.map(x => +f1(x.r * 100) < TARGET.built), side = low[low.length - 1], cut = [...low].reverse().findIndex(b => b !== side); F.run = (side ? 1 : -1) * (cut < 0 ? low.length : cut);
+    return (FC[v] = F);
+  }
+
+  /* ================= 문구 ================= */
+  const T = {
+    en: {
+      docTitle: 'IKEA style · Vizney Home delivery and assembly weekly',
+      co: 'Vizney Home', report: 'Delivery and assembly weekly', when: 'Week 51 · Dec 14–20, 2026', viewLabel: 'Furniture',
+      views: { ALL: 'All furniture', W: 'Wardrobes', B: 'Beds', S: 'Storage', K: 'Kitchens', F: 'Sofas' },
+      noun: { ALL: 'homes', W: 'wardrobes', B: 'beds', S: 'storage units', K: 'kitchens', F: 'sofas' },
+      h1: F => [`${F.second} ${L().noun[F.v]} needed a second visit,`, `${F.cause[0].n} of them for ${['missing fittings', 'damaged parts', 'walls not ready', 'lack of time'][F.cause[0].k]}.`],
+      st: ['Booked', 'Loaded in full', 'Arrived on time', 'Assembled in one visit'],
+      target: v => `target ${v}%`, plan: n => `plan ${n}`, over: n => `${n} over`, under: n => `${n} under`, hop: ['missing a box', 'late'], hopKo: false, base: (p, n) => [p, ` of ${n}`],
+      tipS: { homes: 'homes booked', plan: 'plan', last: 'last week', full: 'loaded in full', box: 'missing a box, rebooked for week 52', time: 'arrived on time', late: 'late, rebooked for week 52' },
+      s4: F => [`of ${comma(F.ontime)} homes reached on time,`, `${pct(F.built / F.booked)} of all bookings`],
+      trend: { cap: F => F.run > 0 ? F.run > 1 ? `Below target ${F.run > 7 ? 'eight' : F.run} weeks in a row` : 'First week below target' : `Above target ${F.run < -7 ? 'eight' : -F.run} weeks in a row`, wk: w => `W${w}`, week: w => `Week ${w}`, tip: ['assembled in one visit', 'homes reached on time', 'second visits'], sr: 'Assembled in one visit, last eight weeks', head: ['Week', 'Homes reached', 'Assembled in one visit', 'Rate'] },
+      gap: n => n ? [`${Math.abs(n)} ${Math.abs(n) === 1 ? 'home' : 'homes'} ${n > 0 ? 'short' : 'past'}`, `${n > 0 ? 'of ' : ''}the ${TARGET.built}% target`] : ['On target,', `${TARGET.built}%`],
+      second: 'second visits', cause: ['Missing fittings', 'Damaged part', 'Wall or space not ready', 'Ran out of time', 'Split evenly'],
+      tip4: { built: 'assembled in one visit', target: 'target', last: 'last week', sec: 'of homes reached', limit: 'at most to meet the target', cost: `at $${DATA.visit} a visit`, share: 'of second visits', most: 'the most of any product', pcs: 'of missing pieces', homes: 'homes' },
+      inv: F => F.fit.length > 3 ? `Three fittings made up ${Math.round(F.top3 / F.pieces * 100)}% of the ${F.pieces} missing pieces` : `${F.pieces} pieces were missing in ${F.missHomes} homes`,
+      inv4: F => F.fit.length > 3 ? `Three fittings made up ${Math.round(F.top3 / F.pieces * 100)}% of the ${F.pieces} pieces missing in ${F.missHomes} homes` : L().inv(F),
+      sr4: 'Assembled in one visit, causes of second visits and missing fittings', sr4H: ['Item', 'Count', 'Share'],
+      s1: 'What to fix',
+      f5: {
+        title: F => F.crewFew ? 'Too few second visits here to compare crews' : `Send two people to orders over ${DATA.heavy} kg`,
+        sub: 'Second visits for damage or lack of time, by crew size', one: '1 person', two: '2 people', of: (a, b) => `${a} of ${b} homes`, labor: (k, m) => k ? `${m} min` : `${m} min on site`,
+        tip: { back: 'second visits for damage or lack of time', jobs: 'homes', min: 'on site', labor: 'on site, both people added' }, sr: `Second visits by crew size, orders over ${DATA.heavy} kg`, head: ['Crew', 'Homes', 'Second visits', 'Rate', 'Minutes on site']
+      },
+      f6: {
+        title: F => `Start with ${F.first.map(p => p.name).join(' and ')}`,
+        sub: F => F.short < 1 ? `${F.exFirst} second visits over its ${100 - TARGET.built}% limit` : `Getting ${F.first.length > 1 ? 'both' : 'it'} down to ${100 - TARGET.built}% covers ${F.exFirst < F.short ? `${F.exFirst} of the ${F.short}` : F.short === 2 ? 'both' : `all ${F.short}`} homes short`, unit: (b, n) => [b === 1 ? 'second visit' : 'second visits', `in ${n} homes`], head: ['Article', 'Product', 'Second visits', 'Rate', `Over the ${100 - TARGET.built}% limit`, 'Main cause'], total: n => `All ${n} products`,
+        more: n => `${n} more products`, less: 'Show fewer', of: n => `of ${n}`, ofPre: false, over: n => n > 0 ? `${n} over the limit` : n ? `${-n} under the limit` : 'on the limit', tip: { sec: 'second visits', limit: 'at most to meet the target', over: 'over the limit', kg: 'packed weight' }
+      },
+      s2: 'Before Christmas',
+      f7: {
+        title: F => `Move ${F.over} evening visits to daytime, ${F.thu} of them to Christmas Eve`,
+        sub: F => `Tuesday and Wednesday have only ${F.over - F.thu} free slots by day`, key: n => [`${n} homes`, 'home without a crew', 'free slot'],
+        day: ['Tue', 'Wed', 'Thu'], dayL: ['Tuesday', 'Wednesday', 'Thursday'], win: ['8 am–noon', 'noon–4 pm', '4–8 pm'], winS: ['8–12', '12–4', '4–8'], date: d => `Dec ${d}`,
+        over: n => `${n} over`, free: n => `${n} free`, full: 'full', closed: 'closes at 4 pm', closedS: 'closed', move: ['must move to', 'Christmas Eve'], moveS: ['move to', 'Dec 24'],
+        tip: { book: 'booked', cap: 'crew slots', over: 'without a crew', free: 'free', fill: 'evening visits fit here' },
+        sr: 'Homes booked and crew slots, December 22 to 24', head: ['Slot', 'Booked', 'Crew slots', 'Over or free']
+      },
+      f8: {
+        title: F => F.reach < 0 ? `Past ${TARGET.built}%, start with ${['spare kits', 'crews of two', 'wall photos'][F.bestFix]}` : [`Spare kits alone are enough to beat ${TARGET.built}%`, `Two fixes are enough to beat ${TARGET.built}%`, `It takes all three fixes to beat ${TARGET.built}%`, `Even all three fixes reach only ${pct(F.fixes[2].rate)}`][F.reach],
+        sub: 'Tried on week 51, one fix at a time. The path is as wide as the second visits left', end: 'with all three',
+        row: ['Week 51', 'Spare kit in every van', `Two-person crew over ${DATA.heavy} kg`, 'Photo of the wall first'], crewS: 'Two-person crew',
+        why: F => ['', F.fixes[0].n ? `${F.fixes[0].n} of ${F.missHomes} homes lacked only the common three` : 'No home lacked only the common three', F.fixes[1].n ? `A second person on ${F.crew[0].n} jobs` : 'No gain here', F.fixes[2].n ? `A photo would have caught ${F.fixes[2].n} of ${F.wall}` : 'A photo would have caught none'],
+        sec: 'second visits', rate: 'in one visit', line: v => `${v}% target`,
+        tip: { sec: 'second visits', rate: 'assembled in one visit', off: 'fewer', left: 'left' },
+        sr: 'Second visits after each fix', head: ['Fix', 'Fewer', 'Left', 'Assembled in one visit']
+      },
+      note: 'A sample screen. Vizney Home, its products, part numbers and every figure are fictional.',
+      notice: 'Not an official IKEA design, and not affiliated with or endorsed by IKEA. A reference style read from the design visible on its public website (ikea.com) and other public touchpoints such as assembly instructions and stores. It includes no logos, typefaces, photos or data. Trademarks belong to their owners.',
+      back: { post: '← Back to the post', gallery: '← Back to the gallery' }
+    },
+    ko: {
+      docTitle: 'IKEA 스타일 · 비즈니 홈 배송 · 조립 주간 보고',
+      co: '비즈니 홈', report: '배송 · 조립 주간 보고', when: '51주차 · 2026년 12월 14~20일', viewLabel: '가구 종류',
+      views: { ALL: '전체 가구', W: '옷장', B: '침대', S: '수납장', K: '주방', F: '소파' },
+      h1: F => [`${F.v === 'ALL' ? '' : jo(L().views[F.v]) + ' '}${F.second}집에 다시 방문했습니다.`, `그중 ${F.cause[0].n}집은 ${['부속이 빠져서', '파손돼서', '벽이나 자리가 준비되지 않아서', '시간이 모자라서'][F.cause[0].k]}였습니다.`],
+      st: ['예약', '빠짐없이 실음', '제때 도착', '한 번에 조립'],
+      target: v => `목표 ${v}%`, plan: n => `계획 ${n}`, over: n => `${n} 넘음`, under: n => `${n} 모자람`, hop: ['상자 빠짐', '늦음'], hopKo: true, base: (p, n) => [`${n}집의 `, p],
+      tipS: { homes: '예약', plan: '계획', last: '지난주', full: '빠짐없이 실음', box: '상자 빠짐, 52주차로 다시 예약', time: '제때 도착', late: '늦음, 52주차로 다시 예약' },
+      s4: F => [`제때 도착한 ${comma(F.ontime)}집 가운데`, `예약 전체의 ${pct(F.built / F.booked)}`],
+      trend: { cap: F => F.run > 0 ? F.run > 1 ? `${F.run}주 연속 목표 아래` : '이번 주 처음 목표 아래' : `${-F.run}주 연속 목표 위`, wk: w => `${w}주`, week: w => `${w}주차`, tip: ['한 번에 조립', '제때 도착한 집', '다시 방문'], sr: '지난 여덟 주의 한 번에 조립한 비율', head: ['주차', '도착한 집', '한 번에 조립', '비율'] },
+      gap: n => n ? n > 0 ? [`${n}집 모자람`, `목표 ${TARGET.built}%까지`] : [`${-n}집 앞섬`, `목표 ${TARGET.built}%보다`] : ['목표와 같음', `${TARGET.built}%`],
+      second: '다시 방문', cause: ['부속 누락', '파손', '벽 · 자리 준비 안 됨', '시간 부족', '까닭이 갈림'],
+      tip4: { built: '한 번에 조립', target: '목표', last: '지난주', sec: '도착한 집 가운데', limit: '목표를 맞추는 한도', cost: `1회 ${DATA.visit}달러 기준`, share: '다시 방문 가운데', most: '제품 가운데 최다', pcs: '빠진 조각 가운데', homes: '집' },
+      inv: F => F.fit.length > 3 ? `빠진 부속 ${F.pieces}개의 ${Math.round(F.top3 / F.pieces * 100)}%가 세\u00a0가지입니다` : `${F.missHomes}집에서 부속 ${F.pieces}개가 빠졌습니다`,
+      inv4: F => F.fit.length > 3 ? `${F.missHomes}집에서 빠진 부속 ${F.pieces}개의 ${Math.round(F.top3 / F.pieces * 100)}%가 세\u00a0가지입니다` : L().inv(F),
+      sr4: '한 번에 조립, 다시 방문한 까닭, 빠진 부속', sr4H: ['항목', '수량', '비중'],
+      s1: '고칠 것',
+      f5: {
+        title: F => F.crewFew ? '작업조를 견주기에는 다시 방문이 적음' : `${DATA.heavy}kg 넘는 주문에는 2명 보내기`,
+        sub: '파손 · 시간 부족으로 다시 방문한 집의 비율, 인원별', one: '1명', two: '2명', of: (a, b) => `${b}집 중 ${a}집`, labor: (k, m) => k ? `${m}분` : `머문 시간 ${m}분`,
+        tip: { back: '파손 · 시간 부족으로 다시 방문', jobs: '집', min: '머문 시간', labor: '사람마다 더한 시간' }, sr: `작업조 인원별 다시 방문, ${DATA.heavy}kg 넘는 주문`, head: ['작업조', '집', '다시 방문', '비율', '머문 시간(분)']
+      },
+      f6: {
+        title: F => `${F.first.map(p => p.name).join(' · ')}부터 고치기`,
+        sub: F => F.short < 1 ? `한도 ${100 - TARGET.built}%보다 다시 방문이 ${F.exFirst}건 많습니다` : `${F.first.length > 1 ? '둘을 ' : ''}한도 ${100 - TARGET.built}%로 낮추면 모자란 ${F.short}집${F.exFirst < F.short ? ` 중 ${F.exFirst}집이` : '이 모두'} 채워집니다`, unit: (b, n) => ['다시 방문', `${n}집 중`], head: ['품번', '제품', '다시 방문', '비율', `한도 ${100 - TARGET.built}%를 넘은 수`, '주된 까닭'], total: n => `제품 ${n}개 모두`,
+        more: n => `나머지 제품 ${n}개`, less: '접기', of: n => `${n}집 중`, ofPre: true, over: n => n > 0 ? `한도보다 ${n}건 많음` : n ? `한도보다 ${-n}건 적음` : '한도와 같음', tip: { sec: '다시 방문', limit: '목표를 맞추는 한도', over: '한도 초과', kg: '포장 무게' }
+      },
+      s2: '크리스마스 전에',
+      f7: {
+        title: F => `저녁 ${F.over}집을 낮으로, 그중 ${F.thu}집은 24일로 옮기기`,
+        sub: F => `화 · 수요일 낮에는 ${F.over - F.thu}자리만 비어 있습니다`, key: n => [`${n}집`, '작업조가 없는 집', '빈자리'],
+        day: ['화', '수', '목'], dayL: ['화요일', '수요일', '목요일'], win: ['오전 8~12시', '오후 12~4시', '오후 4~8시'], winS: ['오전', '오후', '저녁'], date: d => `12월 ${d}일`,
+        over: n => `${n}집 넘침`, free: n => `${n}자리 빔`, full: '꽉 참', closed: '오후 4시 마감', closedS: '마감', move: ['24일로', '옮겨야 함'], moveS: ['24일로', '옮김'],
+        tip: { book: '예약', cap: '작업조 자리', over: '작업조 없음', free: '빈자리', fill: '저녁 집이 들어갈 자리' },
+        sr: '12월 22~24일 예약과 작업조 자리', head: ['칸', '예약', '작업조 자리', '넘침 또는 빈자리']
+      },
+      f8: {
+        title: F => F.reach < 0 ? `이미 ${TARGET.built}% 넘음, ${['예비 부속부터', '2명 작업조부터', '벽 사진부터'][F.bestFix]}` : [`예비 부속만 실어도 ${TARGET.built}% 넘음`, `두\u00a0가지만 고치면 ${TARGET.built}% 넘음`, `세\u00a0가지를 다 고쳐야 ${TARGET.built}% 넘음`, `세\u00a0가지를 다 고쳐도 ${pct(F.fixes[2].rate)}`][F.reach],
+        sub: '51주차에 조치를 하나씩 더해 봤습니다. 길의 폭이 남은 다시 방문입니다', end: '세\u00a0가지 모두',
+        row: ['51주차', '차마다 예비 부속', `${DATA.heavy}kg 넘으면 2명`, '벽 사진 먼저 받기'],
+        why: F => ['', F.fixes[0].n ? `${F.missHomes}집 중 ${F.fixes[0].n}집은 흔한 셋만 빠짐` : '흔한 셋만 빠진 집이 없음', F.fixes[1].n ? `1명이 가던 ${F.crew[0].n}집에 2명씩` : '줄어드는 집이 없음', F.fixes[2].n ? `사진이면 ${F.wall}집 중 ${F.fixes[2].n}집은 미리 알았음` : '사진으로 알 수 있던 집이 없음'],
+        sec: '다시 방문', rate: '한 번에 조립', line: v => `목표 ${v}%`,
+        tip: { sec: '다시 방문', rate: '한 번에 조립', off: '줄어듦', left: '남음' },
+        sr: '조치마다 남는 다시 방문', head: ['조치', '줄어듦', '남음', '한 번에 조립']
+      },
+      note: '샘플 화면입니다. 비즈니 홈과 제품, 부품 번호, 모든 숫자는 가상입니다.',
+      notice: 'IKEA의 공식 디자인이 아니며 제휴·승인 관계가 없습니다. 공개된 웹사이트(ikea.com)와 조립 설명서·매장 등 공개된 접점에서 보이는 디자인을 읽어 낸 참고용 스타일이며 로고·서체·사진·데이터는 포함하지 않습니다. 상표는 각 소유자의 것입니다.',
+      back: { post: '← 포스트로', gallery: '← 갤러리로' }
+    }
+  };
+  // 받침에 따라 은/는
+  function jo(w) { const c = w.charCodeAt(w.length - 1); return w + ((c - 0xac00) % 28 > 0 ? '은' : '는'); }
+  const fitName = q => DATA.fittings[q][state.lang];
+  const prodDesc = p => p[state.lang];
+
+  /* ================= 머리 문장, 단계 1 → 2 → 3 ================= */
+  function renderHead() {
+    const F = facts(), t = L();
+    $('#h1').replaceChildren(...t.h1(F).map((s, i) => h('span', { text: glue(s) + (i ? '' : ' ') })));
+    renderStrip(F);
+  }
+  // 단계 사이의 화살표에는 그 사이에 빠진 집을 적는다. 다음 주로 다시 예약한 집이다. 비율에는 무엇의 비율인지 함께 적는다
+  function renderStrip(F) {
+    const t = L(), host = $('#p1'), d = F.booked - F.plan, rL = F.loaded / F.booked, rA = F.ontime / F.loaded;
+    const rate = (r, n, tg) => { const bad = +f1(r * 100) < tg; return [h('span', null, t.base(h('b', { class: bad ? 'miss' : null }, bad ? crossIcon() : null, pct(r)), comma(n))), h('span', { text: t.target(tg) })]; };
+    const cells = [
+      { n: F.booked, nt: [h('span', { text: t.plan(comma(F.plan)) }), h('span', { text: d >= 0 ? t.over(comma(d)) : t.under(comma(-d)) })], r: [[comma(F.booked), t.tipS.homes], [comma(F.plan), t.tipS.plan], [comma(F.last[0]), t.tipS.last]] },
+      { n: F.loaded, nt: rate(rL, F.booked, TARGET.loaded), hop: [F.booked - F.loaded, t.hop[0]], r: [[pct(rL), `${t.tipS.full} · ${t.target(TARGET.loaded)}`], [comma(F.booked - F.loaded), t.tipS.box], [pct(F.last[1] / F.last[0]), t.tipS.last]] },
+      { n: F.ontime, nt: rate(rA, F.loaded, TARGET.ontime), hop: [F.loaded - F.ontime, t.hop[1]], r: [[pct(rA), `${t.tipS.time} · ${t.target(TARGET.ontime)}`], [comma(F.loaded - F.ontime), t.tipS.late], [pct(F.last[2] / F.last[1]), t.tipS.last]] }
+    ];
+    $('#strip').replaceChildren(...cells.flatMap((c, i) => {
+      const el = h('div', { class: 'stp', tabindex: 0, role: 'group', 'aria-label': plain(sayRows(`${i + 1}. ${t.st[i]} ${comma(c.n)}`, c.r)) },
+        h('span', { class: 'no', 'aria-hidden': 'true', text: i + 1 }), h('h2', { text: t.st[i] }), h('p', { class: 'q', text: comma(c.n) }), h('p', { class: 'nt' }, c.nt));
+      const show = () => { const o = offsetIn(host, el); placeTip(host, tipNodes(`${i + 1} · ${t.st[i]}`, c.r), o.x + o.w / 2, o.y + 14, o.y + o.h - 8); };
+      el.onpointerenter = show; el.onpointerleave = () => { if (document.activeElement !== el) hideTip(host); };
+      el.onfocus = () => { if (el.matches(':focus-visible')) show(); }; el.onblur = () => hideTip(host);
+      el.onkeydown = e => { if (e.key === 'Escape') hideTip(host); };
+      const n = c.hop && h('b', { text: '−' + comma(c.hop[0]) });
+      return c.hop ? [h('div', { class: 'hop' }, h('p', null, t.hopKo ? [c.hop[1] + ' ', n] : [n, ' ' + c.hop[1]]), h('span', { class: 'shaft', 'aria-hidden': 'true' }, h('i'), sv('svg', { viewBox: '0 0 16 24' }, sv('path', { d: 'M0 1 16 12 0 23z', fill: C.ink })))), el] : [el];
+    }));
+  }
+
+  /* ================= 단계 4 옆의 추이: 지난 여덟 주. 목표 점선과 벌어진 만큼이 파랑이다. 값과 주차는 선의 양 끝에만 ================= */
+  const trCur = { i: 7 };
+  function renderTrend(animate) {
+    const F = facts(), t = L().trend, host = $('#p1'), plot = $('#f4t'), a = anim(animate), W = Math.max(180, Math.round(plot.clientWidth)), H = 84; plot._w = Math.round(plot.clientWidth);
+    const v = F.hist.map(x => x.r * 100), tg = TARGET.built, hi = Math.max(tg, ...v), lo = Math.min(tg, ...v), span = Math.max(3.4, hi - lo), top = 29, bot = 73, pr = 56, pl = 54;
+    const X = i => pl + (W - pl - pr) * i / 7, Y = y => top + (hi - y) / span * (bot - top), pts2 = v.map((y, i) => `${f1(X(i))} ${f1(Y(y))}`), yT = Y(tg);
+    const area = `M${pts2.join('L')}L${f1(X(7))} ${f1(yT)}L${f1(X(0))} ${f1(yT)}Z`, svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': plain(`${t.sr}: ${t.week(F.hist[0].w)} ${pct(F.hist[0].r)}, ${t.week(F.hist[7].w)} ${pct(F.hist[7].r)}`) });
+    svg.append(sv('defs', null, sv('clipPath', { id: 'trB' }, sv('rect', { x: 0, y: f1(yT), width: W, height: H })), sv('clipPath', { id: 'trA' }, sv('rect', { x: 0, y: -20, width: W, height: f1(yT + 20) }))));
+    svg.append(sv('path', { d: area, fill: C.fix, 'clip-path': 'url(#trB)', class: a ? 'fade' : null }), sv('path', { d: area, fill: C.yellow, 'clip-path': 'url(#trA)', class: a ? 'fade' : null }));
+    svg.append(sv('line', { x1: X(0), x2: f1(X(7) + 7), y1: f1(yT), y2: f1(yT), stroke: C.ink, 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }), sv('path', { d: 'M' + pts2.join('L'), fill: 'none', stroke: C.ink, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+    v.forEach((y, i) => svg.append(sv('circle', { cx: f1(X(i)), cy: f1(Y(y)), r: i === 7 ? 5 : 3, fill: i === 7 ? '#fff' : C.ink, stroke: C.ink, 'stroke-width': i === 7 ? 2 : 0 })));
+    const yl = Y(v[7]), under = yl >= yT, ly = (under ? Math.max(yl, yT + 17) : yl) + 5, lt = under ? yT + 4.5 : Math.max(yT + 4.5, ly + 14.5), xr = X(7) + 12, y0 = Y(v[0]) + 5;
+    svg.append(tx(xr, ly, pct(F.hist[7].r), 15, { w: 700 }), tx(xr, ly + (under ? 15 : -15.5), t.wk(F.hist[7].w), 12.5, { fill: C.body }), tx(xr, lt, tg + '%', 12.5, { fill: C.body }));
+    const c0 = t.cap(F), cz = Math.min(14, 14 * W / tw(c0, 14, 700)); svg.append(tx(Math.max(0, Math.min(X(0), W - tw(c0, cz, 700) - 1)), 12, c0, f1(cz), { w: 700 }), tx(X(0) - 11, y0, pct(F.hist[0].r), 14, { a: 'end' }), tx(X(0) - 11, y0 + 15, t.wk(F.hist[0].w), 12.5, { a: 'end', fill: C.body }));
+    plot.replaceChildren(svg);
+    wireMarks(host, plot, F.hist.map((x, i) => ({ b: [X(i) - 6, Y(v[i]) - 6, 12, 12], ring: [X(i) - 8, Y(v[i]) - 8, 16, 16], hit: [X(i) - (W - pl - pr) / 14, 0, (W - pl - pr) / 7, H], t: t.week(x.w), r: [[pct(x.r), t.tip[0]], [comma(x.n), t.tip[1]], [comma(x.n - x.ok), t.tip[2]]] })), trCur, svg);
+    $('#f4tSr').replaceChildren(srTable(t.sr, t.head, F.hist.map(x => [t.week(x.w), comma(x.n), comma(x.ok), pct(x.r)])));
+  }
+
+  /* ================= 부품 목록: 부속마다 더미 하나. 표식 하나가 빠진 조각 하나이고 그 부속의 옆모습이다. 위에 56x, 옆에 세로로 쓴 부품 번호, 아래에 크게 한 번 그린 견본과 이름.
+     가장 많은 셋만 파랑이고 치수선으로 묶는다. o = {x, y, w, colH, per, animate, low, tight, big}. low = 넷째 더미부터의 높이 한도(그 위에 제목이 놓일 때), tight = 첫 줄 높이를 더미에 맞춤, big = 견본의 크기. ================= */
+  function fittingStacks(F, o) {
+    const g = range(5).map(() => sv('g')), marks = [], n = F.fit.length, t = L(), bigH = o.big ? o.big + 11 : 0;
+    const pitch = o.w / o.per, bw = Math.min(n < 4 ? 140 : 104, pitch - (pitch >= 44 ? 19 : 8)), mx = Math.max(...F.fit.map(x => x.n)), nameS = pitch < 57 ? 11 : pitch < 86 ? 12 : 13, numS = pitch < 86 ? 16 : 19;
+    const nmW = F.fit.map(f => tw(fitName(f.q), nameS)), pair = Math.max(1, ...nmW.slice(1).map((v, i) => (i + 1) % o.per ? (v + nmW[i]) / 2 : 0)), nameZ = nameS * Math.min(1, (pitch - 6) / pair); // 옆 이름과 닿으면 조금 줄인다
+    let s = Math.min(n < 4 ? 46 : 38, bw / (n < 4 || pitch < 60 ? 3 : 2)), k = 1;
+    for (; s > 5; s -= .25) { k = Math.floor(bw / s + 1e-6); if (Math.ceil(mx / k) * s <= o.colH && (!o.low || n < 4 || Math.ceil(F.fit[3].n / k) * s <= o.low)) break; }
+    const rowsOf = q => Math.ceil(q / k), rowH = r => (r ? 34 + rowsOf(Math.max(...F.fit.slice(r * o.per, (r + 1) * o.per).map(x => x.n))) * s : o.tight ? rowsOf(mx) * s : o.colH) + 26 + bigH, top0 = o.y + 40, blk = k * s, lw = s >= 13 ? 1.1 : s >= 10 ? .9 : .7;
+    const base = i => { const r = Math.floor(i / o.per); return top0 + sum(range(r + 1).map(rowH)) - 26 - bigH; };
+    F.fit.forEach((f, i) => {
+      const x = o.x + (i % o.per) * pitch, b = base(i), hh = rowsOf(f.n) * s, y = b - hh, hot = i < 3 && n > 3, G = GLYPH[f.q], gap = s * .06;
+      let p = '', q = '';
+      for (let j = 0; j < f.n; j++) { const gx = x + (j % k) * s + gap, gy = b - (Math.floor(j / k) + 1) * s + gap; p += placeGlyph(G.p, gx, gy, s - 2 * gap); if (G.n && s >= G.m) q += placeGlyph(G.n, gx, gy, s - 2 * gap); }
+      const pile = (fill, groove, line) => sv('g', { class: anim(o.animate) ? 'growy' : null, style: anim(o.animate) ? { 'animation-delay': 400 + i * 45 + 'ms' } : null }, sv('path', { d: p, fill, stroke: line, 'stroke-width': lw, 'stroke-linejoin': 'round' }), q ? sv('path', { d: q, fill: 'none', stroke: groove, 'stroke-width': lw * 1.1, 'stroke-linecap': 'round' }) : null);
+      if (o.big) { const bx = x + blk / 2 - o.big / 2, by = b + 10; g[0].append(sv('path', { d: placeGlyph(G.p, bx, by, o.big), fill: '#fff', stroke: C.ink, 'stroke-width': 1.6, 'stroke-linejoin': 'round' }), sv('path', { d: placeGlyph(G.d, bx, by, o.big), fill: 'none', stroke: C.ink, 'stroke-width': 1.3, 'stroke-linecap': 'round' })); }
+      g[0].append(tx(x + blk / 2, b + 19 + bigH, fitName(f.q), f1(nameZ), { a: 'middle', fill: C.body }));
+      g[1].append(pile(C.mid, '#fff', 'none')); if (hot) g[2].append(pile(C.fix, '#fff', C.ink));
+      g[3].append(Q(x + blk / 2, y - 7, f.n, numS, { a: 'middle' }));
+      if (o.big || pitch - blk >= 16) g[3].append(tx(0, 0, DATA.fittings[f.q].no, 11, { t: `translate(${f1(o.big ? x + blk / 2 + o.big / 2 + 14 : x + blk + 12)} ${f1(o.big ? b + 11 + o.big : b - 3)}) rotate(-90)`, ls: '.06em', fill: C.body }));
+      marks.push({ b: [x, y, blk, hh], up: 20, hit: [x - 6, Math.min(y - 24, b - 56), blk + 24, b + 24 + bigH - Math.min(y - 24, b - 56)], t: `${fitName(f.q)} · ${DATA.fittings[f.q].no}`, r: [[cntr(f.n), `${Math.round(f.n / F.pieces * 100)}% ${t.tip4.pcs}`], [comma(f.homes), t.tip4.homes], [`${f.tp.name} ${cntr(f.tn)}`, t.tip4.most]] });
+    });
+    // 더미가 서는 선
+    range(Math.ceil(n / o.per)).forEach(r => { const last = Math.min(n, (r + 1) * o.per) - r * o.per, b = base(r * o.per); g[0].insertBefore(sv('line', { x1: f1(o.x - 8), x2: f1(o.x + (last - 1) * pitch + blk + 8), y1: f1(b + 1.25), y2: f1(b + 1.25), stroke: C.ink, 'stroke-width': 1.5 }), g[0].firstChild); });
+    if (n > 3) {
+      const y = base(0) - rowsOf(mx) * s - 33, x2 = o.x + 2 * pitch + blk, lab = cntr(F.top3), lw = tw(lab, 14, 700) + 16;
+      g[4].append(dimH(o.x, x2, y), sv('rect', { x: f1((o.x + x2) / 2 - lw / 2), y: f1(y - 10), width: f1(lw), height: 20, fill: '#fff' }), tx((o.x + x2) / 2, y + 5, lab, 14, { a: 'middle', w: 700, fill: C.blue }));
+    }
+    return { g, marks, pitch, s, bottom: base(n - 1) + 26 + bigH, base: base(0) };
+  }
+
+  /* ================= 단계 4: 1미터 종이 줄자를 옮긴 막대(1cm = 1%). 파란 칸이 다시 방문, 점선이 목표다. 꼬리 달린 확대 원이 파란 칸을 까닭 넷으로 풀고, 거기서 부품 목록으로 간다 ================= */
+  const f4Cur = { i: 1 };
+  function renderF4(animate) {
+    const F = facts(), t = L(), host = $('#p1'), plot = $('#f4Plot'), a = anim(animate);
+    $('#f4T').textContent = t.st[3]; $('#f4S').replaceChildren(...t.s4(F).map(s => h('span', { text: glue(s) + ' ' }))); $('#f4Q').textContent = comma(F.built);
+    renderTrend(animate);
+    const W = Math.max(280, Math.round(plot.clientWidth)); plot._w = Math.round(plot.clientWidth);
+    const m = W < 700 ? 16 : W < 1240 ? 24 : 28, stack = W < 640, wide = window.matchMedia('(min-width:1200px)').matches, bw = W - 2 * m, by = 29, bh = stack ? 64 : 82, r = W >= 1240 ? 135 : 124, z = r / 138;
+    const xs = m + bw * F.rate, tgx = m + bw * TARGET.built / 100, short = F.second - F.limit, xc = (xs + m + bw) / 2, xw = m + bw - xs;
+    const cx = stack ? W / 2 : W - m - r - Math.min(22, W * .018), cy = by + bh + (stack ? 28 : 18) + r;
+    const bodyG = sv('g'), marks = [], one = bw / 100;
+    // 줄자: 노란 띠와 파란 끝, 아래쪽 눈금과 10마다 숫자. 파란 끝의 눈금은 흰색
+    bodyG.append(sv('rect', { x: m, y: by, width: f1(xs - m), height: bh, fill: C.yellow, class: a ? 'growx' : null }), xs < tgx - 1 ? sv('rect', { x: f1(xs), y: by, width: f1(tgx - xs), height: bh, fill: C.fix, class: a ? 'fade' : null }) : null);
+    let tI = '', tW = ''; const nums = [];
+    range(100).slice(1).forEach(i => { if ((one < 6 && i % 5) || (one < 3.6 && i % 10)) return; const X = m + one * i, w = X > xs + 1 && X < tgx - 1, d = `M${f1(X)} ${by + bh}v${i % 10 ? i % 5 ? -7 : -12 : -20}`; if (X > Math.max(xs, tgx) + 1) return; if (w) tW += d; else tI += d; if (i % 10 === 0 && (X < xs + 1 || X - 20 > xs)) nums.push(tx(X - 4, by + bh - 10, String(i), 11, { a: 'end', fill: w ? '#fff' : null })); });
+    bodyG.append(sv('g', { class: a ? 'fade' : null }, sv('path', { d: tI, stroke: C.ink, 'stroke-width': 1, fill: 'none' }), tW ? sv('path', { d: tW, stroke: '#fff', 'stroke-width': 1, fill: 'none' }) : null, nums));
+    bodyG.append(sv('rect', { x: m, y: by, width: bw, height: bh, fill: 'none', stroke: C.ink, 'stroke-width': 1.5 }), sv('line', { x1: f1(xs), x2: f1(xs), y1: by, y2: by + bh, stroke: C.ink, 'stroke-width': 1.5 }));
+    bodyG.append(tx(m + (stack ? 11 : 18), by + (stack ? 40 : W < 1100 ? 51 : 56), pct(F.rate), stack ? 40 : W < 1100 ? 56 : 64, { w: 700, ls: '-.045em' }));
+    // 목표 점선과 파란 치수선. 모자란 만큼을 집 수로 적는다. 넓으면 치수선 위에 두 줄로 크게
+    bodyG.append(sv('line', { x1: f1(tgx), x2: f1(tgx), y1: wide ? 4 : 7, y2: by + bh, stroke: C.ink, 'stroke-width': 2, 'stroke-dasharray': '5 3.5' }));
+    const g0 = Math.min(xs, tgx), g1 = Math.max(xs, tgx), near = g1 - g0 < 46, gp = t.gap(short), gap1 = (KO() ? [gp[1], gp[0]] : gp).join(' ');
+    if (Math.abs(xs - tgx) >= 1) bodyG.append(dimH(g0, g1, 14, near));
+    if (wide) bodyG.append(tx(m + bw, -23, gp[0], 21, { a: 'end', w: 700, fill: C.blue, ls: '-.02em' }), tx(m + bw, -5, gp[1], 13.5, { a: 'end', fill: C.body })); else bodyG.append(tx(g0 - (near ? 30 : 12), 19, gap1, stack ? 13 : 15, { a: 'end', w: 700, fill: C.blue }));
+    // 확대 원: 꼬리 끝이 파란 칸 바닥에 닿는다. 맨 위에 X, 그 아래 109, 가장 큰 까닭은 크게. 막대는 제 줄에 붙인다
+    bodyG.append(sv('path', { d: `M${f1(xs + 1)} ${by + bh + 5}v5H${f1(m + bw)}v-5`, fill: 'none', stroke: C.ink, 'stroke-width': 1.5, class: a ? 'fade' : null }));
+    const px = xc, py = by + bh + 10, ang = Math.atan2(py - cy, px - cx), da = 6.2 * Math.PI / 180, P = q => [cx + Math.cos(q) * r, cy + Math.sin(q) * r], p1 = P(ang + da), p2 = P(ang - da);
+    const lens = sv('g', { class: a ? 'pop' : null, style: { 'transform-origin': `${f1(px)}px ${f1(py)}px`, ...(a ? { 'animation-delay': '300ms' } : {}) } });
+    lens.append(sv('path', { d: `M${f1(p1[0])} ${f1(p1[1])}A${r} ${r} 0 1 1 ${f1(p2[0])} ${f1(p2[1])}L${f1(px)} ${f1(py)}Z`, fill: '#fff', stroke: C.ink, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+    const n0 = comma(F.second), s0 = 40 * z, w0 = tw(n0, s0, 700) * .96, l0 = tw(t.second, 14.5 * z), rx0 = cx - Math.max(78 * z, Math.min(90 * z, (w0 + 7 + l0) / 2)), cs = 152 * z / F.cause[0].n, cc = cy + 6 * z; let my = cy;
+    lens.append(cross(cx - 11 * z, cc - 124 * z, cx + 11 * z, cc - 102 * z, 7.5 * z, animate), tx(rx0 - 1, cc - 59 * z, n0, f1(s0), { w: 700, ls: '-.035em' }), tx(rx0 + w0 + 7, cc - 59 * z, t.second, f1(14.5 * z)));
+    F.cause.forEach((c, i) => {
+      const hot = i === 0, y = cc + (hot ? -19 : -4 + i * 29) * z, w = Math.max(c.n * cs, 3), ns = (hot ? 34 : 16.5) * z, nw = tw(comma(c.n), ns, 700) * (hot ? .97 : 1), fit = hot ? Math.min(15.5 * z, 15 * (cx + r - 12 - rx0 - nw - 7) / tw(t.cause[c.k], 15, 700)) : 13.5 * z, yb = y + (hot ? 7 : 6) * z;
+      lens.append(tx(rx0, y, comma(c.n), f1(ns), { w: 700, ls: hot ? '-.03em' : null }), tx(rx0 + nw + (hot ? 7 : 6), y, t.cause[c.k], f1(fit), { w: hot ? 700 : 400, fill: hot ? C.ink : C.body }));
+      lens.append(sv('rect', { x: f1(rx0), y: f1(yb), width: f1(w), height: f1((hot ? 10 : 4.5) * z), fill: hot ? C.fix : C.ghost, stroke: hot ? C.ink : null, 'stroke-width': hot ? 1.5 : null }));
+      if (c.k === 0) my = y - (hot ? 12 : 5) * z;
+      marks.push({ b: hot ? [rx0 - 2, y - 27 * z, 172 * z, 48 * z] : [rx0 - 2, y - 14 * z, 172 * z, 26 * z], rx: 4, hit: [rx0 - 6, y - (hot ? 27 : 15) * z, 184 * z, (hot ? 48 : 28) * z], t: t.cause[c.k], r: [[comma(c.n), `${Math.round(c.n / F.second * 100)}% ${t.tip4.share}`], [`${c.top.name} ${comma(c.top.c[c.k])}`, t.tip4.most]] });
+    });
+    // 부품 목록. 넓으면 큰 더미 셋을 왼쪽에 높이 쌓고, 제목은 작은 더미 위의 빈자리에 크게 둔다. 확대 원의 '부속 누락'에서 제목으로 안내선이 간다
+    const inv = t.inv4(F), ix0 = m, iw = stack ? bw : cx - r - 44 - m, side = iw / 8 >= 70, per = !side ? 4 : F.fit.length > 3 ? 8 : 5.5, hs = stack ? 16 : side ? W >= 1240 ? 28 : 20 : 18, lh = Math.round(hs * 1.27), vx = cx - r - 20;
+    const y0 = stack ? cy + r + 40 : by + bh + 34, hx = side ? ix0 + 8 + Math.min(3, F.fit.length) * iw / per + 14 : ix0, lines = wrapEven(inv, hs, 700, side ? vx - hx - 44 : stack ? iw - 6 : iw - 40), hy = side ? by + bh + (lines.length > 1 ? 52 : 70) : y0;
+    const fc = fittingStacks(F, side ? { x: ix0 + 8, y: by + bh + 20, w: iw - 8, colH: 160, per, animate, low: 160 - (hy + (lines.length - 1) * lh + 8 - by - bh - 60) - 27, big: 40 } : { x: ix0 + 8, y: hy + (lines.length - 1) * lh + 13, w: iw - 8, colH: stack ? 150 : 90, tight: true, per, animate, big: 34 });
+    lines.forEach((s, i) => bodyG.append(tx(hx, hy + i * lh, s, hs, { w: 700, ls: side ? '-.025em' : null })));
+    const col = { fill: 'none', stroke: C.ink, 'stroke-width': 1.5, class: a ? 'fade' : null, style: a ? { 'animation-delay': '650ms' } : null }, dot = (x, y) => sv('circle', { cx: f1(x), cy: f1(y), r: 3.5, fill: C.ink });
+    const hr = hx + Math.max(...lines.map(s => tw(s, hs, 700))) * (side && !KO() ? .965 : 1) + 14, hm = side ? hy + (lines.length - 1) * lh / 2 - hs * .36 : hy - 6, ends = side ? hr : ix0 + tw(lines[0], hs, 700) + 14;
+    const ex = cx - Math.sqrt(r * r - (my - cy) ** 2), lead = stack ? sv('g', null, sv('path', { ...col, d: `M${f1(ex)} ${f1(my)}H${m + 8}V${f1(hy - 28)}` }), dot(m + 8, hy - 28)) : vx - ends > 14 ? sv('g', null, sv('path', { ...col, d: `M${f1(ex)} ${f1(my)}H${f1(vx)}V${f1(hm)}H${f1(ends)}` }), dot(ends, hm)) : null;
+    const H = Math.max(cy + r, fc.bottom) + (stack ? 14 : 16);
+    const svg = sv('svg', { width: W, height: f1(H), viewBox: `0 0 ${W} ${f1(H)}`, role: 'img', 'aria-label': plain(`${t.st[3]} ${pct(F.rate)}, ${gap1}. ${comma(F.second)} ${t.second}. ${inv}`) }, bodyG, fc.g, lens, lead);
+    plot.replaceChildren(svg); plot.style.height = f1(H) + 'px';
+    const items = [
+      { b: [m, by, xs - m, bh], ring: false, ax: Math.min(W * .4, xs - 60), t: t.st[3], r: [[comma(F.built), `${pct(F.rate)} ${t.tip4.built}`], [TARGET.built + '%', t.tip4.target], [pct(F.lastRate), t.tip4.last]] },
+      { b: [xs, by, xw, bh], ring: false, t: t.second, r: [[comma(F.second), `${pct(F.second / F.ontime)} ${t.tip4.sec}`], [comma(F.limit), t.tip4.limit], [usd(F.second * DATA.visit), t.tip4.cost]] }
+    ].concat(marks, fc.marks);
+    wireMarks(host, plot, items, f4Cur, svg);
+    $('#f4Sr').replaceChildren(srTable(t.sr4, t.sr4H, [[t.st[3], comma(F.built), pct(F.rate)], [t.second, comma(F.second), pct(F.second / F.ontime)]].concat(F.cause.map(c => [t.cause[c.k], comma(c.n), pct(c.n / F.second)]), F.fit.map(f => [`${fitName(f.q)} ${DATA.fittings[f.q].no}`, cntr(f.n), pct(f.n / F.pieces)]))));
+  }
+
+  /* ================= 그림 5 · 틀린 방법과 맞는 방법: 상자 하나가 그 인원이 간 집 전부이고, 바닥에 고인 파랑이 다시 간 집의 비율이다. 상자에 찍힌 1x는 X로 지우고 2x를 권한다. 맨 아래 띠의 길이가 집에 머문 시간이다(둘로 나눠도 거의 같다) ================= */
+  const f5Cur = { i: 0 };
+  function renderF5(animate) {
+    const F = facts(), t = L().f5, host = $('#f5'), plot = $('#f5Plot'), a = anim(animate), few = F.crewFew;
+    $('#f5T').textContent = glue(t.title(F)); $('#f5S').textContent = glue(t.sub);
+    const W = Math.max(240, Math.round(plot.clientWidth)), H = Math.max(360, Math.round(plot.clientHeight)); plot._w = Math.round(plot.clientWidth); plot._h = Math.round(plot.clientHeight);
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': plain(`${t.title(F)}. ${t.sub}`) }), items = [];
+    const gap = Math.max(14, W * .055), gw = (W - gap) / 2, rr = F.crew.map(c => c.bad / c.n), rs = Math.min(80, 100 * gw / Math.max(...rr.map(x => tw(pct(x), 100, 700) - 4.5 * pct(x).length))), caps = F.crew.map(c => wrapEven(t.of(c.bad, c.n), 13.5, 400, gw)), cl = Math.max(...caps.map(x => x.length)), bt = 28;
+    const tail = rs * .74 + 8 + cl * 18 + bt, bh = Math.max(140, Math.min(gw * 2, H - tail - 34)), sp = Math.max(12, (H - bh - tail) / 2), yr = bh + sp * .9 + rs * .74, yt = H - bt, lv = rr.map(x => bh * x), mm = 2 * DATA.minutes[1];
+    const yb = bh - Math.max(...lv) - 15, ns = Math.min((yb - 42) / .74, (gw - 30) / .87), yn = yb - Math.max(0, yb - 42 - ns * .74) * .35;
+    F.crew.forEach((c, k) => {
+      const x0 = k * (gw + gap), wrong = !k && !few, w = gw - 1.5, y2 = bh - lv[k];
+      svg.append(sv('g', { class: a ? 'fade' : null }, sv('rect', { x: f1(x0 + .75), y: .75, width: f1(w), height: f1(bh - .75), fill: few ? C.grey : C.yellow }), sv('rect', { x: f1(x0 + .75), y: f1(y2), width: f1(w), height: f1(lv[k]), fill: few ? C.mid : C.fix }), sv('path', { d: `M${f1(x0 + .75)} ${f1(y2)}h${f1(w)}`, stroke: C.ink, 'stroke-width': 1.5 }), sv('rect', { x: f1(x0 + .75), y: .75, width: f1(w), height: f1(bh - .75), fill: 'none', stroke: C.ink, 'stroke-width': 1.5 })));
+      svg.append(tx(x0 + 14, 27, k ? t.two : t.one, 16, { w: 700 }));
+      svg.append(sv('text', { x: f1(x0 + 15 - ns * .04), y: f1(yn), 'font-size': f1(ns), 'letter-spacing': '-.04em', fill: wrong ? '#fff' : C.ink }, sv('tspan', { 'font-weight': 700, text: k + 1 }), sv('tspan', { 'font-size': f1(ns * .62), text: 'x' })));
+      if (wrong) svg.append(cross(x0 + 17, yn - ns * .73, x0 + 17 + ns * .78, yn, Math.max(8, ns * .085), animate));
+      svg.append(tx(x0 - 2, yr, pct(rr[k]), f1(rs), { w: 700, ls: '-.045em' })); caps[k].forEach((s, i) => svg.append(tx(x0, yr + 22 + i * 18, s, 13.5, { fill: C.body })));
+      // 머문 시간: 136분이 칸 너비. 2명이면 68분 두 토막
+      const u = (gw - 2) / mm;
+      range(k + 1).forEach(j => svg.append(sv('rect', { x: f1(x0 + j * (c.min * u + 2)), y: f1(yt), width: f1(c.min * u), height: bt, fill: C.grey }), tx(x0 + j * 2 + (j + .5) * c.min * u, yt + 19, t.labor(k, c.min), 13, { a: 'middle' })));
+      items.push({ b: [x0, 0, gw, bh], hit: [x0 - (k ? gap / 2 : 0), 0, gw + gap / 2, H], rx: 3, t: k ? t.two : t.one, r: [[pct(rr[k]), t.tip.back], [`${comma(c.bad)} / ${comma(c.n)}`, t.tip.jobs], [KO() ? `${c.min}분` : `${c.min} min`, t.tip.min], k ? [KO() ? `${c.min * 2}분` : `${c.min * 2} min`, t.tip.labor] : null] });
+    });
+    plot.replaceChildren(svg);
+    wireMarks(host, plot, items, f5Cur, svg);
+    $('#f5Sr').replaceChildren(srTable(t.sr, t.head, F.crew.map((c, i) => [i ? t.two : t.one, comma(c.n), comma(c.bad), pct(c.bad / c.n), String(c.min)])));
+  }
+
+  /* ================= 표 6 · 선반의 가격표: 대문자 이름과 설명, 검정 품번 상자, 큰 검정 숫자와 위로 붙인 작은 '96집 중'. 가격 자리에 다시 방문이 들어간다. 막대는 한도(도착한 집의 6%) 점선에서 시작하고 길이가 넘은 만큼이다.
+     가격표와 줄의 막대는 눈금이 같다(--mx). 많이 넘은 둘은 가격표, 나머지는 줄. 넷 이하면 모두 가격표로 놓는다 ================= */
+  const f6Cur = { i: 0 };
+  function renderF6() {
+    const F = facts(), t = L().f6, host = $('#f6'), box = $('#f6Box'), N = 5, many = F.prods.length > 4;
+    $('#f6T').textContent = glue(t.title(F)); $('#f6S').textContent = glue(t.sub(F));
+    const tags = many ? F.prods.slice(0, 2) : F.prods, rows = many ? F.prods.slice(2, state.all ? undefined : 2 + N) : [], rest = many ? F.prods.slice(2 + N) : [], ex = p => Math.round(p.ex), sgn = n => n < 0 ? '−' + -n : String(n);
+    const cls = ['l', 'l', '', 'xs2', 'l ovh', 'l md'], cause = p => L().cause[p.top];
+    const line = p => plain(`${p.name}, ${prodDesc(p)}: ${comma(p.bad)} ${t.tip.sec}, ${pct(p.r)}, ${t.over(ex(p))}, ${cause(p)}`);
+    const of = (b, n) => t.ofPre ? [h('span', { text: t.of(comma(n)) + ' ' }), h('b', { text: comma(b) })] : [h('b', { text: comma(b) }), h('span', { text: ' ' + t.of(comma(n)) })];
+    const bar = p => ex(p) > 0 ? h('i', { style: { '--n': ex(p) } }) : null;
+    const tag = p => h('div', { class: 'tag' + (ex(p) > 0 ? '' : ' in'), 'data-say': line(p) },
+      h('div', { class: 'tg' }, h('b', { text: p.name }), h('span', { class: 'ds', text: prodDesc(p) })), h('p', { class: 'pr' }, h('b', { text: comma(p.bad) }), h('sup', null, t.unit(p.bad, comma(p.n)).concat(pct(p.r)).map(x => h('span', { text: x })))),
+      h('p', { class: 'mc' }, h('span', { class: 'art', text: p.no }), h('span', { text: cause(p) })), h('div', { class: 'lim' }, bar(p), h('b', { text: t.over(ex(p)) })));
+    const btn = many ? h('button', { type: 'button', class: 'more', 'aria-expanded': state.all ? 'true' : 'false', text: state.all ? t.less : t.more(rest.length) }) : null, rn = sum(rest.map(p => p.n)), rb = sum(rest.map(p => p.bad));
+    if (btn) btn.addEventListener('click', () => { state.all = !state.all; renderF6(); $('#f6Box .more').focus(); });
+    box.style.setProperty('--mx', Math.max(4, ...F.prods.map(ex))); box.classList.toggle('few', !many);
+    const tagBox = h('div', { class: 'tags' }, tags.map(tag));
+    if (!many) box.replaceChildren(tagBox, h('p', { class: 'tot' }, h('b', { text: t.total(F.prods.length) }), h('span', { class: 'of' }, of(F.second, F.ontime)), h('b', { text: t.over(F.short) }))); else
+    box.replaceChildren(tagBox, h('table', { class: 't' }, h('caption', { class: 'sr-only', text: plain(t.title(F)) }),
+      h('thead', null, h('tr', null, t.head.map((x, i) => h('th', { scope: 'col', class: cls[i] || null, text: glue(x) })))),
+      h('tbody', null, rows.map(p => h('tr', { class: 'row', 'data-say': line(p) },
+        h('td', { class: 'l an', text: p.no }), h('td', { class: 'l nm' }, h('b', { text: p.name }), h('span', { text: prodDesc(p) })), h('td', { class: 'of' }, of(p.bad, p.n)),
+        h('td', { class: 'xs2', text: pct(p.r) }), h('td', { class: 'l ov' }, h('div', { class: 'bar' }, bar(p), h('b', { class: ex(p) > 0 ? null : 'in', text: sgn(ex(p)) }))), h('td', { class: 'l md', text: cause(p) }))),
+        h('tr', { class: 'rest' }, h('td', { class: 'l', colspan: 2 }, btn), state.all ? h('td', { colspan: 4 }) : [h('td', { class: 'of' }, of(rb, rn)), h('td', { class: 'xs2', text: pct(rb / rn) }), h('td', { class: 'l ov' }, h('div', { class: 'bar' }, h('b', { class: 'in', text: sgn(Math.round(sum(rest.map(p => p.ex)))) }))), h('td', { class: 'md' })])),
+      h('tfoot', null, h('tr', null, h('td', { class: 'l', colspan: 2, text: t.total(F.prods.length) }), h('td', { class: 'of' }, of(F.second, F.ontime)), h('td', { class: 'xs2', text: pct(F.second / F.ontime) }), h('td', { class: 'l ovt', text: sgn(F.short) }), h('td', { class: 'md' })))));
+    const list = tags.concat(rows);
+    wireRows(host, box, '.tag, .row', f6Cur, (i, row) => {
+      const p = list[i], o = offsetIn(host, row), top2 = p.c.map((n, k) => [n, k]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).slice(0, 2);
+      placeTip(host, tipNodes(`${p.name} · ${prodDesc(p)}`, [[`${comma(p.bad)} / ${comma(p.n)}`, `${t.tip.sec} · ${pct(p.r)}`], ex(p) > 0 ? [f1(p.ex), t.tip.over] : [f1(p.lim), t.tip.limit]].concat(top2.map(([n, k]) => [comma(n), L().cause[k]]), [[`${p.kg} kg`, t.tip.kg]])), o.x + o.w * .56, o.y + 6, o.y + o.h - 6);
+    });
+  }
+
+  /* ================= 그림 7 · 셀프 서브 창고의 선반: 칸 = 작업조 자리. 납작한 회색 상자 하나가 예약 한 줄이고 나머지는 낱개다. 자리가 없는 저녁 집은 선반 꼭대기에 파란 낱개로 쌓이고, 낮의 빈자리는 노란 낱개다.
+     빈자리의 수는 제 칸 바로 위의 노란 표에, 24일로 넘어가야 하는 집은 목요일 선반 위에 큰 숫자와 화살표로 적는다. 선반 아래의 큰 날짜는 창고 통로의 번호다 ================= */
+  const f7Cur = { i: 2 };
+  function renderF7(animate) {
+    const F = facts(), t = L().f7, host = $('#f7'), plot = $('#f7Plot'), a = anim(animate);
+    $('#f7T').textContent = glue(t.title(F)); $('#f7S').textContent = glue(t.sub(F));
+    const W = Math.max(260, Math.round(plot.clientWidth)), H = Math.max(350, Math.round(plot.clientHeight)); plot._w = Math.round(plot.clientWidth); plot._h = Math.round(plot.clientHeight);
+    const nar = W < 520, svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': plain(t.title(F)) }), items = [], days = DATA.next.days, win = nar ? t.winS : t.win;
+    const mul = F.v === 'ALL' ? 2 : 1, capD = F.next[0].cap, rD = 3 * mul, rE = 2 * mul, cols = capD / rD, rO = Math.ceil(Math.max(...F.next.map(x => x.over)) / cols);
+    const key = [[34, C.pack, C.mid], [13, C.fix, C.ink], [13, C.yellow, C.ink]]; $('#f7K').replaceChildren(...t.key(cols).map((x, i) => h('li', null, sv('svg', { width: key[i][0] + 2, height: 14, viewBox: `0 0 ${key[i][0] + 2} 14`, 'aria-hidden': 'true' }, sv('rect', { x: 1, y: 1, width: key[i][0], height: 12, fill: key[i][1], stroke: key[i][2], 'stroke-width': 1.2 })), x)));
+    const lw = Math.ceil(Math.max(...win.map(x => tw(x, 13)))) + (nar ? 8 : 16), bd = nar ? 5 : 7, eg = nar ? 20 : 24, dl = nar ? 32 : 40, cw = (W - lw - 1 - bd * 4) / days.length, cs = cw / cols, rowsN = rO + rE + 2 * rD, fixH = dl + 2 * bd + 2 * eg + 2, ch = Math.min((H - fixH - 4) / rowsN, cs * 1.7, 30);
+    const y0 = (H - fixH - ch * rowsN) / 2 + rO * ch, xC = d => lw + bd + d * (cw + bd), yE = y0 + bd, yN = yE + rE * ch + eg, yM = yN + rD * ch + eg, yF = yM + rD * ch + bd, yT = yN - eg, yW = [yM, yN, yE], hW = [rD * ch, rD * ch, rE * ch], xR = xC(2) - bd, g = Math.max(1, Math.min(2.4, cs * .11)), sw = cs < 10 ? .8 : 1.1;
+    // 선반의 바깥 윤곽(목요일은 저녁 칸이 없어 한 층 낮다)과 칸
+    svg.append(sv('path', { d: `M${lw} ${f1(y0)}H${f1(xR + bd)}V${f1(yT)}H${f1(W - 1)}V${f1(yF)}H${lw}Z`, fill: '#fff', stroke: C.ink, 'stroke-width': 1.5, 'stroke-linejoin': 'round' }));
+    win.forEach((x, w) => svg.append(tx(0, yW[w] + hW[w] / 2 + 4.5, x, 13, { fill: C.body })));
+    days.forEach((d, i) => svg.append(sv('text', { x: f1(xC(i)), y: f1(yF + (nar ? 25 : 32)), fill: C.ink }, sv('tspan', { 'font-weight': 700, 'font-size': nar ? 24 : 32, 'letter-spacing': '-.03em', text: d }), sv('tspan', { 'font-size': nar ? 12.5 : 14, dx: nar ? 4 : 6, text: t.day[i] }))));
+    const cell = (x, yb, r, c, n) => `M${f1(x + c * cs + g / 2)} ${f1(yb - (r + 1) * ch + g / 2)}h${f1(n * cs - g)}v${f1(ch - g)}h${f1(g - n * cs)}z`;
+    const singles = (x, yb, from, n) => range(n).map(j => cell(x, yb, Math.floor((from + j) / cols), (from + j) % cols, 1)).join('');
+    F.next.forEach(q => {
+      const x = xC(q.d), y = yW[q.w], hh = hW[q.w], yb = y + hh, dly = (q.d * 3 + 2 - q.w) * 40;
+      if (q.cap == null) { const s0 = nar ? 12 : 13; svg.append(tx(x + (nar ? 7 : 10), yT - 8, tw(t.closed, s0) < cw * .8 - 16 ? t.closed : t.closedS, s0, { fill: C.body })); return; }
+      const bk = Math.min(q.n, q.cap), full = Math.floor(bk / cols), pile = (d, fill, line, delay, name) => d && svg.append(sv('path', { d, fill, stroke: line, 'stroke-width': sw, 'data-m': name, class: a ? 'fade' : null, style: a ? { 'animation-delay': delay + 'ms' } : null }));
+      svg.append(sv('rect', { x: f1(x), y: f1(y), width: f1(cw), height: f1(hh), fill: '#fff', stroke: C.ink, 'stroke-width': 1.5 }));
+      pile(range(full).map(r => cell(x, yb, r, 0, cols)).join(''), C.pack, C.mid, dly, 'pack'); pile(singles(x, yb, full * cols, bk - full * cols), C.pack, C.mid, dly, 'one');
+      pile(singles(x, yb, bk, q.w < 2 ? q.free : 0), C.yellow, C.ink, 420 + dly, 'free'); pile(q.over ? singles(x, y0, 0, q.over) : '', C.fix, C.ink, 200 + dly, 'over');
+      // 넘친 집의 수는 맨 윗줄 상자 바로 옆에, 빈자리의 수는 제 칸 위의 노란 표에
+      if (q.over) { const top = q.over % cols, rr = Math.ceil(q.over / cols), lab = t.over(comma(q.over)), s = nar ? 12 : 15, fits = top && cw - top * cs > tw(lab, s, 700) + 8; svg.append(tx(fits ? x + top * cs + 7 : x, fits ? y0 - (rr - .5) * ch + s * .36 - (nar ? 2 : 0) : y0 - rr * ch - 7, lab, s, { w: 700 })); }
+      if (q.w < 2) {
+        const lab = q.free ? t.free(comma(q.free)) : t.full, ls = nar ? 12 : 13.5, tg = tw(lab, ls, 700) + (nar ? 10 : 18);
+        if (q.free) svg.append(sv('rect', { x: f1(x + cw - tg), y: f1(y - eg), width: f1(tg), height: eg, fill: C.yellow, stroke: C.ink, 'stroke-width': 1.5 })); svg.append(tx(x + cw - (q.free ? tg / 2 : 2), y - eg / 2 + 4.6, lab, ls, { a: q.free ? 'middle' : 'end', w: q.free ? 700 : 400, fill: q.free ? C.ink : C.body }));
+      }
+      const oh = q.over ? Math.ceil(q.over / cols) * ch + bd : 0;
+      items.push({ b: [x, y - oh, cw, hh + oh], rx: 3, hit: [x - bd / 2, y - oh - (q.w < 2 ? eg : 0), cw + bd, hh + oh + (q.w < 2 ? eg : 0)], t: `${t.dayL[q.d]} ${t.win[q.w]}`, r: [[comma(q.n), t.tip.book], [comma(q.cap), t.tip.cap], q.over ? [comma(q.over), t.tip.over] : [comma(q.free), t.tip.free], q.fill ? [comma(q.fill), t.tip.fill] : null] });
+    });
+    // 목요일 선반 위: 24일로 넘어가야 하는 집의 수와 아래로 가는 화살표
+    if (F.thu) {
+      const pd = nar ? 7 : 10, ax = xC(2) + pd, n = comma(F.thu), top = Math.max(2, y0 - rO * ch - 6), room = yT - (nar ? 20 : 26) - top, s1 = nar ? 12.5 : 14, lh = nar ? 16 : 18, aw = Math.min(34, cw * .19), mv = Math.max(...t.move.map(x => tw(x, s1, 700))) < cw - pd - aw - 6 ? t.move : t.moveS, fs = Math.min(88, (room - 2 * lh - 6) / .74, cw * .42), hA = Math.min(room, fs * .74 + 2 * lh + 6), yA = top + (room - hA) / 2, xa = ax - pd + cw - aw / 2 - 1, y1 = yT - 7, st = aw * .3;
+      svg.append(tx(ax - fs * .03, yA + fs * .74, n, f1(fs), { w: 700, ls: '-.05em' })); mv.forEach((x, i) => svg.append(tx(ax, yA + fs * .74 + (i + 1) * lh + 3, x, f1(Math.min(s1, s1 * (cw - pd - aw - 8) / tw(x, s1, 700))), { w: 700 })));
+      svg.append(sv('path', { d: `M${f1(xa - st / 2)} ${f1(yA + 1)}h${f1(st)}V${f1(y1 - aw * .62)}h${f1((aw - st) / 2)}L${f1(xa)} ${f1(y1)}L${f1(xa - aw / 2)} ${f1(y1 - aw * .62)}h${f1((aw - st) / 2)}Z`, fill: C.ink }));
+    }
+    plot.replaceChildren(svg);
+    items.sort((p, q) => p.b[0] - q.b[0] || q.b[1] - p.b[1]);
+    wireMarks(host, plot, items, f7Cur, svg);
+    $('#f7Sr').replaceChildren(srTable(t.sr, t.head, F.next.filter(s => s.cap != null).map(s => [`${t.dayL[s.d]} ${t.date(days[s.d])}, ${t.win[s.w]}`, comma(s.n), comma(s.cap), s.over ? t.over(comma(s.over)) : t.free(comma(s.free))])));
+  }
+
+  /* ================= 그림 8 · 매장 바닥의 외길: 길의 폭이 남은 다시 방문이다. 모퉁이마다 조치 하나로 끝난 집이 노란 지름길로 곧장 나가고 길이 그만큼 좁아진다. 점선이 목표를 넘는 자리이고, 길 끝에 결과를 가장 크게 적는다 ================= */
+  const f8Cur = { i: 1 };
+  function renderF8(animate) {
+    const F = facts(), t = L().f8, host = $('#f8'), plot = $('#f8Plot'), a = anim(animate);
+    $('#f8T').textContent = glue(t.title(F)); $('#f8S').textContent = glue(t.sub);
+    const W = Math.max(240, Math.round(plot.clientWidth)), H = Math.max(400, Math.round(plot.clientHeight)); plot._w = Math.round(plot.clientWidth); plot._h = Math.round(plot.clientHeight);
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': plain(`${t.title(F)}. ${t.sub}`) }), items = [];
+    const N = [F.second].concat(F.fixes.map(x => x.left)), th = 45, G = [52, 52, 34], k = Math.min((H - th - sum(G) - 4) / sum(N), W * .27 / Math.max(N[1], N[3])), w = N.map(n => n * k), e = F.fixes.map(x => x.n * k), y = []; let yy = th + Math.max(0, H - th - sum(G) - 4 - sum(w)) / 2;
+    w.forEach((x, i) => { y.push(yy); yy += x + (G[i] || 0); });
+    // 오른쪽 두 모퉁이는 바깥 끝을 한 선에 맞춘다. 마지막 길은 가운데에서 끝나고 그 왼쪽이 결과 자리다
+    const fin = pct(F.fixes[2].rate), fsz = Math.min(50, W * .115), fw = tw(fin, fsz, 700) * .96, xa = W - (G[0] / 2 + w[1]) - 2, xb = W - (G[2] / 2 + w[3]) - 2, xl = Math.max(G[1] / 2 + w[2] + 2, 74), hd = Math.min(22, w[3] * .5), x4 = Math.max(fw, tw(t.end, 14)) + (F.reach === 3 ? 46 : 22), A = (r, sweep, x, Y) => `A${f1(r)} ${f1(r)} 0 0 ${sweep} ${f1(x)} ${f1(Y)}`;
+    // 파란 길 하나를 바깥쪽부터 한 바퀴 돌아 그린다
+    const d = `M1 ${f1(y[0])}H${f1(xa)}V${f1(y[0] + e[0])}${A(G[0] / 2 + w[1], 1, xa, y[1] + w[1])}H${f1(xl)}${A(G[1] / 2, 0, xl, y[2])}H${f1(xb)}V${f1(y[2] + e[2])}${A(G[2] / 2 + w[3], 1, xb, y[3] + w[3])}H${f1(x4 + hd)}L${f1(x4)} ${f1(y[3] + w[3] / 2)}L${f1(x4 + hd)} ${f1(y[3])}H${f1(xb)}${A(G[2] / 2, 0, xb, y[2] + w[2])}H${f1(xl)}${A(G[1] / 2 + w[2], 1, xl, y[1] + e[1])}V${f1(y[1])}H${f1(xa)}${A(G[0] / 2, 0, xa, y[0] + w[0])}H1Z`;
+    svg.append(sv('path', { d, fill: C.fix, stroke: C.ink, 'stroke-width': 1.5, 'stroke-linejoin': 'round', class: a ? 'fade' : null }));
+    // 노란 지름길: 끝이 뾰족한 띠
+    e.forEach((q, i) => { if (!F.fixes[i].n) return; const l = i === 1, x0 = l ? xl : i ? xb : xa, x1 = l ? 1 : W - 1, p = Math.min(16, q * .6) * (l ? 1 : -1), Y = y[i]; svg.append(sv('path', { d: `M${f1(x0)} ${f1(Y)}H${f1(x1 + p)}L${f1(x1)} ${f1(Y + q / 2)}L${f1(x1 + p)} ${f1(Y + q)}H${f1(x0)}Z`, fill: C.yellow, stroke: C.ink, 'stroke-width': 1.5, 'stroke-linejoin': 'round', class: a ? 'fade' : null, style: a ? { 'animation-delay': 220 + i * 140 + 'ms' } : null })); });
+    // 길 위의 숫자, 비율, 흰 바닥 화살표. 마지막 비율만 길 밖에 크게
+    w.forEach((q, i) => {
+      const left = i % 2, last = i === 3, yc = y[i] + q / 2, fs0 = Math.max(17, Math.min(42, q * .56)), rt = i ? F.fixes[i - 1].rate : F.rate, big = !i && q > 60, x0 = last ? x4 + hd + 8 : !i && W < 380 ? 16 : xl + 6, xr = (i < 2 ? xa : xb) - 6, hit = i === F.reach + 1 && i, ps0 = Math.max(15, Math.min(22, q * .36)) * (hit ? 1.15 : 1), fit = i && !last ? Math.min(1, (xr - x0 - 9) / (tw(comma(N[i]), fs0, 700) * .97 + tw(pct(rt), ps0))) : 1, fs = fs0 * fit, ps = ps0 * Math.max(fit, .75);
+      const nw = tw(comma(N[i]), fs, 700) * .97, pw = last ? 0 : Math.max(tw(pct(rt), ps), big ? tw(t.rate, 13.5) : 0), under = big && xr - x0 - pw - nw - 7 - tw(t.sec, 13.5) < 16, both = !under || xr - x0 - 2 - tw(t.sec, 13.5) - tw(t.rate, 13.5) > 9, nx = last ? xr - nw : x0;
+      svg.append(tx(nx, yc + (under ? 4 : fs * .36), comma(N[i]), f1(fs), { w: 700, fill: '#fff', ls: '-.03em' })); if (!last) svg.append(tx(xr, yc + (under ? 4 : big ? -1 : ps * .36), pct(rt), f1(ps), { a: 'end', w: hit ? 700 : 400, fill: '#fff' }));
+      if (big) svg.append(tx(xr, yc + (under ? 23 : 17), t.rate, 13.5, { a: 'end', fill: '#fff' }), under ? both && tx(nx + 1, yc + 23, t.sec, 13.5, { fill: '#fff' }) || '' : tx(nx + nw + 7, yc + fs * .36, t.sec, 13.5, { fill: '#fff' }));
+      const as = Math.min(30, q * .56), nr = last ? x0 : nx + nw + (big ? under ? Math.max(0, tw(t.sec, 13.5) - nw) : tw(t.sec, 13.5) + 7 : 0), re = last ? nx : xr - pw, xm = (nr + re) / 2, dx = left ? -1 : 1, al = as * 1.25;
+      if (re - nr > al + 14) svg.append(sv('path', { d: `M${f1(xm - dx * al / 2)} ${f1(yc - as * .17)}H${f1(xm + dx * (al / 2 - as * .52))}V${f1(yc - as / 2)}L${f1(xm + dx * al / 2)} ${f1(yc)}L${f1(xm + dx * (al / 2 - as * .52))} ${f1(yc + as / 2)}V${f1(yc + as * .17)}H${f1(xm - dx * al / 2)}Z`, fill: '#fff' }));
+      items.push({ b: last ? [x4, y[3], xb - x4, q] : [xl, y[i], (i < 2 ? xa : xb) - xl, q], rx: 3, hit: [0, y[i] - (i ? G[i - 1] : th), W, q + (i ? G[i - 1] : th)], t: t.row[i], r: (i ? [[comma(F.fixes[i - 1].n), t.tip.off], [comma(N[i]), t.tip.left]] : [[comma(N[0]), t.tip.sec]]).concat([[pct(rt), t.tip.rate]]) });
+    });
+    const yf = Math.min(H - 3, y[3] + w[3] / 2 + fsz * .36 + 6); svg.append(tx(-2, yf, fin, f1(fsz), { w: 700, ls: '-.04em' }), tx(0, yf - fsz * .74 - 8, t.end, 14, { fill: C.body }));
+    // 조치 이름은 저마다의 지름길 바로 위에
+    const why = t.why(F), goal = TARGET.built + '%', crewW = tw('−' + comma(F.fixes[1].n), 17, 700) + 7, crew = t.crewS && crewW + tw(t.row[2], 15, 700) > (F.reach === 0 ? xa + 7 - tw(goal, 15, 700) : xa + 18) ? t.crewS : t.row[2];
+    F.fixes.forEach((f, i) => { const l = i === 1, x = l ? 0 : W, an = l ? null : 'end', n = f.n ? '−' + comma(f.n) : '0', nw = tw(n, 17, 700), nm = l ? crew : t.row[i + 1], rw = tw(nm, 15, 700), y1 = y[i] - 26; svg.append(tx(l ? 0 : W - rw - 7, y1, n, 17, { w: 700, a: l ? null : 'end' }), tx(l ? nw + 7 : W, y1, nm, 15, { w: 700, a: an }), tx(x, y[i] - 8, why[i + 1], 13, { a: an, fill: C.body })); });
+    // 목표를 넘는 자리의 점선
+    let tl = t.line(TARGET.built); const dash = (x1, y1, x2, y2) => svg.append(sv('line', { x1: f1(x1), y1: f1(y1), x2: f1(x2), y2: f1(y2), stroke: C.ink, 'stroke-width': 2, 'stroke-dasharray': '5 3.5' })), R = F.reach;
+    if (R === -1) { if (W - Math.max(tw(why[1], 13), tw('−' + comma(F.fixes[0].n), 17, 700) + 7 + tw(t.row[1], 15, 700)) - tw(tl, 15, 700) < 14) tl = goal; dash(9, y[0] - 8, 9, y[0] + w[0] + 4); svg.append(tx(0, y[0] - 13, tl, 15, { w: 700 })); }
+    else if (R === 3) { const x = x4 - 13; dash(x, y[3] - 9, x, y[3] + w[3] + 9); svg.append(tx(x + 6, y[3] - 9, tl, 15, { w: 700 })); }
+    else { const l = R === 1, gr = G[R] / 2, yc = y[R] + w[R] + gr, xr = R ? xb : xa, xi = l ? xl - gr : xr + gr, xo = l ? xi - w[R + 1] : xi + w[R + 1], o = l ? -1 : 1; const fw2 = Math.max(tw(why[R + 2], 13), tw('−' + comma(F.fixes[R + 1].n), 17, 700) + 7 + tw(R ? t.row[R + 2] : crew, 15, 700)); if (W - 9 - (l ? xi : W - xi) - tw(tl, 15, 700) - fw2 < 16) tl = goal;
+      dash(xi - o * 5, yc, xo + o * 6, yc); svg.append(tx(xi - o * 9, yc + 5, tl, 15, { w: 700, a: l ? null : 'end' })); }
+    plot.replaceChildren(svg);
+    wireMarks(host, plot, items, f8Cur, svg);
+    $('#f8Sr').replaceChildren(srTable(t.sr, t.head, items.map((c, i) => [t.row[i], i ? comma(F.fixes[i - 1].n) : '', comma(N[i]), pct(i ? F.fixes[i - 1].rate : F.rate)])));
+  }
+
+  /* ================= 필터: 가구 종류(전체 · 옷장 · 침대 · 수납장 · 주방 · 소파). 파란 띠 위의 알약, 고른 것만 노랑 ================= */
+  const segEl = $('#famSeg');
+  for (const v of VIEWS) {
+    const b = h('button', { type: 'button', id: 'tab-' + v, role: 'tab', 'aria-controls': 'panel', 'data-k': v });
+    b.addEventListener('click', () => select(v));
+    segEl.append(b);
+  }
+  const arrowNav = (el, keysList, cur, go) => el.addEventListener('keydown', e => {
+    const idx = keysList.indexOf(cur()), next = { ArrowRight: idx + 1, ArrowLeft: idx - 1, Home: 0, End: keysList.length - 1 }[e.key];
+    if (next == null) return;
+    e.preventDefault(); go(keysList[(next + keysList.length) % keysList.length]);
+  });
+  arrowNav(segEl, VIEWS, () => state.view, k => { select(k); $('#tab-' + k).focus(); });
+  function syncTabs() {
+    for (const b of $$('button', segEl)) {
+      const v = b.dataset.k, on = v === state.view;
+      b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      b.textContent = L().views[v];
+    }
+    $('#panel').setAttribute('aria-labelledby', 'tab-' + state.view);
+  }
+
+  /* ================= 언어와 그리기 ================= */
+  function applyLang() {
+    const t = L();
+    document.documentElement.lang = state.lang;
+    $$('.tip').forEach(tip => { tip.classList.remove('on'); tip.replaceChildren(); });
+    document.title = t.docTitle;
+    for (const el of $$('[data-i18n]')) { const val = pick(t, el.dataset.i18n); if (typeof val === 'string') setRich(el, val); }
+    segEl.setAttribute('aria-label', t.viewLabel);
+    for (const b of $$('#langSeg button')) b.setAttribute('aria-pressed', b.dataset.lang === state.lang ? 'true' : 'false');
+    $('#langSeg').setAttribute('aria-label', KO() ? '언어' : 'Language');
+    const back = $('#backLink');
+    back.textContent = FROM_BLOG ? t.back.post : t.back.gallery;
+    back.href = BLOG[state.lang] + (FROM_BLOG ? 'style-' + SLUG : 'gallery') + '/';
+    syncTabs();
+  }
+  function renderAll(animate) { renderHead(); renderF4(animate); renderF6(); renderF5(animate); renderF7(animate); renderF8(animate); }
+  function keepInUrl() {
+    try {
+      const u = new URL(location.href);
+      u.searchParams.set('lang', state.lang);
+      if (state.view === 'ALL') u.searchParams.delete('furniture'); else u.searchParams.set('furniture', PARAM[state.view]);
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) { /* 주소를 못 바꾸는 환경에서는 화면만 바뀐다 */ }
+  }
+  function select(v) {
+    if (v === state.view) return;
+    state.view = v; state.all = false;
+    $$('.tip').forEach(tip => tip.classList.remove('on'));
+    syncTabs(); renderAll(true); keepInUrl();
+  }
+  for (const b of $$('#langSeg button')) b.addEventListener('click', () => { if (b.dataset.lang === state.lang) return; state.lang = b.dataset.lang; applyLang(); renderAll(false); keepInUrl(); });
+
+  applyLang();
+  renderAll(true);
+  // 처음 1.2초 안에 다시 그리면(서체가 늦게 오거나 칸 크기가 자리 잡을 때) 움직임을 다시 보인다. 그 뒤로는 바로 그린다
+  const T0 = performance.now(), early = () => performance.now() - T0 < 1200;
+  const redraws = [['#f4t', () => renderTrend(early())], ['#f4Plot', () => renderF4(early())], ['#f5Plot', () => renderF5(early())], ['#f7Plot', () => renderF7(early())], ['#f8Plot', () => renderF8(early())]];
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(entries => {
+      for (const en of entries) {
+        const r = redraws.find(x => $(x[0]) === en.target);
+        if (!r) continue;
+        const el = en.target;
+        if (Math.round(el.clientWidth) !== el._w || (el._h != null && Math.round(el.clientHeight) !== el._h)) r[1]();
+      }
+    });
+    redraws.forEach(([sel]) => ro.observe($(sel)));
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { renderHead(); redraws.forEach(r => r[1]()); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Toyota style · Vizney Motors paint quality improvement report</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300..900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="/gallery/lib/embed.js" defer></script>
+<style>
+  /* Toyota 스타일. 문제 하나를 종이 한 장에 정리하는 A3 보고서의 차례(배경 → 현상 → 목표 → 원인 → 대책 → 효과 → 후속 조치)와
+     QC 그림(불량 위치를 점으로 찍는 검사표 · 관리도 · 하나씩 세는 도수표), toyota.com(2026-12-30 실측)의 회색 바탕 #f6f6f6 · 검정 알약 · 2px 먹선 · 숫자 위 라벨 아래 제원 쌍을 읽었다.
+     로고 · 자체 서체(Toyota Type) · 차량 사진과 모델명 · 실제 공장과 수치는 쓰지 않는다. 글자는 Nunito Sans(OFL), 한국어는 Pretendard(OFL).
+     빨강의 뜻은 하나다: 목표나 기준을 넘었거나 늦은 것. 목표를 지킨 값부터 검정이다. 점선은 아직 오지 않은 것이다.
+     왼쪽 차체를 덮은 검은 점이 오른쪽에서 사라지고 빨간 한 줄만 그대로 남는 것이 이 화면의 이야기다.
+     세는 것은 하나씩 그린다: 점 하나가 불량 한 건, 네모 하나가 한 시간, 가는 선 하나가 섬유 한 올. */
+  :root{
+    --page:#f6f6f6; --paper:#ffffff;
+    --ink:#000000; --body:#1a1a1a; --soft:#606060; --line:#d8d8d8; --hair:#e6e6e6;
+    --mid:#949494; --ctx:#b0b0b0; --red:#d32535;
+    --font:"Nunito Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    --pad:32px; --bx:26px; --vd:221px; --ease:cubic-bezier(.25,.1,.25,1);
+  }
+  html[lang="ko"]{--font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{margin:0;background:var(--page);color:var(--body);font-family:var(--font);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums lining-nums}
+  h1,h2,h3,p,ul,ol,dl,dd,dt,figure{margin:0;padding:0}
+  ul,ol{list-style:none}
+  button{font:inherit;color:inherit;letter-spacing:inherit}
+  a{color:inherit}
+  html[lang="ko"] body{word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.02em}
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  :focus-visible{outline:2px solid #000;outline-offset:2px;box-shadow:0 0 0 5px #fff}
+  .wrap{max-width:1400px;margin:0 auto;padding:0 var(--pad)}
+  .cap{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;line-height:1.4}
+  html[lang="ko"] .cap{font-size:12.5px;font-weight:700;letter-spacing:0}
+  .cn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.46em;height:1.46em;border-radius:50%;background:#000;color:#fff;font-size:.8em;font-weight:800;font-style:normal;line-height:1;letter-spacing:0;vertical-align:.06em;margin:0 .06em}
+  .cn.lt{background:var(--red)}
+  .nb{white-space:nowrap}
+  .mk{display:block;flex:none}
+  .red{color:var(--red)}
+  /* ---------- 머리: 회사 · 보고서 · 기간 | 부스 알약 | EN/KO ---------- */
+  .hd{display:flex;align-items:center;gap:8px 24px;min-height:52px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  .co{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+  .co b{font-size:17px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+  .co span{font-size:14px;color:var(--soft)}
+  .rp{display:flex;align-items:baseline;gap:10px;margin-right:auto;padding-left:24px;border-left:1px solid var(--line);white-space:nowrap}
+  .rp b{font-size:17px;font-weight:700;color:var(--ink)}
+  .rp span{font-size:14px;color:var(--soft)}
+  .seg{display:flex;gap:8px;flex-wrap:wrap}
+  .seg button,.modes button{height:36px;padding:0 20px;border:1px solid #767676;border-radius:40px;background:#fff;font-size:14px;font-weight:700;line-height:1;color:var(--ink);cursor:pointer;white-space:nowrap;transition:background-color .2s var(--ease)}
+  .seg button:hover,.modes button:hover{background:var(--hair)}
+  .seg button[aria-selected="true"],.modes button[aria-selected="true"]{background:#000;border-color:#000;color:#fff}
+  .lang{display:flex;gap:14px}
+  .lang button{height:36px;padding:0;border:0;background:none;font-size:13.5px;font-weight:700;color:var(--soft);cursor:pointer}
+  .lang button[aria-pressed="true"]{color:#000;box-shadow:inset 0 -2px 0 #000}
+  /* ---------- A3 한 장: 2px 먹선 테두리의 종이. 폭 1400 이상에서 정확히 A3 가로(420 : 297)다. 가운데 접는 선 왼쪽은 문제(10월), 오른쪽은 답(지난주)이다.
+     앞의 두 줄 1 | 5와 2 | 6은 접는 선을 지나 높이가 같고, 그 아래는 왼쪽(3 목표 한 줄, 4 원인 사다리)과 오른쪽(7, 8)이 저마다의 높이로 서서 종이 끝에서 만난다. DOM은 1에서 8까지 차례대로 ---------- */
+  .sheet{background:var(--paper);border:2px solid #000;overflow-x:clip}
+  .a3-t{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--vd)*2)}
+  .a3-h{padding:9px var(--bx) 10px;min-width:0}
+  .tl{display:flex;align-items:baseline;gap:0 16px;font-size:12.5px;line-height:16px;color:var(--soft);white-space:nowrap}
+  .tl .cap{line-height:16px;color:var(--ink)}
+  .mkey{display:flex;gap:13px;margin-left:auto;font-size:12px;color:var(--soft)}
+  .mkey span{display:flex;align-items:center;gap:5px}
+  h1 span{display:block;text-wrap:balance}
+  h1{margin-top:2px;font-size:31px;line-height:1.16;font-weight:700;letter-spacing:-.028em;color:var(--ink)}
+  html[lang="ko"] h1{font-size:28.5px;line-height:1.26;letter-spacing:-.045em}
+  .vds{display:grid;grid-template-columns:1fr 1fr}
+  .vds div{min-width:0;padding:9px 14px 6px;border-left:1px solid #000}
+  .vds div:first-child{border-left-width:2px}
+  .vds dt{display:flex;align-items:baseline;gap:8px;line-height:16px;white-space:nowrap} .vds dt .cap{line-height:16px;color:var(--ink)} .vds .u{font-size:12px;color:var(--soft)}
+  .vds dd{display:flex;align-items:center;gap:13px;font-size:12.5px;line-height:1.35;color:var(--soft);white-space:nowrap}
+  .vds b{font-size:46px;font-weight:700;line-height:1.06;letter-spacing:-.036em;color:var(--ink);font-variant-numeric:proportional-nums lining-nums}
+  .vds dd + dd{display:block} .vds i{display:inline-block;font-style:normal;white-space:nowrap}
+  .vds .no b{color:var(--red)}
+  .sl{display:block;flex:none} .vds .wm{display:grid;gap:3px;line-height:14px}
+  .vds .off > *,.cal .off{opacity:.28}
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .a3 .cols{grid-template-rows:auto auto auto auto 1fr auto}
+  .l,.bp{grid-column:1} .r,.bd{grid-column:2;border-left:2px solid #000}
+  .bp,.bd{grid-row:1} .r1{grid-row:2} .r2{grid-row:3} .gl{grid-row:4} .ld{grid-row:5 / span 2} .rs{grid-row:4 / span 2} .fu{grid-row:6}
+  .r2,.gl,.ld,.rs,.fu{border-top:1px solid #000}
+  /* PDCA 진행: 검은 띠가 단계의 이름이자 진행표다. 흰 네모는 그 단계가 맡은 칸 번호. CHECK는 부스마다의 표시를 이름 곁에 두고, 목표를 넘은 부스에만 라인의 안돈처럼 빨간 등이 켜진다 */
+  .band{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:#000;color:#fff}
+  .band.bd{border-left-color:#767676;grid-template-columns:minmax(0,1fr) var(--vd) var(--vd)}
+  .band li{display:flex;align-items:center;gap:0 8px;min-width:0;min-height:35px;padding:0 4px 0 14px}
+  .band li:first-child{padding-left:var(--bx)}
+  .band li + li{border-left:1px solid #767676}
+  .band b{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;line-height:1.3}
+  .band .bx{display:flex;gap:3px}
+  .band .bx i{display:grid;place-items:center;width:16px;height:16px;background:#fff;color:#000;font-size:11px;font-style:normal;font-weight:800;line-height:1}
+  .band .st{font-size:13.5px;font-weight:500;line-height:1.3;white-space:nowrap}
+  .band .lamp{margin:0 -2px} .band .ab{display:flex;align-items:center;gap:4px;font-weight:700} .band .ab .mk{width:15px;height:15px} .band .ab .lamp{width:20px;height:20px;margin:0} .band .ab .mk:not(.lamp){margin-right:5px}
+  .box{position:relative;display:flex;flex-direction:column;min-width:0;padding:10px var(--bx) 9px}
+  .bh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;align-items:center}
+  .bh.nn{grid-template-columns:minmax(0,1fr) auto}
+  .bh .no{grid-row:1 / span 2;align-self:start;display:grid;place-items:center;width:36px;height:36px;background:#000;color:#fff;font-size:20px;font-weight:800;line-height:1}
+  .bh .cap{color:var(--ink);font-size:11px;line-height:15px}
+  .bh .rt{justify-self:end;display:flex;align-items:center;gap:6px;font-size:12.5px;line-height:15px;color:var(--soft);white-space:nowrap}
+  .bh h3{grid-column:2 / -1} .bh.nn h3{grid-column:1 / -1}
+  h3{font-size:18.5px;line-height:1.22;font-weight:700;letter-spacing:-.014em;color:var(--ink);text-wrap:balance}
+  html[lang="ko"] h3{font-size:18px;line-height:1.26;letter-spacing:-.035em}
+  .dot{width:7px;height:7px;border-radius:50%;background:#000}
+  .plot{position:relative;flex:1 1 auto;min-height:132px;margin-top:8px}
+  .plot svg{position:absolute;left:0;top:0;display:block;overflow:visible}
+  .plot text,.map text,.tag text,.hb text{font-family:var(--font);font-variant-numeric:proportional-nums lining-nums}
+  .plot:focus-visible,.rows:focus-visible{outline-offset:4px}
+  /* 1 배경: 네모 하나가 한 시간 */
+  .hb{margin-top:9px}
+  .hb svg{display:block;overflow:visible}
+  .hs{transition:opacity .15s ease} .hs.dim{opacity:.3}
+  /* 2 · 6 개선 전과 후: 같은 그림, 같은 눈금. 큰 숫자 둘이 접는 선에서 만나고, 빨간 선 하나가 두 차체를 잇는다. 선 위는 100대당 건수, 아래는 그 줄에 앉은 건수 */
+  .ba{position:relative;display:grid;margin-top:auto;padding-top:7px}
+  .bf{grid-template-columns:325px minmax(0,1fr)} .af{grid-template-columns:minmax(0,1fr) 325px}
+  .bn1{position:relative;min-width:0;font-size:13.5px;line-height:1.3;color:var(--body)}
+  .bf .bn1{padding-right:42px;text-align:right} .af .bn1{padding-left:46px}
+  .bn1 b{display:block;font-weight:700;color:var(--ink);font-variant-numeric:proportional-nums lining-nums}
+  .bn1 p b{font-size:84px;line-height:.84;letter-spacing:-.05em} .bf .bn1 p b{margin-right:-.012em} .af .bn1 p b{margin-left:-.045em} .af .low b{margin-left:-.04em}
+  .bn1 span{display:block} .bn1 span i{font-style:normal;white-space:nowrap}
+  .bn1 p span{margin-top:9px;font-weight:600;color:var(--ink)} .bn1 b.red,.low.red b{color:var(--red)}
+  .low{position:absolute;top:calc(var(--ly,106px) + 9px);left:0;right:0}
+  .bf .low{right:42px} .af .low{left:46px}
+  .low b{font-size:44px;line-height:1;letter-spacing:-.04em;white-space:nowrap} .bn1 span.nb{display:inline} .low span i.cn{display:inline-flex;vertical-align:-.12em} .low small{font-size:.5em;font-weight:700;letter-spacing:-.02em;color:var(--body)} .low .cn{margin:0;font-size:10.5px;background:var(--red)}
+  .low span{margin-top:3px} .low span i{display:block}
+  .tag{position:absolute;z-index:2;left:calc(-1 * var(--bx) - 1px);top:21px;transform:translateX(calc(-50% + 3px));pointer-events:none}
+  .tag svg{display:block}
+  .map svg{display:block;max-width:100%;height:auto;overflow:visible}
+  .ol{fill:none;stroke:#6e6e6e;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+  .ct{fill:none;stroke:#949494;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+  .gs{fill:none;stroke:#c4c4c4;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+  .pn{fill:#fff;fill-opacity:0;stroke:#949494;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+  .sd .pn{stroke:none} .on .pn{stroke:#000;stroke-width:2.8}
+  .dt{fill:#000;pointer-events:none} .dt .r{fill:var(--red)}
+  .sm{pointer-events:none;stroke:var(--red);stroke-width:1.2}
+  /* 3 목표: 큰 숫자 셋이 곧 칸의 제목이다. 곁의 두 줄이 단위와 조건 */
+  .goal{display:flex;align-items:center;justify-content:space-between;gap:0 14px;margin-top:4px;line-height:1!important;letter-spacing:0!important}
+  .gp{display:flex;align-items:center;gap:9px;white-space:nowrap} .gp + .gp{padding-left:15px;border-left:1px solid var(--line)}
+  .gp b{font-size:39px;font-weight:700;line-height:34px;letter-spacing:-.045em;color:var(--ink);font-variant-numeric:proportional-nums lining-nums}
+  .gp span{font-size:13px;font-weight:500;line-height:1.27;color:var(--body)} .gp i{display:block;font-style:normal}
+  /* 4 원인 사다리: 남은 몫은 회색, 떨어져 나간 몫은 옅게 두고 그 곁에 이름과 값과 맡은 대책, 마지막에 남은 몫은 검정이고 근본 원인의 띠로 이어진다 */
+  .wy{flex:1 1 auto;display:grid;grid-auto-rows:minmax(0,1fr);margin-top:9px;--lab:122px}
+  .wy li{display:grid;grid-template-columns:214px minmax(0,1fr);align-items:stretch;column-gap:12px;min-height:38px}
+  .wy .tx{display:flex;flex-direction:column;justify-content:center;min-width:0;font-size:14.5px;line-height:1.22;color:var(--body)}
+  .wy .tx i{font-size:11px;font-style:normal;font-weight:800;letter-spacing:.09em;line-height:1.35;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+  html[lang="ko"] .wy .tx i{font-size:12.5px;letter-spacing:0}
+  .wy .br{display:flex;padding-bottom:2px} .wy .last .br{padding-bottom:0}
+  .wy .co-r,.wy .co-x{flex:none;width:calc((100% - var(--lab))*var(--f))}
+  .wy .co-r{display:flex;align-items:center;justify-content:flex-end;gap:6px;padding-right:8px;background:var(--ctx);color:#000}
+  .wy .co-r b{font-size:18px;font-weight:700;letter-spacing:-.02em}
+  .wy .last .co-r{background:#000;color:#fff} .wy .last .co-r b{font-size:22px;font-weight:800} .wy .co-r .cn{background:#fff;color:#000;font-size:12px;margin:0}
+  .wy .co-x{background:var(--hair)} .wy .co-x.lt{background:var(--red)}
+  .wy .co-l{display:flex;flex-direction:column;justify-content:center;padding-left:9px;font-size:13px;line-height:1.28;color:var(--body);white-space:nowrap}
+  .wy .co-l{gap:4px} .wy .co-l > span{display:flex;align-items:center;gap:5px} .wy .co-l em{font-style:normal} .wy .co-l u{display:flex;align-items:center;gap:3px;font-weight:700;text-decoration:none;color:var(--ink)} .wy .co-l .cn{font-size:10.5px;margin:0} .wy .co-l .cn{margin-left:2px}
+  .wy li.on .tx > span{color:#000;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+  .rc{display:flex;align-items:center;gap:14px;min-height:36px;padding:0 12px;background:#000;color:#fff}
+  .rc .cap{flex:none;font-size:11px}
+  .rc p{font-size:14.5px;font-weight:600;line-height:1.3} .rc .cn{background:#fff;color:#000}
+  /* 8 달력: 지난 네 주 → 휴무 두 주 → 1월 네 주 → 승인하는 날. 고리는 목표를 지킨 주, 점선 고리는 지켜야 할 주 */
+  .cal{display:grid;grid-template-columns:60px repeat(10,minmax(0,1fr)) minmax(0,1.2fr);grid-template-rows:18px 33px 33px 22px 20px;margin-top:auto;padding-top:8px;text-align:center}
+  .cal i,.cal em{font-style:normal}
+  .cal .hd0{font-size:12px;line-height:15px;color:var(--soft);white-space:nowrap}
+  .cal .rh0{text-align:left} .cal .td{align-self:start;justify-self:center;padding:0 6px;background:#000;color:#fff;font-weight:700}
+  .cal .rh{grid-column:1;align-self:center;text-align:left;font-size:13.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+  .cal .bs{display:none}
+  .cal .c,.cal .nx{display:grid;place-items:center;cursor:default}
+  .cal .c i,.cal .nx i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:14.5px;font-weight:500;letter-spacing:-.01em;color:var(--body)}
+  .cal .ok i{border:2.4px solid #000;font-size:13.5px;font-weight:800;color:var(--ink)}
+  .cal .bad i{font-weight:800;color:var(--red)}
+  .cal .nx i{border:1.5px dashed #767676}
+  .cal .off0{margin:1px 5px;background:#f0f0f0}
+  .cal .offT{align-self:center;font-size:12.5px;line-height:1.2;color:var(--body)} .cal .offT i{display:block;white-space:nowrap}
+  .cal .late{align-self:center;display:flex;align-items:center;justify-content:flex-end;gap:5px;padding-right:calc(25% - 8px);font-size:12.5px;font-weight:800;line-height:1.1;color:var(--red);white-space:nowrap} .cal .late .cn{margin:0;background:var(--red);font-size:11px}
+  .cal .shut{position:relative;align-self:center;padding-left:11px;text-align:left;font-size:12.5px;font-weight:800;line-height:1.14;color:var(--ink);white-space:nowrap}
+  .cal .shut::before{content:"";position:absolute;left:0;top:-2px;bottom:-2px;width:4px;background:#000} .cal .shut i{display:block}
+  .cal .ac{justify-self:start;align-self:end;padding-left:7px;border-left:1.5px solid #000;font-size:12.5px;line-height:17px;color:var(--body);white-space:nowrap}
+  .cal .ac em{display:flex;align-items:center;gap:0 2px;white-space:pre} .cal .ac .cn{margin:0;font-size:10.8px}
+  .cal .lg0{grid-column:1 / span 5;grid-row:5;justify-self:start;align-self:end;display:flex;align-items:center;font-size:12.5px;line-height:17px;color:var(--soft);white-space:nowrap}
+  .cal .lg0 i{width:12px;height:12px;margin-right:6px;border-radius:50%;border:2px solid #000} .cal .lg0 .b{margin-left:14px;border:1.5px dashed #767676}
+  .cal .c.on i{outline:1.5px solid #000;outline-offset:1px} .cal .shut.on i,.cal .late.on em,.cal .ac.on em{box-shadow:inset 0 -1.5px 0 #000}
+  /* 5 대책표: 무엇을 · 누가 · 언제 · 효과. 늦은 줄만 빨강, 점선 막대는 예상 */
+  .cms{margin-top:5px}
+  .cms li{display:grid;grid-template-columns:18px minmax(0,1fr) 104px 104px 32px 78px;align-items:baseline;column-gap:10px;min-height:19px;border-top:1px solid var(--hair);font-size:13px;line-height:1.2;color:var(--soft);white-space:nowrap}
+  .cms li:first-child{border-top:0} .cms li > :not(.cn,.eb){line-height:17px}
+  .cms .cn,.cms .eb,.cms .mk{align-self:center} .cms .cn{margin:0;font-size:11.2px} .cms .nm{font-weight:700;letter-spacing:-.008em;color:var(--ink)} .cms .ow{font-size:12.5px}
+  .cms .st{display:flex;align-items:baseline;gap:6px;font-size:12.5px;color:var(--body)} .cms s{font-weight:500;text-decoration-thickness:1.2px}
+  .cms .ef{text-align:right;font-size:14px;font-weight:800;color:var(--ink)}
+  .cms .eb{display:flex;align-items:center;height:11px} .cms .eb i{height:100%;background:#000} .cms .ex i{background:none;border:1.5px dashed var(--red)}
+  .cms .wait .cn{background:#767676}
+  .cms .late .cn{background:var(--red)} .cms .late .nm,.cms .late .st,.cms .late .ef{font-weight:800;color:var(--red)}
+  .cms .on{background:var(--page)}
+  /* 8 후속 조치, 좁은 화면: 달력 아래의 날짜 목록 */
+  .fd{display:grid;grid-column:1 / -1;grid-template-columns:74px minmax(0,1fr);column-gap:12px;text-align:left;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--hair);font-size:14px;line-height:1.35;color:var(--body)}
+  .cal .fd:last-child{border-bottom:0}
+  .fd b{font-size:16px;font-weight:700;letter-spacing:-.01em;color:var(--ink);white-space:nowrap} .fd b.red{color:var(--red)}
+  .fd.cl span{font-weight:800;color:var(--ink)}
+  /* ---------- 첨부: 같은 종이의 둘째 장. 접는 선이 첫 장과 같은 자리다 ---------- */
+  .att{margin-top:26px}
+  .att .box{padding-top:16px;padding-bottom:18px}
+  .att .plot{min-height:276px;margin-top:14px}
+  /* ---------- 툴팁 ---------- */
+  .tip{position:absolute;z-index:8;left:0;top:0;pointer-events:none;min-width:170px;max-width:320px;background:#fff;color:var(--body);border:1.5px solid #000;padding:8px 13px 9px;opacity:0;transition:opacity .12s ease}
+  .tip.on{opacity:1}
+  .tip-h{font-size:13.5px;font-weight:800;color:var(--ink);margin-bottom:2px}
+  .tip-s{font-size:12.5px;line-height:1.4;color:var(--soft);margin:0 0 4px;white-space:normal}
+  .tip-r{display:flex;align-items:center;gap:7px;font-size:13px;line-height:1.55;white-space:nowrap}
+  .tip-r i{flex:none;width:10px;height:10px;background:var(--c)}
+  .tip-r i.ln{height:0;background:none;border-top:2px dashed var(--c)}
+  .tip-r b{font-size:14px;font-weight:800;color:var(--ink)}
+  .tip-r span{color:var(--soft)}
+  .tip-r .bad{color:var(--red);font-weight:700}
+  /* ---------- 바닥 ---------- */
+  .foot{margin-top:72px;border-top:1px solid var(--line);color:var(--body);font-size:13px;line-height:1.6}
+  .foot .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 40px;padding-top:22px;padding-bottom:36px}
+  .foot .back{flex:none;font-weight:700;color:var(--ink);white-space:nowrap;text-decoration:underline;text-decoration-color:var(--ctx);text-decoration-thickness:1px;text-underline-offset:4px}
+  .foot .back:hover{text-decoration-color:#000}
+  .foot p{max-width:108ch}
+  .foot p + p{margin-top:6px}
+  /* ---------- 움직임 ---------- */
+  .fade{animation:fade .4s ease both}
+  @keyframes fade{from{opacity:0}}
+  .grow{transform-box:fill-box;transform-origin:bottom;animation:growy .5s var(--ease) both}
+  @keyframes growy{from{transform:scale(1,0)}}
+  .growx{transform-origin:left;animation:growx .5s var(--ease) both}
+  @keyframes growx{from{transform:scale(0,1)}}
+  .draw{stroke-dasharray:1;stroke-dashoffset:0;animation:draw .9s var(--ease) both}
+  @keyframes draw{from{stroke-dashoffset:1}}
+  .wipe{animation:wipe 1s var(--ease) both}
+  @keyframes wipe{from{clip-path:inset(-20px 100% -20px 0)}to{clip-path:inset(-20px -20px -20px 0)}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  /* ---------- 임베드(?embed=1 · lib/embed.js) ---------- */
+  html.vz-embed .foot{display:none}
+  html.vz-embed main{padding-bottom:24px}
+  @media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.lang,.foot .back{display:none}.box{break-inside:avoid}}
+  /* ---------- 반응형 ---------- */
+  @media (min-width:1360px){
+    /* 종이 한 장이 정확히 A3 가로다: 1336 × 945(420 : 297). 어느 부스, 어느 언어에서도 줄 높이가 같다 */
+    .a3{display:grid;grid-template-rows:minmax(0,1fr) auto;aspect-ratio:420/297;min-height:945px}
+    .a3 .cols{grid-template-rows:32px 153px 264px 72px 120px 191px} .a3 .band li{min-height:0}
+  }
+  @media (max-width:1359px){
+    :root{--pad:24px;--bx:20px;--vd:212px}
+    .hd{gap:8px 18px} .rp{padding-left:18px}
+    .seg button{padding:0 16px}
+    h1{font-size:29px} html[lang="ko"] h1{font-size:26.5px}
+    .band li{gap:0 7px;padding:0 3px 0 12px} .band b{font-size:12px;letter-spacing:.09em} .band .st{font-size:13px} .band .mk{width:17px;height:17px}
+    .bf{grid-template-columns:minmax(0,1fr) 224px} .af{grid-template-columns:222px minmax(0,1fr)} .tag svg{width:94px;height:auto} .tag{top:19px}
+    .bf .bn1{padding-right:36px} .af .bn1{padding-left:40px} .bf .low{right:36px} .af .low{left:40px}
+    .bn1{font-size:12.8px} .bn1 p b{font-size:72px} .low b{font-size:38px}
+    .cms li{grid-template-columns:18px minmax(0,1fr) 102px 99px 30px 68px;column-gap:8px;min-height:21px;font-size:12.8px} .cms .ow,.cms .st{font-size:12px}
+    .cal{grid-template-columns:54px repeat(10,minmax(0,1fr)) minmax(0,1.2fr);margin-top:8px;padding-top:0} .cal .rh{font-size:13px}
+    .goal{gap:0 11px} .gp{gap:8px} .gp + .gp{padding-left:12px} .gp b{font-size:36px} .gp span{font-size:12.6px}
+    .wy{--lab:114px} .wy li{grid-template-columns:204px minmax(0,1fr);column-gap:10px} .wy .tx{font-size:14px;letter-spacing:-.005em} .wy .co-l{font-size:12.6px}
+    .wy .last .co-r{gap:4px;padding-right:6px} .wy .last .co-r b{font-size:18px}
+    .rc{gap:12px} .rc p{font-size:13.3px}
+    #f3Plot{min-height:150px}
+  }
+  @media (max-width:1279px){
+    h3{font-size:17.4px} html[lang="ko"] h3{font-size:17px}
+    h1{font-size:27px} html[lang="ko"] h1{font-size:25px} :root{--vd:200px}
+    .by{display:none} .mkey{gap:10px;font-size:11.5px} .mkey span{gap:4px}
+    .band li{gap:0 6px} .band .st{font-size:12.4px;letter-spacing:-.01em}
+    .vds div{padding:9px 12px 8px} .vds dt{gap:6px} .vds .u{font-size:11.5px} .vds dd{gap:10px;font-size:12px} .sl{width:88px;height:auto}
+    .bf{grid-template-columns:minmax(0,1fr) 208px} .af{grid-template-columns:206px minmax(0,1fr)}
+    .cms li{grid-template-columns:18px minmax(0,1fr) 97px 95px 28px 40px;font-size:12.4px;letter-spacing:-.008em} .cms .ow,.cms .st{font-size:11.8px}
+    .cal .late,.cal .shut,.cal .ac,.cal .lg0,.cal .offT{font-size:12px} .goal{gap:0 8px} .gp{gap:7px} .gp + .gp{padding-left:9px} .gp b{font-size:32px} .gp span{font-size:12.2px;letter-spacing:-.01em}
+    .wy{--lab:108px} .wy li{grid-template-columns:192px minmax(0,1fr)} .wy .tx{font-size:13.2px} .wy .co-l{padding-left:7px;font-size:12.2px} .rc{gap:10px;padding:0 10px} .rc .cap{letter-spacing:.05em} .rc p{font-size:13px}
+    .bh .rt{font-size:12px}
+  }
+  @media (max-width:1199px){
+    /* 1024~1199: 구성은 같고, 띠는 두 줄로, 대책표는 막대 없이, 첨부는 위아래로 */
+    .rp span{display:none}
+    h1{font-size:25px} html[lang="ko"] h1{font-size:23px} :root{--vd:164px}
+    .mkey,.wo{display:none} .by{display:inline}
+    .vds div{padding:9px 10px 8px 12px} .vds dt{gap:6px} .vds b{font-size:38px} .vds dd{font-size:12px;gap:8px} .vds .wm{font-size:11.2px;letter-spacing:-.015em} .vds dd + dd{white-space:normal} .sl{width:76px}
+    .band li{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-content:center;column-gap:8px;min-height:48px}
+    .band .mk{grid-row:1 / span 2;width:21px;height:21px} .band .st{grid-column:2 / -1;font-size:12.5px;line-height:1.25}
+    .bf{grid-template-columns:minmax(0,1fr) 171px} .af{grid-template-columns:169px minmax(0,1fr)}
+    .bf .bn1{padding-right:26px} .af .bn1{padding-left:30px} .bf .low{right:26px} .af .low{left:30px}
+    .bn1{font-size:11.8px;line-height:1.22;letter-spacing:-.018em} .bn1 p b{font-size:56px} .bn1 p span{margin-top:7px} .low b{font-size:32px} .low span i{display:inline;white-space:normal} .low span{text-wrap:balance}
+    .bh{grid-template-columns:auto auto minmax(0,1fr)} .bh .rt{white-space:normal;text-align:right}
+    .tag{top:16px} .tag svg{width:76px;height:auto}
+    .cms{margin-top:auto} .cms li{grid-template-columns:18px minmax(0,1fr) auto 80px 40px;column-gap:7px;min-height:23px;font-size:12px;letter-spacing:-.014em} .cms .ow,.cms .st{font-size:11.6px} .cms .ow{text-align:left;min-width:92px} .cms .st{gap:4px} .cms .ef{font-size:13px} .cms .eb{display:none}
+    .cal{grid-template-columns:18px repeat(10,minmax(0,1fr)) minmax(0,1.25fr)} .cal .rh0{visibility:hidden} .cal .bw{display:none} .cal .bs{display:inline} .cal .hd0{font-size:11.5px} .cal .td{padding:0 4px} .cal .late,.cal .shut,.cal .ac,.cal .lg0,.cal .offT{font-size:11.6px;letter-spacing:-.012em} .cal .shut{padding-left:9px} .cal .off0{margin:1px 3px}
+    .bh h3.goal{grid-column:1 / -1;margin-top:8px} .gp b{font-size:32px} .gp span{font-size:12px}
+    .wy{--lab:104px} .wy .co-l > span{gap:4px} .wy li{grid-template-columns:142px minmax(0,1fr);column-gap:8px} .wy .tx{font-size:12.8px;line-height:1.16} .wy .co-l{padding-left:6px;font-size:11.8px;letter-spacing:-.01em} .wy .co-r{padding-right:6px;gap:4px} .wy .co-r b{font-size:16px} .wy .last .co-r b{font-size:17px} .wy .co-r .cn{font-size:10.5px}
+    .rc{padding:5px 10px} .rc p{line-height:1.25}
+    .att .cols{grid-template-columns:minmax(0,1fr)} .att .l,.att .r{grid-column:1;grid-row:auto} .att .r{border-left:0;border-top:1px solid #000}
+  }
+  @media (max-width:1023px){
+    /* 한 줄로: 1에서 8까지 차례대로 */
+    .seg{order:3;flex:1 1 100%}
+    .cols{grid-template-columns:minmax(0,1fr)}
+    .a3 .cols{grid-template-rows:none} .a3 .l,.a3 .r,.att .l,.att .r,.bp,.bd{grid-column:1;grid-row:auto} .r,.bd{border-left:0}
+    .box{border-top:1px solid #000;padding-top:13px;padding-bottom:15px} .bp + .box,.bd + .box,.att .l{border-top:0}
+    .tag{display:none}
+    .a3-t{grid-template-columns:minmax(0,1fr)} .a3-h{padding:11px var(--bx) 12px} .mkey{display:flex} .by{display:none}
+    .vds{border-top:1px solid #000} .vds div{display:flex;flex-flow:row wrap;align-items:center;gap:0 16px;padding:9px var(--bx) 10px} .vds div:first-child{border-left:0} .vds dt{flex:1 0 100%;gap:8px} .vds dd + dd{white-space:nowrap;font-size:12.5px}
+    .band.bd{grid-template-columns:repeat(3,minmax(0,1fr))} .band li{min-height:46px} .band.bp li{display:flex;min-height:38px} .band.bp .st{font-size:13.5px}
+    .bf,.af{grid-template-columns:minmax(0,1fr) 236px} .af .bn1{order:2}
+    .bf .bn1,.af .bn1{padding:0 0 0 34px;text-align:left} .bf .low,.af .low{left:34px;right:0}
+    .bn1{font-size:13.5px;letter-spacing:0} .bn1 p b{font-size:84px} .bn1 p span{margin-top:11px} .low b{font-size:44px} .low span i{display:block}
+    h3{font-size:18.5px} html[lang="ko"] h3{font-size:18px} 
+    .cms li{grid-template-columns:22px minmax(0,1fr) 126px 116px 38px 120px;column-gap:12px;padding:8px 0;font-size:14.5px;letter-spacing:0} .cms .ef{font-size:16px} .cms .eb{display:flex} .cms .ow,.cms .st{font-size:13px} .cms .st{gap:6px}
+    .cal{grid-template-columns:72px repeat(10,minmax(0,1fr)) minmax(0,1.2fr);grid-template-rows:22px 40px 40px 26px 24px;margin-top:12px} .cal .rh0{visibility:visible} .cal .bw{display:inline} .cal .bs{display:none} .cal .rh{font-size:14.5px} .cal .hd0{font-size:12.5px} .cal .late,.cal .shut,.cal .ac,.cal .lg0,.cal .offT{font-size:13px;letter-spacing:0}
+    .cal .c i,.cal .nx i{width:34px;height:34px;font-size:15.5px} .cal .ok i{font-size:14.5px}
+    .bh h3.goal{grid-column:2 / -1;justify-content:flex-start;gap:0 20px;margin-top:6px} .gp{gap:10px} .gp + .gp{padding-left:20px} .gp b{font-size:42px} .gp span{font-size:13.5px;letter-spacing:0}
+    #f3Plot{min-height:220px}
+    .wy{--lab:126px} .wy li{grid-template-columns:220px minmax(0,1fr);column-gap:14px;min-height:46px} .wy .tx{font-size:14.8px} .wy .co-l{padding-left:9px;font-size:13px;letter-spacing:0} .wy .co-r,.wy .last .co-r{padding-right:9px;gap:7px} .wy .co-r b{font-size:18px} .wy .last .co-r b{font-size:22px} .wy .co-r .cn{font-size:12px} .rc p{font-size:14.8px} .rc{min-height:38px}
+  }
+  @media (max-width:639px){
+    :root{--pad:16px;--bx:14px}
+    .co{flex-wrap:wrap;gap:0 8px} .co b{font-size:16px}
+    .rp{padding-left:0;border-left:0;order:2;flex:1 1 100%} .rp b{font-size:16px} .rp span{display:inline}
+    .lang{margin-left:auto}
+    .seg{gap:6px} .seg button{height:34px;padding:0 14px;font-size:13.5px}
+    .tl{flex-wrap:wrap;font-size:12px} .mkey{display:none} .by{display:inline}
+    .vds div{padding:9px 6px 10px var(--bx)} .vds dd + dd{white-space:normal;font-size:12px} .vds dd + dd i{display:block}
+    h1{font-size:25px;line-height:1.2} html[lang="ko"] h1{font-size:22.5px}
+    .band li{padding:0 2px 0 9px;column-gap:6px} .band li:first-child{padding-left:12px} .band .mk{width:18px;height:18px} .band b{font-size:11px;letter-spacing:.06em} .band .st{font-size:12px;letter-spacing:-.01em} .band .bx i{width:14px;height:14px;font-size:10px}
+    .bh{grid-template-columns:auto minmax(0,1fr)} .bh.nn{grid-template-columns:minmax(0,1fr)}
+    .bh .rt{grid-column:2;justify-self:start;order:3;white-space:normal;text-align:left} .bh.nn .rt{grid-column:1}
+    h3{font-size:17.5px} html[lang="ko"] h3{font-size:16.5px}
+    .bf,.af{grid-template-columns:minmax(0,1fr)} .bf .bn1,.af .bn1{order:-1;padding:0 0 12px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:0 20px;font-size:12.8px}
+    .bn1 p b{font-size:60px} .bn1 p span{margin-top:8px} .bn1 p span i{display:block} .low{position:static} .low b{font-size:40px;line-height:.98} .low span{margin-top:4px}
+    .cms li{grid-template-columns:22px minmax(0,1fr) auto;row-gap:2px;font-size:14px} .cms .cn{grid-row:1 / span 2;align-self:start;margin-top:1px} .cms .nm{grid-column:2;white-space:normal} .cms .ow{grid-row:2;grid-column:2} .cms .st{grid-row:2;grid-column:3} .cms .ef{grid-row:1;grid-column:3} .cms .eb{display:none}
+    .cal{grid-template-columns:14px repeat(4,minmax(0,1fr)) minmax(0,1.15fr) repeat(4,minmax(0,1fr)) minmax(0,1.4fr);grid-template-rows:18px 32px 32px 26px} .cal .rh0{visibility:hidden} .cal .bw{display:none} .cal .bs{display:inline} .cal .hd0{font-size:10.2px;letter-spacing:-.02em} .cal .td{padding:0 3px} .cal .off0{margin:1px 2px} .cal .offT,.cal .shut{font-size:11px;letter-spacing:-.02em} .cal .shut{padding-left:8px} .cal .lg0{grid-column:1 / -1;grid-row:4;align-self:center;font-size:12px}
+    .cal .c i,.cal .nx i{width:27px;height:27px;font-size:12.5px;letter-spacing:-.03em} .cal .ok i{border-width:2.2px;font-size:12px}
+    .bh h3.goal{grid-column:1 / -1;order:4;display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 0;margin-top:12px} .gp{display:contents} .gp + .gp{border-left:0} .gp b{padding-right:14px;font-size:42px} .gp span{align-self:center;font-size:14px}
+    #f3Plot{min-height:256px}
+    .wy{--lab:112px} .wy li{grid-template-columns:minmax(0,1fr);row-gap:3px;padding:6px 0} .wy .last{padding-bottom:0}
+    .wy .tx{flex-direction:row;justify-content:flex-start;align-items:baseline;gap:8px;font-size:14px} .wy .br{height:38px;padding:0} .wy .co-l{font-size:12.5px} .wy .co-r b{font-size:16px} .wy .last .co-r{gap:4px;padding-right:6px} .wy .last .co-r b{font-size:18px}
+    .rc{flex-direction:column;align-items:flex-start;gap:2px;padding:9px 12px 10px}
+    .att .plot{min-height:250px} #paPlot{min-height:330px}
+    .foot .wrap{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap"><div class="hd">
+    <div class="co"><b data-i18n="company"></b><span data-i18n="plant"></span></div>
+    <div class="rp"><b data-i18n="report"></b><span data-i18n="when"></span></div>
+    <div class="seg" id="boothSeg" role="tablist"></div>
+    <div class="lang" id="langSeg" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ko" aria-pressed="false">KO</button></div>
+  </div></div>
+</header>
+<main class="wrap" id="panel" role="tabpanel">
+  <article class="sheet a3" aria-labelledby="h1">
+    <div class="a3-t">
+      <div class="a3-h"><p class="tl"><span class="cap" data-i18n="theme"></span><span class="by" data-i18n="rev"></span><span class="mkey" id="mkey" aria-hidden="true"></span></p><h1 id="h1"></h1></div>
+      <dl class="vds" id="vd"></dl>
+    </div>
+    <div class="cols">
+      <ul class="band bp" id="bandP"></ul>
+      <section class="box l r1" id="b1" aria-labelledby="b1T">
+        <div class="bh"><span class="no">1</span><h2 class="cap" data-i18n="b1.n"></h2><span class="rt" data-i18n="b1.s"></span><h3 id="b1T"></h3></div>
+        <div class="hb rows" id="hb" tabindex="0" role="group"></div>
+        <div class="tip" aria-hidden="true"></div>
+      </section>
+      <section class="box l r2" id="b2" aria-labelledby="b2T">
+        <div class="bh"><span class="no">2</span><h2 class="cap" data-i18n="b2.n"></h2><span class="rt"><i class="dot"></i><span id="b2K"></span></span><h3 id="b2T"></h3></div>
+        <div class="ba bf"><div class="map rows" id="mapO" tabindex="0"></div><div class="bn1"><p id="numO"></p><div class="low" id="lowO"></div></div></div><div class="sr-only" id="mapSr"></div>
+        <div class="tip" aria-hidden="true"></div>
+      </section>
+      <section class="box l gl" id="b3" aria-labelledby="b3T">
+        <div class="bh"><span class="no">3</span><h2 class="cap" data-i18n="b3.n"></h2><span class="rt" id="b3S"></span><h3 class="goal" id="b3T"></h3></div>
+      </section>
+      <section class="box l ld" id="b4" aria-labelledby="b4T">
+        <div class="bh"><span class="no">4</span><h2 class="cap" data-i18n="b4.n"></h2><span class="rt" id="b4S"></span><h3 id="b4T"></h3></div>
+        <ol class="wy rows" id="why" tabindex="0"></ol>
+        <div class="rc"><span class="cap" data-i18n="b4.root"></span><p data-i18n="b4.rootT"></p></div>
+        <div class="tip" aria-hidden="true"></div>
+      </section>
+      <ul class="band bd" id="bandD"></ul>
+      <section class="box r r1" id="b5" aria-labelledby="b5T">
+        <div class="bh"><span class="no">5</span><h2 class="cap" data-i18n="b5.n"></h2><span class="rt" id="b5S"></span><h3 id="b5T"></h3></div>
+        <ol class="cms rows" id="cmBox" tabindex="0"></ol>
+        <div class="tip" aria-hidden="true"></div>
+      </section>
+      <section class="box r r2" id="b6" aria-labelledby="b6T">
+        <div class="bh"><span class="no">6</span><h2 class="cap" data-i18n="b6.n"></h2><span class="rt" data-i18n="b6.s"></span><h3 id="b6T"></h3></div>
+        <div class="ba af"><div class="bn1"><p id="numN"></p><div class="low" id="lowN"></div></div><div class="map rows" id="mapN" tabindex="0"></div><div class="tag" id="tag"></div></div>
+        <div class="tip" aria-hidden="true"></div>
+      </section>
+      <section class="box r rs" id="b7" aria-labelledby="b7T">
+        <div class="bh"><span class="no">7</span><h2 class="cap" id="b7N"></h2><span class="rt" data-i18n="b7.s"></span><h3 id="b7T"></h3></div>
+        <div class="plot" id="f3Plot" tabindex="0"></div><div class="sr-only" id="f3Sr"></div>
+        <div class="tip" aria-hidden="true"></div>
+      </section>
+      <section class="box r fu" id="b8" aria-labelledby="b8T">
+        <div class="bh"><span class="no">8</span><h2 class="cap" data-i18n="b8.n"></h2><span class="rt" data-i18n="b7.s"></span><h3 id="b8T"></h3></div>
+        <div class="cal rows" id="fuBox" tabindex="0" role="group"></div>
+        <div class="tip" aria-hidden="true"></div>
+      </section>
+    </div>
+  </article>
+
+  <section class="sheet att" id="s1" aria-labelledby="s1T">
+    <h2 class="sr-only" id="s1T" data-i18n="s1"></h2>
+    <div class="cols">
+      <figure class="box l" id="c1" aria-labelledby="c1T">
+        <div class="bh nn"><p class="cap" data-i18n="c1.n"></p><span class="rt" id="c1S"></span><h3 id="c1T"></h3></div>
+        <div class="plot" id="clPlot" tabindex="0"></div><div class="sr-only" id="clSr"></div>
+        <div class="tip" aria-hidden="true"></div>
+      </figure>
+      <figure class="box r" id="c2" aria-labelledby="c2T">
+        <div class="bh nn"><p class="cap" data-i18n="c2.n"></p><span class="rt" data-i18n="c2.s"></span><h3 id="c2T"></h3></div>
+        <div class="plot" id="paPlot" tabindex="0"></div><div class="sr-only" id="paSr"></div>
+        <div class="tip" aria-hidden="true"></div>
+      </figure>
+    </div>
+  </section>
+
+  <p class="sr-only" id="live" aria-live="polite"></p>
+</main>
+<footer class="foot"><div class="wrap">
+  <div>
+  <p data-i18n="note"></p>
+  <p data-i18n="notice"></p>
+  </div>
+  <a class="back" id="backLink" href="https://www.vizney.com/gallery/">← Back to the gallery</a>
+</div></footer>
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 색: toyota.com(2026-12-30 실측)의 검정 · 회색 사다리(#606060 · #d8d8d8 · #e6e6e6 · #f6f6f6).
+     빨강 #d32535(웹 빨강 #e10a1d에서 한 단계 내린 데이터용 값, 흰 면 5.1:1)의 뜻은 하나다: 목표나 기준을 넘었거나 늦은 것. 목표를 넘은 값(지키면 그 주부터 검정), 늦은 대책과 그 대책이 막을 한 줄, 새 기준을 넘긴 클로스.
+     나머지는 무채색이다: 그 그림의 주인공 검정, 곁의 값 #b0b0b0 · #d8d8d8, 바탕이 되는 몫 #e6e6e6. 상태는 색이 아니라 모양(○ 완료 · △ 진행 · – 시작 전 · × 늦음, 초과)으로 읽고, 점선은 아직 오지 않은 것이다. */
+  const C = {
+    ink: '#000000', body: '#1a1a1a', soft: '#606060', line: '#d8d8d8', hair: '#e6e6e6', mid: '#949494', ctx: '#b0b0b0', red: '#d32535'
+  };
+
+  /* ================= 가상 데이터: 비즈니 모터스(Vizney Motors) 털사 조립 공장 도장 품질 개선 보고, 2026년 12월 =================
+     하루 · 부스마다 검사한 대수와 이물 불량 건수, 10월과 지난주의 불량 유형 · 원인 · 패널별 건수, 택 클로스 시험(한 장으로 닦은 대수마다 남은 섬유 수)이 모두 정수다.
+     모든 칸은 이 건수를 더해 100대당으로 바꿔 그린다. dots는 불량 한 건씩의 자리다: 패널, x, y가 이어진 배열, 차체를 펼친 그림(380 × 240)의 좌표(oct = 10월 평균 한 주, now = 지난주).
+     Python(gen.py)으로 만들고 부스 필터의 세 선택지에서 유형 · 원인 · 패널의 합과 반올림한 값의 합이 맞는지 검산했다. 실제 회사의 공장 · 차종 · 숫자는 쓰지 않았다. */
+  const DATA = {"days":["2026-10-01","2026-10-02","2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-09","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18"],
+    "units":{"A":[294,291,295,289,290,290,294,289,292,289,290,295,295,290,292,290,295,289,290,292,289,295,289,292,289,291,293,295,291,290,293,291,290,292,294,290,290,289,292,296,295,294,296,296,294,293,292,291,292,290,291,295,293,295,292],"B":[290,290,295,291,294,291,296,295,289,290,294,294,294,296,296,290,290,293,296,290,289,293,296,293,295,294,289,296,294,291,290,296,289,292,293,291,292,295,295,296,290,291,296,295,293,291,295,293,295,294,296,293,292,290,291]},
+    "nibs":{"A":[42,57,39,37,46,47,39,35,54,40,51,44,19,52,44,40,41,54,31,42,40,43,42,23,26,33,34,25,27,29,29,32,18,19,20,29,20,20,20,15,18,6,19,16,13,11,13,8,15,16,8,19,12,5,9],"B":[51,36,43,48,40,49,32,53,49,45,38,43,45,50,45,47,39,33,42,38,48,51,34,41,25,36,42,28,33,33,37,35,29,33,25,24,27,34,21,24,32,24,20,30,16,18,28,19,24,27,18,23,19,22,29]},
+    "oct":22,
+    "weeks":[["2026-11-02",22,26],["2026-11-09",27,31],["2026-11-16",32,36],["2026-11-23",37,39],["2026-11-30",40,44],["2026-12-07",45,49],["2026-12-14",50,54]],
+    "types":[{"id":"nibs","en":"Dirt nibs","ko":"이물 불량","min":14},{"id":"sags","en":"Sags and runs","ko":"도료 흐름","min":15},{"id":"peel","en":"Orange peel","ko":"오렌지 필","min":12},{"id":"crater","en":"Craters","ko":"크레이터","min":16},{"id":"scratch","en":"Scuffs","ko":"긁힘","min":12},{"id":"other","en":"Other","ko":"기타","min":10}],
+    "typ":{"A":{"oct":[937,334,257,167,141,90],"now":[53,73,56,29,31,22]},"B":{"oct":[965,451,245,180,129,90],"now":[111,99,53,32,28,22]}},
+    "src":{"A":{"oct":[398,269,154,13,103],"late":340,"now":[13,8,6,3,23]},"B":{"oct":[299,176,142,245,103],"late":257,"now":[14,10,8,56,23]}},
+    "panels":[{"id":"hood","en":"Hood","ko":"후드"},{"id":"roof","en":"Roof","ko":"루프"},{"id":"trunk","en":"Decklid","ko":"트렁크 리드"},{"id":"fdoor","en":"Front doors","ko":"앞문"},{"id":"rdoor","en":"Rear doors","ko":"뒷문"},{"id":"fender","en":"Fenders","ko":"펜더"},{"id":"quarter","en":"Quarter panels","ko":"쿼터 패널"}],
+    "pan":{"A":[276,250,141,90,77,58,45],"B":[295,296,174,71,58,39,32]},
+    "body":[["hood","M20.5 120C20.5 105 23 92 30 81.5C48 71.5 84 66.4 115 64.6C108.6 82 105.5 101 105.5 120C105.5 139 108.6 158 115 175.4C84 173.6 48 168.5 30 158.5C23 148 20.5 135 20.5 120Z"],["roof","M157 120C157 105 158.6 92 162 81.5C163 78.6 164.6 77.2 168 77C194 75 228 75 251 77C254.4 77.2 256 78.6 257 81.5C260 92 261.5 105 261.5 120C261.5 135 260 148 257 158.5C256 161.4 254.4 162.8 251 163C228 165 194 165 168 163C164.6 162.8 163 161.4 162 158.5C158.6 148 157 135 157 120Z"],["trunk","M306 120C306 101 303 83 296.5 66C318 66 338 67.6 350 71.5C357 85 360 102 360 120C360 138 357 155 350 168.5C338 172.4 318 174 296.5 174C303 157 306 139 306 120Z"],["fdoor","M113 4H206.5L208.5 42H124L121 41.9C115.5 30 113 17 113 4Z","M113 236H206.5L208.5 198H124L121 198.1C115.5 210 113 223 113 236Z"],["rdoor","M206.5 4H261C261 15 263 23 269 29C276 35 284 36 287 42H208.5Z","M206.5 236H261C261 225 263 217 269 211C276 205 284 204 287 198H208.5Z"],["fender","M36.5 37C37.5 28 41 21 48.6 16A23.5 23.5 0 0 0 95.5 9L99 4H113C113 17 115.5 30 121 41.9C92 41.6 62 40.6 36.5 37Z","M36.5 203C37.5 212 41 219 48.6 224A23.5 23.5 0 0 1 95.5 231L99 236H113C113 223 115.5 210 121 198.1C92 198.4 62 199.4 36.5 203Z"],["quarter","M261 4H277L280.5 9A23.5 23.5 0 0 0 327.5 9H339C338.5 21 341 32 347.5 39.6C334 41.7 314 42 287 42C284 36 276 35 269 29C263 23 261 15 261 4Z","M261 236H277L280.5 231A23.5 23.5 0 0 1 327.5 231H339C338.5 219 341 208 347.5 200.4C334 198.3 314 198 287 198C284 204 276 205 269 211C263 217 261 225 261 236Z"]],
+    "draw":{"out":["M3 120C3 104 4.5 90 9 79C14 66 26 59 46 55.5C82 50.5 132 50 190 50C250 50 300 50.4 328 53C351 55.4 365 61 370.5 75C375 89 377 104 377 120C377 136 375 151 370.5 165C365 179 351 184.6 328 187C300 189.6 250 190 190 190C132 190 82 189.5 46 184.5C26 181 14 174 9 161C4.5 150 3 136 3 120Z","M18 9C10.5 9 7.5 14 8 21C8.5 28.5 13 32.5 24 34.8C52 39.2 92 41.7 124 42H292C322 42 344 41.2 357 37.6C368 34.4 372.4 27.5 371.6 18.5C371 12.2 368 9 362 9H327.5A23.5 23.5 0 0 1 280.5 9L277 4H99L95.5 9A23.5 23.5 0 0 1 48.5 9Z","M18 231C10.5 231 7.5 226 8 219C8.5 211.5 13 207.5 24 205.2C52 200.8 92 198.3 124 198H292C322 198 344 198.8 357 202.4C368 205.6 372.4 212.5 371.6 221.5C371 227.8 368 231 362 231H327.5A23.5 23.5 0 0 0 280.5 231L277 236H99L95.5 231A23.5 23.5 0 0 0 48.5 231Z"],"cut":["M36.5 37C37.5 28 41 21 48.6 16","M113 4C113 17 115.5 30 121 41.9","M206.5 4L208.5 42","M261 4C261 15 263 23 269 29C276 35 284 36 287 42","M339 9C338.5 21 341 32 347.5 39.6","M126 50.7L123.5 62.6","M211 50V62.6","M289 50.4L292.5 64","M36.5 203C37.5 212 41 219 48.6 224","M113 236C113 223 115.5 210 121 198.1","M206.5 236L208.5 198","M261 236C261 225 263 217 269 211C276 205 284 204 287 198","M339 231C338.5 219 341 208 347.5 200.4","M126 189.3L123.5 177.4","M211 190V177.4","M289 189.6L292.5 176"],"open":["M119.5 66.8C113.2 84 110.4 102 110.4 120C110.4 138 113.2 156 119.5 173.2L157.2 161.6C154 148 152.6 134 152.6 120C152.6 106 154 92 157.2 78.4Z","M261.5 79C264.6 92 266 106 266 120C266 134 264.6 148 261.5 161L291.5 172.2C297.5 155 300.5 138 300.5 120C300.5 102 297.5 85 291.5 67.8Z","M125 62.6H209V72.6C194 72.3 180 72.8 166 74.2Z","M213 62.6H288.5L254 74.2C240 73 226 72.6 213 72.6Z","M9.5 81C14 69 25 62 43 58.8C41 65 35.5 71.5 28 77C22 81.5 15 83.5 9.5 81Z","M352 58.6C362 61.8 367.5 68 370 77.5C371.5 82 370 84.5 366 84.5C363.5 84.5 362.5 83 361.5 80C359.5 73 356.5 68 351 65.5C348 63.5 348.5 58.5 352 58.6Z","M187 34.5H200","M264 34.5H275","M125 177.4H209V167.4C194 167.7 180 167.2 166 165.8Z","M213 177.4H288.5L254 165.8C240 167 226 167.4 213 167.4Z","M9.5 159C14 171 25 178 43 181.2C41 175 35.5 168.5 28 163C22 158.5 15 156.5 9.5 159Z","M352 181.4C362 178.2 367.5 172 370 162.5C371.5 158 370 155.5 366 155.5C363.5 155.5 362.5 157 361.5 160C359.5 167 356.5 172 351 174.5C348 176.5 348.5 181.5 352 181.4Z","M187 205.5H200","M264 205.5H275"]},
+    "dots":{"A":{"oct":[0,59.2,137.5,0,101.8,87.7,0,100.4,159.2,0,34.4,112.2,0,67.5,104.2,0,44.8,156.3,0,39.4,82.3,0,71.2,76.0,0,83.7,136.5,0,55.9,86.5,0,87.0,103.3,0,101.3,126.9,0,71.8,165.5,0,51.2,113.0,0,35.4,138.4,0,75.5,91.1,0,26.5,129.3,0,43.5,96.3,0,62.6,152.5,0,50.1,127.2,0,81.1,152.6,0,90.6,166.7,0,101.1,71.0,0,100.7,143.7,0,89.5,88.0,0,98.7,101.5,0,32.2,153.0,0,85.8,74.5,0,28.9,101.4,0,56.9,97.6,0,76.8,112.5,0,93.8,134.0,0,73.5,132.2,0,75.8,146.7,0,62.5,162.6,0,108.6,170.3,0,39.9,130.2,0,58.9,76.3,0,91.7,156.1,0,62.5,111.7,0,63.3,144.1,0,49.4,147.0,0,62.3,129.0,0,95.1,80.4,0,83.4,83.9,0,43.8,106.6,0,87.3,129.0,0,40.1,146.4,0,92.3,109.3,0,48.8,83.2,0,90.1,143.4,0,65.2,94.8,0,95.8,94.0,0,69.3,85.1,0,74.0,138.5,0,51.9,105.8,0,83.0,95.2,0,76.2,99.6,0,102.6,96.6,0,83.4,111.3,0,79.7,166.7,0,104.2,80.2,0,98.5,167.3,1,214.6,93.9,1,186.7,159.3,1,164.5,98.7,1,251.3,135.0,1,169.0,135.0,1,211.7,131.9,1,241.1,98.2,1,225.7,158.8,1,180.1,88.8,1,191.7,111.7,1,204.9,150.2,1,170.6,154.5,1,186.0,134.3,1,231.5,128.7,1,249.3,82.9,1,207.2,111.8,1,231.2,84.9,1,243.8,156.3,1,217.2,81.0,1,248.5,112.5,1,196.1,88.9,1,222.5,144.4,1,223.1,107.9,1,168.8,85.9,1,200.9,99.7,1,167.8,112.2,1,210.8,157.8,1,227.2,97.3,1,235.7,145.2,1,248.6,147.7,1,240.9,135.6,1,204.0,139.4,1,181.7,103.6,1,194.4,151.7,1,178.0,143.6,1,235.6,109.4,1,185.9,150.3,1,167.4,146.7,1,254.4,91.6,1,233.9,158.1,1,254.6,100.6,1,202.4,126.4,1,239.0,88.1,1,186.9,82.1,1,214.4,145.5,1,170.5,104.6,1,220.0,88.5,1,207.4,103.3,1,194.4,130.1,1,167.1,126.6,1,215.3,102.7,1,229.4,152.4,1,208.5,91.7,1,191.6,141.5,1,188.1,99.8,1,177.4,126.7,1,202.1,156.7,2,324.2,95.6,2,338.5,159.6,2,307.7,158.8,2,347.0,130.6,2,317.9,132.3,2,350.5,102.4,2,330.8,144.0,2,307.9,75.9,2,313.0,108.3,2,321.4,81.7,2,338.2,77.5,2,334.8,106.9,2,337.4,92.2,2,343.6,149.1,2,309.9,92.8,2,350.0,90.2,2,323.8,163.4,2,323.2,71.6,2,308.3,147.9,2,320.7,143.7,2,314.7,167.2,2,344.7,139.3,2,326.4,134.2,2,355.0,112.6,2,341.8,112.5,2,334.1,167.2,2,335.6,135.0,2,354.6,132.3,2,326.0,126.2,2,322.3,109.5,2,348.8,156.2,2,334.1,127.0,3,168.0,17.0,3,120.1,13.8,3,195.3,14.3,3,191.5,37.8,3,142.3,22.9,3,124.9,35.9,3,169.9,34.1,3,153.1,9.9,3,187.9,27.3,3,179.5,9.9,3,149.3,210.8,3,199.2,224.6,3,121.3,224.8,3,174.5,225.8,3,189.5,203.6,3,144.7,227.0,3,126.8,206.3,3,167.6,214.2,3,201.7,210.4,3,133.2,219.4,4,234.2,14.8,4,253.7,36.4,4,224.6,36.9,4,256.2,10.6,4,214.6,13.3,4,234.4,30.0,4,212.8,27.4,4,256.3,22.5,4,226.2,8.4,4,255.9,228.4,4,235.0,206.3,4,219.0,228.2,4,264.1,209.1,4,236.1,225.1,4,217.0,203.5,4,249.9,205.1,4,250.1,219.6,4,219.9,216.0,5,46.8,25.4,5,85.7,34.1,5,105.0,37.3,5,99.0,15.6,5,108.5,24.2,5,94.2,28.7,5,94.1,36.6,5,44.0,212.3,5,92.9,210.2,5,103.3,228.1,5,111.6,203.6,5,105.0,213.9,5,53.4,207.3,6,338.2,32.4,6,287.7,32.1,6,316.5,34.4,6,274.2,19.0,6,331.4,14.3,6,330.5,219.0,6,304.8,202.4,6,275.3,228.0,6,321.1,204.6,6,288.4,205.7],"now":[0,98.4,96.1,0,26.0,133.7,0,93.9,167.3,0,38.0,86.0,0,64.0,149.6,0,61.9,107.8,0,99.7,133.4,0,69.4,74.6,0,70.0,128.9,0,84.6,111.4,0,44.6,141.0,0,99.4,71.0,0,25.8,105.4,0,64.0,89.9,1,169.0,93.9,1,243.1,144.4,1,245.5,81.7,1,176.8,158.0,1,212.5,109.3,1,171.9,129.2,1,214.1,142.2,1,239.8,105.8,1,193.4,93.8,1,256.6,126.2,1,195.3,143.7,1,225.6,91.3,1,207.4,81.9,2,304.1,165.1,2,314.3,76.8,2,346.8,147.5,2,349.9,104.3,2,323.4,102.8,2,326.0,155.4,2,318.2,129.2,2,342.5,165.7,3,182.9,30.3,3,123.6,20.9,3,148.0,36.7,3,145.7,228.8,3,200.1,226.2,3,170.4,208.8,4,215.2,17.1,4,264.2,33.4,4,251.2,10.0,4,254.1,205.9,4,235.0,230.5,5,50.9,31.7,5,85.6,36.6,5,43.1,211.1,5,110.5,216.4,6,334.7,17.5,6,317.9,37.2,6,337.6,208.1]},"B":{"oct":[0,26.4,120.3,0,30.9,120.0,0,33.2,117.8,0,37.5,119.2,0,42.6,120.2,0,46.0,119.4,0,50.6,120.3,0,55.1,120.0,0,57.7,121.7,0,61.2,119.5,0,66.9,120.0,0,69.1,120.6,0,74.4,121.7,0,78.0,119.8,0,82.2,121.4,0,87.3,119.5,0,90.4,118.8,0,93.3,120.2,0,98.7,120.0,0,102.6,122.0,0,26.2,110.3,0,44.4,138.6,0,95.2,73.7,0,35.9,88.8,0,55.9,159.7,0,27.6,137.5,0,56.9,146.1,0,49.7,93.7,0,28.8,93.2,0,101.3,112.4,0,80.9,127.9,0,104.0,151.0,0,61.2,89.8,0,67.6,110.5,0,49.6,99.7,0,78.3,73.2,0,77.2,80.8,0,74.0,106.0,0,94.1,104.3,0,90.8,97.9,0,78.5,142.0,0,106.5,163.9,0,82.5,146.3,0,73.2,156.6,0,33.2,126.8,0,98.0,152.5,0,36.4,95.6,0,89.1,79.5,0,54.4,153.0,0,83.9,158.0,0,62.7,83.5,0,54.4,132.3,0,55.6,141.0,0,38.8,155.6,0,29.7,143.4,0,41.8,112.5,0,60.7,104.2,0,79.7,160.8,0,68.4,150.0,0,81.9,101.3,0,86.5,152.6,0,36.9,107.5,0,100.1,138.3,0,102.7,166.4,0,50.7,137.0,0,64.6,135.1,0,34.2,102.7,1,161.9,122.6,1,167.7,120.8,1,171.6,121.2,1,176.3,119.0,1,178.4,119.9,1,184.7,120.6,1,189.1,118.8,1,192.0,118.9,1,197.2,122.2,1,200.0,121.8,1,204.2,119.5,1,208.2,119.5,1,212.9,121.0,1,216.8,122.6,1,220.8,121.9,1,226.0,118.9,1,230.6,119.7,1,234.1,122.1,1,238.1,120.5,1,243.5,121.1,1,246.4,120.0,1,250.8,118.8,1,257.0,120.8,1,217.2,112.8,1,178.2,109.5,1,247.1,126.6,1,225.2,133.8,1,190.4,91.4,1,219.5,152.9,1,232.6,138.4,1,194.0,105.1,1,246.2,134.7,1,251.8,157.8,1,210.9,138.3,1,206.5,82.9,1,247.3,92.3,1,217.9,135.4,1,199.2,82.3,1,180.8,154.2,1,166.3,92.2,1,255.7,108.5,1,254.6,149.8,1,254.0,141.1,1,228.5,146.0,1,174.8,149.0,1,243.7,143.7,1,208.7,97.7,1,227.4,112.4,1,176.5,96.7,1,240.1,150.3,1,180.4,148.5,1,243.2,106.4,1,202.1,92.6,1,225.1,127.6,1,201.9,86.9,1,237.5,80.7,1,212.3,85.7,1,181.2,138.1,1,183.8,93.8,1,220.2,97.7,1,161.5,112.6,1,162.7,133.0,1,195.3,157.9,1,235.6,100.8,1,174.4,82.2,1,247.2,101.6,1,198.9,137.6,2,308.1,119.9,2,314.3,119.7,2,317.4,122.2,2,321.9,117.5,2,326.7,121.3,2,329.5,120.0,2,333.1,119.7,2,338.8,122.6,2,341.6,118.2,2,346.0,119.9,2,351.2,119.5,2,354.5,121.6,2,340.8,100.2,2,333.3,82.9,2,328.6,77.4,2,323.7,156.2,2,346.5,80.2,2,310.9,136.7,2,316.8,152.3,2,324.9,102.3,2,334.3,151.6,2,326.0,87.5,2,313.6,100.1,2,314.2,160.8,2,311.9,84.0,2,318.8,102.0,2,344.1,104.9,2,348.7,113.0,2,353.5,141.2,2,352.2,148.3,2,311.5,155.2,2,339.7,152.4,2,341.7,88.2,2,305.6,165.2,2,313.5,147.3,2,344.0,162.6,2,318.6,88.4,2,315.7,71.8,2,317.7,139.6,2,332.8,99.5,3,156.7,26.0,3,135.0,8.8,3,142.7,33.4,3,197.4,30.7,3,129.0,16.3,3,180.4,20.3,3,203.0,20.4,3,160.7,34.3,3,160.7,228.5,3,185.9,228.1,3,129.3,230.9,3,160.2,204.2,3,120.7,214.6,3,177.6,207.6,3,143.2,217.4,3,189.7,220.1,4,264.7,37.6,4,225.1,24.4,4,245.8,19.1,4,252.2,28.6,4,213.3,19.6,4,242.0,33.2,4,227.4,210.8,4,246.7,228.0,4,256.6,213.4,4,212.5,212.2,4,213.0,222.2,4,238.3,215.6,4,227.0,218.6,5,109.1,13.2,5,112.7,32.4,5,60.2,34.4,5,102.7,27.5,5,99.3,34.3,5,99.4,206.2,5,86.3,203.4,5,77.2,203.7,5,100.7,220.9,6,270.0,9.8,6,326.2,30.5,6,279.3,26.9,6,275.3,215.0,6,338.3,204.5,6,330.3,209.3,6,265.8,227.7],"now":[0,26.6,120.8,0,29.6,119.9,0,33.3,120.7,0,37.6,119.7,0,43.1,120.9,0,45.5,122.0,0,49.2,118.7,0,54.5,120.7,0,58.4,119.8,0,62.9,120.3,0,66.3,119.9,0,70.4,120.4,0,73.7,119.7,0,77.9,119.8,0,82.6,119.1,0,85.3,121.0,0,91.0,121.2,0,95.1,119.8,0,98.6,120.4,0,102.8,120.0,0,82.9,84.1,0,45.6,100.9,0,86.3,149.9,0,31.6,150.9,0,47.2,156.6,0,103.0,146.8,0,83.1,135.9,0,69.9,164.4,0,78.8,94.5,0,53.6,83.5,1,163.4,118.8,1,166.8,121.7,1,169.6,121.1,1,175.5,121.2,1,178.2,119.5,1,182.8,120.6,1,186.8,121.9,1,191.3,118.8,1,196.0,121.1,1,200.2,121.0,1,202.2,119.3,1,206.9,119.5,1,211.1,121.4,1,215.4,118.9,1,220.1,120.5,1,222.6,117.4,1,226.7,117.4,1,231.8,120.0,1,236.7,120.4,1,238.7,122.0,1,243.6,117.6,1,248.7,121.2,1,251.7,119.6,1,256.7,120.0,1,179.3,140.7,1,179.2,82.5,1,230.9,156.6,1,162.2,104.9,1,233.1,81.1,1,209.1,156.3,1,253.6,98.9,1,162.6,137.6,1,232.0,132.6,1,172.5,109.4,2,309.2,120.3,2,313.6,121.2,2,318.6,119.9,2,321.1,120.2,2,325.2,120.6,2,329.6,120.6,2,334.8,120.1,2,338.6,121.5,2,342.8,121.3,2,347.2,121.0,2,350.8,119.8,2,354.2,120.0,2,309.1,143.6,2,339.5,76.7,2,336.0,94.5,2,323.7,137.2,2,317.4,166.9,2,341.1,138.1,2,348.3,92.4,2,323.6,87.1,3,192.1,12.6,3,165.4,29.3,3,171.3,9.7,3,201.8,28.6,3,140.4,204.6,3,165.6,230.9,3,198.6,202.7,3,156.2,215.7,3,187.8,214.3,4,225.5,34.8,4,236.6,17.9,4,246.6,32.6,4,250.4,22.2,4,230.4,207.7,4,253.7,229.7,4,214.3,228.3,5,102.4,9.9,5,107.7,37.2,5,98.5,23.0,5,89.6,206.5,5,100.5,228.2,5,55.8,207.6,6,292.9,35.9,6,273.8,9.3,6,292.7,202.9,6,276.4,221.4,6,332.5,224.2]}},
+    "rep":{"A":{"oct":1591,"now":226},"B":{"oct":1673,"now":289}},
+    "plantH":{"oct":533,"now":456},
+    "test":{"A":[[2,3,1,2,1,1,0,0,0,2,1,1,0,1,0,2,3,5,1,1,1,5,4,4,1,3,9,4,8,6,8,9,12,13,12,19,15,8,5,7],[0,0,0,1,0,1,1,3,2,0,1,3,1,0,1,0,3,1,5,5,2,5,5,5,6,6,5,10,7,7,6,10,7,4,9,12,8,9,11,15],[0,0,0,1,1,1,1,1,0,0,0,0,1,0,0,0,1,1,5,3,3,1,3,5,6,3,5,5,4,3,5,7,10,6,6,11,11,7,9,14]],"B":[[0,2,2,1,0,1,1,1,0,0,0,1,1,0,0,4,0,2,1,4,5,3,1,8,7,2,7,13,1,7,10,9,7,9,12,6,10,10,13,11],[1,0,0,2,0,1,0,1,1,0,0,1,1,0,1,1,2,1,3,3,0,9,6,3,2,4,7,6,6,9,5,5,6,12,10,8,11,7,9,9],[1,0,0,1,1,0,0,0,1,0,0,0,0,1,0,0,2,2,2,6,1,6,3,4,5,4,6,3,6,6,10,8,8,6,9,12,7,15,11,9]]}};
+  const BIDS = ['A', 'B'], VIEWS = ['ALL', 'A', 'B'], PARAM = { ALL: null, A: 'a', B: 'b' };
+  const GOAL = 5, NEED = 4, OCT = DATA.oct, LAST = DATA.weeks[DATA.weeks.length - 1];
+  /* 대책: 원인 하나에 대책 하나. from은 시작한 생산일. 4번(B부스 천장 필터 이음매 밀봉)은 부스를 비워야 해서 12월 5일을 놓치고 휴무(12월 19일~1월 3일) 중인 12월 28일로 옮겼다 */
+  const CM = [
+    { id: 1, src: 0, from: '2026-11-02', st: 'o' },
+    { id: 2, src: 1, from: '2026-11-16', st: 'o' },
+    { id: 3, src: 2, from: '2026-11-23', st: 'o' },
+    { id: 4, src: 3, st: 'x', only: 'B', plan: '2026-12-07' },
+    { id: 5, src: null, st: 'n' }
+  ];
+  const qs = new URLSearchParams(location.search);
+  const qB = (qs.get('booth') || '').toLowerCase();
+  const state = { lang: qs.get('lang') === 'ko' ? 'ko' : 'en', view: VIEWS.find(v => PARAM[v] === qB) || 'ALL' };
+  const L = () => T[state.lang];
+  const KO = () => state.lang === 'ko';
+  const pick = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
+  const BLOG = { ko: 'https://kr.vizney.com/', en: 'https://www.vizney.com/' };
+  const FROM_BLOG = (() => {
+    const hosts = ['kr.vizney.com', 'www.vizney.com', 'vizney.com'];
+    const host = v => { try { return new URL(/^https?:\/\//i.test(v) ? v : 'https://' + v).hostname.toLowerCase(); } catch (e) { return ''; } };
+    return hosts.includes(host(qs.get('ref') || '')) || (!!document.referrer && hosts.includes(host(document.referrer)));
+  })();
+  const SLUG = 'toyota'; // 포스트 주소(style-toyota)에 쓴다. 화면이 놓인 폴더와 관계없이 같다.
+
+  /* ================= 도우미 ================= */
+  const sum = a => a.reduce((s, x) => s + x, 0);
+  const range = n => Array.from({ length: n }, (_, i) => i);
+  function setAttrs(e, a) {
+    if (!a) return;
+    for (const [k, v] of Object.entries(a)) {
+      if (v == null || v === false) continue;
+      if (k === 'text') e.textContent = v;
+      else if (k === 'html') e.innerHTML = v;
+      else if (k === 'style' && typeof v === 'object') for (const [p, x] of Object.entries(v)) e.style.setProperty(p, x);
+      else e.setAttribute(k, v === true ? '' : v);
+    }
+  }
+  function add(e, kids) { for (const k of kids.flat(Infinity)) { if (k == null || k === false) continue; e.append(k instanceof Node ? k : document.createTextNode(String(k))); } }
+  function h(tag, attrs, ...kids) { const e = document.createElement(tag); setAttrs(e, attrs); add(e, kids); return e; }
+  function sv(tag, attrs, ...kids) { const e = document.createElementNS(SVGNS, tag); setAttrs(e, attrs); add(e, kids); return e; }
+  const anim = a => a && !REDUCE;
+  // 날짜와 부스 이름, 한국어에서 숫자와 뒤따르는 말이 줄에서 갈라지지 않게 묶는다
+  const glue = str => KO() ? String(str).replace(/(\d월) (?=\d)/g, '$1\u00a0').replace(/([0-9%])(?=[가-힣])/g, '$1⁠') : String(str).replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Booth|Goal|goal|Why) (?=\d|[AB]\b)/g, '$1\u00a0');
+  // 문구 안의 {1}~{5}는 대책 번호(동그라미 숫자)다
+  const cn = n => h('i', { class: 'cn' + (CM[n - 1].st === 'x' ? ' lt' : ''), 'aria-label': KO() ? `대책 ${n}` : `countermeasure ${n}`, role: 'img' }, String(n));
+  // 붙임 빈칸 뒤의 번호는 앞말과 한 덩어리로 묶어 줄이 갈라지지 않게 한다
+  const rich = str => glue(str).split(/(\S+\u00a0\{\d\}|\{\d\})/).filter(Boolean).map(p => /^\{\d\}$/.test(p) ? cn(p[1]) : /\u00a0\{\d\}$/.test(p) ? h('span', { class: 'nb' }, p.slice(0, -3), cn(p.slice(-2, -1))) : p);
+  const setRich = (el, str) => { el.replaceChildren(...rich(str)); return el; };
+  // 'a|b|c'의 b는 넓은 화면에서만 보인다
+  const setWide = (el, str) => { const [a, b, c] = glue(str).split('|'); el.replaceChildren(h('span', null, a, ...(b == null ? [] : [h('span', { class: 'wo', text: b }), c]))); return el; };
+  const plain = str => String(str).replace(/⁠/g, '').replace(/\u00a0/g, ' ').replace(/\{(\d)\}/g, '$1');
+  const ctx = document.createElement('canvas').getContext('2d');
+  const fam = () => getComputedStyle(document.documentElement).getPropertyValue('--font');
+  function tw(text, size, weight) { ctx.font = `${weight || 400} ${size}px ${fam()}`; return ctx.measureText(text).width; }
+  /* 상태 표시: 색이 아니라 모양으로 읽는다. o 완료 · t 진행 · n 시작 전 · x 늦음, 미달 */
+  function mark(kind, size, color) {
+    const s = { fill: 'none', stroke: color || (kind === 'x' ? C.red : kind === 'n' ? '#767676' : C.ink), 'stroke-width': 2.4, 'stroke-linejoin': 'round' };
+    return sv('svg', { class: 'mk', width: size, height: size, viewBox: '0 0 18 18', role: 'img', 'aria-label': L().mk[kind] },
+      kind === 'o' ? sv('circle', { cx: 9, cy: 9, r: 6.6, ...s }) : kind === 't' ? sv('path', { d: 'M9 2.6 16 15.2H2Z', ...s }) :
+      kind === 'x' ? sv('path', { d: 'M3.4 3.4 14.6 14.6M14.6 3.4 3.4 14.6', ...s }) : sv('path', { d: 'M3.5 9h11', ...s }));
+  }
+
+  /* 숫자 표기: 비율은 100대당 소수 한 자리, 부호는 진짜 마이너스 */
+  const r1 = x => Math.round((x + 1e-9) * 10) / 10;
+  const n1 = x => (x < 0 ? '−' : '') + Math.abs(x).toFixed(1);
+  const comma = n => Math.round(n).toLocaleString('en-US');
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const day = iso => { const [, m, d] = iso.split('-').map(Number); return KO() ? `${m}월 ${d}일` : `${MON[m - 1]} ${d}`; };
+  const wday = iso => (KO() ? ['일', '월', '화', '수', '목', '금', '토'] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'])[new Date(iso + 'T12:00:00').getDay()];
+  // 생산일의 범위: Nov 30–Dec 4 · 11월 30일~12월 4일
+  const spanD = (a, z) => { const [, m, d] = a.split('-').map(Number), [, m2, d2] = z.split('-').map(Number); return KO() ? `${m}월 ${d}${m === m2 ? '' : '일'}~${m === m2 ? '' : m2 + '월 '}${d2}일` : `${MON[m - 1]} ${d}–${m === m2 ? '' : MON[m2 - 1] + ' '}${d2}`; };
+  const dayW = iso => KO() ? `${day(iso)}(${wday(iso)})` : `${wday(iso)}, ${day(iso)}`;
+  // 반올림한 값을 더하면 합계가 되게 큰 나머지부터 올린다
+  function apportion(vals, total) {
+    const s = sum(vals), ex = vals.map(v => v / s * total), fl = ex.map(Math.floor);
+    ex.map((v, i) => [v - fl[i], i]).sort((a, b) => b[0] - a[0]).slice(0, total - sum(fl)).forEach(([, i]) => fl[i]++);
+    return fl;
+  }
+
+  function tipNodes(head, rows, sub) {
+    return [setRich(h('div', { class: 'tip-h' }), head), sub ? setRich(h('div', { class: 'tip-s' }), sub) : null].concat(rows.filter(Boolean).map(r => h('div', { class: 'tip-r' },
+      r.key ? h('i', { class: r.kind || null, style: { '--c': r.key } }) : null,
+      h('b', { text: r.value }), r.label ? setRich(h('span', { class: r.tone || null }), r.label) : null)));
+  }
+  function placeTip(host, nodes, ax, ayTop, ayBottom) {
+    const tip = $(':scope > .tip', host);
+    tip.replaceChildren(...nodes.filter(Boolean));
+    const cw = host.clientWidth, ch = host.clientHeight, w = tip.offsetWidth, th = tip.offsetHeight, gap = 12, mid = (ayTop + ayBottom) / 2;
+    const cx = l => Math.max(4, Math.min(cw - w - 4, l)), cy = y => Math.max(4, Math.min(ch - th - 4, y));
+    const options = [
+      [cx(ax - w / 2), ayTop - gap - th, ayTop - gap - th >= 4],
+      [ax + gap, cy(mid - th / 2), ax + gap + w <= cw - 4],
+      [ax - gap - w, cy(mid - th / 2), ax - gap - w >= 4],
+      [cx(ax - w / 2), ayBottom + gap, ayBottom + gap + th <= ch - 4]
+    ];
+    const [left, top] = options.find(o => o[2]) || options[1];
+    tip.style.left = Math.round(left) + 'px';
+    tip.style.top = Math.round(top) + 'px';
+    tip.classList.add('on');
+  }
+  const hideTip = host => { const tip = $(':scope > .tip', host); if (tip) tip.classList.remove('on'); };
+  const offsetIn = (host, el) => { const a = host.getBoundingClientRect(), b = el.getBoundingClientRect(); return { x: b.left - a.left, y: b.top - a.top, w: b.width, h: b.height }; };
+  function keyStep(e, cur, n) {
+    const k = e.key;
+    let i = null;
+    if (k === 'ArrowRight' || k === 'ArrowDown') i = cur + 1;
+    else if (k === 'ArrowLeft' || k === 'ArrowUp') i = cur - 1;
+    else if (k === 'Home') i = 0;
+    else if (k === 'End') i = n - 1;
+    else if (k === 'Escape') i = -1;
+    if (i === null) return null;
+    e.preventDefault();
+    return k === 'Escape' ? -1 : Math.max(0, Math.min(n - 1, i));
+  }
+  function srTable(caption, head, rows) {
+    return h('table', null, h('caption', { text: plain(caption) }),
+      h('thead', null, h('tr', null, head.map(x => h('th', { scope: 'col', text: plain(x) })))),
+      h('tbody', null, rows.map(r => h('tr', null, r.map((c, j) => h(j ? 'td' : 'th', j ? { text: plain(c) } : { scope: 'row', text: plain(c) }))))));
+  }
+  const say = msg => { $('#live').textContent = plain(msg); };
+  // 여러 표식이 있는 그림: 포인터는 가장 가까운 것, 키보드는 방향키로 하나씩
+  function wireItems(host, plot, n, cur, nearest, show, clear) {
+    const go = i => { if (i == null || i < 0) { clear(); hideTip(host); return; } cur.i = i; show(i); };
+    plot.onpointermove = e => { const b = plot.getBoundingClientRect(); go(nearest(e.clientX - b.left, e.clientY - b.top, e)); };
+    plot.onpointerleave = e => { if (e.pointerType === 'mouse' && document.activeElement !== plot) go(-1); };
+    plot.onfocus = () => go(Math.min(cur.i, n - 1));
+    plot.onblur = () => go(-1);
+    plot.onkeydown = e => { const i = keyStep(e, cur.i, n); if (i === null) return; go(i); if (i >= 0 && cur.say) say(cur.say(i)); };
+  }
+  function wireRows(host, list, rowSel, cur, show) {
+    const rows = () => $$(rowSel, list);
+    const pickRow = i => { rows().forEach((r, k) => r.classList.toggle('on', k === i)); if (i == null || i < 0) { hideTip(host); return; } cur.i = i; show(i, rows()[i]); };
+    list.onpointermove = e => { const r = e.target.closest(rowSel); if (r && list.contains(r)) pickRow(rows().indexOf(r)); };
+    list.onpointerleave = e => { if (e.pointerType === 'mouse' && document.activeElement !== list) pickRow(-1); };
+    list.onfocus = () => pickRow(Math.min(cur.i, rows().length - 1));
+    list.onblur = () => pickRow(-1);
+    list.onkeydown = e => { const i = keyStep(e, cur.i, rows().length); if (i === null) return; pickRow(i); if (i >= 0) say(rows()[i].dataset.say || rows()[i].textContent); };
+  }
+
+  /* ================= 사실: 부스 필터마다 ================= */
+  const WEEKS = DATA.weeks.map(([d, a, z]) => ({ d, a, z })), NEXT = ['2026-12-21', '2026-12-28', '2027-01-04', '2027-01-11', '2027-01-18', '2027-01-25', '2027-02-01'];
+  const slice = (arr, a, z) => sum(arr.slice(a, z + 1));
+  // 10월부터의 온전한 주: 월요일이 같은 생산일을 한 주로 묶는다. 이틀뿐인 10월 1~2일은 뺀다
+  const RUNS = []; DATA.days.forEach((d, i) => { const t = new Date(d + 'T00:00:00Z'), k = t - ((t.getUTCDay() + 6) % 7) * 864e5, q = RUNS[RUNS.length - 1]; if (q && q.k === k) q.z = i; else RUNS.push({ k, a: i, z: i }); }); RUNS.splice(0, RUNS.length, ...RUNS.filter(q => q.z - q.a > 1));
+  // 부스마다: 10월과 주마다의 100대당 건수, 목표를 이어 지킨 주 수. 종료 기준은 부스마다 하나(5.0 이하로 생산 주 넷을 이어 지킨다)
+  const BOOTH = Object.fromEntries(BIDS.map(b => {
+    const rate = (a, z) => r1(slice(DATA.nibs[b], a, z) / slice(DATA.units[b], a, z) * 100), weeks = WEEKS.map(w => rate(w.a, w.z));
+    let held = 0; while (held < weeks.length && weeks[weeks.length - 1 - held] <= GOAL) held++;
+    return [b, { oct: rate(0, OCT - 1), weeks, cur: weeks[weeks.length - 1], held, left: NEED - held }];
+  }));
+  // 값의 색: 목표를 넘은 값은 어느 그림과 표에서나 빨강, 목표 안이면 검정
+  const hue = v => v > GOAL ? C.red : C.ink;
+  const LINE_Y = 120, inLine = ([p, , y]) => p < 3 && Math.abs(y - LINE_Y) < 6;
+  const triples = a => range(a.length / 3).map(i => [a[i * 3], a[i * 3 + 1], a[i * 3 + 2]]);
+  const FC = {};
+  function facts(v = state.view) {
+    if (FC[v]) return FC[v];
+    const bs = v === 'ALL' ? BIDS : [v], F = { v, bs }, add2 = f => sum(bs.map(f));
+    const U = (a, z) => add2(b => slice(DATA.units[b], a, z)), N = (a, z) => add2(b => slice(DATA.nibs[b], a, z));
+    F.uo = U(0, OCT - 1); F.un = U(LAST[1], LAST[2]); F.wkO = OCT / 5;
+    const ro = x => r1(x / F.uo * 100), rn = x => r1(x / F.un * 100);
+    F.daily = DATA.days.map((d, i) => { const n = N(i, i), u = U(i, i); return { d, n, u, r: n / u * 100 }; });
+    F.each = bs.map(b => ({ b, d: DATA.days.map((d, i) => ({ d, n: DATA.nibs[b][i], u: DATA.units[b][i], r: DATA.nibs[b][i] / DATA.units[b][i] * 100 })) }));
+    F.byWeek = bs.map(b => ({ b, w: RUNS.map(({ a, z }) => { const n = slice(DATA.nibs[b], a, z), u = slice(DATA.units[b], a, z); return { a, z, n, u, r: r1(n / u * 100) }; }) }));
+    F.oct = range(6).map(i => add2(b => DATA.typ[b].oct[i])); F.now = range(6).map(i => add2(b => DATA.typ[b].now[i]));
+    F.oR = F.oct.map(ro); F.nR = F.now.map(rn); F.octAll = ro(sum(F.oct)); F.nowAll = rn(sum(F.now));
+    F.base = F.oR[0]; F.cur = F.nR[0]; F.down = Math.round((1 - F.cur / F.base) * 100); F.over = r1(F.cur - GOAL);
+    // 원인: 택 클로스 · 작업복 · 에어 샤워 · 천장 필터 이음매 · 상도 아래(프라이머)
+    F.so = range(5).map(i => add2(b => DATA.src[b].oct[i])); F.sn = range(5).map(i => add2(b => DATA.src[b].now[i]));
+    // 적힌 값끼리 더하고 빼도 맞게, 원인마다의 값은 0.1 단위로 나눠 합계에 맞춘다
+    const tenths = (a, tot) => apportion(a, Math.round(tot * 10)).map(x => x / 10);
+    F.soR = tenths(F.so, F.base); F.snR = tenths(F.sn, F.cur); F.eff = F.snR.map((x, i) => r1(x - F.soR[i]));
+    const late = add2(b => DATA.src[b].late), so = F.soR;
+    F.steps = [F.base, r1(F.base - so[4]), r1(so[0] + so[1]), so[0], ro(late)];
+    F.lateShare = Math.round(late / sum(F.so) * 100);
+    F.weeks = WEEKS.map(w => r1(N(w.a, w.z) / U(w.a, w.z) * 100));
+    // 10월의 관리 한계(u 관리도): 평균 ± 3 × √(평균 ÷ 하루 검사 대수/100)
+    const ub = F.oct[0] / F.uo * 100, nd = F.uo / OCT / 100;
+    F.lcl = ub - 3 * Math.sqrt(ub / nd);
+    let k = F.daily.length; while (k > 0 && F.daily[k - 1].r < F.lcl) k--;
+    F.since = k; F.calm = F.daily.length - k;
+    // 수정: 직행률, 주당 수정 시간(불량 유형마다 정한 시간)
+    F.ftt = [r1(100 - add2(b => DATA.rep[b].oct) / F.uo * 100), r1(100 - add2(b => DATA.rep[b].now) / F.un * 100)];
+    const mins = (a, wk) => a.map((x, i) => x * DATA.types[i].min / 60 / wk), ho = mins(F.oct, F.wkO), hn = mins(F.now, 1);
+    F.hrs = [Math.round(sum(ho)), Math.round(sum(hn))]; F.hO = apportion(ho, F.hrs[0]); F.hN = apportion(hn, F.hrs[1]);
+    F.plant = DATA.plantH.oct;
+    // 불량 위치: 10월 평균 한 주와 지난주. 지난주의 줄은 차체 한가운데 선에 내려앉은 건수다
+    const pts = per => bs.flatMap(b => triples(DATA.dots[b][per]));
+    F.map = { oct: pts('oct'), now: pts('now') };
+    F.line = F.map.now.filter(inLine).length; F.lineO = F.map.oct.filter(inLine).length; F.gain = -r1(F.line / F.un * 100); F.nowN = F.map.now.length; F.octN = F.map.oct.length; F.uw = Math.round(F.uo / F.wkO);
+    F.panO = range(7).map(i => ro(add2(b => DATA.pan[b][i]))); F.panN = range(7).map(i => F.map.now.filter(d => d[0] === i).length); F.panW = range(7).map(i => F.map.oct.filter(d => d[0] === i).length);
+    F.top = Math.round(add2(b => slice(DATA.pan[b], 0, 2)) / F.oct[0] * 100);
+    F.topN = Math.round(sum(F.panN.slice(0, 3)) / F.map.now.length * 100);
+    F.free = r1((DATA.typ.B.now[0] - triples(DATA.dots.B.now).filter(inLine).length) / slice(DATA.units.B, LAST[1], LAST[2]) * 100);
+    F.cm = CM.filter(c => !c.only || bs.includes(c.only)); F.done = F.cm.filter(c => c.st === 'o').length;
+    // 택 클로스 시험: 부스마다 새 클로스 셋, 한 장으로 40대를 닦으며 차체마다 남은 섬유를 셌다
+    F.cloth = bs.flatMap(b => DATA.test[b].map((c, i) => ({ id: b + (i + 1), n: c }))); F.cloths = F.cloth.length;
+    F.test = range(40).map(n => ({ m: sum(F.cloth.map(c => c.n[n])) / F.cloths, lo: Math.min(...F.cloth.map(c => c.n[n])), hi: Math.max(...F.cloth.map(c => c.n[n])) }));
+    F.testAvg = [sum(F.test.slice(0, 15).map(x => x.m)) / 15, sum(F.test.slice(15).map(x => x.m)) / 25];
+    return (FC[v] = F);
+  }
+  /* ================= 문구 ================= */
+  const T = {
+    en: {
+      docTitle: 'Toyota style · Vizney Motors paint quality improvement report',
+      company: 'Vizney Motors', plant: 'Tulsa Assembly', report: 'Paint quality improvement', when: 'December 2026',
+      viewLabel: 'Paint booth', views: { ALL: 'Both booths', A: 'Booth A', B: 'Booth B' },
+      mk: { o: 'done', t: 'under way', n: 'not started', x: 'late or missed' }, key: { o: 'done', t: 'under way', n: 'not started', x: 'late or over' },
+      theme: 'Theme · Dirt nibs in the topcoat booths', rev: 'Rev. 3, Dec 21',
+      h1: F => F.v === 'ALL' ? `Dirt nibs fell ${F.down}%, but Booth B is still over the goal.|Reseal its ceiling filter joint in the shutdown to reach ${n1(F.free)}.`
+        : F.v === 'A' ? `Booth A fell ${F.down}% and has met the goal for ${BOOTH.A.held} weeks.|One more week and it can be signed off.`
+        : `Booth B fell ${F.down}% but is still ${n1(F.over)} over the goal.|Resealing its ceiling filter joint should bring it to ${n1(F.free)}.`,
+      vd: { u: 'last week', w: n => `${n} of ${NEED} weeks met`, s: 'nibs per 100 bodies,|goal 5.0' },
+      pdca: F => [['Plan', 'Root cause found'], ['Do', `${F.done} of ${F.cm.length} done`], ['Check', F.v === 'ALL' ? null : F.v === 'A' ? 'Under 5.0' : 'Over 5.0'], ['Act', 'Starts Jan 4']], ab: `Booth A has met the goal for ${BOOTH.A.held} of ${NEED} weeks, Booth B is over it`,
+      b1: { n: 'Background', s: 'One square is one hour, a week in October', title: F => `${F.v === 'ALL' ? 'Dirt nibs' : `${L().views[F.v]}’s nibs`} took ${F.hO[0]} of the plant’s ${F.plant} repair hours a week`,
+        parts: ['Dirt nibs', 'Other paint', 'Rest of the plant'], tip: ['hours a week', 'of the plant’s repair hours'] },
+      b2: { n: 'Current condition', title: F => F.line ? `${F.top}% landed on the horizontal panels, some in one straight row` : `${F.top}% of the nibs landed on the horizontal panels`, key: F => `One dot is one nib| (a speck of dirt)| on ${comma(Math.round(F.uw / 10) * 10)} bodies`,
+        when: 'per 100 bodies|in October', of: n => `of ${n}`, line: 'nibs a week sit under|Booth B’s ceiling filter joint', all: 'nibs in an average week' },
+      b3: { n: 'Goal', s: x => `From ${x} in October`,
+        spec: F => [['5.0', 'nibs or less|per 100 bodies'], ['4', 'production weeks|in a row'], [F.v === 'A' ? 'Jan 8' : 'Jan 29', `${L().views[F.v]}|signed off`]] },
+      b4: { n: 'Root cause analysis', s: x => `Of ${x} nibs per 100 bodies in October`, title: F => `Overused tack cloths caused ${F.lateShare}% of the nibs`,
+        why: i => `Why ${i}`, tx: [null, 'Dirt lands on the wet topcoat', 'Fibers shed inside the booth', 'Tack cloths shed most of them', 'Cloths are used past 15 bodies'],
+        off: [null, 'Under topcoat', 'Booth dust', 'Paint suits', 'First 15 bodies'], joint: 'Filter joint', offT: [null, 'nibs under the topcoat', 'booth dust, not fibers', 'fibers from paint suits and gloves', 'fibers from cloths within 15 bodies'], jointT: 'dirt from the ceiling filter joint', unit: 'nibs per 100 bodies', at: 'handled by',
+        root: 'Why 5 · Root cause', rootT: 'No standard for changing a cloth: one wiped 40 bodies\u00a0{5}' },
+      b5: { n: 'Countermeasures', s: F => F.v === 'A' ? 'Effect per 100 bodies' : `Effect per 100 bodies|${F.v === 'ALL' ? ', both booths' : ''}|, dashed is expected`, title: F => F.v === 'ALL' ? 'Three of five are done. The Booth B reseal is late' : F.v === 'A' ? 'Three of four are done. Standard work starts Jan 4' : 'Three of five are done. The reseal is late',
+        cm: ['New tack cloth every 15 bodies', 'Lint-free paint suits', 'Wash the booth walls weekly', 'Reseal Booth B’s filter joint', 'Make 1–3 standard on both shifts'],
+        who: ['Paint production', 'Paint engineering', 'Maintenance', 'Maintenance', 'Paint production'], st: ['Nov 2', 'Nov 16', 'Nov 23', 'Dec 5|Dec 28', 'Jan 4'],
+        tip: { at: ['Nov 2', 'Nov 16', 'Nov 23', 'Dec 28', 'Jan 4'], was: (a, b) => `${a} to ${b}`, src: ['nibs from tack cloths', 'nibs from paint suits', 'nibs from booth dust'], plan: ['started', 'planned for Dec 5, needs an empty booth', 'starts, with 1 to 3 written into the job sheets'], exp: n => `expected, once the ${n} nibs in the row are gone`, bb: 'in Booth B' } },
+      b6: { n: 'Effect confirmation', s: 'Dec 14–18', title: F => F.v === 'ALL' ? 'Everything fell except one straight row in Booth B' : F.v === 'A' ? `The ${F.nowN} that remain are scattered, with no row to chase` : 'Half of the remaining nibs are in one straight row',
+        when: ['per 100 bodies|last week', 'per 100 bodies,|goal 5.0'], line: 'nibs still land there, half|of Booth B’s total {4}', all: 'nibs, Dec 14–18', tip: { o: 'October week', n: 'Dec 14–18', oh: 'per 100 bodies in October' }, sr: 'Dirt nibs by panel', head: ['Panel', 'October week', 'Dec 14–18'] },
+      b7: { n: 'Results by week', nd: 'Results by day', s: 'Nibs per 100 bodies', title: F => F.v === 'ALL' ? `Booth A has met the goal for ${BOOTH.A.held} weeks. Booth B never has` : F.calm ? `The drop is real: below October’s range since ${day(F.daily[F.since].d)}` : 'Booth B still drifts back into October’s range',
+        avg: ['October average', 'Average'], was: x => `${x} in October`, goal: 'Goal 5.0', lcl: ['October’s lower control limit', 'Lower control limit', 'Lower limit'], miss: ['missed Dec 5', 'missed'], mon: ['Oct', 'Nov', 'Dec'],
+        tip: { r: 'per 100 bodies', c: u => `nibs on ${u} bodies`, over: 'over the goal', in: 'within the goal' }, sr: 'Dirt nibs per 100 bodies by week', head: 'Week of', octl: 'October' },
+      b8: { n: 'Follow-up actions', title: F => F.v === 'A' ? 'One more week and Booth A can be signed off' : 'Booth B needs all four January weeks to make Jan 29',
+        head: 'Week of', today: 'Today', off: 'Shutdown|to Jan 3', offS: 'Off', lg: ['met the goal', 'still to meet'], so: 'Sign off', short: { seal: 'Reseal', std: '{5} Standard work', roll: '{1}{2}{3} To primer booths', next: 'Next A3' },
+        long: { seal: 'Reseal Booth B’s filter joint', std: 'Make 1–3 standard on both shifts', roll: 'to the primer booths', next: 'Open the next A3: sags and runs' }, shut: b => `Sign off ${b} after four weeks at the goal`,
+        who: { seal: 'Maintenance', std: 'Paint production', roll: 'Paint production', next: 'Paint quality', close: 'Paint quality' }, wk: d => `week of ${d}`, tip: { if: 'if every week is 5.0 or less, a miss restarts the count', late: 'planned for Dec 5', who: 'owner', r: 'per 100 bodies', c: u => `nibs on ${u} bodies`, over: 'over the goal', in: 'within the goal' } },
+      s1: 'Attachments',
+      c1: { n: 'Attachment 1 · Cloth test {1}', s: F => `One mark is one fiber, ${F.cloths === 6 ? 'six' : 'three'} test cloths stacked`, title: 'A cloth sheds far more after its 15th body', x: 'Bodies wiped with one cloth', rule: 'New rule: change here', span: ['fibers a body,|per cloth', 'after the|15th body'],
+        tip: { h: n => `Body ${n}`, m: 'fibers on average', r: 'fewest to most' }, sr: 'Fibers left on the body, by bodies wiped with one cloth', head: ['Body', 'Average', 'Fewest', 'Most'] },
+      c2: { n: 'Attachment 2 · Next theme', s: 'One square is one repair hour, hollow is saved', title: F => F.hN[0] > F.hN[1] ? 'Dirt nibs still take the most paint repair time in Booth B' : 'Sags and runs now take the most paint repair time',
+        nm: ['Dirt|nibs', 'Sags|and runs', 'Orange|peel', 'Craters', 'Scuffs', 'Other'], tot: [h => `${h} h`, h => `of paint repair a week, from ${h} h`], was: h => `was ${h}`,
+        tip: { n: 'hours last week', o: 'hours a week in October', c: 'defects last week', m: m => `${m} min each, with the recheck` }, sr: 'Paint repair hours a week by defect type', head: ['Defect', 'October', 'Dec 14–18'] },
+      note: 'A sample screen. Vizney Motors, its Tulsa plant and every number are fictional.',
+      notice: 'Not an official Toyota design, and not authorized by, affiliated with or endorsed by Toyota. A reference style read from the design visible on its public websites (toyota.com, global.toyota) and other public material such as its published notes on the Toyota Production System. It includes no logos, typefaces, photos or data. Trademarks belong to their owners.',
+      back: { post: '← Back to the post', gallery: '← Back to the gallery' }
+    },
+    ko: {
+      docTitle: 'Toyota 스타일 · 비즈니 모터스 도장 품질 개선 보고',
+      company: '비즈니 모터스', plant: '털사 조립 공장', report: '도장 품질 개선 보고', when: '2026년 12월',
+      viewLabel: '도장 부스', views: { ALL: '전체 부스', A: 'A부스', B: 'B부스' },
+      mk: { o: '완료', t: '진행 중', n: '시작 전', x: '늦음 또는 미달' }, key: { o: '완료', t: '진행 중', n: '시작 전', x: '늦음, 초과' },
+      theme: '테마 · 상도 부스의 이물 불량', rev: '3판, 12월 21일',
+      h1: F => F.v === 'ALL' ? `이물 불량이 ${F.down}% 줄었지만 B부스는 아직 목표를 넘습니다.|휴무 동안 천장 필터 이음매를 다시 밀봉하면 ${n1(F.free)}까지 내려갑니다.`
+        : F.v === 'A' ? `A부스는 ${F.down}% 줄어 ${BOOTH.A.held}주째 목표를 지켰습니다.|한 주만 더 지키면 완료 승인을 받습니다.`
+        : `B부스는 ${F.down}% 줄었지만 아직 목표보다 ${n1(F.over)} 높습니다.|천장 필터 이음매를 다시 밀봉하면 ${n1(F.free)}까지 내려갑니다.`,
+      vd: { u: '지난주', w: n => `${NEED}주 중 ${n}주 지킴`, s: '100대당 이물,|목표 5.0' },
+      pdca: F => [['Plan', '근본 원인 확인'], ['Do', `${F.cm.length}개 중 ${F.done}개`], ['Check', F.v === 'ALL' ? null : F.v === 'A' ? `${NEED}주 중 ${BOOTH.A.held}주` : '목표 초과'], ['Act', '1월 4일부터']], ab: `A부스는 ${NEED}주 가운데 ${BOOTH.A.held}주째 목표 안, B부스는 목표 초과`,
+      b1: { n: '배경', s: '네모 하나가 한 시간, 10월 한 주', title: F => `공장의 주간 수정 ${F.plant}시간 가운데 ${F.hO[0]}시간을 ${F.v === 'ALL' ? '이물 불량이' : `${L().views[F.v]} 이물이`} 썼습니다`,
+        parts: ['이물 불량', '다른 도장 불량', '공장의 나머지'], tip: ['시간, 한 주', '공장 수정 시간 가운데'] },
+      b2: { n: '현상 파악', title: F => F.line ? `이물의 ${F.top}%가 차 윗면에, 그중 ${F.lineO}건은 한 줄로 앉았습니다` : `이물의 ${F.top}%가 차 윗면에 앉았습니다`, key: F => `점 하나가 |도막에 박힌 |이물 한 건, 한 주 ${comma(Math.round(F.uw / 10) * 10)}대`,
+        when: '10월,|100대당', of: n => `/ ${n}건`, line: '한 주 이물 가운데 B부스|천장 필터 이음매 아래', all: '건, 평균 한 주' },
+      b3: { n: '목표', s: x => `10월에는 ${x}`,
+        spec: F => [['5.0', '이하,|100대당 이물'], ['4', '주 연속,|생산하는 주만'], [F.v === 'A' ? '1/8' : '1/29', `${F.v === 'ALL' ? '두 부스 모두' : L().views[F.v]}|완료 승인`]] },
+      b4: { n: '원인 분석', s: x => `10월, 100대당 ${x}건 가운데`, title: F => `오래 쓴 택 클로스에서 ${F.lateShare}%가 나왔습니다`,
+        why: i => `왜 ${i}`, tx: [null, '젖은 상도 도막에 이물이 앉는다', '부스 안에서 섬유가 떨어진다', '섬유는 대부분 택 클로스에서 나온다', '한 장으로 15대를 넘겨 닦는다'],
+        off: [null, '상도 아래', '부스 먼지', '도장복', '15대까지'], joint: '필터 이음매', offT: [null, '상도 도막 아래의 이물', '섬유가 아닌 부스 먼지', '도장복과 장갑의 섬유', '15대 안에 바꾼 클로스의 섬유'], jointT: '천장 필터 이음매에서 떨어진 먼지', unit: '건, 100대당', at: '맡은 대책',
+        root: '왜 5 · 근본 원인', rootT: '바꿀 때를 정한 표준이 없어 한 장으로 40대를 닦았다\u00a0{5}' },
+      b5: { n: '대책', s: F => F.v === 'A' ? '효과는 100대당 건수' : `효과는 |${F.v === 'ALL' ? '두 부스 ' : ''}|100대당 건수, 점선은 예상`, title: F => F.v === 'ALL' ? '다섯 가운데 셋을 마쳤고 B부스 밀봉이 늦었습니다' : F.v === 'A' ? '넷 가운데 셋을 마쳤고 표준 작업은 1월 4일에 시작합니다' : '다섯 가운데 셋을 마쳤고 밀봉이 늦었습니다',
+        cm: ['택 클로스를 15대마다 교체', '보풀 없는 도장복', '부스 벽을 매주 세척', 'B부스 천장 필터 이음매 밀봉', '1~3번을 두 조의 표준 작업으로'],
+        who: ['도장 생산', '도장 기술', '설비 보전', '설비 보전', '도장 생산'], st: ['11/2', '11/16', '11/23', '12/5|12/28', '1/4'],
+        tip: { at: ['11월 2일', '11월 16일', '11월 23일', '12월 28일', '1월 4일'], was: (a, b) => `${a} → ${b}`, src: ['택 클로스에서 나온 이물', '도장복에서 나온 이물', '부스 먼지에서 온 이물'], plan: ['시작', '원래 12월 5일, 부스를 비워야 함', '시작, 1~3번을 작업 표준서에 넣기'], exp: n => `예상, 한 줄에 앉은 ${n}건이 없어질 때`, bb: 'B부스' } },
+      b6: { n: '효과 확인', s: '12월 14~18일', title: F => F.v === 'ALL' ? 'B부스의 한 줄만 빼고 모두 줄었습니다' : F.v === 'A' ? `남은 ${F.nowN}건은 흩어져 있고 쫓을 줄이 없습니다` : '남은 이물의 절반이 한 줄에 앉았습니다',
+        when: ['지난주,|100대당', '100대당,|목표 5.0'], line: '지난주에도 그 자리에,|B부스 이물의 절반 {4}', all: '건, 12월 14~18일', tip: { o: '10월 한 주', n: '12월 14~18일', oh: '100대당, 10월' }, sr: '패널별 이물 불량', head: ['패널', '10월 한 주', '12월 14~18일'] },
+      b7: { n: '주마다 본 결과', nd: '날마다 본 결과', s: '100대당 건수', title: F => F.v === 'ALL' ? `A부스는 ${BOOTH.A.held}주째 목표를 지켰고 B부스는 아직 넘습니다` : F.calm ? `우연이 아닙니다. ${day(F.daily[F.since].d)}부터 날마다 10월의 범위 아래입니다` : 'B부스는 아직 10월의 범위로 되돌아가는 날이 있습니다',
+        avg: ['10월 평균', '평균'], was: x => `10월 ${x}`, goal: '목표 5.0', lcl: ['10월의 관리 하한', '관리 하한'], miss: ['12월 5일 놓침', '놓침'], mon: ['10월', '11월', '12월'],
+        tip: { r: '100대당', c: u => `건, ${u}대 검사`, over: '목표 초과', in: '목표 안' }, sr: '주별 100대당 이물 불량', head: '주', octl: '10월' },
+      b8: { n: '후속 조치', title: F => F.v === 'A' ? '한 주만 더 지키면 A부스는 완료 승인을 받습니다' : 'B부스가 1월 네 주를 모두 지켜야 1월 29일에 끝납니다',
+        head: '주 시작일', today: '오늘', off: '휴무,|1월 3일까지', offS: '휴무', lg: ['목표를 지킨 주', '지켜야 할 주'], so: '완료 승인', short: { seal: '밀봉', std: '{5} 표준 작업', roll: '{1}{2}{3} 프라이머 부스에도', next: '다음 A3' },
+        long: { seal: 'B부스 천장 필터 이음매 밀봉', std: '1~3번을 두 조의 표준 작업으로', roll: '프라이머 부스로 넓히기', next: '다음 A3 열기: 도료 흐름' }, shut: b => `4주 연속 목표를 지키면 ${b} 완료 승인`,
+        who: { seal: '설비 보전', std: '도장 생산', roll: '도장 생산', next: '도장 품질', close: '도장 품질' }, wk: d => `${d} 주`, tip: { if: '주마다 5.0 이하일 때, 한 주라도 넘으면 처음부터', late: '원래 12월 5일', who: '담당', r: '100대당', c: u => `건, ${u}대 검사`, over: '목표 초과', in: '목표 안' } },
+      s1: '첨부',
+      c1: { n: '첨부 1 · 택 클로스 시험 {1}', s: F => `가는 선 하나가 섬유 한 올, 클로스 ${F.cloths}장을 겹침`, title: '택 클로스는 15대를 넘기면 보풀이 크게 늘어납니다', x: '한 장으로 닦은 대수', rule: '새 기준: 여기서 교체', span: ['올, 한 장이|한 대에 남김', '올, 15대를|넘긴 뒤'],
+        tip: { h: n => `${n}대째`, m: '올, 평균', r: '올, 가장 적은 장~많은 장' }, sr: '한 장으로 닦은 대수마다 남은 섬유', head: ['대수', '평균', '최소', '최대'] },
+      c2: { n: '첨부 2 · 다음 테마', s: '네모 하나가 수정 한 시간, 빈 네모는 줄어든 시간', title: F => F.hN[0] > F.hN[1] ? 'B부스는 아직 이물이 도장 수정 시간을 가장 많이 씁니다' : '이제 도료 흐름이 도장 수정 시간을 가장 많이 씁니다',
+        nm: ['이물|불량', '도료|흐름', '오렌지|필', '크레이터', '긁힘', '기타'], tot: [h => `${h}시간`, h => `한 주의 도장 수정, 10월에는 ${h}시간`], was: h => `10월 ${h}`,
+        tip: { n: '시간, 지난주', o: '시간, 10월 한 주', c: '건, 지난주', m: m => `한 건에 ${m}분, 재검사 포함` }, sr: '불량 유형별 한 주 수정 시간', head: ['불량', '10월', '12월 14~18일'] },
+      note: '샘플 화면입니다. 비즈니 모터스와 털사 공장, 모든 숫자는 가상입니다.',
+      notice: 'Toyota의 공식 디자인이 아니며 승인·제휴·보증 관계가 없습니다. 공개된 웹사이트(toyota.com, global.toyota)와 도요타 생산 방식 소개 자료 등 공개된 접점에서 보이는 디자인을 읽어 낸 참고용 스타일이며 로고·서체·사진·데이터는 포함하지 않습니다. 상표는 각 소유자의 것입니다.',
+      back: { post: '← 포스트로', gallery: '← 갤러리로' }
+    }
+  };
+  const tyName = i => DATA.types[i][state.lang];
+  const paName = i => DATA.panels[i][state.lang];
+
+  /* ================= 제목 칸: 판정 두 문장과 부스마다의 결과(지난주 값, 네 주 가운데 지킨 주만큼 차는 고리, 단위와 목표). 검은 띠: PDCA 진행과 그 단계가 맡은 칸 번호. 목표를 넘은 부스에만 안돈처럼 빨간 등이 켜진다 ================= */
+  const slots = (held, size) => { const p = size + 4, W = NEED * p; return sv('svg', { class: 'sl', width: W, height: size + 2, viewBox: `0 0 ${W} ${size + 2}`, 'aria-hidden': 'true' }, range(NEED).map(i => sv('circle', { cx: i * p + size / 2 + 1, cy: size / 2 + 1, r: size / 2 - 1, fill: 'none', stroke: i < held ? C.ink : '#767676', 'stroke-width': i < held ? 2.6 : 1.4, 'stroke-dasharray': i < held ? null : '3 2.6' }))); };
+  const lamp = () => sv('svg', { class: 'mk lamp', width: 22, height: 22, viewBox: '0 0 22 22', role: 'img', 'aria-label': L().mk.x }, sv('circle', { cx: 11, cy: 11, r: 11, fill: C.red }), sv('path', { d: 'M7 7 15 15M15 7 7 15', fill: 'none', stroke: '#fff', 'stroke-width': 2.6 }));
+  function renderHead() {
+    const F = facts(), t = L();
+    $('#h1').replaceChildren(...t.h1(F).split('|').map(s => setRich(h('span'), s)).flatMap((e, i) => i ? [' ', e] : [e]));
+    $('#vd').replaceChildren(...BIDS.map(b => { const x = BOOTH[b];
+      return h('div', { class: (x.cur <= GOAL ? '' : 'no') + (F.bs.includes(b) ? '' : ' off') || null }, h('dt', null, h('span', { class: 'cap', text: t.views[b] }), ' ', h('span', { class: 'u', text: t.vd.u })), h('dd', null, h('b', { text: n1(x.cur) }), h('span', { class: 'wm' }, slots(x.held, 20), h('span', { text: glue(t.vd.w(x.held)) }))), h('dd', null, t.vd.s.split('|').flatMap((x, i) => [i ? ' ' : null, h('i', { text: glue(x) })]))); }));
+    const all = F.v === 'ALL', st = ['o', F.done === F.cm.length ? 'o' : 't', F.v === 'B' ? 'x' : 't', 'n'], box = [[1, 2, 3, 4], [5], [6, 7], [8]];
+    const li = t.pdca(F).map(([k, v], i) => h('li', { class: st[i] === 'x' || (all && i === 2) ? 'no' : null }, st[i] === 'x' ? lamp() : mark(st[i], 18, st[i] === 'n' ? C.ctx : '#fff'), h('b', { text: k }), h('span', { class: 'bx', 'aria-hidden': 'true' }, box[i].map(n => h('i', { text: n }))),
+      v == null ? h('span', { class: 'st ab', role: 'img', 'aria-label': t.ab }, 'A', mark(BOOTH.A.held >= NEED ? 'o' : 't', 15, '#fff'), 'B', lamp()) : h('span', { class: 'st', text: glue(v) })));
+    $('#mkey').replaceChildren(...['o', 't', 'n', 'x'].map(k => h('span', null, mark(k, 12), t.key[k])));
+    $('#bandP').replaceChildren(li[0]); $('#bandD').replaceChildren(...li.slice(1));
+  }
+
+  /* ================= 1 배경: 공장의 한 주 수정 시간. 네모 하나가 한 시간, 일곱 줄(좁은 폭에서는 아홉이나 열두 줄)로 왼쪽부터 채운다. 이물 불량(검정) | 다른 도장 불량 | 나머지 ================= */
+  const sq = (x, y, s) => `M${x.toFixed(1)} ${y.toFixed(1)}h${s}v${s}h-${s}z`;
+  const hbCur = { i: 0 };
+  function renderHours() {
+    const F = facts(), t = L().b1, host = $('#b1'), bar = $('#hb'), W = bar._w = Math.round(bar.clientWidth), v = [F.hO[0], F.hrs[0] - F.hO[0], F.plant - F.hrs[0]], col = [C.ink, C.ctx, C.hair];
+    setRich($('#b1T'), t.title(F));
+    bar.setAttribute('aria-label', plain(t.title(F)));
+    if (W < 40) return;
+    const nar = W < 420, R = innerWidth < 640 ? 12 : innerWidth < 1360 ? 9 : 7, G = 9, cols = v.map(x => Math.ceil(x / R)), p = (W - G * 2 + 1.3) / sum(cols), s = (p - 1.3).toFixed(2), H = Math.round(R * p), x0 = cols.map((_, i) => sum(cols.slice(0, i)) * p + i * G), fs = nar ? 12.5 : 13, foot = nar ? 41 : 25;
+    const svg = sv('svg', { width: W, height: H + foot, viewBox: `0 0 ${W} ${H + foot}`, 'aria-hidden': 'true' });
+    v.forEach((n, i) => { const d = range(n).map(k => sq(x0[i] + Math.floor(k / R) * p, (k % R) * p, s)).join('');
+      svg.append(sv('g', { class: 'hs' }, sv('path', { d, fill: col[i] }), sv('text', { y: H + 21, 'font-size': fs, 'font-weight': 500, fill: C.body }, sv('tspan', { 'font-size': 18, 'font-weight': 800, fill: C.ink, text: String(n) }), sv('tspan', { ...(nar ? { y: H + 37 } : { dx: 6 }), text: t.parts[i] })))); });
+    bar.replaceChildren(svg);
+    let next = 0; // 이름은 제 칸의 왼쪽 끝에서 시작하고, 앞 이름이 길면 그 뒤로 밀린다
+    $$('.hs text', svg).forEach((e, i) => { const X = Math.max(x0[i], next); e.setAttribute('x', X.toFixed(1)); if (nar) e.children[1].setAttribute('x', X.toFixed(1)); next = X + (nar ? Math.max(...[...e.children].map(c => c.getComputedTextLength())) : e.getComputedTextLength() + 6) + 14; });
+    hbCur.say = i => `${t.parts[i]}: ${v[i]} ${t.tip[0]}`;
+    const g = $$('.hs', svg), clear = () => g.forEach(e => e.classList.remove('dim'));
+    wireItems(host, bar, 3, hbCur, x => x < x0[1] - G / 2 ? 0 : x < x0[2] - G / 2 ? 1 : 2, i => {
+      g.forEach((e, k) => e.classList.toggle('dim', k !== i));
+      const o = offsetIn(host, bar), w = cols[i] * p;
+      placeTip(host, tipNodes(t.parts[i], [{ key: col[i], value: String(v[i]), label: t.tip[0] }, { value: Math.round(v[i] / F.plant * 100) + '%', label: t.tip[1] }]), o.x + x0[i] + w / 2, o.y, o.y + H);
+    }, clear);
+  }
+
+  /* ================= 2 현상 파악 · 6 효과 확인: 칠한 차체를 위에서 펼친 검사표 한 쌍(앞이 왼쪽, 양옆은 위아래로 젖힘). 점 하나가 한 건, 두 장의 눈금 · 점 크기 · 색이 같다.
+     검정은 흩어진 이물, 빨강은 한 줄로 앉아 줄지 않은 이물이다. 그 줄을 빨간 선 하나로 두 차체와 접는 선을 지나 잇는다 ================= */
+  const MW = 374, MX = 3, MH = 232, MY = 4, mapCur = [{ i: 1 }, { i: 1 }];
+  function carMap(F, per, w, a, b) {
+    const k = w / MW, H = Math.round(MH * k), X = v => ((v - MX) * k).toFixed(1), Y = v => ((v - MY) * k).toFixed(1), r = Math.max(1.75, Math.min(3, 2.35 * k)), shape = `translate(${(-MX * k).toFixed(2)} ${(-MY * k).toFixed(2)}) scale(${k.toFixed(4)})`;
+    const lines = (c, ds) => ds.map(d => sv('path', { class: c, d }));
+    const svg = sv('svg', { width: w, height: H, viewBox: `0 0 ${w} ${H}`, 'aria-hidden': 'true' }, sv('g', { transform: shape }, lines('gs', DATA.draw.open), lines('ct', DATA.draw.cut), lines('ol', DATA.draw.out)));
+    DATA.body.forEach(([, ...parts], p) => svg.append(sv('g', { class: 'pl' + (parts.length > 1 ? ' sd' : ''), 'data-i': p }, sv('g', { transform: shape }, lines('pn', parts)))));
+    if (F.line) svg.append(sv('line', { class: 'sm', x1: a, x2: b, y1: Y(LINE_Y), y2: Y(LINE_Y) }));
+    svg.append(sv('g', { class: 'dt' }, [false, true].flatMap(q => F.map[per].filter(d => inLine(d) === q).map(([, x, y]) => sv('circle', { class: q ? 'r' : null, cx: X(x), cy: Y(y), r: (q ? r + .35 : r).toFixed(2) })))));
+    return svg;
+  }
+  function renderMaps() {
+    const F = facts(), t2 = L().b2, t6 = L().b6;
+    [['#b2', '#mapO', 'oct', t2], ['#b6', '#mapN', 'now', t6]].forEach(([hs, ms, per, t], q) => {
+      const host = $(hs), box = $(ms), w = box._w = Math.round(box.clientWidth), a = box.getBoundingClientRect(), nb = $('.bn1', host).getBoundingClientRect(), hb = host.getBoundingClientRect(), side = nb.right <= a.left + 2 ? 'L' : nb.left >= a.right - 2 ? 'R' : 'S', fold = innerWidth >= 1024;
+      setRich($(hs + 'T'), t.title(F)); if (!q) setWide($('#b2K'), t.key(F));
+      if (w < 40) return;
+      // 빨간 선은 숫자 칸을 지나 접는 선까지 간다. 한 줄로 쌓이는 폭에서는 숫자 칸의 끝까지
+      box.replaceChildren(carMap(F, per, w, side === 'L' ? Math.round(hb.left - a.left) : -4, side === 'R' ? Math.round((fold ? hb.right : nb.right) - a.left) : w + (side === 'L' ? 7 : 4)));
+      host.classList.toggle('stk', side === 'S'); box.parentElement.style.setProperty('--ly', Math.round((LINE_Y - MY) * w / MW) + 'px');
+      box.setAttribute('aria-label', plain(t.title(F))); box.setAttribute('role', 'group');
+      const cells = $$('.pl', box), cnt = q ? F.panN : F.panW, clear = () => cells.forEach(c => c.classList.remove('on'));
+      mapCur[q].say = i => `${paName(i)}: ${cnt[i]}`;
+      wireItems(host, box, 7, mapCur[q], (x, y, e) => { const g = document.elementsFromPoint(e.clientX, e.clientY).map(z => z.closest('.pl')).find(g => g && box.contains(g)); return g ? Number(g.dataset.i) : -1; }, i => {
+        clear(); cells[i].classList.add('on');
+        const p = offsetIn(host, $('.pn', cells[i])), tt = t6.tip;
+        placeTip(host, tipNodes(paName(i), [{ value: String(F.panW[i]), label: tt.o }, { value: String(F.panN[i]), label: tt.n }, { value: n1(F.panO[i]), label: tt.oh }]), p.x + p.w / 2, p.y, p.y + p.h);
+      }, clear);
+      // 큰 숫자는 100대당 건수, 빨간 선 아래의 숫자는 그 줄에 앉은 건수(A부스는 줄이 없어 한 주의 건수)
+      const v = q ? F.cur : F.base, when = q ? t6.when[F.v === 'ALL' ? 0 : 1] : t2.when, n = F.line ? (q ? F.line : F.lineO) : q ? F.nowN : F.octN, sub = F.line ? t.line : t.all;
+      $(q ? '#numN' : '#numO').replaceChildren(h('b', { class: q && F.v !== 'ALL' && v > GOAL ? 'red' : null, text: n1(v) }), h('span', null, ...when.split('|').flatMap((x, i) => [i ? ' ' : null, h('i', { text: glue(x) })])));
+      const low = $(q ? '#lowN' : '#lowO'); low.classList.toggle('red', !!F.line);
+      low.replaceChildren(h('b', null, String(n), F.line ? h('small', { text: ' ' + t2.of(q ? F.nowN : F.octN) }) : null), h('span', null, ...sub.split('|').flatMap((x, i) => [i ? ' ' : null, setRich(h('i'), x)])));
+    });
+    const W = 112, Hh = 44;
+    $('#tag').replaceChildren(sv('svg', { width: W, height: Hh, viewBox: `0 0 ${W} ${Hh}`, 'aria-hidden': 'true' }, sv('path', { d: `M0 0H${W - 18}L${W} ${Hh / 2}L${W - 18} ${Hh}H0Z`, fill: C.ink }), sv('text', { x: (W - 12) / 2, y: 30, 'text-anchor': 'middle', 'font-size': 23, 'font-weight': 800, 'letter-spacing': '-.02em', fill: '#fff', text: `−${F.down}%` })));
+    $('#mapSr').replaceChildren(srTable(t6.sr, t6.head, range(7).map(i => [paName(i), F.panW[i], F.panN[i]])));
+  }
+
+  /* ================= 3 목표: 숫자 셋을 차례로 읽으면 목표 문장이 된다. 얼마나 · 얼마 동안 · 언제까지. 그 자체가 칸의 제목이다 ================= */
+  function renderGoal() {
+    const F = facts(), t = L().b3;
+    $('#b3S').textContent = t.s(n1(F.base));
+    $('#b3T').replaceChildren(...t.spec(F).flatMap(([v, s], i) => [i ? ' ' : null, h('span', { class: 'gp' }, h('b', { text: v }), ' ', h('span', null, s.split('|').flatMap((x, j) => [j ? ' ' : null, h('i', { text: glue(x) })])))]).filter(Boolean));
+  }
+
+  /* ================= 8 후속 조치: 지난 네 주의 결과 → 휴무 → 1월 네 주 → 승인하는 날이 한 줄로 이어지는 달력. 줄은 A부스 · B부스 · 할 일이다.
+     목표를 지킨 주는 고리, 지켜야 할 주는 점선 고리이고, 넷이 이어진 끝에 굵은 막대와 승인하는 날을 둔다. 할 일은 시작하는 주의 칸에서 시작한다. 좁은 화면에서 할 일은 날짜 목록이 된다 ================= */
+  const fuCur = { i: 0 }, PAST = WEEKS.slice(-4), COLS = PAST.map(w => w.d).concat(NEXT);
+  // 할 일: 번호가 있으면 대책, 없으면 다음 테마. 부스 필터를 따르는 닫는 날은 따로
+  const FU = [{ at: '2026-12-28', n: [4], k: 'seal', only: 'B', late: 1 }, { at: '2027-01-04', n: [5], k: 'std' }, { at: '2027-01-08', close: 'A' }, { at: '2027-01-11', n: [1, 2, 3], k: 'roll' }, { at: '2027-01-29', close: 'B' }, { at: '2027-02-01', k: 'next' }];
+  function renderFU() {
+    const F = facts(), t = L().b8, host = $('#b8'), box = $('#fuBox'), list = innerWidth < 640, items = FU.filter(x => (!x.only || F.bs.includes(x.only)) && (!x.close || F.bs.includes(x.close)));
+    box._w = Math.round(box.clientWidth);
+    setRich($('#b8T'), t.title(F)); host.classList.toggle('fu-l', list);
+    const long = x => x.close ? t.shut(L().views[x.close]) : (x.n ? x.n.map(n => `{${n}}`).join(' ') + ' ' : '') + t.long[x.k], who = x => x.close ? t.who.close : t.who[x.k], sayOf = x => `${day(x.at)}: ${plain(long(x))}. ${who(x)}`;
+    // 휴무 두 주는 좁은 화면에서 한 칸이다
+    const col = i => (list && i > 4 ? i - 1 : i) + 2, g = (c, r, cs, rs) => ({ 'grid-column': `${col(c)} / span ${cs || 1}`, 'grid-row': `${r} / span ${rs || 1}` }), rowOf = b => b === 'A' ? 2 : 3, dim = b => F.bs.includes(b) ? '' : ' off', at = iso => COLS.findIndex((d, i) => iso >= d && (i === COLS.length - 1 || iso < COLS[i + 1]));
+    let last = -1;
+    const hd = COLS.map((iso, i) => { const [, m, d] = iso.split('-').map(Number), f = m !== last; last = m; return i === 4 ? t.today : f ? (KO() ? `${m}/${d}` : `${MON[m - 1]} ${d}`) : String(d); });
+    const tips = new Map(), hit = (e, f) => { tips.set(e, f); return e; };
+    const ofItem = x => () => [long(x), [{ value: day(x.at), label: x.close ? t.tip.if : x.late ? t.tip.late : '', tone: x.late ? 'bad' : null }, { value: who(x), label: t.tip.who }]];
+    const name = b => h('span', { class: 'rh' + dim(b), style: { 'grid-column': 1, 'grid-row': rowOf(b) } }, h('span', { class: 'bw', text: L().views[b] }), h('span', { class: 'bs', 'aria-hidden': 'true', text: b }));
+    const cells = b => PAST.map((w, i) => { const v = BOOTH[b].weeks[WEEKS.indexOf(w)], ok = v <= GOAL, n = slice(DATA.nibs[b], w.a, w.z), u = slice(DATA.units[b], w.a, w.z), d = r1(v - GOAL);
+      return hit(h('span', { class: 'c hit' + (ok ? ' ok' : ' bad') + dim(b), 'data-b': b, style: g(i, rowOf(b)), 'data-say': `${L().views[b]}, ${t.wk(day(w.d))}: ${n1(v)}, ${ok ? t.tip.in : t.tip.over}` }, h('i', { text: n1(v) })),
+        () => [`${L().views[b]}, ${t.wk(day(w.d))}`, [{ value: n1(v), label: t.tip.r }, { value: comma(n), label: t.tip.c(comma(u)) }, d > 0 ? { value: n1(d), label: t.tip.over, tone: 'bad' } : { value: '', label: t.tip.in }]]); });
+    const rings = b => range(BOOTH[b].left).map(i => h('span', { class: 'nx' + dim(b), style: g(6 + i, rowOf(b)) }, h('i')));
+    const sign = b => { const x = items.find(z => z.close === b); return x ? hit(h('span', { class: 'shut hit', style: g(6 + BOOTH[b].left, rowOf(b)), 'data-say': sayOf(x) }, h('i', { text: t.so }), h('i', { text: glue(day(x.at)) })), ofItem(x)) : null; };
+    const seal = items.find(x => x.late), acts = items.filter(x => !x.close && !x.late);
+    const act = x => hit(h('span', { class: 'ac hit', style: { 'grid-column': `${col(at(x.at))} / -1`, 'grid-row': x.k === 'roll' ? 5 : 4 }, 'data-say': sayOf(x) }, setRich(h('em'), t.short[x.k])), ofItem(x));
+    box.replaceChildren(...[h('span', { class: 'hd0 rh0', style: { 'grid-column': 1, 'grid-row': 1 }, text: t.head }), ...hd.map((x, i) => list && i === 5 ? null : h('span', { class: 'hd0' + (i === 4 ? ' td' : ''), style: g(i, 1), text: x })),
+      h('span', { class: 'off0', style: g(4, 2, list ? 1 : 2, 2) }), h('span', { class: 'offT', style: g(4, 2, list ? 1 : 2, seal ? 1 : 2) }, (list ? t.offS : t.off).split('|').flatMap((x, i) => [i ? ' ' : null, h('i', { text: glue(x) })])),
+      ...BIDS.flatMap(b => [name(b), ...cells(b), ...rings(b), b === 'B' && seal && !list ? hit(h('span', { class: 'late hit', style: g(4, 3, 2), 'data-say': sayOf(seal) }, h('em', { text: t.short.seal }), cn(4)), ofItem(seal)) : null, sign(b)]),
+      h('span', { class: 'lg0', 'aria-hidden': 'true' }, h('i', { class: 'a' }), t.lg[0], h('i', { class: 'b' }), t.lg[1]),
+      ...(list ? items.map(x => hit(h('div', { class: 'fd hit' + (x.close ? ' cl' : ''), 'data-say': sayOf(x) }, h('b', { class: x.late ? 'red' : null, text: day(x.at) }), setRich(h('span'), long(x))), ofItem(x))) : acts.map(act))].filter(Boolean));
+    box.setAttribute('aria-label', plain(t.title(F))); fuCur.i = 0;
+    wireRows(host, box, '.hit', fuCur, (i, el) => { const p = offsetIn(host, el), [a, b] = tips.get(el)(); placeTip(host, tipNodes(a, b), p.x + p.w / 2, p.y, p.y + p.h); });
+  }
+
+  /* ================= 4 원인 사다리: 막대 전체가 10월의 이물(100대당). 왜마다 남은 몫은 회색, 떨어져 나간 몫은 옅게 두고 그 곁에 무엇인지 · 얼마인지 · 맡은 대책을 적는다. 떨어져 나간 몫 가운데 늦은 4번이 맡은 필터 이음매만 빨강이다. 마지막에 남은 몫만 검정이고 근본 원인의 검은 띠로 이어진다 ================= */
+  const whyCur = { i: 3 };
+  function renderWhy() {
+    const F = facts(), t = L().b4, host = $('#b4'), list = $('#why'), top = F.steps[0], f = x => ({ '--f': (x / top).toFixed(4) });
+    const off = i => r1(F.steps[i - 1] - F.steps[i]), J = F.v === 'A' ? 0 : F.soR[3];
+    // 줄마다 떨어져 나간 것: [이름, 값, 대책, 설명]
+    const cut = [null, [[t.off[1], off(1), 0, t.offT[1]]], [[t.off[2], r1(off(2) - J), 3, t.offT[2]]].concat(J ? [[t.joint, J, 4, t.jointT]] : []), [[t.off[3], off(3), 2, t.offT[3]]], [[t.off[4], off(4), 0, t.offT[4]]]];
+    setRich($('#b4T'), t.title(F)); $('#b4S').textContent = t.s(n1(F.base));
+    list.setAttribute('aria-label', plain(t.title(F)));
+    list.replaceChildren(...[1, 2, 3, 4].map(i => h('li', { class: 'wr' + (i === 4 ? ' last' : ''), 'data-say': `${t.why(i)}: ${t.tx[i]}, ${n1(F.steps[i])} ${t.unit}. ${cut[i].map(c => `${c[0]} ${n1(c[1])}`).join(', ')}` },
+      h('span', { class: 'tx' }, h('i', { text: t.why(i) }), h('span', { text: glue(t.tx[i]) })),
+      h('span', { class: 'br' }, h('span', { class: 'co-r', style: f(F.steps[i]) }, h('b', { text: n1(F.steps[i]) }), i === 4 ? cn(1) : null), cut[i].map(c => h('span', { class: 'co-x' + (c[2] === 4 ? ' lt' : ''), style: f(c[1]) })),
+        h('span', { class: 'co-l' + (cut[i].length > 1 ? ' two' : '') }, cut[i].map(c => h('span', null, h('em', { text: glue(c[0]) }), h('u', null, n1(c[1]), c[2] ? cn(c[2]) : null))))))));
+    list._w = Math.round(list.clientWidth);
+    wireRows(host, list, '.wr', whyCur, (j, row) => {
+      const i = j + 1, p = offsetIn(host, $('.br', row));
+      placeTip(host, tipNodes(t.tx[i], [{ key: i === 4 ? C.ink : C.ctx, value: n1(F.steps[i]), label: `${t.unit}, ${Math.round(F.steps[i] / top * 100)}%${i === 4 ? ' {1}' : ''}` }].concat(cut[i].map(c => ({ key: c[2] === 4 ? C.red : C.hair, value: n1(c[1]), label: c[3] + (c[2] ? ` {${c[2]}}` : '') })))), p.x + p.w / 2, p.y, p.y + p.h);
+    });
+  }
+
+  /* ================= 5 대책표: 번호 · 할 일 · 담당 · 상태와 날짜 · 효과. 막대는 부스 필터를 바꿔도 같은 눈금이고, 아직 하지 않은 것은 예상 값을 점선 막대로 둔다 ================= */
+  const cmCur = { i: 3 }, EFF = 5.5;
+  function renderCM() {
+    const F = facts(), t = L().b5, host = $('#b5'), box = $('#cmBox');
+    setRich($('#b5T'), t.title(F));
+    const eff = c => c.src == null ? null : c.st === 'o' ? F.eff[c.src] : F.gain;
+    setWide($('#b5S'), t.s(F));
+    box.replaceChildren(...F.cm.map(c => { const k = c.id - 1, e = eff(c), exp = c.st !== 'o';
+      return h('li', { class: c.st === 'x' ? 'late' : c.st === 'n' ? 'wait' : null, 'data-say': `${c.id}. ${t.cm[k]}, ${t.who[k]}, ${L().mk[c.st]}, ${t.st[k].replace('|', ' → ')}${e == null ? '' : `, ${n1(e)}${exp ? ' ' + t.tip.exp(F.line) : ''}`}` },
+        cn(c.id), h('span', { class: 'nm', text: glue(t.cm[k]) }), h('span', { class: 'ow', text: t.who[k] }), h('span', { class: 'st' }, mark(c.st, 13), h('span', null, t.st[k].split('|').flatMap((x, i, a) => a.length > 1 && !i ? [h('s', { text: glue(x) }), ' '] : [glue(x)]))),
+        h('b', { class: 'ef', text: e == null ? '' : n1(e) }), h('span', { class: 'eb' + (exp ? ' ex' : ''), 'aria-hidden': 'true' }, e == null ? null : h('i', { style: { width: (-e / EFF * 100).toFixed(1) + '%' } }))); }));
+    box.setAttribute('aria-label', plain(t.title(F)));
+    wireRows(host, box, 'li', cmCur, (i, row) => {
+      const c = F.cm[i], k = c.id - 1, p = offsetIn(host, row);
+      placeTip(host, tipNodes(`{${c.id}} ${t.cm[k]}`, [{ value: t.tip.at[k], label: t.tip.plan[c.st === 'o' ? 0 : c.st === 'x' ? 1 : 2], tone: c.st === 'x' ? 'bad' : null }, c.src == null ? null : c.st === 'o' ? { value: t.tip.was(n1(F.soR[c.src]), n1(F.snR[c.src])), label: t.tip.src[c.src] } : { value: n1(F.gain), label: t.tip.exp(F.line) }, c.st === 'x' ? { value: t.tip.was(n1(BOOTH.B.cur), n1(F.free)), label: t.tip.bb } : null]), p.x + p.w / 2, p.y, p.y + p.h);
+    });
+  }
+
+  /* ================= 7 결과: 목표 선을 수평선으로 두고, 목표를 넘은 만큼은 위에 빨갛게, 밑돈 만큼은 아래에 검게 쌓는다.
+     전체 부스: 주마다의 값, 같은 눈금의 두 칸(A부스 | B부스)을 목표 선 하나가 잇는다. 부스 하나: 날마다의 관리도. 번호는 대책을 시작한 날, 빨간 4번은 지키지 못한 날이다 ================= */
+  const f3Cur = { i: 54 }, wkCur = { i: 11 };
+  const badge = (X, Y, n, c) => [sv('circle', { cx: X, cy: Y, r: 8.2, fill: c, stroke: '#fff', 'stroke-width': 1.5 }), sv('text', { x: X, y: Y + 4, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: '#fff', text: n })];
+  const monthAxis = (svg, X, foot, t, from = 0) => DATA.days.forEach((d, i) => { if (i < from || (i > from && d.slice(5, 7) === DATA.days[i - 1].slice(5, 7))) return; const x = X(i);
+    svg.append(i > from ? sv('line', { x1: x, x2: x, y1: foot, y2: foot + 6, stroke: C.ink, 'stroke-width': 1.5 }) : null, sv('text', { x: x + (i > from ? 6 : 0), y: foot + 16, 'font-size': 12.5, fill: C.soft, text: t.mon[Number(d.slice(5, 7)) - 10] })); });
+  const weekSr = (F, t) => $('#f3Sr').replaceChildren(srTable(t.sr, [t.head, ...F.bs.map(b => L().views[b])], [[t.octl, ...F.bs.map(b => n1(BOOTH[b].oct))]].concat(WEEKS.map((w, k) => [day(w.d), ...F.bs.map(b => n1(BOOTH[b].weeks[k]))]))));
+  // 목표 선에서 잰 넓이: 위는 빨강, 아래는 검정. d는 목표 선에서 시작해 목표 선으로 돌아오는 닫힌 길이다
+  const overUnder = (id, d, W, H, yg, animate) => [sv('clipPath', { id: id + 'o' }, sv('rect', { x: 0, y: -9, width: W, height: yg + 9 })), sv('clipPath', { id: id + 'u' }, sv('rect', { x: 0, y: yg, width: W, height: H })),
+    sv('g', { class: anim(animate) ? 'wipe' : null }, sv('path', { class: 'ov', d, fill: C.red, 'clip-path': `url(#${id}o)` }), sv('path', { class: 'un', d, fill: C.ink, 'clip-path': `url(#${id}u)` }))];
+  function renderWeeks(F, animate) {
+    const t = L().b7, host = $('#b7'), plot = $('#f3Plot'), W = plot._w, H = plot._h, tall = W < 420, padL = 22, gap = tall ? 0 : 28, padT = 5, padB = 20, PW = tall ? W - padL : (W - padL - gap) / 2, PH = tall ? (H - 8) / 2 : H, TOP = 16.4;
+    const d0 = RUNS[0].a, dw = PW / (DATA.days.length - d0), X0 = k => padL + (tall ? 0 : k * (PW + gap)), Y0 = k => tall ? k * (PH + 8) : 0, X = i => (i - d0) * dw, y = v => padT + (1 - v / TOP) * (PH - padT - padB), y0 = y(0), yg = y(GOAL), at = iso => X(DATA.days.indexOf(iso));
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': plain(t.title(F)) }), hv = [];
+    F.byWeek.forEach(({ b, w }, k) => {
+      const g = sv('g', { class: 'wp', transform: `translate(${X0(k)} ${Y0(k)})` }), cur = BOOTH[b].cur, topOf = x => Math.min(...w.filter(q => X(q.a) < x + 8 && X(q.z + 1) > x - 8).map(q => y(q.r)));
+      g.append(...overUnder('wk' + b, `M0 ${yg}` + w.map(q => `V${y(q.r).toFixed(1)}H${X(q.z + 1).toFixed(1)}`).join('') + `V${yg}Z`, PW, PH, yg, animate));
+      // 눈금은 왼쪽 칸에만, 목표 선은 두 칸을 지나 끊기지 않게
+      if (tall || !k) { for (const v of [5, 10, 15]) g.append(sv('text', { x: -7, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: C.soft, text: v }), sv('line', { x1: -4, x2: 0, y1: y(v), y2: y(v), stroke: C.ink, 'stroke-width': 1 })); g.append(sv('line', { x1: 0, x2: 0, y1: y(TOP), y2: y0, stroke: C.ink, 'stroke-width': 1 })); }
+      g.append(sv('line', { x1: 0, x2: PW, y1: y0, y2: y0, stroke: C.ink, 'stroke-width': 1.5 }), sv('line', { x1: k && !tall ? -gap : 0, x2: PW, y1: yg, y2: yg, stroke: C.ink, 'stroke-width': 1.5 }));
+      monthAxis(g, X, y0, t, d0);
+      // 이름과 10월 평균은 빨간 넓이 안에, 지난주 값은 끝에
+      g.append(sv('text', { x: 9, y: yg - 25, 'font-size': 14.5, 'font-weight': 800, fill: '#fff', text: L().views[b] }), sv('text', { x: 9, y: yg - 9, 'font-size': 12.5, 'font-weight': 600, fill: '#fff', text: t.was(n1(BOOTH[b].oct)) }),
+        sv('text', { x: PW, y: cur > GOAL ? y(cur) - 6 : y(cur) + 16, 'text-anchor': 'end', 'font-size': 17, 'font-weight': 800, 'letter-spacing': '-.01em', fill: hue(cur), text: n1(cur) }));
+      if (cur <= GOAL) g.append(sv('text', { x: PW, y: yg - 6, 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 700, fill: C.ink, text: t.goal }));
+      CM.filter(c => c.from).forEach(c => { const x = at(c.from), Y = Math.max(padT + 8, topOf(x) - 14); g.append(sv('line', { x1: x, x2: x, y1: Y, y2: topOf(x), stroke: C.ink, 'stroke-width': 1.2 }), ...badge(x, Y, c.id, C.ink)); });
+      CM.filter(c => c.plan && c.only === b).forEach(c => { const x = at(c.plan), Y = topOf(x) - 20; g.append(sv('line', { x1: x, x2: x, y1: Y, y2: topOf(x), stroke: C.red, 'stroke-width': 1.6 }), ...badge(x, Y, c.id, C.red), sv('text', { x, y: Y - 13, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: C.red, text: t.miss[PW < 240 ? 1 : 0] })); });
+      hv[k] = sv('rect', { y: padT, height: y0 - padT, fill: 'none', stroke: C.ink, 'stroke-width': 1.5, style: 'display:none' }); g.append(hv[k]); svg.append(g);
+    });
+    plot.replaceChildren(svg);
+    const w0 = F.byWeek[0].w, nmOf = i => spanD(DATA.days[w0[i].a], DATA.days[w0[i].z]), clear = () => hv.forEach(e => { e.style.display = 'none'; });
+    let pk = 0;
+    wkCur.say = i => `${nmOf(i)}: ${F.byWeek.map(z => `${L().views[z.b]} ${n1(z.w[i].r)}`).join(', ')} ${t.tip.r}`;
+    wireItems(host, plot, w0.length, wkCur, (mx, my) => { pk = tall ? (my > PH + 4 ? 1 : 0) : mx > X0(1) - gap / 2 ? 1 : 0; const i = d0 + Math.max(0, Math.min(DATA.days.length - 1 - d0, Math.floor((mx - X0(pk)) / dw))); return w0.findIndex(q => i <= q.z); }, i => {
+      const o = offsetIn(host, plot), a = X(w0[i].a), w = X(w0[i].z + 1) - a; hv.forEach(e => { e.style.display = ''; e.setAttribute('x', a); e.setAttribute('width', w); });
+      placeTip(host, tipNodes(nmOf(i), F.byWeek.map(z => { const q = z.w[i], d = r1(q.r - GOAL); return { key: hue(q.r), value: n1(q.r), label: `${L().views[z.b]}, ${d > 0 ? `${n1(d)} ${t.tip.over}` : t.tip.in}` }; }), t.tip.r), o.x + X0(pk) + a + w / 2, o.y + Y0(pk) + y(F.byWeek[pk].w[i].r), o.y + Y0(pk) + y0);
+    }, clear);
+  }
+  function renderF3(animate) {
+    const F = facts(), t = L().b7, host = $('#b7'), plot = $('#f3Plot'), W = plot._w = Math.round(plot.clientWidth), H = plot._h = Math.round(plot.clientHeight), all = F.v === 'ALL';
+    setRich($('#b7T'), t.title(F)); $('#b7N').textContent = all ? t.n : t.nd;
+    plot.setAttribute('aria-label', plain(t.title(F))); plot.setAttribute('role', 'group'); weekSr(F, t);
+    if (W < 40 || H < 40) return;
+    if (all) { renderWeeks(F, animate); return; }
+    const small = W < 420, d = F.each[0].d, n = d.length, padL = 24, padR = Math.ceil(tw(t.goal, 12.5, 700)) + 9, padT = 4, padB = 20, CW = W - padL - padR, TOP = 20, dw = CW / n, x = i => padL + (i + .5) * dw, x1 = padL + CW, y = v => padT + (1 - v / TOP) * (H - padT - padB), y0 = y(0), at = iso => padL + F.daily.findIndex(z => z.d === iso) * dw;
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': plain(t.title(F)) }), X = i => x(i).toFixed(1), Y = v => y(v).toFixed(1), area = `M${padL} ${Y(GOAL)}V${Y(d[0].r)}L${d.map((z, i) => `${X(i)},${Y(z.r)}`).join('L')}L${x1} ${Y(d[n - 1].r)}V${Y(GOAL)}Z`, flag = F.cm.find(c => c.plan), xm = flag ? at(flag.plan) : x1;
+    svg.append(...overUnder('dy', area, W, H, y(GOAL), animate),
+      sv('line', { x1: padL, x2: x1, y1: y0, y2: y0, stroke: C.ink, 'stroke-width': 1.5 }), sv('line', { x1: padL, x2: x1 + 4, y1: y(GOAL), y2: y(GOAL), stroke: C.ink, 'stroke-width': 1.5 }), sv('text', { x: x1 + 8, y: y(GOAL) + 4.5, 'font-size': 12.5, 'font-weight': 700, fill: C.ink, text: t.goal }));
+    monthAxis(svg, i => padL + i * dw, y0, t);
+    const near = (iso, r = 9) => { const i = F.daily.findIndex(z => z.d === iso), nr = Math.ceil(r / dw); return Math.max(...d.slice(Math.max(0, i - nr), i + nr).map(z => z.r)); };
+    const fy = flag ? Math.max(y(TOP) + 6, y(near(flag.plan)) - 13) : 0;
+    // 눈금, 10월 평균, 10월 범위의 아래 끝(평균 − 3σ)
+    for (const v of [0, 10, 20]) svg.append(sv('text', { x: padL - 7, y: y(v) + 4.5, 'text-anchor': 'end', 'font-size': 12.5, fill: C.soft, text: v }), sv('line', { x1: padL - 4, x2: padL, y1: y(v), y2: y(v), stroke: C.ink, 'stroke-width': 1 }));
+    svg.append(sv('line', { x1: padL, x2: padL, y1: y(TOP), y2: y0, stroke: C.ink, 'stroke-width': 1 }));
+    const xs = at('2026-11-02'), yl = y(F.lcl), names = t.lcl.map(s => `${s} ${n1(r1(F.lcl))}`), name = names.find(s => tw(s, 12.5, 700) < x1 - at('2026-11-23') - 14) || names[names.length - 1], lw = tw(name, 12.5, 700);
+    // 대책을 시작한 날: 자료 위에 떠 있는 번호와 자료까지 내려오는 선. 지키지 못한 날은 빨강. 한계 이름은 번호를 피해 그 위로 올린다
+    const starts = F.cm.filter(c => c.from).map(c => ({ c, a: at(c.from), i: F.daily.findIndex(z => z.d === c.from), Q: Math.max(padT + 8, y(near(c.from)) - 13) }));
+    const tail = F.daily.filter((z, i) => x(i) > x1 - lw - 6).map(z => z.r), ly = Math.min(yl - 7, y(Math.max(...tail)) - 8, ...starts.map(z => ({ a: z.a, Q: z.Q })).concat(flag ? { a: xm, Q: fy } : []).filter(z => z.a > x1 - lw - 14).map(z => z.Q - 14));
+    svg.append(sv('line', { x1: xs, x2: x1, y1: yl, y2: yl, stroke: C.ink, 'stroke-width': 1.8, 'stroke-dasharray': '1.8 3.4' }), sv('text', { x: x1, y: ly, 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 700, fill: C.ink, text: name }));
+    const ya = y(F.base), an = t.avg.map(s => `${s} ${n1(F.base)}`), fsA = small ? 12 : 13, spot = s => range(OCT).map(i => padL + 8 + i * dw).find(a => { const b = a + tw(s, fsA, 700); return b < xs - 4 && F.daily.every((z, i) => x(i) < a - dw || x(i) > b + dw || z.r > 10); }), avg = an.find(s => spot(s) != null) || an[1], ax = spot(avg) ?? padL + 8;
+    svg.append(sv('line', { x1: padL, x2: xs, y1: ya, y2: ya, stroke: '#fff', 'stroke-width': 1.6 }), sv('text', { x: ax, y: y(6.9), 'font-size': fsA, 'font-weight': 700, fill: '#fff', text: avg }));
+    starts.forEach(({ c, a, i, Q }) => { const y2 = y((d[i].r + d[i - 1].r) / 2) - 1;
+      svg.append(sv('line', { x1: a, x2: a, y1: Q, y2, stroke: '#fff', 'stroke-width': 3.2 }), sv('line', { x1: a, x2: a, y1: Q, y2, stroke: C.ink, 'stroke-width': 1.1 }), ...badge(a, Q, c.id, C.ink)); });
+    if (flag) svg.append(sv('line', { x1: xm, x2: xm, y1: fy, y2: y(GOAL), stroke: C.red, 'stroke-width': 1.6 }), ...badge(xm, fy, flag.id, C.red));
+    const hv = sv('g', { style: 'display:none' }, sv('line', { y1: padT, y2: y0, stroke: C.ink, 'stroke-width': 1 }), sv('circle', { r: 4.5, fill: C.ink, stroke: '#fff', 'stroke-width': 2 }));
+    svg.append(hv);
+    plot.replaceChildren(svg);
+    const clear = () => { hv.style.display = 'none'; };
+    f3Cur.say = i => `${dayW(F.daily[i].d)}: ${n1(r1(d[i].r))} ${t.tip.r}`;
+    wireItems(host, plot, n, f3Cur, mx => Math.max(0, Math.min(n - 1, Math.floor((mx - padL) / CW * n))), i => {
+      const o = offsetIn(host, plot), px = x(i), q = d[i], v = r1(q.r), e = r1(v - GOAL);
+      hv.style.display = ''; hv.firstChild.setAttribute('x1', px); hv.firstChild.setAttribute('x2', px); hv.lastChild.setAttribute('cx', px); hv.lastChild.setAttribute('cy', y(q.r));
+      placeTip(host, tipNodes(dayW(q.d), [{ value: n1(v), label: t.tip.r }, { value: String(q.n), label: t.tip.c(comma(q.u)) }, e > 0 ? { key: C.red, value: n1(e), label: t.tip.over } : { value: '', label: t.tip.in }]), o.x + px, o.y + y(q.r) - 8, o.y + y0);
+    }, clear);
+  }
+
+  /* ================= 첨부 1 택 클로스 시험: 한 장으로 닦은 대수마다 차체에 남은 섬유. 가는 선 하나가 섬유 한 올이고 시험한 클로스에서 센 올을 모두 두 올씩 쌓는다. 올을 그대로 세므로 세로 눈금이 없다.
+     15대까지 회색, 그 뒤는 빨강, 새 기준을 그림 위에 긋는다 ================= */
+  const CUT = 15, clCur = { i: 15 };
+  const wob = (i, j) => { const v = Math.sin(i * 12.9898 + j * 78.233) * 43758.5453; return v - Math.floor(v) - .5; };
+  function clothSvg(F, W, H, animate) {
+    const t = L().c1, small = W < 440, padL = 2, padT = 34, padB = 40, CW = W - padL, PH = H - padT - padB, mx = Math.max(...F.test.map(d => d.m)), TOP = mx > 12 ? 15 : 12, bw = CW / 40, x = i => padL + i * bw, y = v => padT + (1 - v / TOP) * PH;
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': plain(t.title) }), g = range(4).map(() => sv('g'));
+    g[0].append(sv('line', { x1: padL, x2: W, y1: y(0), y2: y(0), stroke: C.ink, 'stroke-width': 1.5 }));
+    for (const v of [1, 5, 10, 15, 20, 25, 30, 35, 40]) g[0].append(sv('text', { x: x(v - .5), y: y(0) + 17, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': v === CUT ? 800 : 400, fill: v === CUT ? C.ink : C.soft, text: v }));
+    g[0].append(sv('text', { x: padL + CW / 2, y: H - 4, 'text-anchor': 'middle', 'font-size': 12.5, fill: C.soft, text: t.x }));
+    // 올 하나: 살짝 휜 짧은 선. 휘는 정도는 자리마다 정해져 있어 다시 그려도 같다
+    const step = PH / TOP / F.cloths * 2, len = (bw - 3) / 2, d = ['', ''];
+    F.test.forEach((q, i) => { const k = Math.round(q.m * F.cloths); for (let j = 0; j < k; j++) { const a = x(i) + 1 + (j % 2) * (len + 1), b = y(0) - (Math.floor(j / 2) + .5) * step - .6, e = wob(i, j) * step * .5, c = wob(j, i) * step * .9; d[i < CUT ? 0 : 1] += `M${a.toFixed(1)} ${(b + e).toFixed(1)}q${(len / 2).toFixed(1)} ${c.toFixed(1)} ${len.toFixed(1)} ${(-e).toFixed(1)}`; } });
+    [C.mid, C.red].forEach((c, q) => g[q + 1].append(sv('path', { class: anim(animate) ? 'grow' : null, d: d[q], fill: 'none', stroke: c, 'stroke-width': Math.max(1.3, Math.min(2.1, step * .4)).toFixed(2), 'stroke-linecap': 'round' })));
+    const hit = sv('rect', { x: 0, y: padT, width: bw, height: PH, fill: C.ink, opacity: .08, style: 'display:none' });
+    // 새 기준: 15대와 16대 사이에 먹선 하나와 검은 이름표
+    const X = x(CUT), lw = tw(t.rule, small ? 12 : 13, 700) + 20, lx = Math.max(padL, Math.min(W - lw, X - lw / 2));
+    g[3].append(sv('line', { x1: X, x2: X, y1: 22, y2: y(0), stroke: C.ink, 'stroke-width': 2 }), sv('rect', { x: lx, y: 0, width: lw, height: 24, fill: C.ink }), sv('text', { x: lx + lw / 2, y: 16.5, 'text-anchor': 'middle', 'font-size': small ? 12 : 13, 'font-weight': 700, fill: '#fff', text: t.rule }));
+    const halo = { stroke: '#fff', 'stroke-width': 9, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, big = (v, a, fill, s, an = 'middle') => [sv('text', { ...halo, x: a, y: padT + 49, 'text-anchor': an, 'font-size': small ? 32 : 44, 'font-weight': 700, 'letter-spacing': '-.03em', fill, text: n1(r1(v)) }), ...(small ? s.split('|') : [s.replace('|', ' ')]).map((q, j) => sv('text', { ...halo, x: a, y: padT + 68 + j * 15, 'text-anchor': an, 'font-size': 12.5, fill: C.soft, text: q }))];
+    g[1].append(...big(F.testAvg[0], padL + CUT * bw / 2, C.ink, t.span[0])); g[2].append(...(small ? big(F.testAvg[1], X + 11, C.red, t.span[1], 'start') : big(F.testAvg[1], X + bw * 5.5, C.red, t.span[1])));
+    svg.append(hit, ...g);
+    return { svg, hit, x, y, bw };
+  }
+  function renderCloth(animate) {
+    const F = facts(), t = L().c1, host = $('#c1'), plot = $('#clPlot'), W = Math.round(plot.clientWidth), H = Math.round(plot.clientHeight);
+    plot._w = W; plot._h = H;
+    setRich($('#c1T'), t.title); $('#c1S').textContent = t.s(F);
+    if (W < 40 || H < 40) return;
+    const P = clothSvg(F, W, H, animate);
+    plot.replaceChildren(P.svg); plot.setAttribute('aria-label', plain(t.title)); plot.setAttribute('role', 'group');
+    const clear = () => { P.hit.style.display = 'none'; };
+    clCur.say = i => `${t.tip.h(i + 1)}: ${n1(r1(F.test[i].m))} ${t.tip.m}`;
+    wireItems(host, plot, 40, clCur, mx => Math.max(0, Math.min(39, Math.floor((mx - 26) / P.bw))), i => {
+      P.hit.setAttribute('x', P.x(i)); P.hit.style.display = '';
+      const o = offsetIn(host, plot), d = F.test[i];
+      placeTip(host, tipNodes(t.tip.h(i + 1), [{ key: i < CUT ? C.mid : C.red, value: n1(r1(d.m)), label: t.tip.m }, { value: `${d.lo}–${d.hi}`, label: t.tip.r }]), o.x + P.x(i) + P.bw / 2, o.y + P.y(d.m) - 2, o.y + P.y(0));
+    }, clear);
+    $('#clSr').replaceChildren(srTable(t.sr, t.head, F.test.map((d, i) => [i + 1, n1(r1(d.m)), d.lo, d.hi])));
+  }
+
+  /* ================= 첨부 2 다음 테마: 유형마다 쌓은 수정 시간. 1번 칸과 같이 네모 하나가 한 시간이다. 채운 네모는 지난주, 그 위의 빈 네모는 10월보다 줄어든 시간.
+     지난주에 긴 것부터 놓는다. 검정은 지금 시간을 가장 많이 쓰는 유형 하나, 나머지는 회색 ================= */
+  const paCur = { i: 0 };
+  function renderPareto(animate) {
+    const F = facts(), t = L().c2, host = $('#c2'), plot = $('#paPlot'), W = Math.round(plot.clientWidth), H = Math.round(plot.clientHeight);
+    plot._w = W; plot._h = H;
+    setRich($('#c2T'), t.title(F));
+    if (W < 40 || H < 40) return;
+    const small = W < 480, bw = W / 6, nm = k => t.nm[k].split('|'), wide = Math.max(...range(6).flatMap(k => nm(k).map(x => tw(x, 13, 700)))), fs = Math.max(10.5, Math.min(13, 13 * (bw - 8) / wide)), padT = small ? 66 : 24, padB = fs * 2.4 + 31, base = H - padB;
+    const ord = range(5).sort((a, b) => F.hN[b] - F.hN[a]).concat(5), top = Math.max(...F.hO, ...F.hN), room = base - padT;
+    const [R, p] = range(8).map(i => i + 4).map(k => [k, Math.min((bw - (small ? 7 : 16)) / k, room / Math.ceil(top / k))]).sort((a, b) => b[1] - a[1])[0], s = p - Math.max(1.3, p * .16);
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': plain(t.title(F)) }), marks = [], cell = (X, j) => [X + (j % R) * p, base - (Math.floor(j / R) + 1) * p];
+    ord.forEach((k, i) => { const X = i * bw, hot = i === 0, col = hot ? C.ink : C.ctx, n = F.hN[k], o = F.hO[k], all = Math.max(n, o), yt = base - Math.ceil(all / R) * p, grow = q => ({ class: anim(animate) ? 'grow' : null, style: anim(animate) ? { 'animation-delay': i * 40 + q + 'ms' } : null });
+      const r = sv('g', null, sv('path', { d: range(n).map(j => sq(...cell(X, j), s.toFixed(2))).join(''), fill: col, ...grow(0) }),
+        o > n ? sv('path', { d: range(o - n).map(j => { const [a, b] = cell(X, n + j); return sq(a + .6, b + .6, (s - 1.2).toFixed(2)); }).join(''), fill: 'none', stroke: '#c4c4c4', 'stroke-width': 1.1, ...grow(160) }) : null);
+      marks.push({ r, k, X, col, yt });
+      // 채운 네모의 값은 이름과 함께 기준선 아래에, 지난 값은 그만큼 쌓인 빈 네모 위에
+      svg.append(r, n === o ? null : sv('text', { x: X, y: yt - 6, 'font-size': small ? 11.5 : 12.5, fill: C.soft, text: t.was(o) }), sv('text', { x: X, y: base + 22, 'font-size': hot ? 21 : 18, 'font-weight': 800, 'letter-spacing': '-.01em', fill: C.ink, text: n }));
+      nm(k).forEach((x, j) => svg.append(sv('text', { x: X, y: base + 29 + fs + j * fs * 1.18, 'font-size': fs, 'font-weight': hot ? 800 : 500, fill: hot ? C.ink : C.body, text: x }))); });
+    svg.append(sv('line', { x1: 0, x2: W, y1: base + 1, y2: base + 1, stroke: C.ink, 'stroke-width': 1.5 }),
+      sv('text', { x: W, y: small ? 28 : 32, 'text-anchor': 'end', 'font-size': 40, 'font-weight': 700, 'letter-spacing': '-.03em', fill: C.ink, text: t.tot[0](F.hrs[1]) }), sv('text', { x: W, y: small ? 46 : 51, 'text-anchor': 'end', 'font-size': 12.5, fill: C.soft, text: t.tot[1](F.hrs[0]) }));
+    plot.replaceChildren(svg); plot.setAttribute('aria-label', plain(t.title(F))); plot.setAttribute('role', 'group');
+    const clear = () => marks.forEach(m => m.r.removeAttribute('opacity'));
+    paCur.say = i => `${tyName(marks[i].k)}: ${F.hN[marks[i].k]} ${t.tip.n}, ${F.hO[marks[i].k]} ${t.tip.o}`;
+    wireItems(host, plot, 6, paCur, mx => Math.max(0, Math.min(5, Math.floor(mx / bw))), i => {
+      const m = marks[i], o = offsetIn(host, plot);
+      marks.forEach(z => z === m ? z.r.removeAttribute('opacity') : z.r.setAttribute('opacity', .3));
+      placeTip(host, tipNodes(tyName(m.k), [{ key: m.col, value: String(F.hN[m.k]), label: t.tip.n }, { value: String(F.hO[m.k]), label: t.tip.o }, { value: comma(F.now[m.k]), label: t.tip.c }, { value: '', label: t.tip.m(DATA.types[m.k].min) }]), o.x + m.X + R * p / 2, o.y + m.yt - 26, o.y + base);
+    }, clear);
+    $('#paSr').replaceChildren(srTable(t.sr, t.head, range(6).map(k => [tyName(k), F.hO[k], F.hN[k]])));
+  }
+  /* ================= 필터: 부스(전체 · A · B). 알약, 고른 칸은 검정 채움 ================= */
+  const segEl = $('#boothSeg');
+  for (const v of VIEWS) {
+    const b = h('button', { type: 'button', id: 'tab-' + v, role: 'tab', 'aria-controls': 'panel', 'data-k': v });
+    b.addEventListener('click', () => select(v));
+    segEl.append(b);
+  }
+  const arrowNav = (el, keysList, cur, go) => el.addEventListener('keydown', e => {
+    const idx = keysList.indexOf(cur()), next = { ArrowRight: idx + 1, ArrowLeft: idx - 1, Home: 0, End: keysList.length - 1 }[e.key];
+    if (next == null) return;
+    e.preventDefault(); go(keysList[(next + keysList.length) % keysList.length]);
+  });
+  arrowNav(segEl, VIEWS, () => state.view, k => { select(k); $('#tab-' + k).focus(); });
+  function syncTabs() {
+    for (const b of $$('button', segEl)) {
+      const v = b.dataset.k, on = v === state.view;
+      b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      b.textContent = L().views[v];
+    }
+    $('#panel').setAttribute('aria-labelledby', 'tab-' + state.view);
+  }
+
+  /* ================= 언어와 그리기 ================= */
+  function applyLang() {
+    const t = L();
+    document.documentElement.lang = state.lang;
+    $$('.tip').forEach(tip => { tip.classList.remove('on'); tip.replaceChildren(); });
+    document.title = t.docTitle;
+    for (const el of $$('[data-i18n]')) { const val = pick(t, el.dataset.i18n); if (typeof val === 'string') setRich(el, val); }
+    segEl.setAttribute('aria-label', t.viewLabel);
+    for (const b of $$('#langSeg button')) b.setAttribute('aria-pressed', b.dataset.lang === state.lang ? 'true' : 'false');
+    $('#langSeg').setAttribute('aria-label', KO() ? '언어' : 'Language');
+    const back = $('#backLink');
+    back.textContent = FROM_BLOG ? t.back.post : t.back.gallery;
+    back.href = FROM_BLOG ? BLOG[state.lang] + 'style-' + SLUG + '/' : BLOG[state.lang] + 'gallery/';
+    syncTabs();
+  }
+  function renderAll(animate) {
+    // 칸 높이가 정해진 다음에 늘어나는 그림(관리도 · 첨부)을 그린다
+    renderHead(); renderHours(); renderGoal(); renderWhy(); renderCM(); renderFU(); renderMaps();
+    renderF3(animate); renderCloth(animate); renderPareto(animate);
+  }
+  function keepInUrl() {
+    try {
+      const u = new URL(location.href);
+      u.searchParams.set('lang', state.lang);
+      if (state.view === 'ALL') u.searchParams.delete('booth'); else u.searchParams.set('booth', PARAM[state.view]);
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) { /* 주소를 못 바꾸는 환경에서는 화면만 바뀐다 */ }
+  }
+  function select(v) {
+    if (v === state.view) return;
+    state.view = v;
+    $$('.tip').forEach(tip => tip.classList.remove('on'));
+    syncTabs(); renderAll(true); keepInUrl();
+  }
+  for (const b of $$('#langSeg button')) b.addEventListener('click', () => { if (b.dataset.lang === state.lang) return; state.lang = b.dataset.lang; applyLang(); renderAll(false); keepInUrl(); });
+
+  applyLang();
+  renderAll(true);
+  // 처음 1.2초 안에 다시 그리면(서체가 늦게 오거나 칸 크기가 자리 잡을 때) 움직임을 다시 보인다. 그 뒤로는 바로 그린다
+  const T0 = performance.now(), early = () => performance.now() - T0 < 1200;
+  const redraws = [['#hb', renderHours], ['#fuBox', renderFU], ['#why', renderWhy], ['#f3Plot', () => renderF3(early())], ['#clPlot', () => renderCloth(early())], ['#paPlot', () => renderPareto(early())], ['#mapO', renderMaps], ['#mapN', renderMaps]];
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(entries => {
+      for (const en of entries) {
+        const r = redraws.find(x => $(x[0]) === en.target);
+        if (!r) continue;
+        const el = en.target;
+        if (Math.round(el.clientWidth) !== el._w || (el._h != null && Math.round(el.clientHeight) !== el._h)) r[1]();
+      }
+    });
+    redraws.forEach(([sel]) => ro.observe($(sel)));
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => redraws.forEach(r => r[1]()));
+})();
+</script>
+</body>
+</html>
